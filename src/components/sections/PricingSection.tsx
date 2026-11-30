@@ -16,6 +16,7 @@ import { useMotionPause } from "@/context/MotionPauseContext";
 import { useScene } from "@/context/SceneContext";
 import { PROMISES, TIERS, priceTokens, spokenPrice, type Tier } from "@/data/pricing";
 import { BillingToggle } from "./BillingToggle";
+import { OnceQuotePanel } from "./OnceQuotePanel";
 import { PriceAnchor } from "./PriceAnchor";
 import { fill } from "@/i18n/types";
 import { EASE_EDITORIAL, SPRING_SNAPPY } from "@/lib/motion";
@@ -149,7 +150,7 @@ function PriceCard({ tier, onPick }: { tier: Tier; onPick: (tier: Tier) => void 
             <div aria-hidden="true">
               {/* "from" has its own line, kept even when empty, so no number ever shifts when it comes or goes. */}
               {still ? (
-                <p className="h-5 text-[0.9375rem] font-semibold leading-5 text-ash" style={{ opacity: price.from ? 1 : 0 }}>
+                <p className="h-5 text-[0.9375rem] font-semibold leading-5 text-ash transition-none" style={{ opacity: price.from ? 1 : 0 }}>
                   {p.price.from}
                 </p>
               ) : (
@@ -337,16 +338,24 @@ export function PricingSection() {
           ))}
         </ol>
 
+        {/* Under the packages: one line on Monthly; on Pay once, why one-time prices vary (OnceQuotePanel). */}
         <Reveal delay={0.1}>
-          <Crossfade
-            active={billing}
-            still={still}
-            className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-ash"
-            items={[
-              ["monthly", p.footnote.monthly],
-              ["once", p.footnote.once],
-            ]}
-          />
+          {((node) => (still ? node : <AnimatePresence mode="wait" initial={false}>{node}</AnimatePresence>))(
+            billing === "monthly" ? (
+              <motion.p
+                key="monthly-note"
+                className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-ash"
+                initial={still ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, transition: { duration: 0.14 } }}
+                transition={{ duration: 0.3 }}
+              >
+                {p.footnote.monthly}
+              </motion.p>
+            ) : (
+              <OnceQuotePanel key="once-quote" still={still} onQuote={goToForm} />
+            ),
+          )}
         </Reveal>
 
         {/* Start: what happens next + the form. */}

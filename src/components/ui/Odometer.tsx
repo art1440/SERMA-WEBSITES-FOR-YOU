@@ -31,6 +31,11 @@ export const ROLL = { duration: 0.4, stagger: 0.035 } as const;
 /** Digit d rests at strip index REST + d (the middle of five copies of 0–9). */
 const REST = 20;
 const STRIP = Array.from({ length: 50 }, (_, i) => i % 10);
+/**
+ * `transition-none` matters: globals.css gives every element a 0.01ms transition under reduced
+ * motion, which would paint one frame of the old digit beside a new one ("$1,149").
+ */
+const STRIP_CLASS = "absolute inset-x-[0.06em] top-0 flex flex-col transition-none";
 
 const mod = (n: number, m: number) => ((n % m) + m) % m;
 const digitAt = (n: number, place: number) => Math.floor(n / 10 ** place) % 10;
@@ -124,7 +129,11 @@ export function Odometer({ value, still, prefix, className, glyphClass = "", loc
     );
 
   return (
-    <span aria-hidden="true" className={`relative inline-flex items-baseline whitespace-nowrap leading-none ${className ?? ""}`}>
+    <span
+      aria-hidden="true"
+      data-still={still ? "" : undefined}
+      className={`relative inline-flex items-baseline whitespace-nowrap leading-none ${className ?? ""}`}
+    >
       {prefix !== undefined ? <span className={glyphClass}>{prefix}</span> : null}
       {wrap(
         list.map((g) => {
@@ -222,17 +231,26 @@ function DigitStrip({
     return () => controls.stop();
   }, [run, digit, dir, spin, delay, still, pos]);
 
+  const cells = STRIP.map((d, i) => (
+    <span key={i} className={`block h-[1em] ${glyphClass}`}>
+      {d}
+    </span>
+  ));
+
   return (
     <>
       {/* In-flow twin of the digit: sizes the window and gives it the text baseline. */}
       <span className="invisible">{digit}</span>
-      <motion.span className="absolute inset-x-[0.06em] top-0 flex flex-col" style={{ y: still ? `${-(REST + digit)}em` : y }}>
-        {STRIP.map((d, i) => (
-          <span key={i} className={`block h-[1em] ${glyphClass}`}>
-            {d}
-          </span>
-        ))}
-      </motion.span>
+      {/* Still: a plain span holding the final position; no motion value is involved at all. */}
+      {still ? (
+        <span className={STRIP_CLASS} style={{ transform: `translateY(${-(REST + digit)}em)` }}>
+          {cells}
+        </span>
+      ) : (
+        <motion.span className={STRIP_CLASS} style={{ y }}>
+          {cells}
+        </motion.span>
+      )}
     </>
   );
 }
@@ -264,7 +282,7 @@ export function Crossfade<K extends string>({
           className: `[grid-area:1/1] ${on ? "" : "pointer-events-none select-none"}`,
         };
         return still ? (
-          <span key={key} {...shared} style={{ opacity: on ? 1 : 0 }}>
+          <span key={key} {...shared} className={`${shared.className} transition-none`} style={{ opacity: on ? 1 : 0 }}>
             {node}
           </span>
         ) : (

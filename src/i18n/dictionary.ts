@@ -188,10 +188,35 @@ const en = {
     },
     choose: "Choose {plan}",
     soon: "When it launches",
-    /** One line under the packages. */
+    /** One line under the packages (Monthly). Pay once shows the onceQuote panel there instead. */
     footnote: {
       monthly: "Your exact monthly price is set on your free 15-minute call, based on your pages and features. You'll see it before you commit to anything.",
-      once: "Your exact one-time price is set on your free 15-minute call, based on your pages and features. You'll see it before you commit to anything.",
+    },
+    /**
+     * Pay once: why one-time prices differ between businesses. Order is deliberate: a fairness
+     * frame (you only pay for what you need), a concrete contrast, the price ladder (only prices
+     * already published), what moves the price, then the safety net and one first-person CTA.
+     */
+    onceQuote: {
+      eyebrow: "One-time builds",
+      title: "You only pay for what your business needs.",
+      body: "A one-page barbershop site and a 10-page bilingual contractor site aren't the same build, so they don't cost the same. Your price grows with your site, never with surprises.",
+      ladderLabel: "Where each package starts",
+      driversTitle: "What moves your price",
+      drivers: [
+        { title: "Pages", detail: "One sharp page, up to 5, or up to 10, one per service." },
+        { title: "Languages", detail: "English only, or English and Spanish." },
+        { title: "Features", detail: "A gallery, an enquiry form, a link to your booking tool." },
+        { title: "Content", detail: "How many services, prices and photos we write up and lay out." },
+      ],
+      safety: [
+        "Your exact price in writing after a free 15-minute call",
+        "Nothing gets added without your yes",
+        "If a smaller package does the job, we'll tell you",
+        "You still pay only after you approve the finished site",
+      ],
+      cta: "Get my exact price",
+      ctaNote: "Free · 15 minutes · No obligation",
     },
     nextTitle: "What happens next (it's easy)",
     next: ["Send your details below. It takes a minute.", "A quick 15-minute call, no pressure", "You see your finished site before you pay", "You go live on your own domain"],
@@ -473,7 +498,27 @@ const es: Dictionary = {
     soon: "Próximamente",
     footnote: {
       monthly: "Su precio mensual exacto se define en su llamada gratis de 15 minutos, según las páginas y funciones que necesite. Lo verá antes de comprometerse a nada.",
-      once: "Su precio exacto de pago único se define en su llamada gratis de 15 minutos, según las páginas y funciones que necesite. Lo verá antes de comprometerse a nada.",
+    },
+    onceQuote: {
+      eyebrow: "Pago único",
+      title: "Solo paga por lo que su negocio necesita.",
+      body: "Un sitio de una página para una barbería y uno bilingüe de 10 páginas para un contratista no son el mismo trabajo, así que no cuestan lo mismo. Su precio crece con su sitio, nunca con sorpresas.",
+      ladderLabel: "Dónde empieza cada paquete",
+      driversTitle: "Lo que define su precio",
+      drivers: [
+        { title: "Páginas", detail: "Una página impecable, hasta 5 o hasta 10, una por servicio." },
+        { title: "Idiomas", detail: "Solo inglés, o inglés y español." },
+        { title: "Funciones", detail: "Una galería, un formulario de contacto, un enlace a su herramienta de citas." },
+        { title: "Contenido", detail: "Cuántos servicios, precios y fotos redactamos y acomodamos." },
+      ],
+      safety: [
+        "Su precio exacto por escrito tras una llamada gratis de 15 minutos",
+        "No se agrega nada sin su visto bueno",
+        "Si un paquete más pequeño le basta, se lo diremos",
+        "Y aun así, solo paga después de aprobar el sitio terminado",
+      ],
+      cta: "Quiero mi precio exacto",
+      ctaNote: "Gratis · 15 minutos · Sin compromiso",
     },
     nextTitle: "Qué sigue (es muy fácil)",
     next: ["Envíe sus datos aquí abajo. Toma un minuto.", "Una llamada rápida de 15 minutos, sin presión", "Ve su sitio terminado antes de pagar", "Su sitio sale en línea con su propio dominio"],
