@@ -1,39 +1,38 @@
-import type { L10n } from "@/i18n/types";
+import type { L10n, Locale } from "@/i18n/types";
 
 /**
- * The three packages on the Pricing tab. TEMPLATE: prices are not set yet.
+ * The three packages on the Pricing tab, and the single source of truth for every price on the
+ * site: the cards, the price comparison bars, the "Why Serma" table, the hero chip, the enquiry
+ * form and the FAQ all read their numbers from here (the FAQ through `priceTokens`).
  *
- * To publish a price, replace `null` with a number in US dollars, e.g. `price: 1490`.
- * While a price is `null` the card shows a "—" and "Price coming soon".
- * `monthly` is an optional ongoing fee (management and care plan); leave it `null` to hide the line.
+ * Two ways to pay. Monthly is the default and the first thing people see:
+ *  - monthly: one price a month that includes the build, hosting and care (speed, uptime, support,
+ *    and the edits listed in each package). $0 up front. The first payment is due the day the client
+ *    approves the finished site, and the plan runs for PLAN.termMonths from that day, then month to month.
+ *  - once: a one-time build fee quoted after the intro call, plus PLAN.careMonthly a month for hosting and care.
  *
+ * `from: true` shows "from" before a price: the exact figure is set on the 15-minute call.
  * Every feature is a two-language string. A feature with `soon: true` is shown with a
  * "When it launches" tag (the phone side is still being built).
  */
+export type Billing = "monthly" | "once";
+
+export const BILLINGS: readonly Billing[] = ["monthly", "once"] as const;
+
 export type Feature = L10n & { soon?: boolean };
+
+export type Price = {
+  /** Whole US dollars. */
+  amount: number;
+  /** True when the price is a starting point ("from $149/mo"). */
+  from: boolean;
+};
 
 export type Tier = {
   id: "starter" | "business" | "growth";
   name: L10n;
   tagline: L10n;
-  /** One-time build price in USD, or null while not decided. */
-  price: number | null;
-  /** True when `price` is a starting point ("$1,000+"): the final quote depends on scope. */
-  from?: boolean;
-  /** Optional monthly fee in USD, or null to hide it. */
-  monthly: number | null;
-  /**
-   * The real regular price after the launch offer ends (shown struck through next to `price`
-   * while LAUNCH.active is true). Only use a price you will actually charge afterwards:
-   * a "was" price that is never charged is a deceptive comparison (FTC, 16 CFR 233.1).
-   */
-  regular?: number;
-  /** True when the regular price is a starting point ("$1,200+"); after the sale the card shows it with a "+". */
-  regularFrom?: boolean;
-  /** Launch spots ALREADY SOLD on this package (real signed clients). Each package has LAUNCH.spots. */
-  launchTaken?: number;
-  /** Number of equal monthly payments the build can be split into (no interest), or unset for none. */
-  installments?: number;
+  prices: Record<Billing, Price>;
   /** The middle card: lifted and marked "Most popular". */
   featured?: boolean;
   /** "Everything in X, plus:" line above the list (tiers 2 and 3). */
@@ -41,50 +40,11 @@ export type Tier = {
   features: Feature[];
 };
 
-/**
- * Limited-time offer (currently the Black Friday sale). While it is live, each card shows its
- * `price` with the `regular` price struck through; once `endsAt` passes, every card switches to its
- * regular price on its own and the sale banner, hero chip and sale FAQ disappear. KEEP IT TRUE:
- *  - `regular` prices must be what you really charge once the sale ends (FTC, 16 CFR 233.1).
- *  - `spots`: launch spots PER PACKAGE, or null for no spots limit (no meter is shown). With a
- *    number, each package's `launchTaken` is how many are already sold.
- *  - `endsAt`: optional REAL end date for the launch offer, e.g. "2027-01-31T23:59:59-06:00".
- *    When set, a live countdown appears; when it reaches zero the launch prices end for good.
- *    Never move it forward to restart the clock: a resetting countdown is a fake deadline (FTC).
- *  - `perks`: true lines shown under the price, one per card, in a different order on each visit.
- *    Only claims that apply to EVERY package belong here.
- */
-export const LAUNCH = {
-  active: true,
-  spots: null as number | null,
-  /** End of Cyber Monday, Central time. Do not move it later to restart the clock. */
-  endsAt: "2026-11-30T23:59:59-06:00" as string | null,
-  label: { en: "Black Friday price", es: "Precio de Black Friday" },
-  save: { en: "Save {amount}", es: "Ahorre {amount}" },
-  /** The countdown banner above the packages and the chip in the hero. */
-  banner: {
-    eyebrow: { en: "Black Friday sale", es: "Oferta de Black Friday" },
-    title: { en: "$200 off every package.", es: "$200 de descuento en cada paquete." },
-    body: {
-      en: "Request your free preview before the timer runs out and the sale price is locked in for your project. When it hits zero, prices go back up.",
-      es: "Pida su vista previa gratis antes de que se acabe el tiempo y el precio de oferta queda asegurado para su proyecto. Cuando llegue a cero, los precios vuelven a subir.",
-    },
-    endsOn: { en: "Ends Monday, Nov 30 at 11:59 pm CT", es: "Termina el lunes 30 de nov. a las 11:59 pm (hora del centro)" },
-    units: { en: ["Days", "Hours", "Min", "Sec"], es: ["Días", "Horas", "Min", "Seg"] },
-    cta: { en: "Lock in my price", es: "Asegurar mi precio" },
-    chip: { en: "Black Friday · $200 off · {time}", es: "Black Friday · $200 menos · {time}" },
-  },
-  regular: { en: "Regular price", es: "Precio regular" },
-  spotsLeft: { en: "{left} of {spots} launch spots left", es: "Quedan {left} de {spots} lugares de lanzamiento" },
-  endsIn: { en: "Ends in", es: "Termina en" },
-  perks: [
-    { en: "See the finished draft before you pay", es: "Vea el borrador terminado antes de pagar" },
-    { en: "Copy written for you, approved by you", es: "Textos escritos para usted, aprobados por usted" },
-    { en: "Live on your own domain", es: "Publicado en su propio dominio" },
-    { en: "Tap-to-call button on every screen", es: "Botón para llamar en cada pantalla" },
-    { en: "Fixed price, no hourly billing", es: "Precio fijo, sin cobro por hora" },
-    { en: "Fast on any phone", es: "Rápido en cualquier teléfono" },
-  ],
+export const PLAN = {
+  /** Minimum length of a monthly plan, in months, counted from the day the client approves the site. */
+  termMonths: 12,
+  /** Hosting and care on a one-time build, in US dollars a month. */
+  careMonthly: 49,
 } as const;
 
 export const TIERS: Tier[] = [
@@ -95,9 +55,10 @@ export const TIERS: Tier[] = [
       en: "Everything a customer needs to call you, on one sharp page.",
       es: "Todo lo que un cliente necesita para llamarle, en una página impecable.",
     },
-    price: 499,
-    regular: 699,
-    monthly: 99.99,
+    prices: {
+      monthly: { amount: 99, from: false },
+      once: { amount: 999, from: true },
+    },
     features: [
       { en: "One-page website (services, hours, location, contact)", es: "Sitio de una página (servicios, horario, ubicación, contacto)" },
       { en: "15-minute intro call to get your details", es: "Llamada de presentación de 15 minutos" },
@@ -118,10 +79,10 @@ export const TIERS: Tier[] = [
       en: "The full website that makes you look like the best in town.",
       es: "El sitio completo que lo hace ver como el mejor de la zona.",
     },
-    price: 799,
-    installments: 3,
-    regular: 999,
-    monthly: 99.99,
+    prices: {
+      monthly: { amount: 149, from: true },
+      once: { amount: 1299, from: true },
+    },
     featured: true,
     inherits: { en: "Everything in Starter, plus:", es: "Todo lo de Inicial, y además:" },
     features: [
@@ -141,11 +102,10 @@ export const TIERS: Tier[] = [
       en: "Your site in English and Spanish, plus the phone tools as they launch.",
       es: "Su sitio en inglés y español, más las herramientas del teléfono al lanzarse.",
     },
-    price: 999,
-    installments: 3,
-    regular: 1200,
-    regularFrom: true,
-    monthly: 99.99,
+    prices: {
+      monthly: { amount: 199, from: true },
+      once: { amount: 1699, from: true },
+    },
     inherits: { en: "Everything in Business, plus:", es: "Todo lo de Negocio, y además:" },
     features: [
       { en: "Up to 10 pages, one per service", es: "Hasta 10 páginas, una por servicio" },
@@ -159,6 +119,44 @@ export const TIERS: Tier[] = [
     ],
   },
 ];
+
+/** "$1,299". Both languages use U.S. number conventions. */
+export function usd(amount: number): string {
+  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(amount);
+}
+
+/** The lowest monthly price on the site ("Websites from $99/mo"). */
+export const FROM_MONTHLY = Math.min(...TIERS.map((t) => t.prices.monthly.amount));
+
+const tier = (id: Tier["id"]) => TIERS.find((t) => t.id === id)!;
+
+/**
+ * Price tokens for copy kept outside this file (FAQ answers, dictionary lines), so a price is
+ * only ever typed once. Use them with `fill()`: "Starter is {starter}/mo".
+ */
+export function priceTokens(): Record<string, string> {
+  return {
+    starter: usd(tier("starter").prices.monthly.amount),
+    business: usd(tier("business").prices.monthly.amount),
+    growth: usd(tier("growth").prices.monthly.amount),
+    starterOnce: usd(tier("starter").prices.once.amount),
+    businessOnce: usd(tier("business").prices.once.amount),
+    growthOnce: usd(tier("growth").prices.once.amount),
+    fromMonthly: usd(FROM_MONTHLY),
+    care: usd(PLAN.careMonthly),
+    term: String(PLAN.termMonths),
+  };
+}
+
+/** One package's price as words, for screen readers: "Business: from $149 a month". */
+export function spokenPrice(t: Tier, billing: Billing, locale: Locale): string {
+  const p = t.prices[billing];
+  const words = {
+    en: { from: "from ", monthly: " a month", once: " one-time" },
+    es: { from: "desde ", monthly: " al mes", once: " en un solo pago" },
+  }[locale];
+  return `${t.name[locale]}: ${p.from ? words.from : ""}${usd(p.amount)}${words[billing]}`;
+}
 
 /**
  * The promises shown above the packages, side by side. Each applies to EVERY package, so only
@@ -186,8 +184,8 @@ export const PROMISES: Promise[] = [
     icon: "clock",
     title: { en: "Ready in 7 days", es: "Listo en 7 días" },
     detail: {
-      en: "Ready to review within 7 days of our intro call, or your first month of care ($99.99) is free.",
-      es: "Listo para revisar a más tardar 7 días después de nuestra llamada, o su primer mes de mantenimiento ($99.99) es gratis.",
+      en: "Ready to review within 7 days of our intro call, or your first month is free.",
+      es: "Listo para revisar a más tardar 7 días después de nuestra llamada, o su primer mes es gratis.",
     },
   },
   {

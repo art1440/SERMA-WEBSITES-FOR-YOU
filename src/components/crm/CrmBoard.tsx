@@ -429,6 +429,7 @@ function LeadRow({
           <span aria-hidden="true"> · </span>
           {sourceOf(lead)}
           {lead.package ? ` · ${lead.package}` : ""}
+          {lead.payment ? ` · ${lead.payment}` : ""}
         </span>
       </span>
       <span className="flex shrink-0 flex-col items-end gap-1.5">

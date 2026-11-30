@@ -5,8 +5,9 @@ import { ChevronDown } from "lucide-react";
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { Reveal } from "@/components/ui/Reveal";
 import { useLanguage } from "@/context/LanguageContext";
-import { FAQ_GROUPS, FAQ_HEADING, FAQ_ITEMS as ALL_ITEMS } from "@/data/faq";
-import { useLaunch } from "./LaunchOffer";
+import { FAQ_GROUPS, FAQ_HEADING, FAQ_ITEMS } from "@/data/faq";
+import { priceTokens } from "@/data/pricing";
+import { fill } from "@/i18n/types";
 import { SPRING_SNAPPY } from "@/lib/motion";
 import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 
@@ -17,12 +18,12 @@ import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
  * The answer height is never animated in JS: the wrapper transitions grid-template-rows
  * 0fr to 1fr in CSS, and the chevron rotates with SPRING_SNAPPY (transform only).
  * Reduced motion: instant open and close. Arrow keys, Home and End move between questions.
+ * Prices in the answers are {tokens} filled from src/data/pricing.ts, so they always match the cards.
  */
 export function PricingFaq() {
   const { locale } = useLanguage();
-  // The sale question only shows while the offer is live.
-  const { live } = useLaunch();
-  const FAQ_ITEMS = ALL_ITEMS.filter((item) => !item.whileSale || live);
+  const tokens = priceTokens();
+  const answer = (item: (typeof FAQ_ITEMS)[number]) => fill(item.a[locale], tokens);
   const reduce = useReducedMotionSafe();
   const baseId = useId();
   const [open, setOpen] = useState<string | null>(null);
@@ -48,7 +49,7 @@ export function PricingFaq() {
     mainEntity: FAQ_ITEMS.map((item) => ({
       "@type": "Question",
       name: item.q[locale],
-      acceptedAnswer: { "@type": "Answer", text: item.a[locale] },
+      acceptedAnswer: { "@type": "Answer", text: answer(item) },
     })),
   }).replace(/</g, "\\u003c");
 
@@ -110,7 +111,7 @@ export function PricingFaq() {
                   }`}
                 >
                   <div className="min-h-0 overflow-hidden">
-                    <p className="px-4 pb-5 text-pretty text-[0.9375rem] leading-relaxed text-bone/80 sm:px-5">{item.a[locale]}</p>
+                    <p className="px-4 pb-5 text-pretty text-[0.9375rem] leading-relaxed text-bone/80 sm:px-5">{answer(item)}</p>
                   </div>
                 </div>
               </li>

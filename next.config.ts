@@ -25,6 +25,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Netlify sets CONTEXT at build time ("production", "deploy-preview", "branch-deploy").
+  // Lets preview-only notes (e.g. legal sections awaiting review) stay off the live site.
+  env: { NEXT_PUBLIC_DEPLOY_CONTEXT: process.env.CONTEXT ?? "local" },
   reactStrictMode: true,
   ...(staticExport
     ? {

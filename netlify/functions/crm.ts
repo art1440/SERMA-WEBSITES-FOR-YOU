@@ -158,6 +158,7 @@ async function leads(ctx: Ctx) {
         business: d.business ?? "",
         phone: d.phone ?? "",
         package: d.package ?? "",
+        payment: d.payment ?? "",
         industry: d.industry ?? "",
         need: d.need ?? "",
         status: records[i]?.status ?? "new",
