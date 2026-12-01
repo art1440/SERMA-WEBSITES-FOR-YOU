@@ -41,15 +41,16 @@
 
 # The share image is exported as an extensionless file (/opengraph-image), so tell browsers and
 # social crawlers (Facebook, iMessage, LinkedIn) it is a PNG; without this some skip the preview.
+# The share image is an extensionless PNG. The stable path is /opengraph-image.
+# A route-group build also emits a suffixed copy; the splat covers that file too.
 [[headers]]
   for = "/opengraph-image"
   [headers.values]
     Content-Type = "image/png"
     Cache-Control = "public, max-age=86400"
 
-# Spanish pages use their own copy of the same share image.
 [[headers]]
-  for = "/es/opengraph-image"
+  for = "/opengraph-image-*"
   [headers.values]
     Content-Type = "image/png"
     Cache-Control = "public, max-age=86400"

@@ -28,6 +28,8 @@ export const metadata: Metadata = {
     url: `${BASE_PATH}/es/`,
     locale: "es_US",
     alternateLocale: ["en_US"],
+    // Same picture as the English page. One file, at /opengraph-image, so the share URL stays stable.
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SERMA — Premium websites that really make your business stand out." }],
   },
   twitter: {
     card: "summary_large_image",

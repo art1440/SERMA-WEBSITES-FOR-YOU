@@ -28,7 +28,9 @@ export const metadata: Metadata = {
     title: "Premium websites that really make your business stand out",
     description:
       "Your next customer is searching for you right now. We build the website that makes them call you, and you don’t pay until you’ve seen it and said yes.",
-    // The image comes from src/app/og-image.tsx, attached by each route group's opengraph-image.tsx.
+    // Stable URL. The generator lives in src/app/og-image.tsx; the static build also
+    // copies its output to /opengraph-image (see scripts/stabilize-og.mjs).
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SERMA — Premium websites that really make your business stand out." }],
     locale: "en_US",
     alternateLocale: ["es_US"],
   },
@@ -36,6 +38,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Premium websites that really make your business stand out",
     description: "Your next customer is searching for you. We build the website that makes them call you. Pay only when you love it.",
+    images: ["/opengraph-image"],
   },
   robots: { index: true, follow: true },
   referrer: "strict-origin-when-cross-origin",
