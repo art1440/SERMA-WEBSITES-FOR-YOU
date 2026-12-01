@@ -1,14 +1,9 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { useMotionPause } from "@/context/MotionPauseContext";
 import { useScene } from "@/context/SceneContext";
-
-/**
- * The thread shader is its own script, loaded after first paint. It is not part of the hero bundle.
- */
-const LightThreads = dynamic(() => import("./LightThreads").then((m) => m.LightThreads), { ssr: false });
+import { LightThreads } from "./LightThreads";
 
 /**
  * Fixed, full-screen backdrop behind the transparent chapters.
@@ -22,39 +17,20 @@ const LightThreads = dynamic(() => import("./LightThreads").then((m) => m.LightT
 export function Stage() {
   const { reduce, desktop } = useScene();
   const { paused } = useMotionPause();
-  const [ready, setReady] = useState(false);
   const [heroCovers, setHeroCovers] = useState(true);
 
   useEffect(() => {
     const hero = document.getElementById("home");
-    let idleId = 0;
-    let usedIdle = false;
-    const arm = () => setReady(true);
     if (!hero) {
       setHeroCovers(false);
-      arm();
       return;
     }
     const io = new IntersectionObserver(
-      ([entry]) => {
-        const covers = entry.isIntersecting && entry.intersectionRatio > 0.92;
-        setHeroCovers(covers);
-        if (!covers) arm();
-      },
+      ([entry]) => setHeroCovers(entry.isIntersecting && entry.intersectionRatio > 0.92),
       { threshold: [0, 0.92, 1] },
     );
     io.observe(hero);
-    if (typeof window.requestIdleCallback === "function") {
-      usedIdle = true;
-      idleId = window.requestIdleCallback(arm, { timeout: 1500 });
-    } else {
-      idleId = window.setTimeout(arm, 600);
-    }
-    return () => {
-      io.disconnect();
-      if (usedIdle) window.cancelIdleCallback(idleId);
-      else window.clearTimeout(idleId);
-    };
+    return () => io.disconnect();
   }, []);
 
   if (reduce) return null;
@@ -73,7 +49,7 @@ export function Stage() {
       />
 
       {/* Light threads run behind every section; translucent sections let them glow through. */}
-      {ready ? <LightThreads paused={paused || heroCovers} desktop={desktop} /> : null}
+      <LightThreads paused={paused || heroCovers} desktop={desktop} />
 
       {/* Soft sky-blue edge light (static): frames the scene without darkening it. */}
       <div
