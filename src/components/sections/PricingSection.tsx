@@ -1,38 +1,36 @@
 "use client";
 
-import { AnimatePresence, motion, type Variants } from "framer-motion";
-import { ArrowUpRight, Mail, MapPin, Phone, ShieldCheck, Timer } from "lucide-react";
-import { useState, type MouseEvent } from "react";
+import { AnimatePresence, motion, useInView, type Variants } from "framer-motion";
+import { ArrowDown, ArrowUpRight, Check, Mail, MapPin, Phone, ShieldCheck, Timer } from "lucide-react";
+import { useRef, useState, type MouseEvent } from "react";
 import { AmbientField } from "@/components/ui/AmbientField";
 import { MagneticButton } from "@/components/ui/MagneticButton";
-import { Crossfade, Odometer, ROLL } from "@/components/ui/Odometer";
+import { Odometer } from "@/components/ui/Odometer";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { siteConfig } from "@/config/site";
-import { useBilling } from "@/context/BillingContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMotionPause } from "@/context/MotionPauseContext";
 import { useScene } from "@/context/SceneContext";
-import { PROMISES, TIERS, priceTokens, spokenPrice, type Tier } from "@/data/pricing";
-import { BillingToggle } from "./BillingToggle";
-import { OnceQuotePanel } from "./OnceQuotePanel";
+import { BUILD_SAVING, EVERY_PLAN, PROMISES, TIERS, priceTokens, usd, type Tier } from "@/data/pricing";
+import { BuildFeePanel } from "./BuildFeePanel";
 import { PriceAnchor } from "./PriceAnchor";
 import { fill } from "@/i18n/types";
-import { EASE_EDITORIAL, SPRING_SNAPPY } from "@/lib/motion";
+import { EASE_EDITORIAL, SPRING_SNAPPY, VIEWPORT_ONCE } from "@/lib/motion";
 import { goToForm } from "@/lib/scroll";
 import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 import { EnquiryForm } from "./EnquiryForm";
 import { PricingFaq } from "./PricingFaq";
 
-/**
- * Entrance order: the featured (middle) card lands first, then its neighbours
- * swing in a beat later, so the row opens outward from the recommendation
- * instead of reading left to right like a table.
- */
 const PROMISE_ICON = { shield: ShieldCheck, clock: Timer, map: MapPin } as const;
 
-const CARD_DELAY: Record<Tier["id"], number> = { starter: 0, business: 0.06, growth: 0.12 };
+/**
+ * Cards run Growth → Business → Starter (most complete first, in the DOM too, so reading and tab
+ * order match what people see). Growth lands first, then the others a beat later.
+ */
+const ORDER: Tier["id"][] = ["growth", "business", "starter"];
+const CARD_DELAY: Record<Tier["id"], number> = { growth: 0, business: 0.06, starter: 0.12 };
 
 const listVariants: Variants = {
   hidden: {},
@@ -47,17 +45,17 @@ const tickVariants: Variants = {
   shown: { pathLength: 1, transition: { duration: 0.45, ease: EASE_EDITORIAL, delay: 0.08 } },
 };
 
-/** A check mark that draws itself in as its row arrives. */
-function Tick({ soon }: { soon?: boolean }) {
+/** A check mark that draws itself in as its row arrives; `off` is a quiet cross for what a plan doesn't include. */
+function Tick({ off }: { off?: boolean }) {
   return (
     <span
       aria-hidden="true"
       className={`mt-px grid h-[1.375rem] w-[1.375rem] shrink-0 place-items-center rounded-full ${
-        soon ? "bg-transparent text-ash ring-[1.5px] ring-inset ring-bone/25" : "bg-aqua text-ink shadow-[0_4px_10px_-3px_rgb(var(--aqua)/0.6)]"
+        off ? "bg-transparent text-ash ring-[1.5px] ring-inset ring-bone/25" : "bg-aqua text-ink shadow-[0_4px_10px_-3px_rgb(var(--aqua)/0.6)]"
       }`}
     >
-      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round">
-        <motion.path d="M4.5 12.5l5 5L19.5 7" variants={tickVariants} />
+      <svg viewBox="0 0 24 24" className={off ? "h-3 w-3" : "h-3.5 w-3.5"} fill="none" stroke="currentColor" strokeWidth={off ? 3 : 3.5} strokeLinecap="round" strokeLinejoin="round">
+        <motion.path d={off ? "M7 7l10 10M17 7L7 17" : "M4.5 12.5l5 5L19.5 7"} variants={tickVariants} />
       </svg>
     </span>
   );
@@ -78,21 +76,23 @@ function RimLight({ still }: { still: boolean }) {
   );
 }
 
-function PriceCard({ tier, onPick }: { tier: Tier; onPick: (tier: Tier) => void }) {
+function PriceCard({ tier, onPick, onHowPriced }: { tier: Tier; onPick: (tier: Tier) => void; onHowPriced: () => void }) {
   const { t, locale } = useLanguage();
   const { reduce } = useScene();
   const { paused } = useMotionPause();
-  const { billing } = useBilling();
   const p = t.pricing;
-  const price = tier.prices[billing];
   const delay = CARD_DELAY[tier.id];
   const name = tier.name[locale];
   const still = reduce || paused;
   const tokens = priceTokens();
-  const glide = still ? { duration: 0 } : { duration: ROLL.duration, ease: EASE_EDITORIAL };
+  // The price digits roll up from zero, once, as the card makes its entrance. Same trigger as
+  // TiltCard's fade-in, so the jump to zero happens while the card is still transparent and the
+  // real price is never seen before it "counts up" to itself.
+  const cardRef = useRef<HTMLLIElement>(null);
+  const cardSeen = useInView(cardRef, VIEWPORT_ONCE);
 
   return (
-    <li className={`relative ${tier.featured ? "lg:-translate-y-5" : ""}`}>
+    <li ref={cardRef} className={`relative ${tier.featured ? "lg:-translate-y-5" : ""}`}>
       {/* Hover lift (fine pointers only): transform on this wrapper; the deeper shadow fades in via opacity. */}
       <div
         className={`group/card relative h-full ${
@@ -124,88 +124,61 @@ function PriceCard({ tier, onPick }: { tier: Tier; onPick: (tier: Tier) => void 
               : "glass-dark glass-solid ring-1 ring-inset ring-bone/10 [-webkit-backdrop-filter:none] [backdrop-filter:none]"
           }`}
         >
-          <div className="flex items-center justify-between gap-3">
+          {/* Wraps: "Crecimiento" + "El más completo" is wider than a phone card. */}
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
             <h3 className="font-display text-[2rem] font-extrabold leading-none tracking-[-0.035em] [font-variation-settings:'wght'_800]">{name}</h3>
-            {tier.featured ? (
+            {tier.badge ? (
               <motion.span
-                className="rounded-full bg-aqua-glow px-3.5 py-1.5 text-[0.75rem] font-bold uppercase tracking-[0.08em] text-ink"
+                className="whitespace-nowrap rounded-full bg-aqua-glow px-3.5 py-1.5 text-[0.75rem] font-bold uppercase tracking-[0.08em] text-ink"
                 initial={{ opacity: 0, scale: 0.6, y: 6 }}
                 whileInView={{ opacity: 1, scale: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ ...SPRING_SNAPPY, delay: delay + 0.45 }}
               >
-                {p.popular}
+                {tier.badge[locale]}
               </motion.span>
             ) : null}
           </div>
           <p className="mt-3 min-h-[3em] text-pretty text-base font-medium leading-relaxed text-bone/80">{tier.tagline[locale]}</p>
 
-          {/* Price. Monthly / Pay once (BillingToggle) rolls the digits (Odometer) and crossfades the words. */}
-          {/* A size container: the price below scales with the card, so "$1,699 pago único" always fits. */}
-          <div className="mt-6 border-t border-bone/[0.14] pt-5 [container-type:inline-size]">
-            {/* Screen readers: the whole price as words, announced politely when the switch changes it. */}
-            <p className="sr-only" aria-live="polite" aria-atomic="true">
-              {spokenPrice(tier, billing, locale)}
+          {/* Price: the monthly price big, the one-time build fee right under it, then the term. */}
+          <div className="mt-6 border-t border-bone/[0.14] pt-6 [container-type:inline-size]">
+            <p className="flex items-baseline gap-x-2 whitespace-nowrap">
+              <span className="sr-only">{fill(p.price.spoken, { price: usd(tier.monthly) })}</span>
+              <Odometer
+                value={tier.monthly}
+                still={still}
+                play={cardSeen}
+                prefix="$"
+                className="font-display font-black tracking-[-0.05em] [font-size:clamp(3rem,calc((100cqi_-_5rem)/2.2),4.5rem)] [font-variation-settings:'wght'_900]"
+                glyphClass={tier.featured ? "bg-gradient-to-b from-bone-50 to-aqua-glow bg-clip-text text-transparent" : "text-bone-50"}
+              />
+              <span aria-hidden="true" className="text-[1.125rem] font-bold text-bone/80">
+                {p.price.perMonth}
+              </span>
             </p>
-            <div aria-hidden="true">
-              {/* "from" has its own line, kept even when empty, so no number ever shifts when it comes or goes. */}
-              {still ? (
-                <p className="h-5 text-[0.9375rem] font-semibold leading-5 text-ash transition-none" style={{ opacity: price.from ? 1 : 0 }}>
-                  {p.price.from}
-                </p>
-              ) : (
-                <motion.p
-                  className="h-5 text-[0.9375rem] font-semibold leading-5 text-ash"
-                  initial={false}
-                  animate={{ opacity: price.from ? 1 : 0, y: price.from ? 0 : 4 }}
-                  transition={{ duration: 0.3, ease: EASE_EDITORIAL, delay: price.from ? 0.1 : 0 }}
-                >
-                  {p.price.from}
-                </motion.p>
-              )}
-              <p className="mt-1 flex items-baseline gap-x-2 whitespace-nowrap">
-                <Odometer
-                  value={price.amount}
-                  still={still}
-                  prefix="$"
-                  className="font-display font-black tracking-[-0.05em] [font-size:clamp(2.5rem,calc((100cqi_-_8rem)/2.6),4.5rem)] [font-variation-settings:'wght'_900]"
-                  glyphClass={tier.featured ? "bg-gradient-to-b from-bone-50 to-aqua-glow bg-clip-text text-transparent" : "text-bone-50"}
-                />
-                {/* Glides along as the number widens or narrows (layout FLIP: transform only). */}
-                <motion.span layout={still ? false : "position"} transition={{ layout: glide }} className="inline-block">
-                  <Crossfade
-                    active={billing}
-                    still={still}
-                    className="text-[1.125rem] font-bold text-bone/80"
-                    items={[
-                      ["monthly", p.price.perMonth],
-                      ["once", p.price.oneTime],
-                    ]}
-                  />
-                </motion.span>
-              </p>
-            </div>
-            <Crossfade
-              active={billing}
-              still={still}
-              className="mt-3 text-sm leading-snug"
-              items={[
-                [
-                  "monthly",
-                  <>
-                    <span className="block font-semibold text-aqua-glow">{p.price.monthlyLead}</span>
-                    <span className="mt-1 block font-medium text-bone/75">{fill(p.price.monthlyTerm, tokens)}</span>
-                  </>,
-                ],
-                [
-                  "once",
-                  <>
-                    <span className="block font-semibold text-aqua-glow">{fill(p.price.onceLead, tokens)}</span>
-                    <span className="mt-1 block font-medium text-bone/75">{p.price.onceTerm}</span>
-                  </>,
-                ],
-              ]}
-            />
+            <p className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[0.9375rem] font-semibold leading-snug text-aqua-glow">
+              <span>{tier.buildFee === null ? p.price.buildQuoted : fill(p.price.buildFee, { price: usd(tier.buildFee) })}</span>
+              {tier.id === "business" && BUILD_SAVING > 0 ? (
+                <span className="whitespace-nowrap rounded-full px-2.5 py-0.5 text-[0.75rem] font-bold text-live ring-1 ring-inset ring-live/45">
+                  {fill(p.price.saving, { amount: usd(BUILD_SAVING) })}
+                </span>
+              ) : null}
+            </p>
+            {tier.buildFee === null ? (
+              <a
+                href="#build-fee"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onHowPriced();
+                }}
+                className="link-quiet group mt-1.5 text-sm font-semibold text-bone/85"
+              >
+                {p.price.howPriced}
+                <ArrowDown aria-hidden="true" size={14} strokeWidth={2.25} className="transition-transform duration-300 ease-editorial group-hover:translate-y-0.5" />
+              </a>
+            ) : null}
+            <p className="mt-1.5 text-sm font-medium text-bone/75">{fill(p.price.term, tokens)}</p>
           </div>
 
           <MagneticButton
@@ -220,7 +193,7 @@ function PriceCard({ tier, onPick }: { tier: Tier; onPick: (tier: Tier) => void 
             <ArrowUpRight aria-hidden="true" size={15} strokeWidth={1.75} />
           </MagneticButton>
 
-          <p className="mt-7 text-[0.75rem] font-bold uppercase tracking-[0.12em] text-aqua">{tier.inherits ? tier.inherits[locale] : p.includes}</p>
+          <p className="mt-7 text-[0.75rem] font-bold uppercase tracking-[0.12em] text-aqua">{p.includes}</p>
 
           <motion.ul
             className="mt-4 grid gap-3"
@@ -232,14 +205,10 @@ function PriceCard({ tier, onPick }: { tier: Tier; onPick: (tier: Tier) => void 
           >
             {tier.features.map((f) => (
               <motion.li key={f.en} variants={itemVariants} className="flex items-start gap-3 text-[0.9375rem] font-medium leading-snug">
-                <Tick soon={f.soon} />
-                <span className={f.soon ? "text-ash" : "text-bone"}>
+                <Tick off={f.off} />
+                <span className={f.off ? "text-ash" : "text-bone"}>
+                  {f.off ? <span className="sr-only">{p.notIncluded}: </span> : null}
                   {f[locale]}
-                  {f.soon ? (
-                    <span className="ml-2 inline-block whitespace-nowrap rounded-full border border-bone/20 px-2 py-px align-[1px] text-[0.6875rem] font-medium text-ash">
-                      {p.soon}
-                    </span>
-                  ) : null}
                 </span>
               </motion.li>
             ))}
@@ -252,6 +221,36 @@ function PriceCard({ tier, onPick }: { tier: Tier; onPick: (tier: Tier) => void 
 }
 
 /**
+ * "Every plan includes": the basics shown once above the cards, so each card only lists what is
+ * different. Ticks rise in a short stagger as the strip scrolls into view (static when still).
+ */
+function EveryPlan({ still }: { still: boolean }) {
+  const { t, locale } = useLanguage();
+  return (
+    <div className="mt-12 rounded-glass-lg p-5 ring-1 ring-inset ring-aqua/25 sm:p-6 md:mt-16">
+      <h3 className="eyebrow text-aqua">{t.pricing.everyPlan}</h3>
+      <motion.ul
+        className="mt-4 grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-4"
+        variants={listVariants}
+        custom={0.1}
+        initial={still ? false : "hidden"}
+        whileInView="shown"
+        viewport={{ once: true, margin: "-10%" }}
+      >
+        {EVERY_PLAN.map((item) => (
+          <motion.li key={item.en} variants={itemVariants} className="flex items-start gap-2.5 text-[0.9375rem] font-semibold leading-snug text-bone">
+            <span aria-hidden="true" className="mt-px grid h-5 w-5 shrink-0 place-items-center rounded-full bg-aqua/15 text-aqua ring-1 ring-inset ring-aqua/40">
+              <Check size={12} strokeWidth={3.25} />
+            </span>
+            {item[locale]}
+          </motion.li>
+        ))}
+      </motion.ul>
+    </div>
+  );
+}
+
+/**
  * Pricing: three packages, then the enquiry form. Picking a package carries it
  * down to the form (a chip morphs in above the fields and the "What do you
  * need?" box is pre-filled), so there is one way to get in touch, not four.
@@ -260,7 +259,6 @@ export function PricingSection() {
   const { t, locale } = useLanguage();
   const { finale, reduce: sceneReduce } = useScene();
   const { paused } = useMotionPause();
-  const { billing } = useBilling();
   const reduce = useReducedMotionSafe();
   const still = sceneReduce || paused;
   const p = t.pricing;
@@ -271,6 +269,11 @@ export function PricingSection() {
   const pick = (tier: Tier) => {
     setPlan(tier);
     goToForm();
+  };
+  // Growth's "How we price it": glide to the build-fee panel under the cards.
+  const toBuildFee = () => {
+    const panel = document.getElementById("build-fee");
+    panel?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   };
 
   return (
@@ -318,45 +321,21 @@ export function PricingSection() {
 
         <PriceAnchor />
 
-        {/* How to pay: Monthly (default) or Pay once. Drives every card below. */}
-        <div className="mt-12 flex flex-col items-center md:mt-16">
-          <BillingToggle still={still} />
-          <Crossfade
-            active={billing}
-            still={still}
-            className="mt-4 max-w-xl text-center text-[0.9375rem] font-medium leading-relaxed text-bone/80"
-            items={[
-              ["monthly", p.billing.caption.monthly],
-              ["once", p.billing.caption.once],
-            ]}
-          />
-        </div>
+        <EveryPlan still={still} />
 
-        <ol className="mt-10 grid items-stretch gap-6 md:mt-12 lg:grid-cols-3 lg:gap-5 xl:gap-7">
-          {TIERS.map((tier) => (
-            <PriceCard key={tier.id} tier={tier} onPick={pick} />
-          ))}
+        <ol className="mt-12 grid grid-cols-1 items-stretch gap-6 md:mt-16 lg:grid-cols-3 lg:gap-5 xl:gap-7">
+          {ORDER.map((id) => {
+            const tier = TIERS.find((x) => x.id === id)!;
+            return <PriceCard key={tier.id} tier={tier} onPick={pick} onHowPriced={toBuildFee} />;
+          })}
         </ol>
 
-        {/* Under the packages: one line on Monthly; on Pay once, why one-time prices vary (OnceQuotePanel). */}
         <Reveal delay={0.1}>
-          {((node) => (still ? node : <AnimatePresence mode="wait" initial={false}>{node}</AnimatePresence>))(
-            billing === "monthly" ? (
-              <motion.p
-                key="monthly-note"
-                className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-ash"
-                initial={still ? false : { opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0, transition: { duration: 0.14 } }}
-                transition={{ duration: 0.3 }}
-              >
-                {p.footnote.monthly}
-              </motion.p>
-            ) : (
-              <OnceQuotePanel key="once-quote" still={still} onQuote={goToForm} />
-            ),
-          )}
+          <p className="mx-auto mt-8 max-w-2xl text-pretty text-center text-sm leading-relaxed text-ash">{p.footnote}</p>
         </Reveal>
+
+        {/* How the Growth build fee is set: the answer to "quoted for your site". */}
+        <BuildFeePanel still={still} onQuote={() => pick(TIERS.find((x) => x.id === "growth")!)} />
 
         {/* Start: what happens next + the form. */}
         <div className="mt-20 grid grid-cols-12 gap-x-4 gap-y-10 lg:mt-28 lg:gap-x-10">

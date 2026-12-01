@@ -1,121 +1,117 @@
-import type { L10n, Locale } from "@/i18n/types";
+import type { L10n } from "@/i18n/types";
 
 /**
- * The three packages on the Pricing tab, and the single source of truth for every price on the
+ * The three plans on the Pricing tab, and the single source of truth for every price on the
  * site: the cards, the price comparison bars, the "Why Serma" table, the hero chip, the enquiry
- * form and the FAQ all read their numbers from here (the FAQ through `priceTokens`).
+ * form, the FAQ (through `priceTokens`) and the Terms.
  *
- * Two ways to pay. Monthly is the default and the first thing people see:
- *  - monthly: one price a month that includes the build, hosting and care (speed, uptime, support,
- *    and the edits listed in each package). $0 up front. The first payment is due the day the client
- *    approves the finished site, and the plan runs for PLAN.termMonths from that day, then month to month.
- *  - once: a one-time build fee quoted after the intro call, plus PLAN.careMonthly a month for hosting and care.
+ * How a plan is paid: a one-time BUILD FEE (designing, writing and building the site) plus a
+ * MONTHLY price (hosting, speed, uptime, support and the updates listed in the plan). Nothing is
+ * due until the client approves the finished site; on that day the build fee and the first month
+ * are due and the plan's PLAN.termMonths minimum starts, then it runs month to month.
  *
- * `from: true` shows "from" before a price: the exact figure is set on the 15-minute call.
- * Every feature is a two-language string. A feature with `soon: true` is shown with a
- * "When it launches" tag (the phone side is still being built).
+ * Pricing strategy (keep it when changing numbers):
+ *  - Business costs LESS to build than Starter. A one-page site is quick to outgrow, so the
+ *    cheaper build makes the fuller plan the easy first step; the card shows the saving.
+ *  - Growth is shown first and highlighted ("Most complete"). Its build fee is quoted per site
+ *    (`buildFee: null`): Growth sites vary the most, and BuildFeePanel explains what sets it.
+ *  - Each card lists only what differs; what every plan gets lives once in EVERY_PLAN. Lines
+ *    with `off: true` are shown greyed out with a cross: what that plan is missing.
  */
-export type Billing = "monthly" | "once";
-
-export const BILLINGS: readonly Billing[] = ["monthly", "once"] as const;
-
-export type Feature = L10n & { soon?: boolean };
-
-export type Price = {
-  /** Whole US dollars. */
-  amount: number;
-  /** True when the price is a starting point ("from $149/mo"). */
-  from: boolean;
+export type Feature = L10n & {
+  /** Not included in this plan: shown greyed out with a cross, so the step up is visible. */
+  off?: boolean;
 };
 
 export type Tier = {
   id: "starter" | "business" | "growth";
   name: L10n;
   tagline: L10n;
-  prices: Record<Billing, Price>;
-  /** The middle card: lifted and marked "Most popular". */
+  /** Monthly price in whole US dollars. */
+  monthly: number;
+  /** One-time build fee in whole US dollars, or null when it is quoted for each site. */
+  buildFee: number | null;
+  /** The highlighted plan: navy card, rim light, lifted, with `badge`. */
   featured?: boolean;
-  /** "Everything in X, plus:" line above the list (tiers 2 and 3). */
-  inherits?: L10n;
+  badge?: L10n;
   features: Feature[];
 };
 
 export const PLAN = {
-  /** Minimum length of a monthly plan, in months, counted from the day the client approves the site. */
+  /** Minimum length of a plan, in months, counted from the day the client approves the site. */
   termMonths: 12,
-  /** Hosting and care on a one-time build, in US dollars a month. */
-  careMonthly: 49,
 } as const;
+
+/** Included in every plan: shown once above the cards instead of repeated on each. */
+export const EVERY_PLAN: L10n[] = [
+  { en: "Every word written for you", es: "Todos los textos escritos por nosotros" },
+  { en: "Your best photos, picked and cropped", es: "Sus mejores fotos, elegidas y recortadas" },
+  { en: "Fast on every phone, with a call button", es: "Rápido en cualquier teléfono, con botón para llamar" },
+  { en: "Live on your own domain", es: "Publicado en su propio dominio" },
+  { en: "Hosting, speed and uptime monitoring", es: "Hospedaje, velocidad y monitoreo constante" },
+  { en: "Google Business Profile makeover", es: "Renovación de su Perfil de Google Business" },
+  { en: "See it finished before you pay", es: "Lo ve terminado antes de pagar" },
+];
 
 export const TIERS: Tier[] = [
   {
     id: "starter",
     name: { en: "Starter", es: "Inicial" },
     tagline: {
-      en: "Everything a customer needs to call you, on one sharp page.",
-      es: "Todo lo que un cliente necesita para llamarle, en una página impecable.",
+      en: "One sharp page so customers can find you and call.",
+      es: "Una página impecable para que lo encuentren y le llamen.",
     },
-    prices: {
-      monthly: { amount: 99, from: false },
-      once: { amount: 999, from: true },
-    },
+    monthly: 99,
+    buildFee: 499,
     features: [
-      { en: "One-page website (services, hours, location, contact)", es: "Sitio de una página (servicios, horario, ubicación, contacto)" },
-      { en: "15-minute intro call to get your details", es: "Llamada de presentación de 15 minutos" },
-      { en: "Copy written for you, approved by you", es: "Textos redactados por nosotros, aprobados por usted" },
-      { en: "Your best photos, picked and cropped", es: "Sus mejores fotos, elegidas y recortadas" },
-      { en: "Tap-to-call button on every screen", es: "Botón para llamar en cada pantalla" },
-      { en: "Fast on any phone", es: "Rápido en cualquier teléfono" },
-      { en: "Live on your own domain", es: "Publicado en su propio dominio" },
-      { en: "Free Google Business Profile makeover", es: "Renovación gratis de su Perfil de Google Business" },
-      { en: "See the finished draft before you pay", es: "Vea el borrador terminado antes de pagar" },
-      { en: "1 round of revisions", es: "1 ronda de cambios" },
+      { en: "One page: your services, hours, map and contact", es: "Una página: servicios, horario, mapa y contacto" },
+      { en: "1 round of changes before launch", es: "1 ronda de cambios antes de publicar" },
+      { en: "Replies within 1 business day", es: "Respuesta en 1 día hábil" },
+      { en: "Contact form and booking button", es: "Formulario de contacto y botón para agendar", off: true },
+      { en: "Set up for local Google searches", es: "Configuración para búsquedas locales en Google", off: true },
+      { en: "Monthly text and photo updates", es: "Cambios de texto y fotos cada mes", off: true },
     ],
   },
   {
     id: "business",
     name: { en: "Business", es: "Negocio" },
     tagline: {
-      en: "The full website that makes you look like the best in town.",
-      es: "El sitio completo que lo hace ver como el mejor de la zona.",
+      en: "A full website that wins the customers comparing you with the shop next door.",
+      es: "Un sitio completo que gana a los clientes que lo comparan con el negocio de al lado.",
     },
-    prices: {
-      monthly: { amount: 149, from: true },
-      once: { amount: 1299, from: true },
-    },
-    featured: true,
-    inherits: { en: "Everything in Starter, plus:", es: "Todo lo de Inicial, y además:" },
+    monthly: 149,
+    buildFee: 299,
     features: [
-      { en: "Up to 5 pages (home, services, about, gallery, contact)", es: "Hasta 5 páginas (inicio, servicios, nosotros, galería, contacto)" },
-      { en: "Enquiry form that lands in your inbox", es: "Formulario de contacto que llega a su correo" },
-      { en: "Link to the booking tool you already use", es: "Enlace a la herramienta de citas que ya usa" },
-      { en: "Basic local SEO (titles, descriptions, map)", es: "SEO local básico (títulos, descripciones, mapa)" },
-      { en: "2 rounds of revisions", es: "2 rondas de cambios" },
-      { en: "Small text and photo edits each month", es: "Cambios pequeños de texto y fotos cada mes" },
-      { en: "Replies within one business day", es: "Respuesta en un día hábil" },
+      { en: "Up to 5 pages: home, services, about, gallery, contact", es: "Hasta 5 páginas: inicio, servicios, nosotros, galería, contacto" },
+      { en: "Contact form that goes straight to your inbox", es: "Formulario de contacto que llega directo a su correo" },
+      { en: "Booking button for the app you already use", es: "Botón para agendar con la aplicación que ya usa" },
+      { en: "Set up to show up in local Google searches", es: "Configurado para aparecer en búsquedas locales de Google" },
+      { en: "Small text and photo updates every month", es: "Cambios pequeños de texto y fotos cada mes" },
+      { en: "2 rounds of changes before launch", es: "2 rondas de cambios antes de publicar" },
+      { en: "Replies within 1 business day", es: "Respuesta en 1 día hábil" },
+      { en: "Your site in Spanish too", es: "Su sitio también en español", off: true },
     ],
   },
   {
     id: "growth",
     name: { en: "Growth", es: "Crecimiento" },
     tagline: {
-      en: "Your site in English and Spanish, plus the phone tools as they launch.",
-      es: "Su sitio en inglés y español, más las herramientas del teléfono al lanzarse.",
+      en: "Every service on its own page, in English and Spanish, kept fresh all year.",
+      es: "Cada servicio con su propia página, en inglés y español, y al día todo el año.",
     },
-    prices: {
-      monthly: { amount: 199, from: true },
-      once: { amount: 1699, from: true },
-    },
-    inherits: { en: "Everything in Business, plus:", es: "Todo lo de Negocio, y además:" },
+    monthly: 199,
+    buildFee: null,
+    featured: true,
+    badge: { en: "Most complete", es: "El más completo" },
     features: [
-      { en: "Up to 10 pages, one per service", es: "Hasta 10 páginas, una por servicio" },
-      { en: "Bilingual site (English and Spanish)", es: "Sitio bilingüe (inglés y español)" },
-      { en: "Unlimited revisions before launch", es: "Cambios ilimitados antes del lanzamiento" },
-      { en: "Priority same-day replies", es: "Respuesta prioritaria el mismo día" },
-      { en: "Quarterly refresh of photos and offers", es: "Actualización trimestral de fotos y ofertas" },
-      { en: "Missed calls answered by text in seconds", es: "Llamadas perdidas contestadas por mensaje de texto en segundos", soon: true },
-      { en: "Online booking with deposits", es: "Citas en línea con anticipo", soon: true },
-      { en: "Automatic reminder the day before", es: "Recordatorio automático un día antes", soon: true },
+      { en: "Up to 10 pages, one for every service", es: "Hasta 10 páginas, una para cada servicio" },
+      { en: "Your whole site in English and Spanish", es: "Todo su sitio en inglés y español" },
+      { en: "Contact form, booking button and local Google setup", es: "Formulario, botón para agendar y configuración para Google local" },
+      { en: "Your best Google reviews shown on your site", es: "Sus mejores reseñas de Google en su sitio" },
+      { en: "A fresh post on your Google profile every month", es: "Una publicación nueva en su perfil de Google cada mes" },
+      { en: "Monthly updates, plus new photos and offers every quarter", es: "Cambios cada mes, y fotos y ofertas nuevas cada trimestre" },
+      { en: "Unlimited changes before launch", es: "Cambios ilimitados antes de publicar" },
+      { en: "Same-day priority replies", es: "Respuesta prioritaria el mismo día" },
     ],
   },
 ];
@@ -125,37 +121,31 @@ export function usd(amount: number): string {
   return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(amount);
 }
 
-/** The lowest monthly price on the site ("Websites from $99/mo"). */
-export const FROM_MONTHLY = Math.min(...TIERS.map((t) => t.prices.monthly.amount));
-
 const tier = (id: Tier["id"]) => TIERS.find((t) => t.id === id)!;
 
+/** The lowest monthly price on the site ("Websites from $99/mo"). */
+export const FROM_MONTHLY = Math.min(...TIERS.map((t) => t.monthly));
+/** The lowest set build fee (Business). */
+export const FROM_BUILD = Math.min(...TIERS.flatMap((t) => (t.buildFee === null ? [] : [t.buildFee])));
+/** How much less Business costs to build than Starter (shown on the Business card). */
+export const BUILD_SAVING = (tier("starter").buildFee ?? 0) - (tier("business").buildFee ?? 0);
+
 /**
- * Price tokens for copy kept outside this file (FAQ answers, dictionary lines), so a price is
- * only ever typed once. Use them with `fill()`: "Starter is {starter}/mo".
+ * Price tokens for copy kept outside this file (FAQ answers, Terms), so a price is only ever
+ * typed once. Use them with `fill()`: "Starter is {starter}/mo".
  */
 export function priceTokens(): Record<string, string> {
   return {
-    starter: usd(tier("starter").prices.monthly.amount),
-    business: usd(tier("business").prices.monthly.amount),
-    growth: usd(tier("growth").prices.monthly.amount),
-    starterOnce: usd(tier("starter").prices.once.amount),
-    businessOnce: usd(tier("business").prices.once.amount),
-    growthOnce: usd(tier("growth").prices.once.amount),
+    starter: usd(tier("starter").monthly),
+    business: usd(tier("business").monthly),
+    growth: usd(tier("growth").monthly),
+    starterBuild: usd(tier("starter").buildFee ?? 0),
+    businessBuild: usd(tier("business").buildFee ?? 0),
+    buildSaving: usd(BUILD_SAVING),
     fromMonthly: usd(FROM_MONTHLY),
-    care: usd(PLAN.careMonthly),
+    fromBuild: usd(FROM_BUILD),
     term: String(PLAN.termMonths),
   };
-}
-
-/** One package's price as words, for screen readers: "Business: from $149 a month". */
-export function spokenPrice(t: Tier, billing: Billing, locale: Locale): string {
-  const p = t.prices[billing];
-  const words = {
-    en: { from: "from ", monthly: " a month", once: " one-time" },
-    es: { from: "desde ", monthly: " al mes", once: " en un solo pago" },
-  }[locale];
-  return `${t.name[locale]}: ${p.from ? words.from : ""}${usd(p.amount)}${words[billing]}`;
 }
 
 /**

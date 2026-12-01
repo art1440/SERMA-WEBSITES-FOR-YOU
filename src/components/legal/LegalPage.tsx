@@ -10,7 +10,7 @@ import { DocumentTitle } from "@/components/ui/DocumentTitle";
 import { Reveal, RevealLines } from "@/components/ui/Reveal";
 import { siteConfig } from "@/config/site";
 import { useLanguage } from "@/context/LanguageContext";
-import { PLAN, usd } from "@/data/pricing";
+import { PLAN } from "@/data/pricing";
 import { legalDocs, type LegalSlug } from "@/i18n/legal";
 import { fill } from "@/i18n/types";
 
@@ -24,9 +24,9 @@ const LINK =
  */
 const SHOW_DRAFTS = process.env.NEXT_PUBLIC_DEPLOY_CONTEXT !== "production";
 
-type Tokens = { entity: string; email: string; law: string; term: string; care: string };
+type Tokens = { entity: string; email: string; law: string; term: string };
 
-/** Fills the {entity}/{law}/{term}/{care} tokens; the contact {email} becomes a mailto link. */
+/** Fills the {entity}/{law}/{term} tokens; the contact {email} becomes a mailto link. */
 function LegalText({ text, tokens }: { text: string; tokens: Tokens }) {
   const parts = text.split("{email}");
   return (
@@ -60,7 +60,6 @@ export function LegalPage({ slug }: { slug: LegalSlug }) {
     email: siteConfig.contactEmail,
     law: siteConfig.governingLaw[locale],
     term: String(PLAN.termMonths),
-    care: usd(PLAN.careMonthly),
   };
   const updated = new Intl.DateTimeFormat(intlLocale, { dateStyle: "long", timeZone: "UTC" }).format(
     new Date(`${siteConfig.legalLastUpdated}T00:00:00Z`),

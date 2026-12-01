@@ -3,13 +3,13 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Check, Loader2 } from "lucide-react";
-import { useBilling } from "@/context/BillingContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useNiche } from "@/context/NicheContext";
 import { siteConfig } from "@/config/site";
 import { ENQUIRY, phoneValid } from "@/data/enquiry";
+import { fill } from "@/i18n/types";
 import { NICHES } from "@/data/niches";
-import { TIERS, usd, type Billing, type Tier } from "@/data/pricing";
+import { TIERS, usd, type Tier } from "@/data/pricing";
 import { SPRING_SNAPPY } from "@/lib/motion";
 import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 
@@ -43,9 +43,6 @@ function tierFromPrefill(prefill?: string) {
   return TIERS.find((t) => hay.includes(t.name.en.toLowerCase()) || hay.includes(t.name.es.toLowerCase())) ?? null;
 }
 
-/** Payment preference as sent to Netlify and shown in the CRM (English, whatever the page language). */
-const PAYMENT_VALUE: Record<Billing, string> = { monthly: "Monthly", once: "One-time" };
-
 /**
  * Contact form. Submissions go to the Netlify form list "enquiries" (public/__forms.html
  * is the static definition Netlify detects at deploy; field names must match it).
@@ -55,14 +52,11 @@ const PAYMENT_VALUE: Record<Billing, string> = { monthly: "Monthly", once: "One-
 export function EnquiryForm({ prefill }: { prefill?: string } = {}) {
   const { t, locale } = useLanguage();
   const { nicheId, userPicked } = useNiche();
-  // Shared with the Monthly / Pay once switch above the packages: whichever was touched last wins.
-  const { billing, setBilling } = useBilling();
-  const pr = t.pricing.price;
-  /** "Business (from $149/mo)", or "(from $1,299)" when paying once. */
-  const packageLabel = (tier: Tier) => {
-    const price = tier.prices[billing];
-    return `${tier.name[locale]} (${price.from ? `${pr.from} ` : ""}${usd(price.amount)}${billing === "monthly" ? pr.perMonth : ""})`;
-  };
+  /** "Business ($149/mo + $299 build)": both prices, so the choice is clear before the call. */
+  const packageLabel = (tier: Tier) =>
+    `${tier.name[locale]} (${usd(tier.monthly)}${t.pricing.price.perMonth} + ${
+      tier.buildFee === null ? E.buildQuoted[locale] : fill(E.build[locale], { price: usd(tier.buildFee) })
+    })`;
   const reduce = useReducedMotionSafe();
   const E = ENQUIRY;
   const [status, setStatus] = useState<Status>("idle");
@@ -177,7 +171,6 @@ export function EnquiryForm({ prefill }: { prefill?: string } = {}) {
     body.set("phone", fields.phone);
     body.set("package", clean(data.get("package"), 40));
     body.set("industry", clean(data.get("industry"), 60));
-    body.set("payment", PAYMENT_VALUE[billing]);
     body.set("need", fields.need);
     body.set("consent", "yes");
     body.set("bot-field", "");
@@ -282,34 +275,6 @@ export function EnquiryForm({ prefill }: { prefill?: string } = {}) {
             </select>
           </label>
         </div>
-
-        {/* Payment preference: two native radios styled as a small segmented switch (arrow keys work natively). */}
-        <fieldset className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <legend className="eyebrow float-left mr-1 text-ash">
-            {E.fieldPayment[locale]} <span className="normal-case opacity-80">({E.optional[locale]})</span>
-          </legend>
-          <span className="inline-flex rounded-full bg-aqua/[0.078] p-1 ring-1 ring-inset ring-bone/[0.14]">
-            {(["monthly", "once"] as const).map((option) => (
-              <label key={option} className="relative">
-                <input
-                  type="radio"
-                  name="payment-choice"
-                  value={PAYMENT_VALUE[option]}
-                  checked={billing === option}
-                  onChange={() => setBilling(option)}
-                  className="peer absolute inset-0 cursor-pointer opacity-0"
-                />
-                <span
-                  className={`block min-h-[36px] rounded-full px-4 py-2 text-sm font-semibold leading-5 transition-colors duration-200 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-aqua ${
-                    billing === option ? "bg-aqua text-ink" : "text-bone/80"
-                  }`}
-                >
-                  {option === "monthly" ? E.payMonthly[locale] : E.payOnce[locale]}
-                </span>
-              </label>
-            ))}
-          </span>
-        </fieldset>
 
         <label className="block">
           <span className="eyebrow text-ash">{t.pricing.fieldPhone}</span>

@@ -11,7 +11,7 @@ import type { L10n } from "@/i18n/types";
  * cost are stated plainly here on purpose: no one should learn about them at signing.
  *
  * PRICES: never type a price here. Use the tokens from `priceTokens()` in pricing.ts
- * ({starter}, {business}, {growth}, {starterOnce}, {businessOnce}, {growthOnce}, {care},
+ * ({starter}, {business}, {growth}, {starterBuild}, {businessBuild}, {buildSaving}, {fromBuild},
  * {term}); PricingFaq fills them, so the FAQ always matches the cards.
  */
 export type FaqGroupId = "start" | "money" | "after" | "why";
@@ -124,27 +124,39 @@ export const FAQ_ITEMS: FaqItem[] = [
     },
   },
   {
-    id: "from",
+    id: "build-fee",
     group: "money",
     q: {
-      en: "What does “from” mean next to a price?",
-      es: "¿Qué significa “desde” junto al precio?",
+      en: "What’s the difference between the build fee and the monthly price?",
+      es: "¿Cuál es la diferencia entre la tarifa de creación y el precio mensual?",
     },
     a: {
-      en: "It’s where that package starts. Starter is a flat {starter} a month. Business starts at {business} a month and Growth at {growth}, and the exact price depends on how many pages and features your site needs. We set it together on your free 15-minute call, and you see it in writing before you commit to anything.",
-      es: "Es el precio de partida de ese paquete. Inicial cuesta {starter} al mes, sin variación. Negocio empieza en {business} al mes y Crecimiento en {growth}, y el precio exacto depende de cuántas páginas y funciones necesite su sitio. Lo definimos juntos en su llamada gratis de 15 minutos, y lo ve por escrito antes de comprometerse a nada.",
+      en: "The build fee is a one-time payment for designing, writing and building your site: {starterBuild} on Starter, {businessBuild} on Business, and quoted for your site on Growth. The monthly price keeps it running: hosting on your domain, speed, uptime, a real person when you need help, and the updates your plan includes. Both start the day you approve your finished site, never before.",
+      es: "La tarifa de creación es un solo pago por diseñar, redactar y construir su sitio: {starterBuild} en Inicial, {businessBuild} en Negocio, y cotizada según su sitio en Crecimiento. El precio mensual lo mantiene funcionando: hospedaje en su dominio, velocidad, que esté siempre en línea, una persona real cuando necesite ayuda y los cambios que incluye su plan. Los dos empiezan el día en que aprueba su sitio terminado, nunca antes.",
     },
   },
   {
-    id: "monthly-includes",
+    id: "business-build",
     group: "money",
     q: {
-      en: "What does the monthly price include?",
-      es: "¿Qué incluye el precio mensual?",
+      en: "Why does Business cost less to build than Starter?",
+      es: "¿Por qué crear un sitio Negocio cuesta menos que uno Inicial?",
     },
     a: {
-      en: "Everything. It covers building your site, with everything listed in your package, and keeping it running after that: hosting on your domain, speed, uptime, a real person when you need help, and the edits your plan includes. There’s no separate build fee and nothing to pay up front. Your first payment is due the day you approve your finished site.",
-      es: "Todo. Cubre la creación de su sitio, con todo lo que trae su paquete, y también mantenerlo funcionando después: el hospedaje en su dominio, la velocidad, que esté siempre en línea, una persona real cuando necesite ayuda y los cambios que incluye su plan. No hay un cobro aparte por la creación ni nada que pagar por adelantado. Su primer pago se cobra el día en que aprueba su sitio terminado.",
+      en: "Because it’s the plan we’d rather you start with. A one-page site is quick to outgrow. Business gives you room for every service, a contact form, a booking button and local Google setup, so we take {buildSaving} off the build to make it the easy choice. You pay a little more each month and get a lot more website.",
+      es: "Porque es el plan con el que preferimos que empiece. Un sitio de una página se queda corto rápido. Negocio le da espacio para cada servicio, formulario de contacto, botón para agendar y configuración para Google local, así que le descontamos {buildSaving} a la creación para que sea la opción fácil. Paga un poco más al mes y recibe mucho más sitio.",
+    },
+  },
+  {
+    id: "growth-quote",
+    group: "money",
+    q: {
+      en: "Why is the Growth build fee quoted instead of fixed?",
+      es: "¿Por qué la creación de Crecimiento se cotiza en vez de tener precio fijo?",
+    },
+    a: {
+      en: "Because Growth sites differ the most. One owner needs 4 pages, another needs 10, and every word is written in English and Spanish. We price your build after a free 15-minute call and put it in writing, and you decide before anything starts. If Business would do the job, we’ll tell you.",
+      es: "Porque los sitios Crecimiento son los que más varían. Un negocio necesita 4 páginas, otro 10, y cada texto va en inglés y en español. Calculamos su creación después de una llamada gratis de 15 minutos, se la damos por escrito y usted decide antes de que empiece nada. Si Negocio le basta, se lo diremos.",
     },
   },
   {
@@ -155,20 +167,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Hay contrato? ¿Cuánto tiempo tengo que quedarme?",
     },
     a: {
-      en: "Monthly plans have a {term}-month minimum. Those {term} months start the day you approve your finished site, not before. After that, it’s month to month and you can cancel whenever you like. If you leave before the first {term} months are up, you pay the months that are left in that first year. We’d rather tell you now than surprise you later.",
-      es: "Los planes mensuales tienen un plazo mínimo de {term} meses, que empiezan a contar el día en que aprueba su sitio terminado, no antes. Después, el plan sigue mes a mes y puede cancelarlo cuando quiera. Si se va antes de cumplir los primeros {term} meses, paga los meses que falten de ese primer año. Preferimos decírselo ahora y no sorprenderlo después.",
-    },
-  },
-  {
-    id: "pay-once",
-    group: "money",
-    q: {
-      en: "Can I pay once instead of monthly?",
-      es: "¿Puedo hacer un solo pago en lugar de pagar cada mes?",
-    },
-    a: {
-      en: "Yes. If you’d rather own your site outright, choose a one-time build: Starter from {starterOnce}, Business from {businessOnce} and Growth from {growthOnce}, plus {care} a month for hosting and care. We quote the exact price after your call, based on how big and complex your site is, and you still only pay once you’ve seen and approved the finished site.",
-      es: "Sí. Si prefiere que el sitio sea completamente suyo, elija el pago único: Inicial desde {starterOnce}, Negocio desde {businessOnce} y Crecimiento desde {growthOnce}, más {care} al mes de hospedaje y mantenimiento. Le damos el precio exacto después de su llamada, según el tamaño y la complejidad de su sitio, y aun así solo paga cuando haya visto y aprobado el sitio terminado.",
+      en: "Every plan has a {term}-month minimum. Those {term} months start the day you approve your finished site, not before. After that, it’s month to month and you can cancel whenever you like. If you leave before the first {term} months are up, you pay the months that are left in that first year. We’d rather tell you now than surprise you later.",
+      es: "Todos los planes tienen un plazo mínimo de {term} meses, que empiezan a contar el día en que aprueba su sitio terminado, no antes. Después, el plan sigue mes a mes y puede cancelarlo cuando quiera. Si se va antes de cumplir los primeros {term} meses, paga los meses que falten de ese primer año. Preferimos decírselo ahora y no sorprenderlo después.",
     },
   },
   {
@@ -179,8 +179,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Y si no me gusta la vista previa?",
     },
     a: {
-      en: "Then you tell us what to change, and we change it. We send you a link to your finished site, you point out anything that reads or looks wrong, and we fix it. If you still don’t love it, you walk away and owe nothing: no first payment, no {term}-month plan, nothing. Your plan only starts when you approve.",
-      es: "Entonces nos dice qué cambiar, y lo cambiamos. Le mandamos un enlace a su sitio terminado, nos señala lo que se lee o se ve mal, y lo corregimos. Si aun así no le encanta, se va sin deber nada: ni primer pago, ni plan de {term} meses, nada. Su plan solo empieza cuando usted lo aprueba.",
+      en: "Then you tell us what to change, and we change it. We send you a link to your finished site, you point out anything that reads or looks wrong, and we fix it. If you still don’t love it, you walk away and owe nothing: no build fee, no first month, no {term}-month plan. Your plan only starts when you approve.",
+      es: "Entonces nos dice qué cambiar, y lo cambiamos. Le mandamos un enlace a su sitio terminado, nos señala lo que se lee o se ve mal, y lo corregimos. Si aun así no le encanta, se va sin deber nada: ni tarifa de creación, ni primer mes, ni plan de {term} meses. Su plan solo empieza cuando usted lo aprueba.",
     },
   },
   {
@@ -191,8 +191,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Qué paquete me conviene?",
     },
     a: {
-      en: "Starter ({starter}/mo) is one sharp page with everything a customer needs to call you. Business (from {business}/mo) is the full site most owners choose: up to 5 pages, a gallery, a contact form, local SEO basics and monthly edits. Growth (from {growth}/mo) is for owners with many services or Spanish-speaking customers: up to 10 pages, in English and Spanish. Still not sure? Get the free preview first. We’ll tell you honestly which one fits, even if it’s the smallest.",
-      es: "Inicial ({starter}/mes) es una página impecable con todo lo que un cliente necesita para llamarle. Negocio (desde {business}/mes) es el sitio completo que elige la mayoría: hasta 5 páginas, galería, formulario de contacto, SEO local básico y cambios cada mes. Crecimiento (desde {growth}/mes) es para negocios con muchos servicios o clientes que hablan español: hasta 10 páginas, en inglés y español. ¿Aún no está seguro? Pida primero la vista previa gratis. Le diremos con honestidad cuál le conviene, aunque sea el más pequeño.",
+      en: "Starter ({starter}/mo + {starterBuild} build) is one sharp page for owners who mainly need to be found and called. Business ({business}/mo + {businessBuild} build) is a full 5-page site with a contact form, a booking button and local Google setup, and it costs less to build than Starter. Growth ({growth}/mo, build quoted) is for owners who want every service found on Google and Spanish-speaking customers welcomed: up to 10 pages in English and Spanish, a fresh Google post every month and your best reviews on show. Still not sure? Get the free preview first. We’ll tell you honestly which one fits, even if it’s the smallest.",
+      es: "Inicial ({starter}/mes + {starterBuild} de creación) es una página impecable para negocios que sobre todo necesitan que los encuentren y les llamen. Negocio ({business}/mes + {businessBuild} de creación) es un sitio completo de 5 páginas con formulario de contacto, botón para agendar y configuración para Google local, y crearlo cuesta menos que Inicial. Crecimiento ({growth}/mes, creación cotizada) es para negocios que quieren que encuentren cada servicio en Google y recibir bien a sus clientes que hablan español: hasta 10 páginas en inglés y español, una publicación nueva en Google cada mes y sus mejores reseñas a la vista. ¿Aún no está seguro? Pida primero la vista previa gratis. Le diremos con honestidad cuál le conviene, aunque sea el más pequeño.",
     },
   },
   {
@@ -227,8 +227,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "Las agencias cobran miles. ¿Por qué ustedes cobran menos? ¿La calidad es menor?",
     },
     a: {
-      en: "No, and you can judge for yourself: look at “Our work”, or get your free preview. Agencies bill for account managers, long meetings and hourly changes, and usually want thousands before launch. We only build for local businesses, with clear packages and nothing to pay up front, so you pay for the website, not the overhead.",
-      es: "No, y usted mismo puede juzgarlo: vea “Nuestro trabajo” o pida su vista previa gratis. Las agencias cobran por gerentes de cuenta, reuniones largas y cambios por hora, y casi siempre piden miles antes de publicar. Nosotros solo hacemos sitios para negocios locales, con paquetes claros y sin pago inicial, así que paga por el sitio web, no por los gastos de la agencia.",
+      en: "No, and you can judge for yourself: look at “Our work”, or get your free preview. Agencies bill for account managers, long meetings and hourly changes, and usually want thousands before launch. We only build for local businesses, with clear packages and a build fee that’s a fraction of an agency quote, so you pay for the website, not the overhead.",
+      es: "No, y usted mismo puede juzgarlo: vea “Nuestro trabajo” o pida su vista previa gratis. Las agencias cobran por gerentes de cuenta, reuniones largas y cambios por hora, y casi siempre piden miles antes de publicar. Nosotros solo hacemos sitios para negocios locales, con paquetes claros y una tarifa de creación que es una fracción de lo que cobra una agencia, así que paga por el sitio web, no por los gastos de la agencia.",
     },
   },
 
@@ -241,8 +241,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Los clientes me van a encontrar en Google?",
     },
     a: {
-      en: "We give you the best start Google offers. Every package includes a free Google Business Profile makeover (the box people see in Maps), and Business and Growth add local SEO basics like page titles, descriptions and your map. We won’t promise you the #1 spot, because nobody honest can. We will make sure you look like the best choice when people find you.",
-      es: "Le damos el mejor arranque posible en Google. Cada paquete incluye la renovación gratis de su Perfil de Google Business (el recuadro que la gente ve en Maps), y Negocio y Crecimiento suman SEO local básico como títulos, descripciones y su mapa. No le prometemos el primer lugar, porque nadie honesto puede. Sí nos aseguramos de que usted se vea como la mejor opción cuando lo encuentren.",
+      en: "We give you the best start Google offers. Every package includes a free Google Business Profile makeover (the box people see in Maps), Business and Growth set your site up for local searches (page titles, descriptions and your map), and Growth also posts something new to your Google profile every month. We won’t promise you the #1 spot, because nobody honest can. We will make sure you look like the best choice when people find you.",
+      es: "Le damos el mejor arranque posible en Google. Cada paquete incluye la renovación gratis de su Perfil de Google Business (el recuadro que la gente ve en Maps), Negocio y Crecimiento configuran su sitio para búsquedas locales (títulos, descripciones y su mapa), y Crecimiento además publica algo nuevo en su perfil de Google cada mes. No le prometemos el primer lugar, porque nadie honesto puede. Sí nos aseguramos de que usted se vea como la mejor opción cuando lo encuentren.",
     },
   },
   {
@@ -306,15 +306,15 @@ export const FAQ_ITEMS: FaqItem[] = [
     },
   },
   {
-    id: "when-it-launches",
+    id: "phone-tools",
     group: "after",
     q: {
-      en: "What does “When it launches” mean on some features?",
-      es: "¿Qué significa “Cuando se lance” en algunas funciones?",
+      en: "Do you offer missed-call texting and online booking?",
+      es: "¿Ofrecen mensajes automáticos por llamadas perdidas y citas en línea?",
     },
     a: {
-      en: "Those features are the phone side, and we’re still building them: missed calls answered by text, online booking with deposits, and an automatic reminder the day before. We list them so you know what’s coming, but your price only covers what’s ready today. Ask us where it stands and we’ll tell you straight.",
-      es: "Esas funciones son el lado del teléfono y todavía las estamos construyendo: llamadas perdidas contestadas por mensaje de texto, citas en línea con anticipo y un recordatorio automático un día antes. Las mostramos para que sepa lo que viene, pero su precio solo cubre lo que ya está listo. Pregúntenos cómo vamos y le diremos la verdad.",
+      en: "Not yet. We’re building them now: missed calls answered by text in seconds, online booking with deposits, and an automatic reminder the day before. Growth plans will get them included when they launch. Until then, your booking button links to the booking app you already use. Ask us where it stands and we’ll tell you straight.",
+      es: "Todavía no. Las estamos construyendo: llamadas perdidas contestadas por mensaje de texto en segundos, citas en línea con anticipo y un recordatorio automático un día antes. Los planes Crecimiento las tendrán incluidas cuando se lancen. Mientras tanto, su botón para agendar lleva a la aplicación de citas que ya usa. Pregúntenos cómo vamos y le diremos la verdad.",
     },
   },
   {
