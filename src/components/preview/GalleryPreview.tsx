@@ -117,6 +117,8 @@ function Nav() {
 const HERO_DEMO = DEMOS.find((d) => d.id === "restaurant")!;
 const PHONE_DEMO = DEMOS.find((d) => d.id === "barbershop")!;
 
+const START_SCALE = 0.74;
+
 function Hero({ reduce }: { reduce: boolean }) {
   const ref = useRef<HTMLElement>(null);
   const p = useScene(ref);
@@ -124,8 +126,32 @@ function Hero({ reduce }: { reduce: boolean }) {
   // Act 1 (0 → .3): the headline steps back as the laptop rises to centre and grows to full size.
   const copyY = useTransform(p, [0, 0.28], ["0vh", "-14vh"]);
   const copyOpacity = useTransform(p, [0, 0.2], [1, 0]);
-  const deviceY = useTransform(p, [0, 0.32], ["34vh", "2vh"]);
-  const deviceScale = useTransform(p, [0, 0.32], [0.74, 1]);
+  // Where the laptop starts: its top edge sits just under the buttons, whatever the headline's length
+  // or the screen's size (measured, so a three-line headline never collides with the device).
+  const copyRef = useRef<HTMLDivElement>(null);
+  const laptopRef = useRef<HTMLDivElement>(null);
+  const [startY, setStartY] = useState(320);
+  useIsoLayoutEffect(() => {
+    const measure = () => {
+      const copy = copyRef.current;
+      const laptop = laptopRef.current;
+      if (!copy || !laptop) return;
+      const copyBottom = copy.offsetTop + copy.offsetHeight; // untransformed layout box
+      const h = laptop.offsetHeight * START_SCALE;
+      const centredTop = window.innerHeight / 2 - h / 2;
+      setStartY(Math.max(0, copyBottom + 36 - centredTop));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (copyRef.current) ro.observe(copyRef.current);
+    window.addEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
+  const deviceY = useTransform(p, [0, 0.32], [startY, 0]);
+  const deviceScale = useTransform(p, [0, 0.32], [START_SCALE, 1]);
   // Act 2 (.36 → 1): the site scrolls itself inside the screen, as a visitor would.
   const screenY = useTransform(p, [0.36, 1], ["0%", "-58%"]);
   // The phone slides in late and scrolls a little faster: two devices, one site system.
@@ -139,7 +165,7 @@ function Hero({ reduce }: { reduce: boolean }) {
   return (
     <section ref={ref} className={`hero${reduce ? " static" : ""}`} aria-labelledby="hero-title">
       <div className="hero-pin">
-        <motion.div className="hero-copy" style={{ y: s(copyY), opacity: s(copyOpacity) }}>
+        <motion.div ref={copyRef} className="hero-copy" style={{ y: s(copyY), opacity: s(copyOpacity) }}>
           <div className="wrap">
             <motion.p
               className="eyebrow"
@@ -157,9 +183,11 @@ function Hero({ reduce }: { reduce: boolean }) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.1, ease: EASE, delay: 0.18 }}
             >
-              Websites that make
+              Premium websites
               <br />
-              your phone ring.
+              that really make
+              <br />
+              your business stand out.
             </motion.h1>
             <motion.p
               className="lead"
@@ -187,6 +215,7 @@ function Hero({ reduce }: { reduce: boolean }) {
 
         <div className="hero-stage">
           <motion.div
+            ref={laptopRef}
             className="laptop"
             style={{ y: s(deviceY), scale: s(deviceScale) }}
             initial={{ opacity: 0 }}

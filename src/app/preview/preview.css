@@ -156,6 +156,7 @@
 .gx .hero { position: relative; height: 270vh; background: var(--canvas); }
 .gx .hero-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .gx .hero-copy { position: absolute; inset: 0 0 auto 0; padding-top: clamp(64px, 11vh, 120px); text-align: center; z-index: 2; }
+.gx .hero-copy .display { font-size: clamp(38px, 5.8vw, 76px); }
 .gx .hero-copy .lead { max-width: 640px; margin: 22px auto 0; }
 .gx .hero-copy .ctas { margin-top: 30px; }
 .gx .hero-stage { position: absolute; inset: 0; display: grid; place-items: center; z-index: 1; }
