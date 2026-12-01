@@ -88,6 +88,7 @@ Every demo is `noindex, nofollow` and is left out of `sitemap.xml`; `robots.txt`
 - `src/app/work/<id>/page.tsx` — the route: its fonts (`src/app/work/fonts.ts`, self-hosted, OFL licences beside the files), metadata (`demo-metadata.ts`) and the page wrapped in `DemoShell`.
 - `src/components/work/DemoShell.tsx` — shared chrome: the "Demo site by Serma" ribbon with the EN/ES switch and the "Back to Serma" link (to `/#work` or `/es/#work`), and the booking sheet every `[data-book]` button opens (`DemoBookingSheet.tsx`: it explains this is a demo and offers a free mockup). `?capture=1` hides the ribbon for screenshots.
 - `src/components/work/demos/<Name>Demo.tsx` — each page's layout. All user-facing copy (EN + formal-*usted* ES) and image records live in `src/data/demos/<id>.ts`; `src/data/demos/index.ts` holds the gallery records (business, tag, accent, shot paths and heights).
+- `src/data/demos/chrome.ts` and `src/components/work/kit/` — the shared nav height, sticky offset and fade-and-rise. A new demo adds a row to `demoChrome` and keeps its own colours and sections. The motion devices below are the same kit every demo already uses.
 - `src/components/work/signatures/` — one bespoke scroll/drag interaction per demo (table above). Each marks itself with `data-signature="<id>"` and `data-state` (`rest` when settled; reduced motion always shows the rest state).
 - The gallery itself is `src/components/sections/work/` (`WorkGallery`, `WorkCard`, `WorkPreview`).
 

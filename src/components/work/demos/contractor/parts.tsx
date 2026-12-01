@@ -1,7 +1,9 @@
 "use client";
 
 import type { CSSProperties, ReactNode } from "react";
+import { scrollMargin, stickyTop } from "@/components/work/kit/chrome";
 import { TextReveal } from "@/components/work/motion";
+import { demoChrome } from "@/data/demos/chrome";
 
 /*
  * Shared pieces of the Trueframe page (see ContractorDemo.tsx for the palette
@@ -9,10 +11,10 @@ import { TextReveal } from "@/components/work/motion";
  * optional masked heading.
  */
 
-export const NAV_H = 60;
+export const NAV_H = demoChrome.contractor.navHeight;
 /** The sticky header's bottom edge: what anchors land under and what pinned stages pin below. */
-export const UNDER_HEADER = `calc(var(--demo-ribbon) + ${NAV_H}px)`;
-export const SCROLL_MARGIN: CSSProperties = { scrollMarginTop: UNDER_HEADER };
+export const UNDER_HEADER = stickyTop(NAV_H);
+export const SCROLL_MARGIN: CSSProperties = scrollMargin(NAV_H);
 export const WRAP = "mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-10";
 export const FOCUS = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF7A1A]";
 export const LABEL = "text-[0.75rem] font-medium uppercase tracking-[0.16em]";

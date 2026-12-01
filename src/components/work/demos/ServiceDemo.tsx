@@ -1,7 +1,9 @@
 "use client";
 
 import type { CSSProperties, ReactNode } from "react";
+import { heroMinHeight, scrollMargin, stickyTop } from "@/components/work/kit/chrome";
 import { useLanguage } from "@/context/LanguageContext";
+import { demoChrome } from "@/data/demos/chrome";
 import { DemoCredit } from "@/components/work/DemoCredit";
 import { PhotoCredit } from "@/components/work/PhotoCredit";
 import { service as c } from "@/data/demos/service";
@@ -68,9 +70,9 @@ import { RadiusMap } from "./service/RadiusMap";
  * the optical size from the font size) for display; Figtree for body.
  */
 
-const NAV_H = 64;
-const PIN_TOP = `calc(var(--demo-ribbon) + ${NAV_H}px)`;
-const SCROLL_MARGIN: CSSProperties = { scrollMarginTop: PIN_TOP };
+const NAV_H = demoChrome.service.navHeight;
+const PIN_TOP = stickyTop(NAV_H);
+const SCROLL_MARGIN: CSSProperties = scrollMargin(NAV_H);
 const WRAP = "mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-10";
 const FOCUS =
   "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-[#0C3A36]";
@@ -101,7 +103,7 @@ const BTN_LIGHT_HERO =
  * The hero fills the first screen under the sticky header (capped on very tall
  * screens). Its content can still make it taller on small phones.
  */
-const HERO_MIN_H = `min(960px, calc(100svh - var(--demo-ribbon) - ${NAV_H}px))`;
+const HERO_MIN_H = heroMinHeight(NAV_H);
 
 /**
  * The bright line under "Guaranteed.": a yellow underline below the letters
