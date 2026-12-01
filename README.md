@@ -8,7 +8,7 @@ The home page is one scrolling page: a hero, how it works, our work (six demo si
 
 ## Hosting (Netlify)
 
-`netlify.toml` is what Netlify reads: build command `npm run build`, publish folder `out/`, Node 22, and `STATIC_EXPORT=true` so the build is a static site. Security headers (CSP, HSTS, and the rest) are in that file. The CRM function is `netlify/functions/crm.ts`.
+`netlify.toml` is what Netlify reads: build command `npm run build`, publish folder `out/`, Node 22, and `STATIC_EXPORT=true` so the build is a static site. The build writes the security headers (CSP, HSTS, and the rest) from `src/config/csp.ts` into `public/_headers`, which is copied into `out/`. Caching rules for `/admin`, `/media` and the share image stay in `netlify.toml`. The CRM function is `netlify/functions/crm.ts`.
 
 Every push to `main` redeploys. The custom domain is managed in Netlify, not in this repo.
 
