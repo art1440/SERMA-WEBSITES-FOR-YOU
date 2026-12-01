@@ -634,15 +634,15 @@ function Finale() {
           <br />
           Then decide.
         </h2>
-        <p className="lead" style={{ color: "rgba(255,255,255,0.86)", marginTop: 20 }}>
+        <p className="lead" style={{ color: "rgba(244,236,221,0.88)", marginTop: 20 }}>
           No risk: you see your whole site before you pay a cent.
         </p>
         <div className="ctas" style={{ marginTop: 30 }}>
-          <a href={PREVIEW_CTA} className="pill" style={{ background: "#fff", color: "#1c1c1a" }}>
+          <a href={PREVIEW_CTA} className="pill" style={{ background: "var(--canvas)", color: "var(--ink)" }}>
             Get your free preview
           </a>
         </div>
-        <p style={{ marginTop: 14, fontSize: 13, color: "rgba(255,255,255,0.78)" }}>Free · No card needed · Takes 1 minute</p>
+        <p style={{ marginTop: 14, fontSize: 13, color: "rgba(244,236,221,0.8)" }}>Free · No card needed · Takes 1 minute</p>
       </Rise>
     </section>
   );
