@@ -50,3 +50,12 @@ export const cinzel = localFont({
   display: "swap",
   fallback: ["Georgia", "Times New Roman", "serif"],
 });
+
+/** Geist: the gallery redesign's one family (headlines and body). */
+export const geist = localFont({
+  src: "./fonts/Geist-Variable.woff2",
+  weight: "100 900",
+  variable: "--font-geist",
+  display: "swap",
+  fallback: ["system-ui", "-apple-system", "Helvetica Neue", "Arial", "sans-serif"],
+});

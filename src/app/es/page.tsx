@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { BASE_PATH } from "@/lib/asset";
 import { dictionaries } from "@/i18n/dictionary";
-import HomePage from "../page";
+import { LegacyHome } from "@/components/legacy/LegacyHome";
 
 const TITLE = dictionaries.es.meta.title;
 const DESCRIPTION =
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   },
 };
 
-/** The same home page as /, rendered in Spanish (the language provider reads the /es path). */
+/** The previous home page, rendered in Spanish (the language provider reads the /es path). The redesign is English-only for now. */
 export default function SpanishHomePage() {
-  return <HomePage />;
+  return <LegacyHome />;
 }
