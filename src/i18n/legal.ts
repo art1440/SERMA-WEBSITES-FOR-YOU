@@ -30,7 +30,7 @@ export type LegalSlug = "privacy" | "terms" | "disclaimer";
 const privacyEn: LegalDoc = {
   title: "Privacy Policy",
   intro:
-    "{entity} (“SermaWebDesign,” “we,” “us”) builds websites and client-acquisition systems for local businesses. This policy explains how this website handles personal information. The short version: this site sets no cookies and runs no trackers. The only personal information we collect is what you type into the contact form, and we use it only to reply to you. We never sell it.",
+    "{entity} (“SermaWebDesign,” “we,” “us”) builds websites and client-acquisition systems for local businesses. This policy explains how this website handles personal information. The short version: the public pages set no cookies and run no trackers. The only personal information we collect is what you send through the contact form, and we use it only to reply to you. We never sell it.",
   sections: [
     {
       id: "zero-cookie",
@@ -38,15 +38,18 @@ const privacyEn: LegalDoc = {
       paragraphs: [
         "This website does not set cookies and does not use analytics scripts, advertising pixels, session-replay tools, fingerprinting, or any other third-party tracking technology. Fonts, images, and videos are served from our own domain, so your browser does not contact Google or any other third party when you visit.",
         "Your language choice (English or Spanish) is kept only in your browser’s memory while the page is open. It is not stored in a cookie or in local storage and is never sent to us. On your first visit we read your browser’s preferred language locally to choose a default.",
-        "Because we use no cookies or trackers, we do not display a cookie banner. If this ever changes, we will update this policy and ask for your consent before any non-essential technology is used.",
+        "Your colour theme (light or dark) and a note that you have already looked through the work examples stay in session storage in your browser until you close the tab. They are not sent to us.",
+        "The public pages do not set a cookie. The private lead dashboard we use to read enquiries sets one sign-in cookie, lasting 12 hours, and only after we sign in. Visitors never receive it.",
+        "Because the public pages use no cookies or trackers, we do not display a cookie banner. If this ever changes, we will update this policy and ask for your consent before any non-essential technology is used.",
       ],
     },
     {
       id: "collect",
       heading: "2. Information we collect",
       paragraphs: [
-        "The contact form asks for four things: your name, your business name, your phone number, and what you need. That is the only personal information this site collects. It is stored in the form submissions of our hosting provider (Netlify) with the date and time you sent it, and it reaches our email inbox. We use it to reply to you and to prepare a quote. We do not add you to a mailing list, and we do not sell or share it.",
-        "We keep a submission for as long as it takes to answer you and keep a record of the job, and no longer. Ask us to delete it at {email} and we delete it, unless the law requires us to keep it.",
+        "The contact form asks for your name, your business name, a phone number, and a short note about what you need. Those four are required. You can also choose a package, your industry, and whether you would rather pay monthly or once. Those three are optional; if you leave them on “not sure,” that is what we record. You tick a box to say you have read this policy and the Terms of Service before the form can send. We add the date and time of the submission. A hidden field exists only to catch automated spam. On a real submission it is empty, and it is not about you.",
+        "That submission is the only personal information this site collects from you. Our host, Netlify, stores it in the form list named “enquiries.” We read those submissions in a private dashboard on this site so we can reply, prepare a quote, and keep a follow-up stage and a private note on the enquiry. We use your phone number to call or text you back about the enquiry you sent. The form tells you we reply within one business day. We do not add you to a mailing list, and we do not sell or share what you send.",
+        "We keep a submission for as long as it takes to answer you and keep a record of the job, and no longer. Ask us to delete it at {email} and we delete the submission and the note we kept with it, unless the law requires us to keep it.",
         "There are no sign-ups, accounts, chat widgets, or analytics. The demo websites run entirely in your browser; nothing you do with them is sent to us.",
         "Like every website, our hosting provider automatically processes basic technical data needed to deliver and secure the site (such as IP address, browser type, and request time in server logs). We do not use this data to identify, track, or profile visitors.",
       ],
@@ -62,7 +65,7 @@ const privacyEn: LegalDoc = {
       id: "messages",
       heading: "4. Text messages",
       paragraphs: [
-        "We do not send marketing text messages from this website and do not collect phone numbers here. If we ever ask for your consent to receive texts, we will tell you how often we will message you, that message and data rates may apply, and that you can reply STOP to opt out — and mobile opt-in information will never be shared with third parties for their marketing.",
+        "The phone number we collect is the one you put on the contact form, and we use it to call or text you back about that enquiry. That reply is about the enquiry, not a marketing list. We do not send promotional text messages from this website, and we do not share your number with other companies for their marketing. If we text you, your carrier’s message and data rates may apply.",
       ],
     },
     {
@@ -83,7 +86,7 @@ const privacyEn: LegalDoc = {
       id: "retention",
       heading: "7. Data retention",
       paragraphs: [
-        "We keep emails and call notes only as long as needed to respond to you and provide our services, and then delete them, unless the law requires us to keep them longer.",
+        "We keep emails and call notes only as long as needed to respond to you and provide our services, and then delete them, unless the law requires us to keep them longer. Form submissions, and the follow-up note we keep with each one, are kept as described in section 2.",
       ],
     },
     {
@@ -133,7 +136,7 @@ const privacyEn: LegalDoc = {
 const privacyEs: LegalDoc = {
   title: "Política de Privacidad",
   intro:
-    "{entity} (“SermaWebDesign”, “nosotros”) crea sitios web y sistemas de captación de clientes para negocios locales. Esta política explica cómo este sitio web maneja la información personal. En resumen: este sitio no instala cookies ni usa rastreadores. La única información personal que recopilamos es la que usted escribe en el formulario de contacto, y la usamos solo para responderle. Nunca la vendemos.",
+    "{entity} (“SermaWebDesign”, “nosotros”) crea sitios web y sistemas de captación de clientes para negocios locales. Esta política explica cómo este sitio web maneja la información personal. En resumen: las páginas públicas no instalan cookies ni usan rastreadores. La única información personal que recopilamos es la que usted envía por el formulario de contacto, y la usamos solo para responderle. Nunca la vendemos.",
   sections: [
     {
       id: "zero-cookie",
@@ -141,15 +144,18 @@ const privacyEs: LegalDoc = {
       paragraphs: [
         "Este sitio web no instala cookies y no utiliza scripts de analítica, píxeles publicitarios, herramientas de grabación de sesiones, huellas digitales del navegador ni ninguna otra tecnología de rastreo de terceros. Las fuentes, imágenes y videos se sirven desde nuestro propio dominio, por lo que su navegador no se comunica con Google ni con ningún otro tercero cuando nos visita.",
         "Su elección de idioma (inglés o español) se conserva únicamente en la memoria de su navegador mientras la página está abierta. No se guarda en una cookie ni en el almacenamiento local y nunca se nos envía. En su primera visita leemos localmente el idioma preferido de su navegador para elegir un idioma predeterminado.",
-        "Como no usamos cookies ni rastreadores, no mostramos un aviso de cookies. Si esto cambia, actualizaremos esta política y le pediremos su consentimiento antes de usar cualquier tecnología no esencial.",
+        "Su tema de color (claro u oscuro) y una marca de que ya recorrió los ejemplos de trabajo se guardan en el almacenamiento de sesión de su navegador hasta que cierra la pestaña. No se nos envían.",
+        "Las páginas públicas no instalan ninguna cookie. El panel privado que usamos para leer las consultas instala una cookie de inicio de sesión que dura 12 horas, y solo después de que nosotros iniciamos sesión. Los visitantes nunca la reciben.",
+        "Como las páginas públicas no usan cookies ni rastreadores, no mostramos un aviso de cookies. Si esto cambia, actualizaremos esta política y le pediremos su consentimiento antes de usar cualquier tecnología no esencial.",
       ],
     },
     {
       id: "collect",
       heading: "2. Información que recopilamos",
       paragraphs: [
-        "El formulario de contacto pide cuatro datos: su nombre, el nombre de su negocio, su teléfono y qué necesita. Es la única información personal que recopila este sitio. Se guarda en los envíos de formularios de nuestro proveedor de alojamiento web (Netlify) con la fecha y la hora en que lo envió, y llega a nuestra bandeja de entrada de correo. La usamos para responderle y para preparar una cotización. No lo agregamos a ninguna lista de correo y no vendemos ni compartimos esa información.",
-        "Conservamos el envío el tiempo necesario para responderle y llevar un registro del trabajo, y no más. Si nos pide eliminarlo en {email}, lo eliminamos, salvo que la ley nos obligue a conservarlo.",
+        "El formulario de contacto pide su nombre, el nombre de su negocio, un número de teléfono y una nota breve sobre lo que necesita. Esos cuatro datos son obligatorios. También puede elegir un paquete, su tipo de negocio y si prefiere pagar por mes o de una sola vez. Esos tres son opcionales; si los deja en “aún no lo sé”, eso es lo que registramos. Antes de que el formulario pueda enviarse, usted marca una casilla para decir que ha leído esta política y los Términos de Servicio. Agregamos la fecha y la hora del envío. Hay un campo oculto solo para detectar envíos automáticos. En un envío real queda vacío y no trata de usted.",
+        "Ese envío es la única información personal que este sitio recopila de usted. Nuestro proveedor de alojamiento, Netlify, lo guarda en la lista de formularios llamada “enquiries”. Leemos esos envíos en un panel privado de este sitio para responderle, preparar una cotización y llevar una etapa de seguimiento y una nota privada sobre la consulta. Usamos su teléfono para llamarle o enviarle un mensaje de texto sobre la consulta que envió. El formulario le dice que respondemos en un día hábil. No lo agregamos a ninguna lista de correo y no vendemos ni compartimos lo que usted envía.",
+        "Conservamos el envío el tiempo necesario para responderle y llevar un registro del trabajo, y no más. Si nos pide eliminarlo en {email}, eliminamos el envío y la nota que guardamos con él, salvo que la ley nos obligue a conservarlo.",
         "No hay inscripciones, cuentas, ventanas de chat ni analítica. Los sitios web de demostración funcionan completamente en su navegador; nada de lo que haga con ellos se nos envía.",
         "Como en cualquier sitio web, nuestro proveedor de alojamiento procesa automáticamente datos técnicos básicos necesarios para entregar y proteger el sitio (como dirección IP, tipo de navegador y hora de la solicitud en los registros del servidor). No usamos estos datos para identificar, rastrear ni perfilar a los visitantes.",
       ],
@@ -165,7 +171,7 @@ const privacyEs: LegalDoc = {
       id: "messages",
       heading: "4. Mensajes de texto",
       paragraphs: [
-        "No enviamos mensajes de texto de marketing desde este sitio web ni recopilamos números de teléfono aquí. Si alguna vez le pedimos su consentimiento para recibir mensajes de texto, le indicaremos con qué frecuencia le escribiremos, que pueden aplicarse tarifas de mensajes y datos y que puede responder STOP para cancelar; además, la información de suscripción móvil nunca se compartirá con terceros para su marketing.",
+        "El número de teléfono que recopilamos es el que usted escribe en el formulario de contacto, y lo usamos para llamarle o enviarle un mensaje de texto sobre esa consulta. Esa respuesta es sobre la consulta, no una lista de marketing. No enviamos mensajes de texto promocionales desde este sitio web y no compartimos su número con otras empresas para su marketing. Si le enviamos un mensaje de texto, pueden aplicarse las tarifas de mensajes y datos de su operador.",
       ],
     },
     {
@@ -186,7 +192,7 @@ const privacyEs: LegalDoc = {
       id: "retention",
       heading: "7. Conservación de datos",
       paragraphs: [
-        "Conservamos los correos y notas de llamadas solo el tiempo necesario para responderle y prestar nuestros servicios, y después los eliminamos, salvo que la ley nos obligue a conservarlos por más tiempo.",
+        "Conservamos los correos y las notas de llamadas solo el tiempo necesario para responderle y prestar nuestros servicios, y después los eliminamos, salvo que la ley nos obligue a conservarlos por más tiempo. Los envíos del formulario, y la nota de seguimiento que guardamos con cada uno, se conservan como se describe en la sección 2.",
       ],
     },
     {
