@@ -46,7 +46,7 @@ Submissions are stored by Netlify. `/admin` reads them and keeps a follow-up sta
 - **Theme and the work row:** light/dark and "already looked at the work" are session storage only, on the device, until the tab closes. They are not sent to us.
 - **Cookies:** public pages set none. `/admin` sets one sign-in cookie (12 hours, only after we sign in). Visitors never get it.
 - **No third parties:** fonts, images and video are on our domain. No analytics and no advertising pixels.
-- **Motion:** the hero runs one WebGL2 light field. A second, smaller WebGL canvas draws light threads behind the page. A "Pause animations" control in the footer stops motion. `prefers-reduced-motion` turns the WebGL off and keeps a calm layout.
+- **Motion:** the hero runs one WebGL2 light field. A second, smaller WebGL canvas draws light threads behind the sections below the hero; it stays paused while the hero still fills the screen, so the two animations are not both running as the page opens. A "Pause animations" control in the footer stops motion. `prefers-reduced-motion` turns the WebGL off and keeps a calm layout.
 
 ## Lead CRM (`/admin/`)
 
