@@ -10,6 +10,7 @@ import { siteConfig } from "@/config/site";
 import { ENQUIRY, phoneValid } from "@/data/enquiry";
 import { NICHES } from "@/data/niches";
 import { TIERS, usd, type Billing, type Tier } from "@/data/pricing";
+import { localeHref } from "@/lib/localeHref";
 import { SPRING_SNAPPY } from "@/lib/motion";
 import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 
@@ -361,11 +362,11 @@ export function EnquiryForm({ prefill }: { prefill?: string } = {}) {
             />
             <span>
               {t.pricing.consentPrefix}{" "}
-              <a href="/privacy" target="_blank" rel="noopener" className="link-quiet text-bone underline underline-offset-2">
+              <a href={localeHref("/privacy", locale)} target="_blank" rel="noopener" className="link-quiet text-bone underline underline-offset-2">
                 {t.pricing.consentPrivacy}
               </a>{" "}
               {t.pricing.consentAnd}{" "}
-              <a href="/terms" target="_blank" rel="noopener" className="link-quiet text-bone underline underline-offset-2">
+              <a href={localeHref("/terms", locale)} target="_blank" rel="noopener" className="link-quiet text-bone underline underline-offset-2">
                 {t.pricing.consentTerms}
               </a>
               {t.pricing.consentSuffix}
