@@ -8,6 +8,9 @@ import type { L10n } from "@/i18n/types";
 export const ENQUIRY: Record<
   | "fieldPackage"
   | "fieldIndustry"
+  | "fieldPayment"
+  | "payMonthly"
+  | "payOnce"
   | "notSure"
   | "optional"
   | "errName"
@@ -25,6 +28,9 @@ export const ENQUIRY: Record<
 > = {
   fieldPackage: { en: "Package", es: "Paquete" },
   fieldIndustry: { en: "Your industry", es: "Su tipo de negocio" },
+  fieldPayment: { en: "Payment preference", es: "Forma de pago" },
+  payMonthly: { en: "Monthly", es: "Mensual" },
+  payOnce: { en: "One-time", es: "Pago único" },
   notSure: { en: "Not sure yet", es: "Aún no lo sé" },
   optional: { en: "optional", es: "opcional" },
   errName: { en: "Please tell us your name so we know who to ask for.", es: "Díganos su nombre para saber con quién hablar." },

@@ -10,6 +10,7 @@ import { DocumentTitle } from "@/components/ui/DocumentTitle";
 import { Reveal, RevealLines } from "@/components/ui/Reveal";
 import { siteConfig } from "@/config/site";
 import { useLanguage } from "@/context/LanguageContext";
+import { PLAN, usd } from "@/data/pricing";
 import { legalDocs, type LegalSlug } from "@/i18n/legal";
 import { fill } from "@/i18n/types";
 
@@ -17,8 +18,16 @@ import { fill } from "@/i18n/types";
 const LINK =
   "break-words text-aqua underline decoration-aqua/50 decoration-1 underline-offset-[3px] hover:decoration-aqua";
 
-/** Fills the {entity}/{law} tokens; the contact {email} becomes a mailto link. */
-function LegalText({ text, tokens }: { text: string; tokens: { entity: string; email: string; law: string } }) {
+/**
+ * Sections marked `draft` show a "needs review" notice on Netlify preview and branch deploys (and
+ * locally), never on production. Netlify's build CONTEXT reaches the page through next.config.ts.
+ */
+const SHOW_DRAFTS = process.env.NEXT_PUBLIC_DEPLOY_CONTEXT !== "production";
+
+type Tokens = { entity: string; email: string; law: string; term: string; care: string };
+
+/** Fills the {entity}/{law}/{term}/{care} tokens; the contact {email} becomes a mailto link. */
+function LegalText({ text, tokens }: { text: string; tokens: Tokens }) {
   const parts = text.split("{email}");
   return (
     <>
@@ -46,7 +55,13 @@ function LegalText({ text, tokens }: { text: string; tokens: { entity: string; e
 export function LegalPage({ slug }: { slug: LegalSlug }) {
   const { t, locale, intlLocale } = useLanguage();
   const doc = legalDocs[slug][locale];
-  const tokens = { entity: siteConfig.legalEntity, email: siteConfig.contactEmail, law: siteConfig.governingLaw[locale] };
+  const tokens: Tokens = {
+    entity: siteConfig.legalEntity,
+    email: siteConfig.contactEmail,
+    law: siteConfig.governingLaw[locale],
+    term: String(PLAN.termMonths),
+    care: usd(PLAN.careMonthly),
+  };
   const updated = new Intl.DateTimeFormat(intlLocale, { dateStyle: "long", timeZone: "UTC" }).format(
     new Date(`${siteConfig.legalLastUpdated}T00:00:00Z`),
   );
@@ -131,6 +146,11 @@ export function LegalPage({ slug }: { slug: LegalSlug }) {
                     <h2 id={`${section.id}-h`} className="font-display text-[1.5rem] leading-[1.15] tracking-[-0.025em] text-bone text-balance sm:text-[1.75rem]">
                       {section.heading}
                     </h2>
+                    {section.draft && SHOW_DRAFTS ? (
+                      <p className="mt-4 rounded-glass-sm border border-dashed border-signal-deep bg-signal/[0.08] px-4 py-3 text-sm font-semibold leading-relaxed text-bone">
+                        {t.legal.draftNote}
+                      </p>
+                    ) : null}
                     {section.paragraphs?.map((p, i) => (
                       <p key={i} className="mt-4 text-pretty text-[1.0625rem] leading-[1.8] text-bone/[0.88]">
                         <LegalText text={p} tokens={tokens} />

@@ -92,6 +92,7 @@ export function LeadDetail({ lead, onPatch, say, onClose }: Props) {
 
       <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-4">
         <Fact label="Package" value={lead.package || "Not sure yet"} />
+        <Fact label="Payment" value={lead.payment || "Not given"} />
         <Fact label="Industry" value={lead.industry || "Not given"} />
       </dl>
 

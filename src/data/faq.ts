@@ -6,9 +6,13 @@ import type { L10n } from "@/i18n/types";
  * "why now?". Voice: calm and plain. Each answer opens with the reassurance
  * ("Yes." / "No." / "Not at all."), then the proof, then one gentle next step.
  *
- * RULE: every answer restates only what the site already promises (pricing.ts,
- * the dictionary, the preview pop-up). No contract, cancellation or hand-over policies:
- * the owner chose not to state them here.
+ * RULE: every answer restates only what the site already promises (pricing.ts, the
+ * dictionary, the preview pop-up, the Terms). The monthly plan's minimum term and early-exit
+ * cost are stated plainly here on purpose: no one should learn about them at signing.
+ *
+ * PRICES: never type a price here. Use the tokens from `priceTokens()` in pricing.ts
+ * ({starter}, {business}, {growth}, {starterOnce}, {businessOnce}, {growthOnce}, {care},
+ * {term}); PricingFaq fills them, so the FAQ always matches the cards.
  */
 export type FaqGroupId = "start" | "money" | "after" | "why";
 
@@ -17,8 +21,6 @@ export type FaqItem = {
   group: FaqGroupId;
   q: L10n;
   a: L10n;
-  /** Shown only while the limited-time offer (LAUNCH in pricing.ts) is live. */
-  whileSale?: boolean;
 };
 
 export const FAQ_HEADING: L10n = {
@@ -91,8 +93,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "Ya me fue mal con un diseñador web. ¿Por qué esto sería diferente?",
     },
     a: {
-      en: "We hear this a lot, and it’s exactly why we work this way. You see your finished site before you pay anything. The price is fixed and written down. Your domain stays in your name. And a real person replies within one business day. If we don’t deliver something you love, you don’t pay.",
-      es: "Lo escuchamos mucho, y por eso trabajamos así. Usted ve su sitio terminado antes de pagar nada. El precio es fijo y queda por escrito. Su dominio queda a su nombre. Y una persona real le responde en un día hábil. Si no le entregamos algo que le encante, no paga.",
+      en: "We hear this a lot, and it’s exactly why we work this way. You see your finished site before you pay anything. Your price is agreed and written down before you commit. Your domain stays in your name. And a real person replies within one business day. If we don’t deliver something you love, you don’t pay.",
+      es: "Lo escuchamos mucho, y por eso trabajamos así. Usted ve su sitio terminado antes de pagar nada. Su precio se acuerda y queda por escrito antes de comprometerse. Su dominio queda a su nombre. Y una persona real le responde en un día hábil. Si no le entregamos algo que le encante, no paga.",
     },
   },
   {
@@ -117,57 +119,68 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿No cobran hasta que yo apruebe? ¿Cuál es la trampa?",
     },
     a: {
-      en: "There isn’t one. We’re confident enough in our work to let you see it first. You get the finished site, you check every page, and you only pay once you’ve said yes. If you don’t love it, you walk away and owe nothing. The only risk here is ours.",
-      es: "No hay ninguna. Confiamos tanto en nuestro trabajo que le dejamos verlo primero. Recibe el sitio terminado, revisa cada página y solo paga cuando dice que sí. Si no le encanta, se va sin deber nada. El único riesgo aquí es nuestro.",
+      en: "There isn’t one. We’re confident enough in our work to let you see it first. You get the finished site, you check every page, and your first payment is only due the day you say yes. If you don’t love it, you walk away and owe nothing. The only risk here is ours.",
+      es: "No hay ninguna. Confiamos tanto en nuestro trabajo que le dejamos verlo primero. Recibe el sitio terminado, revisa cada página y su primer pago se cobra hasta el día en que dice que sí. Si no le encanta, se va sin deber nada. El único riesgo aquí es nuestro.",
+    },
+  },
+  {
+    id: "from",
+    group: "money",
+    q: {
+      en: "What does “from” mean next to a price?",
+      es: "¿Qué significa “desde” junto al precio?",
+    },
+    a: {
+      en: "It’s where that package starts. Starter is a flat {starter} a month. Business starts at {business} a month and Growth at {growth}, and the exact price depends on how many pages and features your site needs. We set it together on your free 15-minute call, and you see it in writing before you commit to anything.",
+      es: "Es el precio de partida de ese paquete. Inicial cuesta {starter} al mes, sin variación. Negocio empieza en {business} al mes y Crecimiento en {growth}, y el precio exacto depende de cuántas páginas y funciones necesite su sitio. Lo definimos juntos en su llamada gratis de 15 minutos, y lo ve por escrito antes de comprometerse a nada.",
+    },
+  },
+  {
+    id: "monthly-includes",
+    group: "money",
+    q: {
+      en: "What does the monthly price include?",
+      es: "¿Qué incluye el precio mensual?",
+    },
+    a: {
+      en: "Everything. It covers building your site, with everything listed in your package, and keeping it running after that: hosting on your domain, speed, uptime, a real person when you need help, and the edits your plan includes. There’s no separate build fee and nothing to pay up front. Your first payment is due the day you approve your finished site.",
+      es: "Todo. Cubre la creación de su sitio, con todo lo que trae su paquete, y también mantenerlo funcionando después: el hospedaje en su dominio, la velocidad, que esté siempre en línea, una persona real cuando necesite ayuda y los cambios que incluye su plan. No hay un cobro aparte por la creación ni nada que pagar por adelantado. Su primer pago se cobra el día en que aprueba su sitio terminado.",
+    },
+  },
+  {
+    id: "term",
+    group: "money",
+    q: {
+      en: "Is there a contract? How long do I have to stay?",
+      es: "¿Hay contrato? ¿Cuánto tiempo tengo que quedarme?",
+    },
+    a: {
+      en: "Monthly plans have a {term}-month minimum. Those {term} months start the day you approve your finished site, not before. After that, it’s month to month and you can cancel whenever you like. If you leave before the first {term} months are up, you pay the months that are left in that first year. We’d rather tell you now than surprise you later.",
+      es: "Los planes mensuales tienen un plazo mínimo de {term} meses, que empiezan a contar el día en que aprueba su sitio terminado, no antes. Después, el plan sigue mes a mes y puede cancelarlo cuando quiera. Si se va antes de cumplir los primeros {term} meses, paga los meses que falten de ese primer año. Preferimos decírselo ahora y no sorprenderlo después.",
+    },
+  },
+  {
+    id: "pay-once",
+    group: "money",
+    q: {
+      en: "Can I pay once instead of monthly?",
+      es: "¿Puedo hacer un solo pago en lugar de pagar cada mes?",
+    },
+    a: {
+      en: "Yes. If you’d rather own your site outright, choose a one-time build: Starter from {starterOnce}, Business from {businessOnce} and Growth from {growthOnce}, plus {care} a month for hosting and care. We quote the exact price after your call, based on how big and complex your site is, and you still only pay once you’ve seen and approved the finished site.",
+      es: "Sí. Si prefiere que el sitio sea completamente suyo, elija el pago único: Inicial desde {starterOnce}, Negocio desde {businessOnce} y Crecimiento desde {growthOnce}, más {care} al mes de hospedaje y mantenimiento. Le damos el precio exacto después de su llamada, según el tamaño y la complejidad de su sitio, y aun así solo paga cuando haya visto y aprobado el sitio terminado.",
     },
   },
   {
     id: "dont-like-it",
     group: "money",
     q: {
-      en: "What if I don’t like it?",
-      es: "¿Y si no me gusta?",
+      en: "What if I don’t like the preview?",
+      es: "¿Y si no me gusta la vista previa?",
     },
     a: {
-      en: "Then you tell us what to change, and we change it. You see the finished draft before you pay anything: we send you a link, you point out anything that reads or looks wrong, and we fix it. If you still don’t love it, you walk away and owe nothing. You never pay for a site you haven’t seen and approved.",
-      es: "Entonces nos dice qué cambiar, y lo cambiamos. Usted ve el borrador terminado antes de pagar nada: le mandamos un enlace, señala lo que se lee o se ve mal, y lo corregimos. Si aun así no le encanta, se va sin deber nada. Nunca paga por un sitio que no haya visto y aprobado.",
-    },
-  },
-  {
-    id: "sale",
-    group: "money",
-    whileSale: true,
-    q: {
-      en: "Why are two prices shown, and how do I get the sale price?",
-      es: "¿Por qué aparecen dos precios y cómo consigo el precio de oferta?",
-    },
-    a: {
-      en: "The crossed-out number is our regular price. For Black Friday, every package is $200 off (Growth is $999 instead of $1,200 or more) until Monday, November 30 at 11:59 pm Central. Request your free preview before then and the sale price is locked in for your project, even though you only pay once you’ve seen and approved your site. After that, prices go back to normal.",
-      es: "El número tachado es nuestro precio regular. Por Black Friday, cada paquete tiene $200 de descuento (Crecimiento cuesta $999 en lugar de $1,200 o más) hasta el lunes 30 de noviembre a las 11:59 pm, hora del centro. Pida su vista previa gratis antes de esa fecha y el precio de oferta queda asegurado para su proyecto, aunque solo paga cuando haya visto y aprobado su sitio. Después, los precios vuelven a la normalidad.",
-    },
-  },
-  {
-    id: "price-covers",
-    group: "money",
-    q: {
-      en: "What does the one-time price cover, and what is the $99.99 a month?",
-      es: "¿Qué cubre el pago único y qué es la cuota de $99.99 al mes?",
-    },
-    a: {
-      en: "The one-time price is the fixed price to build your site, with everything listed in your package, paid only after you approve it. After that, it’s $99.99 a month for management and care: we keep your site online, fast and working on your domain, and a real person is there when you need something. No hourly billing, no surprise add-ons.",
-      es: "El pago único es el precio fijo por construir su sitio, con todo lo que aparece en su paquete, y lo paga solo después de aprobarlo. Después son $99.99 al mes de administración y mantenimiento: mantenemos su sitio en línea, rápido y funcionando en su dominio, y una persona real lo atiende cuando necesite algo. Sin cobro por hora y sin extras sorpresa.",
-    },
-  },
-  {
-    id: "installments",
-    group: "money",
-    q: {
-      en: "Can I pay over time?",
-      es: "¿Puedo pagar en partes?",
-    },
-    a: {
-      en: "Yes. On Business and Growth you can split the build into 3 equal monthly payments, with no interest and no fees. The first payment is due when you approve your finished site, so you still never pay for anything you haven’t seen.",
-      es: "Sí. En Negocio y Crecimiento puede dividir la construcción en 3 pagos mensuales iguales, sin intereses ni cargos. El primer pago se hace cuando aprueba su sitio terminado, así que nunca paga por algo que no haya visto.",
+      en: "Then you tell us what to change, and we change it. We send you a link to your finished site, you point out anything that reads or looks wrong, and we fix it. If you still don’t love it, you walk away and owe nothing: no first payment, no {term}-month plan, nothing. Your plan only starts when you approve.",
+      es: "Entonces nos dice qué cambiar, y lo cambiamos. Le mandamos un enlace a su sitio terminado, nos señala lo que se lee o se ve mal, y lo corregimos. Si aun así no le encanta, se va sin deber nada: ni primer pago, ni plan de {term} meses, nada. Su plan solo empieza cuando usted lo aprueba.",
     },
   },
   {
@@ -178,8 +191,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Qué paquete me conviene?",
     },
     a: {
-      en: "Starter ($499) is one sharp page with everything a customer needs to call you. Business ($799) is the full site most owners choose: up to 5 pages, a gallery, a contact form, local SEO basics and monthly edits. Growth ($1,000+) is for owners with many services or Spanish-speaking customers: up to 10 pages, in English and Spanish. Still not sure? Get the free preview first. We’ll tell you honestly which one fits, even if it’s the smallest.",
-      es: "Inicial ($499) es una página impecable con todo lo que un cliente necesita para llamarle. Negocio ($799) es el sitio completo que elige la mayoría: hasta 5 páginas, galería, formulario de contacto, SEO local básico y cambios cada mes. Crecimiento ($1,000+) es para negocios con muchos servicios o clientes que hablan español: hasta 10 páginas, en inglés y español. ¿Aún no está seguro? Pida primero la vista previa gratis. Le diremos con honestidad cuál le conviene, aunque sea el más pequeño.",
+      en: "Starter ({starter}/mo) is one sharp page with everything a customer needs to call you. Business (from {business}/mo) is the full site most owners choose: up to 5 pages, a gallery, a contact form, local SEO basics and monthly edits. Growth (from {growth}/mo) is for owners with many services or Spanish-speaking customers: up to 10 pages, in English and Spanish. Still not sure? Get the free preview first. We’ll tell you honestly which one fits, even if it’s the smallest.",
+      es: "Inicial ({starter}/mes) es una página impecable con todo lo que un cliente necesita para llamarle. Negocio (desde {business}/mes) es el sitio completo que elige la mayoría: hasta 5 páginas, galería, formulario de contacto, SEO local básico y cambios cada mes. Crecimiento (desde {growth}/mes) es para negocios con muchos servicios o clientes que hablan español: hasta 10 páginas, en inglés y español. ¿Aún no está seguro? Pida primero la vista previa gratis. Le diremos con honestidad cuál le conviene, aunque sea el más pequeño.",
     },
   },
   {
@@ -190,8 +203,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Qué tan rápido estará listo mi sitio?",
     },
     a: {
-      en: "Your finished site is ready for you to review within 7 days of our 15-minute intro call, once we have your details and photos. If it isn’t, your first month of management and care ($99.99) is free. Going live then happens as soon as you say yes.",
-      es: "Su sitio terminado está listo para que lo revise a más tardar 7 días después de nuestra llamada de 15 minutos, una vez que tengamos sus datos y fotos. Si no lo está, su primer mes de administración y mantenimiento ($99.99) es gratis. Se publica en cuanto usted diga que sí.",
+      en: "Your finished site is ready for you to review within 7 days of our 15-minute intro call, once we have your details and photos. If it isn’t, your first month is free. Going live then happens as soon as you say yes.",
+      es: "Su sitio terminado está listo para que lo revise a más tardar 7 días después de nuestra llamada de 15 minutos, una vez que tengamos sus datos y fotos. Si no lo está, su primer mes es gratis. Se publica en cuanto usted diga que sí.",
     },
   },
   {
@@ -214,8 +227,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "Las agencias cobran miles. ¿Por qué ustedes cobran menos? ¿La calidad es menor?",
     },
     a: {
-      en: "No, and you can judge for yourself: look at “Our work”, or get your free preview. Agencies bill for account managers, long meetings and hourly changes. We only build for local businesses, with clear fixed packages, so you pay for the website, not the overhead.",
-      es: "No, y usted mismo puede juzgarlo: vea “Nuestro trabajo” o pida su vista previa gratis. Las agencias cobran por gerentes de cuenta, reuniones largas y cambios por hora. Nosotros solo hacemos sitios para negocios locales, con paquetes fijos y claros, así que paga por el sitio web, no por los gastos de la agencia.",
+      en: "No, and you can judge for yourself: look at “Our work”, or get your free preview. Agencies bill for account managers, long meetings and hourly changes, and usually want thousands before launch. We only build for local businesses, with clear packages and nothing to pay up front, so you pay for the website, not the overhead.",
+      es: "No, y usted mismo puede juzgarlo: vea “Nuestro trabajo” o pida su vista previa gratis. Las agencias cobran por gerentes de cuenta, reuniones largas y cambios por hora, y casi siempre piden miles antes de publicar. Nosotros solo hacemos sitios para negocios locales, con paquetes claros y sin pago inicial, así que paga por el sitio web, no por los gastos de la agencia.",
     },
   },
 

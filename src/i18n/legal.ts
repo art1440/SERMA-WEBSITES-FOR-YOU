@@ -9,10 +9,21 @@ import type { Locale } from "./types";
  * exported as static text — do NOT embed their third-party script, which would
  * break the zero-third-party CSP and the zero-cookie promise.
  *
- * Tokens: {entity} {email} {law} are filled from src/config/site.ts.
+ * Tokens: {entity} {email} {law} are filled from src/config/site.ts; {term} and {care} from
+ * PLAN in src/data/pricing.ts (the monthly plan's minimum months and the one-time hosting fee).
  */
 
-export type LegalSection = { id: string; heading: string; paragraphs?: string[]; list?: string[] };
+export type LegalSection = {
+  id: string;
+  heading: string;
+  paragraphs?: string[];
+  list?: string[];
+  /**
+   * Draft text the owner still has to review (with a lawyer). On preview deploys the section shows
+   * a "needs review" notice; production never shows it. Remove the flag once the text is approved.
+   */
+  draft?: true;
+};
 export type LegalDoc = { title: string; intro: string; sections: LegalSection[] };
 export type LegalSlug = "privacy" | "terms" | "disclaimer";
 
@@ -231,26 +242,41 @@ const termsEn: LegalDoc = {
       id: "services",
       heading: "1. About our services",
       paragraphs: [
-        "This website describes the websites, Client Dashboard, and automation systems we build for local businesses. It is informational. Any services we provide are governed by a separate written agreement (such as a Master Services Agreement and statement of work), which controls if it conflicts with these Terms. Prices shown on this website are for the packages as described; the final scope and fees for your project are confirmed in writing before any work is billed.",
+        "This website describes the websites, Client Dashboard, and automation systems we build for local businesses. It is informational. Any services we provide are governed by a separate written agreement (such as a Master Services Agreement and statement of work), which controls if it conflicts with these Terms. Prices shown on this website are for the packages as described; the final scope and fees for your project are confirmed in writing before any work is billed. Section 2 explains how our plans are paid for.",
+      ],
+    },
+    {
+      // REVIEW (owner + lawyer): new with the monthly pricing. Open questions are listed in the PR.
+      id: "plans",
+      heading: "2. Plans, payments and cancellation",
+      draft: true,
+      paragraphs: [
+        "This section summarizes how our website plans are paid for. Your written agreement sets out the exact price, scope and terms of your project, and if it differs from this summary, the written agreement controls.",
+        "Preview first. We build your website and show it to you before you pay anything. If you do not approve it, you owe nothing, and no plan or payment begins.",
+        "Monthly plan. A monthly plan covers building your website and keeping it running: hosting, speed and uptime monitoring, support, and the edits included in your package. There is no up-front fee. Prices shown with “from” are starting prices; your exact monthly price is agreed in writing before you commit. Your first monthly payment is due on the day you approve your finished website, and later payments are due on the same day each month.",
+        "Minimum term. A monthly plan has a minimum term of {term} months, starting on the day you approve your website. After the minimum term, it continues month to month until you cancel.",
+        "Cancelling. You may cancel at any time by emailing {email}. If you cancel before the minimum term ends, the monthly payments for the rest of the {term}-month term remain due. After the minimum term, cancellation takes effect at the end of the billing month in which you cancel, and no further payments are due.",
+        "One-time option. Instead of a monthly plan, you may pay a one-time build fee, quoted after your intro call based on the size and complexity of your website, plus a hosting and care plan of {care} per month. The build fee is due on the day you approve your finished website. Once it is paid, the website we built for you is yours. The hosting and care plan is month to month.",
+        "With either option, your domain name, your content and your photos remain yours.",
       ],
     },
     {
       id: "simulations",
-      heading: "2. Demo websites",
+      heading: "3. Demo websites",
       paragraphs: [
         "The demo websites use sample data. They are not a promise, projection, or guarantee of any result. Actual lead volume, bookings, and revenue depend on market, industry, and business operations. See our Disclaimer for details.",
       ],
     },
     {
       id: "communications",
-      heading: "3. Contacting us",
+      heading: "4. Contacting us",
       paragraphs: [
         "The only form on this website is the contact form. If you email or call us to request a demo, please provide accurate information and do not send sensitive personal or payment data by email. Contacting us does not create a client relationship or any obligation to purchase.",
       ],
     },
     {
       id: "acceptable-use",
-      heading: "4. Acceptable use",
+      heading: "5. Acceptable use",
       paragraphs: ["You agree not to:"],
       list: [
         "Impersonate another person or business when contacting us.",
@@ -261,56 +287,56 @@ const termsEn: LegalDoc = {
     },
     {
       id: "portal",
-      heading: "5. Client Portal access",
+      heading: "6. Client Portal access",
       paragraphs: [
         "Access to the SermaWebDesign Client Dashboard is provided only to onboarded clients under their service agreement. Credentials are personal to the client and must be kept confidential.",
       ],
     },
     {
       id: "ip",
-      heading: "6. Intellectual property",
+      heading: "7. Intellectual property",
       paragraphs: [
         "The site’s text, design, code, graphics, and motion media are owned by or licensed to SermaWebDesign and protected by intellectual-property laws. Third-party names and trademarks (for example, Google) belong to their owners and are used for identification only; no endorsement or affiliation is implied.",
       ],
     },
     {
       id: "warranties",
-      heading: "7. Disclaimer of warranties",
+      heading: "8. Disclaimer of warranties",
       paragraphs: [
         "The website is provided “as is” and “as available,” without warranties of any kind, express or implied, including warranties of merchantability, fitness for a particular purpose, and non-infringement, to the fullest extent permitted by law.",
       ],
     },
     {
       id: "liability",
-      heading: "8. Limitation of liability",
+      heading: "9. Limitation of liability",
       paragraphs: [
         "To the fullest extent permitted by law, SermaWebDesign will not be liable for any indirect, incidental, special, consequential, or punitive damages, or for lost profits or revenue, arising from your use of this website. Our total liability for any claim relating to the website will not exceed one hundred U.S. dollars (US$100).",
       ],
     },
     {
       id: "indemnity",
-      heading: "9. Indemnification",
+      heading: "10. Indemnification",
       paragraphs: [
         "You agree to indemnify and hold harmless SermaWebDesign from claims arising out of your misuse of the website or your violation of these Terms.",
       ],
     },
     {
       id: "law",
-      heading: "10. Governing law",
+      heading: "11. Governing law",
       paragraphs: [
         "These Terms are governed by the laws of {law}, without regard to conflict-of-law rules. Any dispute will be resolved in the state or federal courts located there, unless your service agreement provides otherwise.",
       ],
     },
     {
       id: "changes",
-      heading: "11. Changes",
+      heading: "12. Changes",
       paragraphs: [
         "We may update these Terms. Continued use of the website after an update means you accept the revised Terms. The “Last updated” date shows the latest version.",
       ],
     },
     {
       id: "contact",
-      heading: "12. Contact",
+      heading: "13. Contact",
       paragraphs: ["Questions about these Terms: {email}."],
     },
   ],
@@ -325,26 +351,41 @@ const termsEs: LegalDoc = {
       id: "services",
       heading: "1. Sobre nuestros servicios",
       paragraphs: [
-        "Este sitio web describe los sitios web, el Panel de Clientes y los sistemas de automatización que creamos para negocios locales. Su contenido es informativo. Los servicios que prestamos se rigen por un acuerdo escrito independiente (como un Acuerdo Maestro de Servicios y una declaración de trabajo), que prevalecerá en caso de conflicto con estos Términos. Los precios que se muestran en este sitio corresponden a los paquetes tal como se describen; el alcance y las tarifas finales de su proyecto se confirman por escrito antes de facturar cualquier trabajo.",
+        "Este sitio web describe los sitios web, el Panel de Clientes y los sistemas de automatización que creamos para negocios locales. Su contenido es informativo. Los servicios que prestamos se rigen por un acuerdo escrito independiente (como un Acuerdo Maestro de Servicios y una declaración de trabajo), que prevalecerá en caso de conflicto con estos Términos. Los precios que se muestran en este sitio corresponden a los paquetes tal como se describen; el alcance y las tarifas finales de su proyecto se confirman por escrito antes de facturar cualquier trabajo. La sección 2 explica cómo se pagan nuestros planes.",
+      ],
+    },
+    {
+      // REVIEW (owner + lawyer): new with the monthly pricing. Keep in step with the English text.
+      id: "plans",
+      heading: "2. Planes, pagos y cancelación",
+      draft: true,
+      paragraphs: [
+        "Esta sección resume cómo se pagan nuestros planes de sitio web. Su acuerdo por escrito establece el precio, el alcance y las condiciones exactas de su proyecto y, si difiere de este resumen, prevalece el acuerdo por escrito.",
+        "Primero, la vista previa. Creamos su sitio web y se lo mostramos antes de que pague nada. Si no lo aprueba, no nos debe nada y no comienza ningún plan ni pago.",
+        "Plan mensual. El plan mensual cubre la creación de su sitio web y su funcionamiento continuo: hospedaje, monitoreo de velocidad y disponibilidad, soporte y los cambios incluidos en su paquete. No hay pago inicial. Los precios marcados con “desde” son precios de partida; su precio mensual exacto se acuerda por escrito antes de que usted se comprometa. El primer pago mensual vence el día en que aprueba su sitio terminado, y los siguientes vencen el mismo día de cada mes.",
+        "Plazo mínimo. El plan mensual tiene un plazo mínimo de {term} meses, contados a partir del día en que aprueba su sitio. Al terminar el plazo mínimo, continúa mes a mes hasta que usted lo cancele.",
+        "Cancelación. Puede cancelar en cualquier momento escribiendo a {email}. Si cancela antes de que termine el plazo mínimo, las mensualidades que falten para completar los {term} meses siguen siendo exigibles. Después del plazo mínimo, la cancelación surte efecto al final del mes de facturación en que cancela, y no se generan más pagos.",
+        "Opción de pago único. En lugar del plan mensual, puede pagar una tarifa única de creación, que cotizamos después de su llamada de presentación según el tamaño y la complejidad de su sitio, más un plan de hospedaje y mantenimiento de {care} al mes. La tarifa de creación vence el día en que aprueba su sitio terminado. Una vez pagada, el sitio que creamos para usted es suyo. El plan de hospedaje y mantenimiento es mes a mes.",
+        "Con cualquiera de las dos opciones, su nombre de dominio, sus textos y sus fotos siguen siendo suyos.",
       ],
     },
     {
       id: "simulations",
-      heading: "2. Sitios web de demostración",
+      heading: "3. Sitios web de demostración",
       paragraphs: [
         "Los sitios web de demostración usan datos de ejemplo. No constituyen una promesa, proyección ni garantía de ningún resultado. El volumen real de prospectos, citas e ingresos depende del mercado, la industria y la operación del negocio. Consulte nuestro Aviso legal para más detalles.",
       ],
     },
     {
       id: "communications",
-      heading: "3. Cómo contactarnos",
+      heading: "4. Cómo contactarnos",
       paragraphs: [
         "El sitio web solo tiene el formulario de contacto. Si nos escribe o llama para solicitar una demostración, proporcione información veraz y no envíe datos personales sensibles ni de pago por correo electrónico. Comunicarse con nosotros no crea una relación de cliente ni obligación alguna de compra.",
       ],
     },
     {
       id: "acceptable-use",
-      heading: "4. Uso aceptable",
+      heading: "5. Uso aceptable",
       paragraphs: ["Usted se compromete a no:"],
       list: [
         "Hacerse pasar por otra persona o negocio al contactarnos.",
@@ -355,56 +396,56 @@ const termsEs: LegalDoc = {
     },
     {
       id: "portal",
-      heading: "5. Acceso al Portal de Clientes",
+      heading: "6. Acceso al Portal de Clientes",
       paragraphs: [
         "El acceso al Panel de Clientes de SermaWebDesign se otorga únicamente a clientes incorporados conforme a su acuerdo de servicios. Las credenciales son de uso personal del cliente y deben mantenerse confidenciales.",
       ],
     },
     {
       id: "ip",
-      heading: "6. Propiedad intelectual",
+      heading: "7. Propiedad intelectual",
       paragraphs: [
         "Los textos, el diseño, el código, los gráficos y los medios en movimiento del sitio son propiedad de SermaWebDesign o se usan bajo licencia, y están protegidos por las leyes de propiedad intelectual. Los nombres y marcas de terceros (por ejemplo, Google) pertenecen a sus dueños y se usan solo con fines de identificación; no implican respaldo ni afiliación.",
       ],
     },
     {
       id: "warranties",
-      heading: "7. Exclusión de garantías",
+      heading: "8. Exclusión de garantías",
       paragraphs: [
         "El sitio web se ofrece “tal cual” y “según disponibilidad”, sin garantías de ningún tipo, expresas o implícitas, incluidas las garantías de comerciabilidad, idoneidad para un fin particular y no infracción, en la medida máxima permitida por la ley.",
       ],
     },
     {
       id: "liability",
-      heading: "8. Limitación de responsabilidad",
+      heading: "9. Limitación de responsabilidad",
       paragraphs: [
         "En la medida máxima permitida por la ley, SermaWebDesign no será responsable de daños indirectos, incidentales, especiales, consecuentes o punitivos, ni de la pérdida de ganancias o ingresos, derivados del uso de este sitio web. Nuestra responsabilidad total por cualquier reclamación relacionada con el sitio web no excederá cien dólares estadounidenses (US$100).",
       ],
     },
     {
       id: "indemnity",
-      heading: "9. Indemnización",
+      heading: "10. Indemnización",
       paragraphs: [
         "Usted acepta indemnizar y mantener indemne a SermaWebDesign frente a reclamaciones derivadas del mal uso del sitio web o del incumplimiento de estos Términos.",
       ],
     },
     {
       id: "law",
-      heading: "10. Ley aplicable",
+      heading: "11. Ley aplicable",
       paragraphs: [
         "Estos Términos se rigen por las leyes de {law}, sin considerar sus normas sobre conflicto de leyes. Cualquier disputa se resolverá en los tribunales estatales o federales de esa jurisdicción, salvo que su acuerdo de servicios disponga otra cosa.",
       ],
     },
     {
       id: "changes",
-      heading: "11. Cambios",
+      heading: "12. Cambios",
       paragraphs: [
         "Podemos actualizar estos Términos. El uso continuo del sitio web después de una actualización significa que acepta los Términos revisados. La fecha de “Última actualización” indica la versión más reciente.",
       ],
     },
     {
       id: "contact",
-      heading: "12. Contacto",
+      heading: "13. Contacto",
       paragraphs: ["Preguntas sobre estos Términos: {email}."],
     },
   ],

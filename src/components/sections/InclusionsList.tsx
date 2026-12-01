@@ -7,6 +7,8 @@ import { MagneticButton } from "@/components/ui/MagneticButton";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { useLanguage } from "@/context/LanguageContext";
+import { FROM_MONTHLY, usd } from "@/data/pricing";
+import { fill } from "@/i18n/types";
 import { EASE_EDITORIAL } from "@/lib/motion";
 import { goToPricing } from "@/lib/scroll";
 import { STEP_ILLUSTRATIONS } from "./StepIllustrations";
@@ -154,7 +156,7 @@ export function InclusionsList() {
           <div className="mt-12 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between md:mt-14">
             <p className="font-display text-xl text-balance text-bone md:text-2xl">{section.closing}</p>
             <MagneticButton href="#pricing" onClick={onPricingClick} className="btn-aqua self-start sm:self-auto">
-              {t.common.seePricing}
+              {fill(t.common.fromPrice, { price: usd(FROM_MONTHLY) })}
               <ArrowUpRight aria-hidden="true" size={16} strokeWidth={1.75} />
             </MagneticButton>
           </div>

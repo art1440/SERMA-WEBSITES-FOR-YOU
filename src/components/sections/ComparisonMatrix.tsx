@@ -6,12 +6,10 @@ import { ArrowUpRight, Check, X } from "lucide-react";
 import { useRef, useState, type MouseEvent } from "react";
 import { AmbientField } from "@/components/ui/AmbientField";
 import { MagneticButton } from "@/components/ui/MagneticButton";
-import { useLaunch } from "@/components/sections/LaunchOffer";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMockup } from "@/context/MockupContext";
-import { TIERS } from "@/data/pricing";
+import { FROM_MONTHLY, usd } from "@/data/pricing";
 import { fill } from "@/i18n/types";
-import { formatCurrency } from "@/lib/format";
 import { EASE_EDITORIAL } from "@/lib/motion";
 
 /**
@@ -31,7 +29,7 @@ const GRID =
  * Transform/opacity only; static under reduced motion.
  */
 export function ComparisonMatrix() {
-  const { t, intlLocale } = useLanguage();
+  const { t } = useLanguage();
   const c = t.compare;
   const { openMockup } = useMockup();
   const [picked, setPicked] = useState(0);
@@ -43,11 +41,6 @@ export function ComparisonMatrix() {
   const on = reduce || inView;
   const headOn = reduce || headIn;
   const tr = (delay: number, duration = 0.6) => (reduce ? { duration: 0 } : { duration, ease: EASE_EDITORIAL, delay });
-
-  // "Starts at": the lowest price a visitor can actually get today (launch price while it is live).
-  const starter = TIERS[0];
-  const { ended } = useLaunch(starter.launchTaken);
-  const fromPrice = ended && starter.regular !== undefined ? starter.regular : starter.price;
 
   const onMockup = (e: MouseEvent<HTMLElement>) => {
     e.preventDefault();
@@ -203,8 +196,10 @@ export function ComparisonMatrix() {
                 </span>
               ))}
               {/* In dark mode the Serma column is a pale card: aqua-on-pale keeps the price AA (5.1:1). */}
-              <span role="cell" className="flex items-center justify-center border-t border-white/10 px-1.5 text-center text-[0.8125rem] font-bold leading-tight text-aqua-glow dark:text-aqua-on-pale sm:text-lg">
-                {fromPrice !== null ? fill(c.usPrice, { price: formatCurrency(fromPrice, intlLocale) }) : null}
+              {/* Monthly first: the lowest monthly price, and nothing to pay before launch. */}
+              <span role="cell" className="flex flex-col items-center justify-center border-t border-white/10 px-1.5 text-center leading-tight">
+                <span className="text-[0.8125rem] font-bold text-aqua-glow dark:text-aqua-on-pale sm:text-lg">{fill(c.usPrice, { price: usd(FROM_MONTHLY) })}</span>
+                <span className="mt-1 text-[0.6875rem] font-semibold text-ink-900/70 sm:text-[0.8125rem]">{c.usPriceNote}</span>
               </span>
             </div>
           </div>
