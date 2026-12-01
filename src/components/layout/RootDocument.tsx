@@ -1,18 +1,15 @@
-import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Providers } from "@/components/layout/Providers";
 import { SkipLink } from "@/components/layout/SkipLink";
-import { displaySerif, geistMono, workSans, cinzel } from "./fonts";
+import { displaySerif, geistMono, workSans, cinzel } from "@/app/fonts";
 import { buildCsp } from "@/config/csp";
 import { siteConfig } from "@/config/site";
 import { BASE_PATH } from "@/lib/asset";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import { WORK_SEEN_SCRIPT } from "@/lib/workSeen";
-import "./globals.css";
-import "./motion.css";
 
 const siteUrl = process.env.SITE_URL ?? "https://sermawebdesign.com";
-/** Only for static hosts that can't send headers (Netlify sends them via netlify.toml). */
+/** Only when a host cannot send the header itself (Netlify sends it from the build). */
 const cspMeta = process.env.CSP_META === "true";
 
 const SITE_DESCRIPTION =
@@ -31,53 +28,14 @@ const jsonLd = {
   availableLanguage: ["en", "es"],
 };
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: "SermaWebDesign — Websites That Bring In More Customers",
-    template: "%s — SermaWebDesign",
-  },
-  description: SITE_DESCRIPTION,
-  // Home page defaults; /es sets its own, and the legal pages override with their canonical only.
-  alternates: {
-    canonical: `${BASE_PATH}/`,
-    languages: {
-      en: `${BASE_PATH}/`,
-      es: `${BASE_PATH}/es/`,
-      "x-default": `${BASE_PATH}/`,
-    },
-  },
-  openGraph: {
-    type: "website",
-    siteName: "SermaWebDesign",
-    title: "Premium websites that really make your business stand out",
-    description:
-      "Your next customer is searching for you right now. We build the website that makes them call you, and you don’t pay until you’ve seen it and said yes.",
-    // The image comes from src/app/opengraph-image.tsx (built at export time, 1200x630).
-    locale: "en_US",
-    alternateLocale: ["es_US"],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Premium websites that really make your business stand out",
-    description: "Your next customer is searching for you. We build the website that makes them call you. Pay only when you love it.",
-  },
-  robots: { index: true, follow: true },
-  referrer: "strict-origin-when-cross-origin",
-};
-
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F7FAFE" },
-    { media: "(prefers-color-scheme: dark)", color: "#0A1220" },
-  ],
-  colorScheme: "light dark",
-};
-
-export default function RootLayout({ children }: { children: ReactNode }) {
+/**
+ * The document shell. English and Spanish each have their own root layout so the
+ * server HTML carries the right `lang` (a nested layout cannot change <html>).
+ */
+export function RootDocument({ lang, children }: { lang: "en" | "es"; children: ReactNode }) {
   return (
     <html
-      lang="en"
+      lang={lang}
       data-scroll-behavior="smooth"
       className={`${displaySerif.variable} ${workSans.variable} ${geistMono.variable} ${cinzel.variable}`}
       // The inline script below may add `dark` to <html> before React hydrates.

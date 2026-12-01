@@ -8,7 +8,7 @@ import "./preview.css";
  * Never indexed; the live homepage is untouched.
  */
 const geist = localFont({
-  src: "../fonts/Geist-Variable.woff2",
+  src: "../../fonts/Geist-Variable.woff2",
   weight: "100 900",
   variable: "--font-geist",
   display: "swap",

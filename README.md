@@ -42,7 +42,7 @@ Submissions are stored by Netlify. `/admin` reads them and keeps a follow-up sta
 
 ## Language, cookies, motion
 
-- **Language:** English at `/`, Spanish at `/es/`. The choice lives in memory for the visit (no cookie, no local storage). The first visit to `/` follows the browser's language. The EN/ES switch moves between `/` and `/es` without a reload.
+- **Language:** English at `/` is served with `lang="en"`. Spanish at `/es/` is served with `lang="es"` in the HTML itself. The choice lives in memory for the visit (no cookie, no local storage). The first visit to `/` follows the browser's language. The EN/ES switch moves between `/` and `/es` without a reload.
 - **Theme and the work row:** light/dark and "already looked at the work" are session storage only, on the device, until the tab closes. They are not sent to us.
 - **Cookies:** public pages set none. `/admin` sets one sign-in cookie (12 hours, only after we sign in). Visitors never get it.
 - **No third parties:** fonts, images and video are on our domain. No analytics and no advertising pixels.

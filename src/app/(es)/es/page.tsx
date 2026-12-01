@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { BASE_PATH } from "@/lib/asset";
 import { dictionaries } from "@/i18n/dictionary";
-import HomePage from "../page";
+import HomePage from "../../(en)/page";
 
 const TITLE = dictionaries.es.meta.title;
 const DESCRIPTION =
