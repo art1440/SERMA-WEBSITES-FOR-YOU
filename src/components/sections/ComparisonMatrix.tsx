@@ -8,7 +8,7 @@ import { AmbientField } from "@/components/ui/AmbientField";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMockup } from "@/context/MockupContext";
-import { FROM_MONTHLY, usd } from "@/data/pricing";
+import { FROM_BUILD, FROM_MONTHLY, usd } from "@/data/pricing";
 import { fill } from "@/i18n/types";
 import { EASE_EDITORIAL } from "@/lib/motion";
 
@@ -196,10 +196,10 @@ export function ComparisonMatrix() {
                 </span>
               ))}
               {/* In dark mode the Serma column is a pale card: aqua-on-pale keeps the price AA (5.1:1). */}
-              {/* Monthly first: the lowest monthly price, and nothing to pay before launch. */}
+              {/* The lowest monthly price, then the lowest build fee. */}
               <span role="cell" className="flex flex-col items-center justify-center border-t border-white/10 px-1.5 text-center leading-tight">
                 <span className="text-[0.8125rem] font-bold text-aqua-glow dark:text-aqua-on-pale sm:text-lg">{fill(c.usPrice, { price: usd(FROM_MONTHLY) })}</span>
-                <span className="mt-1 text-[0.6875rem] font-semibold text-ink-900/70 sm:text-[0.8125rem]">{c.usPriceNote}</span>
+                <span className="mt-1 text-[0.6875rem] font-semibold text-ink-900/70 sm:text-[0.8125rem]">{fill(c.usPriceNote, { price: usd(FROM_BUILD) })}</span>
               </span>
             </div>
           </div>

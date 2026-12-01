@@ -9,8 +9,8 @@ import type { Locale } from "./types";
  * exported as static text — do NOT embed their third-party script, which would
  * break the zero-third-party CSP and the zero-cookie promise.
  *
- * Tokens: {entity} {email} {law} are filled from src/config/site.ts; {term} and {care} from
- * PLAN in src/data/pricing.ts (the monthly plan's minimum months and the one-time hosting fee).
+ * Tokens: {entity} {email} {law} are filled from src/config/site.ts; {term} from
+ * PLAN in src/data/pricing.ts (the minimum term, in months).
  */
 
 export type LegalSection = {
@@ -246,18 +246,17 @@ const termsEn: LegalDoc = {
       ],
     },
     {
-      // REVIEW (owner + lawyer): new with the monthly pricing. Open questions are listed in the PR.
+      // REVIEW (owner + lawyer): rewritten for the build fee + monthly model. Open questions are in the PR.
       id: "plans",
       heading: "2. Plans, payments and cancellation",
       draft: true,
       paragraphs: [
         "This section summarizes how our website plans are paid for. Your written agreement sets out the exact price, scope and terms of your project, and if it differs from this summary, the written agreement controls.",
         "Preview first. We build your website and show it to you before you pay anything. If you do not approve it, you owe nothing, and no plan or payment begins.",
-        "Monthly plan. A monthly plan covers building your website and keeping it running: hosting, speed and uptime monitoring, support, and the edits included in your package. There is no up-front fee. Prices shown with “from” are starting prices; your exact monthly price is agreed in writing before you commit. Your first monthly payment is due on the day you approve your finished website, and later payments are due on the same day each month.",
-        "Minimum term. A monthly plan has a minimum term of {term} months, starting on the day you approve your website. After the minimum term, it continues month to month until you cancel.",
-        "Cancelling. You may cancel at any time by emailing {email}. If you cancel before the minimum term ends, the monthly payments for the rest of the {term}-month term remain due. After the minimum term, cancellation takes effect at the end of the billing month in which you cancel, and no further payments are due.",
-        "One-time option. Instead of a monthly plan, you may pay a one-time build fee, quoted after your intro call based on the size and complexity of your website, plus a hosting and care plan of {care} per month. The build fee is due on the day you approve your finished website. Once it is paid, the website we built for you is yours. The hosting and care plan is month to month.",
-        "With either option, your domain name, your content and your photos remain yours.",
+        "Build fee and monthly price. Each plan has a one-time build fee for designing, writing and building your website, and a monthly price that covers hosting, speed and uptime monitoring, support, and the updates included in your plan. Prices are shown on our pricing page; the build fee for the Growth plan is quoted in writing for your website before you commit. The build fee and your first monthly payment are due on the day you approve your finished website, and later monthly payments are due on the same day each month.",
+        "Minimum term. Every plan has a minimum term of {term} months, starting on the day you approve your website. After the minimum term, it continues month to month until you cancel.",
+        "Cancelling. You may cancel at any time by emailing {email}. If you cancel before the minimum term ends, the monthly payments for the rest of the {term}-month term remain due. After the minimum term, cancellation takes effect at the end of the billing month in which you cancel, and no further payments are due. The build fee pays for work already delivered and is not refunded when a plan is cancelled.",
+        "With every plan, your domain name, your content and your photos remain yours.",
       ],
     },
     {
@@ -362,11 +361,10 @@ const termsEs: LegalDoc = {
       paragraphs: [
         "Esta sección resume cómo se pagan nuestros planes de sitio web. Su acuerdo por escrito establece el precio, el alcance y las condiciones exactas de su proyecto y, si difiere de este resumen, prevalece el acuerdo por escrito.",
         "Primero, la vista previa. Creamos su sitio web y se lo mostramos antes de que pague nada. Si no lo aprueba, no nos debe nada y no comienza ningún plan ni pago.",
-        "Plan mensual. El plan mensual cubre la creación de su sitio web y su funcionamiento continuo: hospedaje, monitoreo de velocidad y disponibilidad, soporte y los cambios incluidos en su paquete. No hay pago inicial. Los precios marcados con “desde” son precios de partida; su precio mensual exacto se acuerda por escrito antes de que usted se comprometa. El primer pago mensual vence el día en que aprueba su sitio terminado, y los siguientes vencen el mismo día de cada mes.",
-        "Plazo mínimo. El plan mensual tiene un plazo mínimo de {term} meses, contados a partir del día en que aprueba su sitio. Al terminar el plazo mínimo, continúa mes a mes hasta que usted lo cancele.",
-        "Cancelación. Puede cancelar en cualquier momento escribiendo a {email}. Si cancela antes de que termine el plazo mínimo, las mensualidades que falten para completar los {term} meses siguen siendo exigibles. Después del plazo mínimo, la cancelación surte efecto al final del mes de facturación en que cancela, y no se generan más pagos.",
-        "Opción de pago único. En lugar del plan mensual, puede pagar una tarifa única de creación, que cotizamos después de su llamada de presentación según el tamaño y la complejidad de su sitio, más un plan de hospedaje y mantenimiento de {care} al mes. La tarifa de creación vence el día en que aprueba su sitio terminado. Una vez pagada, el sitio que creamos para usted es suyo. El plan de hospedaje y mantenimiento es mes a mes.",
-        "Con cualquiera de las dos opciones, su nombre de dominio, sus textos y sus fotos siguen siendo suyos.",
+        "Tarifa de creación y precio mensual. Cada plan tiene una tarifa única de creación por diseñar, redactar y construir su sitio web, y un precio mensual que cubre hospedaje, monitoreo de velocidad y disponibilidad, soporte y los cambios incluidos en su plan. Los precios aparecen en nuestra página de precios; la tarifa de creación del plan Crecimiento se cotiza por escrito para su sitio antes de que usted se comprometa. La tarifa de creación y el primer pago mensual vencen el día en que aprueba su sitio terminado, y los pagos mensuales siguientes vencen el mismo día de cada mes.",
+        "Plazo mínimo. Todos los planes tienen un plazo mínimo de {term} meses, contados a partir del día en que aprueba su sitio. Al terminar el plazo mínimo, el plan continúa mes a mes hasta que usted lo cancele.",
+        "Cancelación. Puede cancelar en cualquier momento escribiendo a {email}. Si cancela antes de que termine el plazo mínimo, las mensualidades que falten para completar los {term} meses siguen siendo exigibles. Después del plazo mínimo, la cancelación surte efecto al final del mes de facturación en que cancela, y no se generan más pagos. La tarifa de creación cubre un trabajo ya entregado y no se reembolsa al cancelar un plan.",
+        "Con cualquier plan, su nombre de dominio, sus textos y sus fotos siguen siendo suyos.",
       ],
     },
     {

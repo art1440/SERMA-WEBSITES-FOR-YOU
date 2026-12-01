@@ -5,8 +5,9 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { EASE_EDITORIAL } from "@/lib/motion";
 
 /**
- * Odometer: a whole number whose digits roll vertically when it changes, like the wheels of a
- * car's odometer. Built for the Monthly / Pay once price switch ($99 ⇄ $999, $149 ⇄ $1,299).
+ * Odometer: a whole number whose digits roll vertically, like the wheels of a car's odometer.
+ * `play` rolls it up from zero once (the pricing cards do this when their price scrolls into
+ * view); changing `value` rolls from the old number to the new one.
  *
  * How it moves (transform and opacity only):
  *  - Every digit is a window onto a vertical strip of 0–9 (repeated, so a roll never runs out).
@@ -19,14 +20,15 @@ import { EASE_EDITORIAL } from "@/lib/motion";
  *    out, and the digits beside it glide sideways to their new places (Framer layout = FLIP,
  *    which is transform again).
  *  - Fast toggling never jumps: a new roll starts from wherever the strip is mid-roll.
- *  - `still` (reduced motion or the site's Pause switch) swaps the digits instantly. Still mode
- *    writes plain inline styles in the same commit (no motion values, no exit animations),
- *    because motion values paint a frame later and would flash a half-updated number.
+ *  - `still` (reduced motion or the site's Pause switch) shows the number at rest: plain spans at
+ *    their final position (no motion values, no exits, no intro roll).
  *
  * Accessibility: the whole thing is decorative (aria-hidden). Give screen readers the price as
- * text next to it (PriceCard does, in a polite live region).
+ * text next to it (PriceCard does).
  */
 export const ROLL = { duration: 0.4, stagger: 0.035 } as const;
+/** The one-time roll up from zero: slower and more spread out than a value change. */
+const INTRO = { duration: 1.05, stagger: 0.08, delay: 0.3 } as const;
 
 /** Digit d rests at strip index REST + d (the middle of five copies of 0–9). */
 const REST = 20;
@@ -89,9 +91,11 @@ type Props = {
   glyphClass?: string;
   /** BCP-47 tag for the thousands separator. */
   locale?: string;
+  /** Roll up from zero once, the first time this turns true (e.g. when the number scrolls into view). */
+  play?: boolean;
 };
 
-export function Odometer({ value, still, prefix, className, glyphClass = "", locale = "en-US" }: Props) {
+export function Odometer({ value, still, prefix, className, glyphClass = "", locale = "en-US", play = false }: Props) {
   // Remember the previous value (React's "store info from previous renders" pattern) and count
   // changes: every change gets a new `run`, which is what each digit's roll effect listens to.
   const [shown, setShown] = useState(value);
@@ -114,6 +118,7 @@ export function Odometer({ value, still, prefix, className, glyphClass = "", loc
 
   const list = glyphs(new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(value));
   const fromDigits = digitCount(from);
+  const digits = digitCount(value);
   let column = 0;
   const custom: Custom = { dir, still };
   // The sideways glide of digits making room for (or closing over) a digit that comes or goes.
@@ -155,7 +160,8 @@ export function Odometer({ value, still, prefix, className, glyphClass = "", loc
           }
           // Present in the new number only (a new leading digit): it rolls up from 0 as it fades in.
           const entering = run > 0 && g.place >= fromDigits;
-          const delay = column++ * ROLL.stagger;
+          const index = column++;
+          const delay = index * ROLL.stagger;
           return (
             <motion.span key={g.key} {...shared} className={WINDOW}>
               <DigitStrip
@@ -167,6 +173,11 @@ export function Odometer({ value, still, prefix, className, glyphClass = "", loc
                 delay={delay}
                 still={still}
                 glyphClass={glyphClass}
+                play={play}
+                // The intro counts up like an odometer: the leading digit rolls 0 → d, every other
+                // digit takes one extra full turn on the way.
+                introSpin={g.place < digits - 1}
+                introDelay={INTRO.delay + index * INTRO.stagger}
               />
             </motion.span>
           );
@@ -185,6 +196,9 @@ function DigitStrip({
   delay,
   still,
   glyphClass,
+  play,
+  introSpin,
+  introDelay,
 }: {
   digit: number;
   /** Where the strip sits when this digit first mounts (0 for a digit that is rolling in). */
@@ -196,6 +210,9 @@ function DigitStrip({
   delay: number;
   still: boolean;
   glyphClass: string;
+  play: boolean;
+  introSpin: boolean;
+  introDelay: number;
 }) {
   const pos = useMotionValue(REST + start);
   const y = useTransform(pos, (p) => `${-p}em`);
@@ -231,6 +248,26 @@ function DigitStrip({
     return () => controls.stop();
   }, [run, digit, dir, spin, delay, still, pos]);
 
+  // The one-time roll up from zero. A value change during it simply takes over from mid-roll.
+  const introDone = useRef(false);
+  useEffect(() => {
+    if (!play || still || introDone.current) return;
+    introDone.current = true;
+    pos.jump(REST);
+    const controls = animate(pos, REST + digit + (introSpin ? 10 : 0), {
+      duration: INTRO.duration,
+      ease: EASE_EDITORIAL,
+      delay: introDelay,
+      onComplete: () => pos.jump(REST + digit),
+    });
+    return () => {
+      controls.stop();
+      pos.jump(REST + digit);
+    };
+    // Only `play` starts it; the other values are read once, at that moment.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [play]);
+
   const cells = STRIP.map((d, i) => (
     <span key={i} className={`block h-[1em] ${glyphClass}`}>
       {d}
@@ -252,51 +289,5 @@ function DigitStrip({
         </motion.span>
       )}
     </>
-  );
-}
-
-/**
- * Stacked alternatives in one grid cell, one visible at a time: the cell is always as big as
- * the largest, so swapping never moves anything around it. The outgoing item fades and drifts
- * toward where the list is heading; the incoming one arrives from the other side.
- * Hidden items are aria-hidden. `still` swaps instantly.
- */
-export function Crossfade<K extends string>({
-  active,
-  items,
-  still,
-  className,
-}: {
-  active: K;
-  items: readonly (readonly [K, ReactNode])[];
-  still: boolean;
-  className?: string;
-}) {
-  const activeIndex = items.findIndex(([k]) => k === active);
-  return (
-    <span className={`grid ${className ?? ""}`}>
-      {items.map(([key, node], i) => {
-        const on = i === activeIndex;
-        const shared = {
-          "aria-hidden": on ? undefined : true,
-          className: `[grid-area:1/1] ${on ? "" : "pointer-events-none select-none"}`,
-        };
-        return still ? (
-          <span key={key} {...shared} className={`${shared.className} transition-none`} style={{ opacity: on ? 1 : 0 }}>
-            {node}
-          </span>
-        ) : (
-          <motion.span
-            key={key}
-            {...shared}
-            initial={false}
-            animate={{ opacity: on ? 1 : 0, y: on ? 0 : i < activeIndex ? "-0.4em" : "0.4em" }}
-            transition={{ duration: 0.3, ease: EASE_EDITORIAL, delay: on ? 0.1 : 0 }}
-          >
-            {node}
-          </motion.span>
-        );
-      })}
-    </span>
   );
 }

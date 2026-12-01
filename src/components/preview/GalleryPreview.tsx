@@ -14,7 +14,8 @@ import { Wordmark } from "@/components/ui/Wordmark";
 import { useLanguage } from "@/context/LanguageContext";
 import { DEMOS, type DemoId } from "@/data/demos";
 import { NICHES } from "@/data/niches";
-import { PLAN, TIERS, usd, type Billing } from "@/data/pricing";
+import { BUILD_SAVING, FROM_BUILD, FROM_MONTHLY, PLAN, TIERS, usd } from "@/data/pricing";
+import { fill } from "@/i18n/types";
 import { asset } from "@/lib/asset";
 import { MOTION } from "@/lib/motion";
 import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
@@ -207,7 +208,7 @@ function Hero({ reduce }: { reduce: boolean }) {
                 Get your free preview
               </a>
               <a href="#pricing" className="link">
-                From {usd(TIERS[0].prices.monthly.amount)}/mo <Chevron />
+                From {usd(FROM_MONTHLY)}/mo <Chevron />
               </a>
             </motion.div>
           </div>
@@ -520,8 +521,8 @@ function Compare() {
               </div>
             ))}
             <div className="us last" role="cell" style={{ flexDirection: "column", gap: 2 }}>
-              <strong style={{ fontWeight: 600 }}>From {usd(TIERS[0].prices.monthly.amount)}/mo</strong>
-              <span className="fine">{c.usPriceNote}</span>
+              <strong style={{ fontWeight: 600 }}>From {usd(FROM_MONTHLY)}/mo</strong>
+              <span className="fine">{fill(c.usPriceNote, { price: usd(FROM_BUILD) })}</span>
             </div>
           </div>
         </Rise>
@@ -533,7 +534,9 @@ function Compare() {
 /* ------------------------------------------------------------------ Pricing */
 
 function Pricing() {
-  const [billing, setBilling] = useState<Billing>("monthly");
+  // Same plans and order as the live page: Growth first, then Business (cheaper to build than
+  // Starter), then Starter. Monthly price plus a one-time build fee; Growth's fee is quoted.
+  const order = ["growth", "business", "starter"] as const;
   return (
     <section id="pricing" className="tile parchment" aria-labelledby="pricing-title">
       <div className="wrap">
@@ -544,63 +547,39 @@ function Pricing() {
             <br />
             Pay only when you love it.
           </h2>
-          <div style={{ marginTop: 32 }}>
-            <div className="seg" role="group" aria-label="How would you like to pay?">
-              {(["monthly", "once"] as const).map((b) => (
-                <button key={b} type="button" aria-pressed={billing === b} onClick={() => setBilling(b)}>
-                  {billing === b ? (
-                    <motion.span layoutId="seg-thumb" className="seg-thumb" transition={{ type: "spring", ...MOTION.snappy }} />
-                  ) : null}
-                  {b === "monthly" ? "Monthly" : "Pay once"}
-                </button>
-              ))}
-            </div>
-          </div>
         </Rise>
 
         <div className="plans">
-          {TIERS.map((tier, i) => {
-            const price = tier.prices[billing];
+          {order.map((id, i) => {
+            const tier = TIERS.find((x) => x.id === id)!;
             return (
               <Rise key={tier.id} delay={i * 0.08} className={`plan${tier.featured ? " featured" : ""}`}>
-                {tier.featured ? <span className="flag">Most popular</span> : null}
+                {tier.badge ? <span className="flag">{tier.badge.en}</span> : null}
                 <h3 className="h3">{tier.name.en}</h3>
                 <p className="tagline">{tier.tagline.en}</p>
-                <div className="price" aria-live="polite">
-                  <AnimatePresence mode="popLayout" initial={false}>
-                    <motion.span
-                      key={billing}
-                      style={{ display: "inline-flex", alignItems: "baseline", gap: 6 }}
-                      initial={{ y: 28, opacity: 0 }}
-                      animate={{ y: 0, opacity: 1 }}
-                      exit={{ y: -28, opacity: 0 }}
-                      transition={{ duration: 0.45, ease: EASE }}
-                    >
-                      {price.from ? <span className="from">from</span> : null}
-                      <span className="amt tabular">{usd(price.amount)}</span>
-                      {billing === "monthly" ? <span className="per">/mo</span> : null}
-                    </motion.span>
-                  </AnimatePresence>
+                <div className="price">
+                  <span style={{ display: "inline-flex", alignItems: "baseline", gap: 6 }}>
+                    <span className="amt tabular">{usd(tier.monthly)}</span>
+                    <span className="per">/mo</span>
+                  </span>
                 </div>
                 <p className="terms">
-                  {billing === "monthly"
-                    ? `$0 up front. ${PLAN.termMonths}-month minimum, then month to month.`
-                    : `One-time build, + ${usd(PLAN.careMonthly)}/mo hosting and care. The site is yours.`}
+                  {tier.buildFee === null ? "+ build fee quoted for your site" : `+ ${usd(tier.buildFee)} one-time build fee`}
+                  {tier.id === "business" && BUILD_SAVING > 0 ? ` (${usd(BUILD_SAVING)} less than Starter)` : ""}
+                  <br />
+                  {PLAN.termMonths}-month minimum, then month to month.
                 </p>
                 <a href={PREVIEW_CTA} className={`pill${tier.featured ? "" : " ghost"}`}>
                   Choose {tier.name.en}
                 </a>
                 <ul>
-                  {tier.inherits ? (
-                    <li className="inherits">
-                      <span>{tier.inherits.en}</span>
-                    </li>
-                  ) : null}
                   {tier.features.map((f) => (
-                    <li key={f.en}>
-                      <Check />
-                      <span>{f.en}</span>
-                      {f.soon ? <span className="soon">When it launches</span> : null}
+                    <li key={f.en} style={f.off ? { color: "var(--ink-2)" } : undefined}>
+                      {f.off ? <span aria-hidden="true" style={{ width: 16, textAlign: "center" }}>×</span> : <Check />}
+                      <span>
+                        {f.off ? <span className="sr-only">Not included: </span> : null}
+                        {f.en}
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -609,8 +588,8 @@ function Pricing() {
           })}
         </div>
         <p className="fine center" style={{ marginTop: 28, maxWidth: 620, marginInline: "auto", fontSize: 13 }}>
-          Your exact price is set on your free 15-minute call, based on your pages and features. You see it before you
-          commit to anything.
+          Nothing is due until you&apos;ve seen your finished site and said yes. That day your build fee and first month are
+          due, and your plan begins.
         </p>
       </div>
     </section>
