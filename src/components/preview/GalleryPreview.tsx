@@ -10,6 +10,7 @@ import {
 } from "framer-motion";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Lock, Mail, Phone } from "lucide-react";
+import { BootLoaderReady } from "@/components/layout/BootLoaderReady";
 import { ClientLoginModal } from "@/components/layout/ClientLoginModal";
 import { EnquiryForm } from "@/components/sections/EnquiryForm";
 import { Wordmark } from "@/components/ui/Wordmark";
@@ -778,6 +779,7 @@ export function GalleryPreview() {
   return (
     <NicheProvider>
       <div className="gx" id="top">
+        <BootLoaderReady />
         <Nav />
         <main id="main" tabIndex={-1} style={{ outline: "none" }}>
           <Hero reduce={reduce} />

@@ -1,6 +1,7 @@
 "use client";
 
 import { HeroChapter } from "@/components/chapters/HeroChapter";
+import { BootLoaderReady } from "@/components/layout/BootLoaderReady";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { StickyCta } from "@/components/layout/StickyCta";
@@ -30,11 +31,12 @@ export function LegacyHome() {
       <NicheProvider>
         <TabsProvider>
           <DocumentTitle title={t.meta.title} />
+          <BootLoaderReady />
           <span id="top" aria-hidden="true" />
           <Stage />
           <Navbar overHeroAtTop />
           <StickyCta />
-          <main id="main" tabIndex={-1} className="relative z-10 focus:outline-none">
+          <main id="main" tabIndex={-1} data-legacy-home className="relative z-10 focus:outline-none">
             <TabPanels
               panels={[
                 { id: "home", node: <HeroChapter /> },
