@@ -71,12 +71,12 @@ const MOBILE_HEIGHT: Record<DemoId, Record<"en" | "es", number>> = {
 };
 
 const shot = (id: DemoId, locale: "en" | "es") => ({
-  full: asset(`/media/work/${id}/shot-${locale}-v3.jpg`),
-  small: asset(`/media/work/${id}/shot-${locale}-v3-640.jpg`),
+  full: asset(`/media/work/${id}/shot-${locale}-v4.webp`),
+  small: asset(`/media/work/${id}/shot-${locale}-v4-640.webp`),
   width: 1280,
   height: SHOT_HEIGHT[id][locale],
   mobile: {
-    src: asset(`/media/work/${id}/shot-${locale}-mobile-v3.jpg`),
+    src: asset(`/media/work/${id}/shot-${locale}-mobile-v4.jpg`),
     width: 780,
     height: MOBILE_HEIGHT[id][locale],
   },

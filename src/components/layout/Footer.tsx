@@ -11,6 +11,7 @@ import { siteConfig } from "@/config/site";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMotionPause } from "@/context/MotionPauseContext";
 import { fill } from "@/i18n/types";
+import { localeHref } from "@/lib/localeHref";
 
 const linkBase =
   "group inline-flex min-h-[44px] items-center gap-1.5 tracking-[-0.01em] text-bone/85 hover:text-bone focus-visible:text-bone";
@@ -83,17 +84,17 @@ function scrollToTop(e: MouseEvent<HTMLAnchorElement>) {
 }
 
 export function Footer() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const year = new Date().getFullYear();
 
   const explore = [
-    { href: "/#compare", label: t.nav.links.compare },
-    { href: "/#pricing", label: t.nav.tabs.pricing },
+    { href: localeHref("/#compare", locale), label: t.nav.links.compare },
+    { href: localeHref("/#pricing", locale), label: t.nav.tabs.pricing },
   ];
   const legal = [
-    { href: "/terms", label: t.footer.terms },
-    { href: "/privacy", label: t.footer.privacy },
-    { href: "/disclaimer", label: t.footer.disclaimer },
+    { href: localeHref("/terms", locale), label: t.footer.terms },
+    { href: localeHref("/privacy", locale), label: t.footer.privacy },
+    { href: localeHref("/disclaimer", locale), label: t.footer.disclaimer },
   ];
 
   return (

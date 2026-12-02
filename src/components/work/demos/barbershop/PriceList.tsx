@@ -45,7 +45,7 @@ export function PriceList({ items, note, minutes, L }: { items: BarberService[];
       {(bind) => (
         <ul className="grid gap-x-20 gap-y-12 md:grid-cols-2 md:gap-y-14">
           {items.map((s, i) => (
-            <Rise as="li" key={s.name.en} delay={waveDelay(i, n, 0.42)} className="group/row flex gap-4 sm:gap-5" {...bind(i)}>
+            <Rise as="li" key={s.name.en} delay={waveDelay(i, n, 0.42)} className="group/row flex gap-4 sm:gap-5" extra={bind(i)}>
               {thumbs && (
                 <div className="relative mt-1 h-[84px] w-[67px] shrink-0 overflow-hidden bg-[#1A1917] sm:h-[100px] sm:w-[80px]">
                   <img

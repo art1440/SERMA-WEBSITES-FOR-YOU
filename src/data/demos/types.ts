@@ -22,7 +22,7 @@ export type DemoCard = {
   tag: L10n;
   href: `/work/${DemoId}/`;
   /**
-   * /media/work/<id>/shot-<locale>-v<n>(.jpg|-640.jpg). `width`/`height` are the full
+   * /media/work/<id>/shot-<locale>-v<n>(.webp|-640.webp). `width`/`height` are the full
    * (1280 w) file's pixels; `small` is the same shot at 640 w (same aspect ratio).
    */
   shots: Record<

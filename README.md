@@ -1,49 +1,52 @@
-# SermaWebDesign — Flagship Site (Milestone 1)
+# SermaWebDesign
 
-Bilingual (EN/ES), cookieless, interactive sales showcase: hero, system architecture, 6-niche Client Dashboard, missed-call → SMS simulator, revenue calculator, comparison matrix, a three-package Pricing tab (prices in `src/data/pricing.ts`) with the enquiry form, and legal pages. **The site collects no personal information** — no forms, no cookies, no trackers.
+Bilingual (English and Spanish) marketing site for local businesses. The live site is [sermawebdesign.com](https://sermawebdesign.com). English is `/`. Spanish is `/es/`, and that page is its own address so search engines can index it.
 
-**Stack:** Next.js 16 (App Router) · React 19 · Tailwind CSS 3.4 · Framer Motion · Lenis (demo pages) · three.js + React Three Fiber (WebGL) · Lucide · self-hosted fonts via `next/font/local` · Higgsfield-generated motion loops.
+The English home page (`/`) is the navy-and-beige gallery. `/preview` is the same page, left unindexed. Spanish (`/es/`) is still the previous scrolling page (hero, how it works, our work, comparison, pricing) until that design is translated. Legal pages are `/privacy`, `/terms` and `/disclaimer`. A private lead dashboard lives at `/admin`.
+
+**Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 3.4 · Framer Motion · Lenis on the demo pages · Geist for the gallery, and the older self-hosted serif and sans for `/es` and the legal pages · Lucide. The previous page also uses two small WebGL shaders (no three.js).
 
 ## Hosting (Netlify)
 
-`netlify.toml` holds everything Netlify needs: build command, output folder (`out/`), Node version, and the full security headers (CSP, HSTS, X-Frame-Options, …).
+`netlify.toml` is what Netlify reads: build command `npm run build`, publish folder `out/`, Node 22, and `STATIC_EXPORT=true` so the build is a static site. The build writes the security headers (CSP, HSTS, and the rest) from `src/config/csp.ts` into `public/_headers`, which is copied into `out/`. Caching rules for `/admin`, `/media` and the share image stay in `netlify.toml`. The CRM function is `netlify/functions/crm.ts`.
 
-One-time setup: Netlify → **Add new site → Import an existing project → GitHub** → pick `art1440/SERMA-WEBSITES-FOR-YOU`, branch `main`. Leave the build settings as detected and deploy. After that, every push to `main` redeploys automatically. Add your custom domain under Site configuration → Domain management.
+Every push to `main` redeploys. The custom domain is managed in Netlify, not in this repo.
 
 ## Run locally
 
 ```bash
 npm install
-```
-
-```bash
 npm run dev
 ```
 
-Open http://localhost:3000. Production check: `npm run build` then `npm start`. Static (Netlify) build: `STATIC_EXPORT=true npm run build` → `out/`.
+Open http://localhost:3000. Check types with `npm run typecheck`. Production server: `npm run build` then `npm start`. The Netlify build is `STATIC_EXPORT=true npm run build`, which writes `out/`.
 
 ## Environment variables
 
-Set in your host (Vercel → Project → Settings → Environment Variables). See `.env.example`.
+Set these in Netlify → Site configuration → Environment variables. See `.env.example`. Nothing in that file is public (`NEXT_PUBLIC_` is not used for secrets).
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `SITE_URL` | Recommended | Canonical URL for social previews, e.g. `https://www.sermawebdesign.com`. |
+| `SITE_URL` | Recommended | Canonical URL for social previews, e.g. `https://sermawebdesign.com`. |
+| `CRM_PASSWORD` | For `/admin` | The password typed on the lead dashboard. |
+| `CRM_SESSION_SECRET` | For `/admin` | 32+ random characters. Signs the sign-in cookie. |
+| `NETLIFY_API_TOKEN` | For `/admin` | Lets the dashboard read form submissions. |
 
-## Before launch — required edits
+`NEXT_PUBLIC_DEPLOY_CONTEXT` is set from Netlify's `CONTEXT` at build time (`production`, `deploy-preview`, `branch-deploy`). Draft legal sections marked for review stay off the production site.
 
-1. **`src/config/site.ts`** — set `contactEmail` (the email link on the Pricing tab opens an email to it; currently the placeholder `contact@example.com`), optionally `contactPhone` (shows a "Call" button), confirm `legalEntity`, set `governingLaw` (currently `[Your State]`).
-2. **Legal pages** (`src/i18n/legal.ts`) — the text is a structured draft. Have an attorney review it, or paste in static text exported from Termageddon / iubenda. Do **not** embed their JavaScript widget: the site's CSP would block it and it would break the zero-third-party promise.
+## The enquiry form
 
-## Compliance & performance notes
+The only form is on the pricing section. It posts to Netlify's form list **enquiries** (the static definition Netlify detects is `public/__forms.html`; the fields must match). Required: name, business name, phone, what you need, and a tick agreeing to the Privacy Policy and the Terms. Optional: package, industry, and monthly or one-time payment. The page adds the date and time. A hidden field is only there to catch bots.
 
-- **Zero cookies / zero third parties:** no analytics, pixels, CDNs or external fonts. A strict Content-Security-Policy (`next.config.ts`) blocks any third-party script, style, font, or beacon at the browser level. No cookie banner is needed because nothing non-essential is stored. If you ever add analytics or a pixel, a consent banner with prior-consent blocking must be added first.
-- **Language:** held in React state only (no cookie/storage). Detected from the browser on first visit; persists across pages via client-side navigation. Spanish content is not separately indexable by search engines yet — a future `/es` route would fix that.
-- **No data collection:** "Book a Live System Demo" opens the visitor's own email app with a pre-filled subject/body (and an optional `tel:` call button). There is no form and no API endpoint. If you later add a form, analytics, or SMS, it needs a consent checkbox, a Privacy Policy update, and (for trackers) a cookie banner with prior-consent blocking — the original TCPA-ready form is in git history (commit `7d208c7`).
-- **Accessibility:** WCAG 2.1 AA — audited with axe-core (0 violations on every page and every chapter in view, EN and ES, with motion on and reduced, including the open login modal). Keyboard-operable tabs, dialog focus trap, skip link, `prefers-reduced-motion` respected (videos stay paused), pause controls on every looping video.
-- **Scroll-driven 3D ("chapters"):** the page is a sequence of pinned chapters — each locks in place while scroll drives its animation, then releases. A fixed WebGL stage (`src/components/three/`) renders the "engine" sculpture (particle formations morph on the GPU), the Higgsfield hero film the camera dives into, and the architecture film. Chapters: Hero (headline shears apart in 3D) → System (4 particle formations) → Industries (swipeable curved 3D carousel) → Dashboard (rises, explodes into 3D layers, cycles 6 industries) → Simulator (scroll scrubs the missed-call story; scroll back to rewind) → Calculator (3D tilt card) → Compare (3D flip cards) → Finale (engine returns).
-- **60 fps:** only `transform` and `opacity` are animated. Scroll progress is read from Framer Motion MotionValues (no React re-renders per frame); the WebGL loop stops whenever no 3D chapter is on screen; three.js (≈240 KB gz) loads lazily after first paint. Heavy UI chapters pin only on desktop (≥1024px); phones get the same 3D entrances without pinning, plus tap-to-play on the simulator.
-- **Motion controls:** a "Pause animations" button (in the footer, reachable from every tab) stops the 3D engine and every looping video (WCAG 2.2.2). Visitors with "reduce motion" get a calm, unpinned layout with no WebGL.
+Submissions are stored by Netlify. `/admin` reads them and keeps a follow-up stage and a private note in Netlify Blobs. The success message says we will text or call within one business day. There is no mailing list. The Privacy Policy in `src/i18n/legal.ts` describes this in English and Spanish; it is a draft for the owner and a lawyer to review, not a finished legal opinion. Do not embed a third-party policy script. The CSP would block it.
+
+## Language, cookies, motion
+
+- **Language:** English at `/` is served with `lang="en"`. Spanish at `/es/` is served with `lang="es"` in the HTML itself. The choice lives in memory for the visit (no cookie, no local storage). The first visit to `/` follows the browser's language. The EN/ES switch moves between `/` and `/es` without a reload. A link from the Spanish page to a legal page adds `?lang=es`, so that fresh page stays in Spanish.
+- **Theme and the work row:** light/dark and "already looked at the work" are session storage only, on the device, until the tab closes. They are not sent to us.
+- **Cookies:** public pages set none. `/admin` sets one sign-in cookie (12 hours, only after we sign in). Visitors never get it.
+- **No third parties:** fonts, images and video are on our domain. No analytics and no advertising pixels.
+- **Motion:** the gallery home does not use the old WebGL hero. On `/es`, the hero still runs one WebGL2 light field, and the light threads behind the page stay paused while that hero fills the screen. A "Pause animations" control in the footer stops motion. `prefers-reduced-motion` turns the WebGL off.
 
 ## Lead CRM (`/admin/`)
 
@@ -67,7 +70,7 @@ Then redeploy and open `https://<your-domain>/admin/`.
 
 ## Demo sites
 
-Six fictional client websites live under `/work/`, shown in the home page's **Our work** section (`#work`, between How It Works and Industries) and linked from the nav:
+Six fictional client websites live under `/work/`, shown in the home page's **Our work** section (`#work`, after How It Works) and linked from the nav:
 
 | Route | Business | Signature move |
 | --- | --- | --- |
@@ -85,6 +88,7 @@ Every demo is `noindex, nofollow` and is left out of `sitemap.xml`; `robots.txt`
 - `src/app/work/<id>/page.tsx` — the route: its fonts (`src/app/work/fonts.ts`, self-hosted, OFL licences beside the files), metadata (`demo-metadata.ts`) and the page wrapped in `DemoShell`.
 - `src/components/work/DemoShell.tsx` — shared chrome: the "Demo site by Serma" ribbon with the EN/ES switch and the "Back to Serma" link (to `/#work` or `/es/#work`), and the booking sheet every `[data-book]` button opens (`DemoBookingSheet.tsx`: it explains this is a demo and offers a free mockup). `?capture=1` hides the ribbon for screenshots.
 - `src/components/work/demos/<Name>Demo.tsx` — each page's layout. All user-facing copy (EN + formal-*usted* ES) and image records live in `src/data/demos/<id>.ts`; `src/data/demos/index.ts` holds the gallery records (business, tag, accent, shot paths and heights).
+- `src/data/demos/chrome.ts` and `src/components/work/kit/` — the shared nav height, sticky offset and fade-and-rise. A new demo adds a row to `demoChrome` and keeps its own colours and sections. The motion devices below are the same kit every demo already uses.
 - `src/components/work/signatures/` — one bespoke scroll/drag interaction per demo (table above). Each marks itself with `data-signature="<id>"` and `data-state` (`rest` when settled; reduced motion always shows the rest state).
 - The gallery itself is `src/components/sections/work/` (`WorkGallery`, `WorkCard`, `WorkPreview`).
 
@@ -109,12 +113,12 @@ Rules the kit enforces: only `transform`, `opacity` and `clip-path` are animated
 
 ```bash
 npm run build
-npm run capture:work -- --version v2            # desktop (1280×800, + 640 px copies) and mobile (390×844 @2x) shots, EN + ES
-npm run capture:work -- --version v2 --only mobile   # or --only desktop: one set
-npm run capture:work -- --version v1 --overwrite     # only for a version that has never been deployed
+npm run capture:work -- --version v5            # desktop WebP (1280×800, + 640 px copies) and mobile JPEG (390×844 @2x), EN + ES
+npm run capture:work -- --version v5 --only mobile   # or --only desktop: one set
+npm run capture:work -- --version v5 --overwrite     # only for a version that has never been deployed
 ```
 
-Needs `python3` with Pillow (for the 640 px copies). `/media` is served immutable for a year, so **never overwrite a deployed version**: capture a new one (`--version v2`), then point the shot paths in `src/data/demos/index.ts` at the same version and update its `SHOT_HEIGHT` table from the new files.
+Needs `python3` with Pillow (WebP and JPEG). Desktop shots are WebP. Phone shots are full-page and taller than WebP allows, so they stay JPEG. The gallery currently uses **v4**. `/media` is served immutable for a year, so **never overwrite a deployed version**: capture a new one (`--version v5`), then point the shot paths in `src/data/demos/index.ts` at the same version and update its `SHOT_HEIGHT` / `MOBILE_HEIGHT` tables from the new files.
 
 Image provenance: see [Media provenance](#media-provenance) below.
 

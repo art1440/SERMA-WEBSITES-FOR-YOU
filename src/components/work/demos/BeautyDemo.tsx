@@ -8,7 +8,9 @@ import { PhotoCredit } from "@/components/work/PhotoCredit";
 import { HeroBackdrop, Magnetic, RevealImage, RollText, ScrollProgress, StickyStory, TextReveal, type StoryStep } from "@/components/work/motion";
 import { beauty as c } from "@/data/demos/beauty";
 import type { L10n } from "@/i18n/types";
-import { EASE_EDITORIAL, VIEWPORT_ONCE } from "@/lib/motion";
+import { createDemoKit } from "@/components/work/kit/createDemoKit";
+import { heroMinHeight } from "@/components/work/kit/chrome";
+import { EASE_EDITORIAL } from "@/lib/motion";
 import { BookButton } from "../DemoShell";
 import { MaskWindows } from "../signatures/MaskWindows";
 import { useDemoStill } from "../useDemoStill";
@@ -43,9 +45,10 @@ import { RoomStrip } from "./beauty/RoomStrip";
  *   reviews     TextReveal heading over three floating quotes
  *   book        RevealImage photo half + Magnetic / RollText CTA, then footer
  */
-const NAV_H = 64;
-const STICKY_TOP = `calc(var(--demo-ribbon) + ${NAV_H}px)`;
-const SCROLL_MARGIN = { scrollMarginTop: STICKY_TOP };
+const kit = createDemoKit("beauty");
+const NAV_H = kit.NAV_H;
+const STICKY_TOP = kit.STICKY_TOP;
+const SCROLL_MARGIN = kit.SCROLL_MARGIN;
 const WRAP = "mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12";
 const SOFT = "demo-display [font-variation-settings:'SOFT'_100]";
 const FOCUS = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9CC5A6]";
@@ -57,37 +60,9 @@ const PILL_SOLID = `group ${PILL} bg-[#9CC5A6] text-[#1E2A24] hover:bg-[#E8EFE9]
 /** Text links: the underline draws in from the left (globals.css demo-underline). */
 const UNDERLINE = `demo-underline rounded-[2px] pb-0.5 ${FOCUS}`;
 
-/** Slow fade-and-rise. `onLoad` plays on mount (hero), otherwise on first view. Plain markup when still. */
-function Drift({
-  children,
-  className,
-  delay = 0,
-  onLoad = false,
-  as = "div",
-}: {
-  children: ReactNode;
-  className?: string;
-  delay?: number;
-  onLoad?: boolean;
-  as?: "div" | "li";
-}) {
-  const still = useDemoStill();
-  if (still) {
-    const Tag = as;
-    return <Tag className={className}>{children}</Tag>;
-  }
-  const M = as === "li" ? motion.li : motion.div;
-  const to = { opacity: 1, y: 0 };
-  return (
-    <M
-      className={className}
-      initial={{ opacity: 0, y: 14 }}
-      {...(onLoad ? { animate: to } : { whileInView: to, viewport: VIEWPORT_ONCE })}
-      transition={{ duration: 1.4, ease: EASE_EDITORIAL, delay }}
-    >
-      {children}
-    </M>
-  );
+/** Slow fade-and-rise (14px, 1.4s, from the shared kit). `onLoad` plays on mount. Plain markup when still. */
+function Drift(props: { children: ReactNode; className?: string; delay?: number; onLoad?: boolean; as?: "div" | "li" }) {
+  return <kit.Rise {...props} />;
 }
 
 /**
@@ -243,7 +218,7 @@ export function BeautyDemo() {
       <section
         aria-label={L(c.hero.kicker)}
         className="relative isolate flex flex-col overflow-hidden"
-        style={{ minHeight: `min(960px, calc(100svh - var(--demo-ribbon) - ${NAV_H}px))` }}
+        style={{ minHeight: heroMinHeight(NAV_H) }}
       >
         <HeroBackdrop
           image={c.hero.image}

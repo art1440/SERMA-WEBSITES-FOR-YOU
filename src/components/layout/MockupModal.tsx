@@ -10,6 +10,7 @@ import { siteConfig } from "@/config/site";
 import { useLanguage } from "@/context/LanguageContext";
 import { ENQUIRY, phoneValid } from "@/data/enquiry";
 import { MOCKUP } from "@/data/mockup";
+import { localeHref } from "@/lib/localeHref";
 import { EASE_EDITORIAL } from "@/lib/motion";
 
 type Props = { open: boolean; onClose: () => void };
@@ -298,11 +299,11 @@ export function MockupModal({ open, onClose }: Props) {
                               />
                               <span>
                                 {t.pricing.consentPrefix}{" "}
-                                <a href="/privacy" target="_blank" rel="noopener" className="text-bone underline underline-offset-2">
+                                <a href={localeHref("/privacy", locale)} target="_blank" rel="noopener" className="text-bone underline underline-offset-2">
                                   {t.pricing.consentPrivacy}
                                 </a>{" "}
                                 {t.pricing.consentAnd}{" "}
-                                <a href="/terms" target="_blank" rel="noopener" className="text-bone underline underline-offset-2">
+                                <a href={localeHref("/terms", locale)} target="_blank" rel="noopener" className="text-bone underline underline-offset-2">
                                   {t.pricing.consentTerms}
                                 </a>
                                 {t.pricing.consentSuffix}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useMotionPause } from "@/context/MotionPauseContext";
 import { useScene } from "@/context/SceneContext";
 import { LightThreads } from "./LightThreads";
@@ -8,10 +9,29 @@ import { LightThreads } from "./LightThreads";
  * Fixed, full-screen backdrop behind the transparent chapters.
  * Layer order (back → front): sky base → light threads (whole page) → soft edge light.
  * Every section sits on a translucent ink wash, so the threads glow faintly through.
+ *
+ * The hero is an opaque WebGL2 field that covers the screen. While it does, the threads
+ * stay paused (one still frame, no second animation loop). They start as soon as the hero
+ * no longer fills the view, which is before the sections that show them are really on screen.
  */
 export function Stage() {
   const { reduce, desktop } = useScene();
   const { paused } = useMotionPause();
+  const [heroCovers, setHeroCovers] = useState(true);
+
+  useEffect(() => {
+    const hero = document.getElementById("home");
+    if (!hero) {
+      setHeroCovers(false);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => setHeroCovers(entry.isIntersecting && entry.intersectionRatio > 0.92),
+      { threshold: [0, 0.92, 1] },
+    );
+    io.observe(hero);
+    return () => io.disconnect();
+  }, []);
 
   if (reduce) return null;
 
@@ -29,7 +49,7 @@ export function Stage() {
       />
 
       {/* Light threads run behind every section; translucent sections let them glow through. */}
-      <LightThreads paused={paused} desktop={desktop} />
+      <LightThreads paused={paused || heroCovers} desktop={desktop} />
 
       {/* Soft sky-blue edge light (static): frames the scene without darkening it. */}
       <div

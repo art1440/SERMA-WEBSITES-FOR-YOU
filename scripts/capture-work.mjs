@@ -1,10 +1,12 @@
 // Captures full-page gallery screenshots of every demo.
 //   npm run capture:work [-- --version v2] [-- --overwrite] [-- --only desktop|mobile]   (or SHOT_VERSION=v2)
 // Two sets per demo and locale:
-//   desktop: 1280×800 viewport, DPR 1 -> shot-<locale>-<v>.jpg (+ a 640 px copy, the gallery cards)
+//   desktop: 1280×800 viewport, DPR 1 -> shot-<locale>-<v>.webp (+ a 640 px WebP copy, the gallery cards)
 //   mobile:  390×844 viewport, DPR 2  -> shot-<locale>-mobile-<v>.jpg (780 px wide, the phone preview)
+// Desktop shots are WebP (they fit the format). Phone shots are full-page and taller than WebP allows
+// (16383 px), so they stay JPEG, encoded smaller than the old v3 files.
 // The overwrite guard is per set: `--only mobile` adds the mobile files while the desktop ones exist.
-// Requires a prior `npm run build`, plus python3 with Pillow (JPEG encoding and the 640 px copies).
+// Requires a prior `npm run build`, plus python3 with Pillow (WebP/JPEG encoding and the 640 px copies).
 // Starts `next start` on PORT and always kills it.
 //
 // VERSIONING: /media is served immutable for a year. NEVER overwrite a deployed
@@ -45,7 +47,7 @@ if (!/^v\d+$/.test(VERSION)) {
 }
 /** Output files of one capture set for one demo + locale. */
 const filesFor = (set, l) =>
-  set === "mobile" ? [`shot-${l}-mobile-${VERSION}.jpg`] : [`shot-${l}-${VERSION}.jpg`, `shot-${l}-${VERSION}-640.jpg`];
+  set === "mobile" ? [`shot-${l}-mobile-${VERSION}.jpg`] : [`shot-${l}-${VERSION}.webp`, `shot-${l}-${VERSION}-640.webp`];
 const targets = SETS.flatMap((set) =>
   IDS.flatMap((id) => LOCALES.flatMap((l) => filesFor(set, l).map((f) => path.join(ROOT, "public/media/work", id, f)))));
 const existing = targets.filter((f) => fs.existsSync(f));
@@ -87,29 +89,33 @@ async function startServer() {
 
 function resize(src, dst) {
   execFileSync("python3", ["-c",
-    "import sys\nfrom PIL import Image\nim=Image.open(sys.argv[1]).convert('RGB')\nw=640\nh=round(im.height*w/im.width)\nim.resize((w,h),Image.LANCZOS).save(sys.argv[2],'JPEG',quality=78,optimize=True)",
+    "import sys\nfrom PIL import Image\nim=Image.open(sys.argv[1]).convert('RGB')\nw=640\nh=round(im.height*w/im.width)\nim.resize((w,h),Image.LANCZOS).save(sys.argv[2],'WEBP',quality=80,method=6)",
     src, dst]);
 }
 
-/** python: <png> <jpg> <q0> <qMin> <budget> -> "q bytes width height" (one encode, quality stepped down to fit). */
+/** python: <png> <out> <fmt> <q0> <qMin> <budget> -> "q bytes width height" (one encode, quality stepped down to fit). */
 const ENCODE = [
   "import io, sys",
   "from PIL import Image",
-  "src, dst, q, qmin, budget = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5])",
+  "src, dst, fmt, q, qmin, budget = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5]), int(sys.argv[6])",
   "im = Image.open(src).convert('RGB')",
   "while True:",
   "    buf = io.BytesIO()",
-  "    im.save(buf, 'JPEG', quality=q, optimize=True, progressive=True)",
+  "    if fmt == 'WEBP':",
+  "        im.save(buf, 'WEBP', quality=q, method=6)",
+  "    else:",
+  "        im.save(buf, 'JPEG', quality=q, optimize=True, progressive=True)",
   "    if buf.tell() <= budget or q <= qmin: break",
   "    q -= 4",
   "open(dst, 'wb').write(buf.getvalue())",
   "print(q, buf.tell(), im.width, im.height)",
 ].join("\n");
 
-/** Per set: viewport, pixel ratio, JPEG quality ladder and size budget. */
+/** Per set: viewport, pixel ratio, encode format, quality ladder and size budget. */
 const SET_OPTS = {
-  desktop: { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1, q0: 80, qMin: 68, budget: 900 * 1024 },
-  mobile: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, q0: 78, qMin: 50, budget: 1.2 * 1024 * 1024 },
+  desktop: { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1, format: "WEBP", q0: 80, qMin: 68, budget: 750 * 1024 },
+  // Phone shots are taller than WebP's 16383 px limit, so they stay JPEG. Budget is under the old ~1.2 MB files.
+  mobile: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, format: "JPEG", q0: 74, qMin: 56, budget: 1000 * 1024 },
 };
 
 async function capture(browser, id, locale, set) {
@@ -152,7 +158,7 @@ async function capture(browser, id, locale, set) {
     // file fits the budget (re-screenshotting at each quality re-encoded every attempt).
     const png = `${full}.tmp.png`;
     await page.screenshot({ path: png, fullPage: true, type: "png" });
-    const out = execFileSync("python3", ["-c", ENCODE, png, full, String(o.q0), String(o.qMin), String(Math.round(o.budget))]).toString().trim();
+    const out = execFileSync("python3", ["-c", ENCODE, png, full, o.format, String(o.q0), String(o.qMin), String(Math.round(o.budget))]).toString().trim();
     fs.rmSync(png, { force: true });
     const [q, size, w, h] = out.split(" ").map(Number);
     if (q !== o.q0) console.log(`NOTE ${id}/${locale}/${set}: quality lowered to ${q} (${Math.round(size / 1024)} KB)`);

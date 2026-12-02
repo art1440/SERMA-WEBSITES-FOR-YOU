@@ -10,6 +10,7 @@ import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTabs } from "@/context/TabsContext";
+import { localeHref } from "@/lib/localeHref";
 import { EASE_EDITORIAL, SPRING_SMOOTH, SPRING_SNAPPY } from "@/lib/motion";
 import { TAB_IDS, type TabId } from "@/lib/tabs";
 import { useMockup } from "@/context/MockupContext";
@@ -41,7 +42,7 @@ function MenuIcon({ open, reduce }: { open: boolean; reduce: boolean }) {
  * listeners of any kind — the reading-progress line is CSS scroll-driven.
  */
 export function Navbar({ overHeroAtTop = false }: { overHeroAtTop?: boolean } = {}) {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const [loginOpen, setLoginOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   // Over the hero the bar dissolves: no glass, light-on-dark tokens, the light field runs to the top
@@ -76,8 +77,8 @@ export function Navbar({ overHeroAtTop = false }: { overHeroAtTop?: boolean } = 
   const tabItems = TAB_IDS.map((id) => ({ id, label: t.nav.tabs[id] }));
 
   const links = [
-    { href: "/#work", label: t.nav.links.work },
-    { href: "/#compare", label: t.nav.links.compare },
+    { href: localeHref("/#work", locale), label: t.nav.links.work },
+    { href: localeHref("/#compare", locale), label: t.nav.links.compare },
   ];
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
@@ -140,7 +141,7 @@ export function Navbar({ overHeroAtTop = false }: { overHeroAtTop?: boolean } = 
             </span>
 
             <Link
-              href="/"
+              href={localeHref("/", locale)}
               aria-label={t.common.homeLabel}
               onClick={(e) => {
                 if (!tabs) return;
