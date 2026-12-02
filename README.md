@@ -2,9 +2,9 @@
 
 Bilingual (English and Spanish) marketing site for local businesses. The live site is [sermawebdesign.com](https://sermawebdesign.com). English is `/`. Spanish is `/es/`, and that page is its own address so search engines can index it.
 
-The home page is one scrolling page: a hero, how it works, our work (six demo sites), a comparison, and pricing with the enquiry form, then the footer. Legal pages are `/privacy`, `/terms` and `/disclaimer`. A private redesign look lives at `/preview` (not indexed). A private lead dashboard lives at `/admin`.
+The English home page (`/`) is the navy-and-beige gallery. `/preview` is the same page, left unindexed. Spanish (`/es/`) is still the previous scrolling page (hero, how it works, our work, comparison, pricing) until that design is translated. Legal pages are `/privacy`, `/terms` and `/disclaimer`. A private lead dashboard lives at `/admin`.
 
-**Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 3.4 · Framer Motion · Lenis on the demo pages · two small WebGL shaders (the hero light field and the page-wide light threads; no three.js) · Lucide · self-hosted fonts via `next/font/local`.
+**Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 3.4 · Framer Motion · Lenis on the demo pages · Geist for the gallery, and the older self-hosted serif and sans for `/es` and the legal pages · Lucide. The previous page also uses two small WebGL shaders (no three.js).
 
 ## Hosting (Netlify)
 
@@ -46,7 +46,7 @@ Submissions are stored by Netlify. `/admin` reads them and keeps a follow-up sta
 - **Theme and the work row:** light/dark and "already looked at the work" are session storage only, on the device, until the tab closes. They are not sent to us.
 - **Cookies:** public pages set none. `/admin` sets one sign-in cookie (12 hours, only after we sign in). Visitors never get it.
 - **No third parties:** fonts, images and video are on our domain. No analytics and no advertising pixels.
-- **Motion:** the hero runs one WebGL2 light field. A second, smaller WebGL canvas draws light threads behind the sections below the hero; it stays paused while the hero still fills the screen, so the two animations are not both running as the page opens. A "Pause animations" control in the footer stops motion. `prefers-reduced-motion` turns the WebGL off and keeps a calm layout.
+- **Motion:** the gallery home does not use the old WebGL hero. On `/es`, the hero still runs one WebGL2 light field, and the light threads behind the page stay paused while that hero fills the screen. A "Pause animations" control in the footer stops motion. `prefers-reduced-motion` turns the WebGL off.
 
 ## Lead CRM (`/admin/`)
 

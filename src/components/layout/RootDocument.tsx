@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Providers } from "@/components/layout/Providers";
 import { SkipLink } from "@/components/layout/SkipLink";
-import { displaySerif, geistMono, workSans, cinzel } from "@/app/fonts";
+import { cinzel, displaySerif, geist, geistMono, workSans } from "@/app/fonts";
 import { buildCsp } from "@/config/csp";
 import { siteConfig } from "@/config/site";
 import { BASE_PATH } from "@/lib/asset";
@@ -37,7 +37,7 @@ export function RootDocument({ lang, children }: { lang: "en" | "es"; children: 
     <html
       lang={lang}
       data-scroll-behavior="smooth"
-      className={`${displaySerif.variable} ${workSans.variable} ${geistMono.variable} ${cinzel.variable}`}
+      className={`${displaySerif.variable} ${workSans.variable} ${geistMono.variable} ${cinzel.variable} ${geist.variable}`}
       // The inline script below may add `dark` to <html> before React hydrates.
       suppressHydrationWarning
     >

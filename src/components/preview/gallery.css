@@ -107,7 +107,7 @@
 .gx .pill:active { transform: scale(0.97); transition-duration: 0.08s; }
 .gx .dark .pill { background: var(--accent-dark); color: var(--tile); }
 .gx .dark .pill:hover { background: var(--accent-dark-press); }
-.gx .pill.sm { min-height: 32px; padding: 6px 14px; font-size: 13px; }
+.gx .pill.sm { min-height: 32px; padding: 6px 14px; font-size: 13px; white-space: nowrap; }
 .gx .pill.ghost { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1px currentColor; }
 .gx .pill.ghost:hover { background: rgba(36, 72, 127, 0.07); }
 .gx .dark .pill.ghost { color: var(--accent-dark); background: transparent; }
@@ -149,6 +149,16 @@
 .gx .nav-in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .gx .nav-brand { display: inline-flex; align-items: center; color: var(--ink); height: 44px; }
 .gx .nav-brand svg { height: 20px; width: auto; }
+.gx .nav-actions { display: flex; align-items: center; gap: 6px; }
+.gx .nav-util {
+  display: inline-grid; place-items: center; min-width: 44px; height: 44px; padding: 0 8px;
+  border: 0; background: none; border-radius: 999px; cursor: pointer;
+  font: inherit; font-size: 13px; font-weight: 600; color: rgba(18, 33, 58, 0.8);
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+.gx .nav-util:hover { color: var(--ink); background: rgba(18, 33, 58, 0.06); }
+.gx .nav.on-dark .nav-util { color: rgba(244, 236, 221, 0.8); }
+.gx .nav.on-dark .nav-util:hover { color: var(--on-dark); background: rgba(244, 236, 221, 0.08); }
 .gx .nav-links { display: flex; gap: 28px; font-size: 13px; color: rgba(18, 33, 58, 0.8); }
 .gx .nav-links a { padding-block: 12px; transition: color 0.2s var(--ease); }
 .gx .nav-links a:hover { color: var(--ink); }
@@ -326,6 +336,19 @@
 .gx .finale .photo img { width: 100%; height: 100%; object-fit: cover; }
 .gx .finale::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(12, 24, 44, 0.66); }
 
+/* ---------- Enquire: the existing form, on navy ---------- */
+.gx .enquire { background: var(--tile); }
+.gx .enquire-grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
+.gx .enquire-contact { display: flex; flex-direction: column; gap: 2px; margin-top: 28px; }
+.gx .enquire-contact .link { gap: 10px; font-size: 16px; }
+/* .hero-night swaps the site's theme tokens to their dark values, so the form reads light-on-navy in either theme. */
+.gx .enquire-panel { padding: clamp(22px, 3.4vw, 40px); border-radius: 28px; background: var(--tile-2); box-shadow: inset 0 0 0 1px var(--hair-dark); color: var(--on-dark); }
+.gx .enquire-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.gx .enquire-label { margin: 0; font-size: 15px; font-weight: 600; color: var(--muted-dark); }
+.gx .enquire-plan { display: inline-flex; padding: 4px 12px; border-radius: 999px; background: var(--accent-dark); color: var(--tile); font-size: 13px; font-weight: 600; }
+.gx .enquire-panel p { font-family: inherit; }
+@media (max-width: 900px) { .gx .enquire-grid { grid-template-columns: 1fr; } }
+
 /* ---------- Footer ---------- */
 .gx .foot { background: var(--parchment); padding: 28px 0 40px; font-size: 12px; color: var(--ink-2); }
 .gx .foot-note { padding-bottom: 16px; border-bottom: 1px solid var(--hair); line-height: 1.5; }
@@ -336,7 +359,7 @@
 .gx .foot-legal { padding-top: 16px; border-top: 1px solid var(--hair); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
 @media (max-width: 760px) { .gx .foot-cols { grid-template-columns: 1fr 1fr; } }
 
-/* Preview ribbon */
+/* Preview ribbon (unused now the redesign is the home page) */
 .gx .ribbon-wrap { position: fixed; z-index: 60; left: 0; right: 0; bottom: 16px; display: flex; justify-content: center; pointer-events: none; }
 .gx .ribbon { pointer-events: auto; display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 16px; border-radius: 999px; background: rgba(15, 28, 48, 0.88); color: var(--on-dark); font-size: 13px; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); white-space: nowrap; }
 .gx .ribbon a { padding: 6px 12px; border-radius: 999px; background: rgba(244, 236, 221, 0.14); }
@@ -354,3 +377,12 @@
 .gx .static .steps-pin { position: relative; height: auto; padding-block: 120px; }
 .gx .static .track { width: auto; flex-wrap: wrap; transform: none !important; }
 .gx .static .progress { display: none; }
+
+/* Small phones: logo, ES, login and the pill share 330px. */
+@media (max-width: 420px) {
+  .gx .nav-in { gap: 8px; }
+  .gx .nav-actions { gap: 0; }
+  .gx .nav-util { min-width: 38px; padding: 0 6px; }
+  .gx .nav-brand svg { height: 16px; }
+}
+@media (max-width: 350px) { .gx .nav-util.login { display: none; } }

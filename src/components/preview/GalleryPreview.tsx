@@ -3,21 +3,28 @@
 import {
   AnimatePresence,
   motion,
-  useMotionValueEvent,
   useScroll,
   useSpring,
   useTransform,
   type MotionValue,
 } from "framer-motion";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { Lock, Mail, Phone } from "lucide-react";
+import { ClientLoginModal } from "@/components/layout/ClientLoginModal";
+import { EnquiryForm } from "@/components/sections/EnquiryForm";
 import { Wordmark } from "@/components/ui/Wordmark";
+import { siteConfig } from "@/config/site";
+import { useBilling } from "@/context/BillingContext";
 import { useLanguage } from "@/context/LanguageContext";
+import { NicheProvider } from "@/context/NicheContext";
 import { DEMOS, type DemoId } from "@/data/demos";
 import { NICHES } from "@/data/niches";
-import { PLAN, TIERS, usd, type Billing } from "@/data/pricing";
+import { PLAN, TIERS, usd, type Tier } from "@/data/pricing";
+import { fill } from "@/i18n/types";
 import { asset } from "@/lib/asset";
 import { MOTION } from "@/lib/motion";
 import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
+import "./gallery.css";
 
 /*
  * Redesign preview: a calm, gallery-like product page.
@@ -32,7 +39,8 @@ import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
  */
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-const PREVIEW_CTA = "/#pricing";
+/** Every "get started" action lands on the enquiry form near the end of the page. */
+const PREVIEW_CTA = "#enquire";
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -78,6 +86,7 @@ function Rise({ children, delay = 0, className }: { children: ReactNode; delay?:
 function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [onDark, setOnDark] = useState(false);
+  const [loginOpen, setLoginOpen] = useState(false);
   useEffect(() => {
     // The bar takes on the tone of whatever is passing beneath it (checked at its mid-line).
     const on = () => {
@@ -104,10 +113,19 @@ function Nav() {
           <a href="#compare">Compare</a>
           <a href="#pricing">Pricing</a>
         </nav>
-        <a href={PREVIEW_CTA} className="pill sm">
-          Free preview
-        </a>
+        <div className="nav-actions">
+          <a href="/es/" className="nav-util" lang="es" hrefLang="es" aria-label="Ver en español">
+            ES
+          </a>
+          <button type="button" className="nav-util login" onClick={() => setLoginOpen(true)} aria-label="Client login">
+            <Lock size={15} strokeWidth={1.8} aria-hidden="true" />
+          </button>
+          <a href={PREVIEW_CTA} className="pill sm">
+            Free preview
+          </a>
+        </div>
       </div>
+      <ClientLoginModal open={loginOpen} onClose={() => setLoginOpen(false)} />
     </header>
   );
 }
@@ -532,8 +550,9 @@ function Compare() {
 
 /* ------------------------------------------------------------------ Pricing */
 
-function Pricing() {
-  const [billing, setBilling] = useState<Billing>("monthly");
+function Pricing({ onChoose }: { onChoose: (tier: Tier) => void }) {
+  // Shared with the enquiry form, so the payment choice it sends matches the switch.
+  const { billing, setBilling } = useBilling();
   return (
     <section id="pricing" className="tile parchment" aria-labelledby="pricing-title">
       <div className="wrap">
@@ -587,7 +606,7 @@ function Pricing() {
                     ? `$0 up front. ${PLAN.termMonths}-month minimum, then month to month.`
                     : `One-time build, + ${usd(PLAN.careMonthly)}/mo hosting and care. The site is yours.`}
                 </p>
-                <a href={PREVIEW_CTA} className={`pill${tier.featured ? "" : " ghost"}`}>
+                <a href={PREVIEW_CTA} className={`pill${tier.featured ? "" : " ghost"}`} onClick={() => onChoose(tier)}>
                   Choose {tier.name.en}
                 </a>
                 <ul>
@@ -648,6 +667,62 @@ function Finale() {
   );
 }
 
+/* ------------------------------------------------------------------ Enquire */
+
+function Enquire({ plan }: { plan: Tier | null }) {
+  const { t } = useLanguage();
+  const p = t.pricing;
+  const phone = siteConfig.contactPhone;
+  return (
+    <section id="enquire" className="tile dark enquire" aria-labelledby="enquire-title" data-nav-dark>
+      <div className="wrap enquire-grid">
+        <Rise className="enquire-copy">
+          <p className="eyebrow">Your free preview</p>
+          <h2 id="enquire-title" className="h2" style={{ marginTop: 10 }}>
+            Tell us about your business.
+          </h2>
+          <p className="lead" style={{ marginTop: 18 }}>
+            It takes a minute. We reply within one business day, and you pay nothing until you have seen your finished
+            site and said yes.
+          </p>
+          <div className="enquire-contact">
+            {siteConfig.contactEmail ? (
+              <a href={`mailto:${siteConfig.contactEmail}`} className="link">
+                <Mail size={16} strokeWidth={1.75} aria-hidden="true" /> {siteConfig.contactEmail}
+              </a>
+            ) : null}
+            {phone ? (
+              <a href={`tel:${phone.e164}`} className="link">
+                <Phone size={16} strokeWidth={1.75} aria-hidden="true" /> {fill(p.phoneCta, { phone: phone.display })}
+              </a>
+            ) : null}
+          </div>
+        </Rise>
+        <Rise delay={0.1} className="enquire-panel hero-night">
+          <div className="enquire-head">
+            <p className="enquire-label">{p.formLabel}</p>
+            <AnimatePresence mode="popLayout" initial={false}>
+              {plan ? (
+                <motion.span
+                  key={plan.id}
+                  className="enquire-plan"
+                  initial={{ opacity: 0, y: -10, scale: 0.9 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 8, scale: 0.92 }}
+                  transition={{ type: "spring", ...MOTION.snappy }}
+                >
+                  {fill(p.selected, { plan: plan.name.en })}
+                </motion.span>
+              ) : null}
+            </AnimatePresence>
+          </div>
+          <EnquiryForm prefill={plan ? fill(p.prefill, { plan: plan.name.en }) : undefined} />
+        </Rise>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="foot">
@@ -698,44 +773,24 @@ function Footer() {
 
 export function GalleryPreview() {
   const reduce = useReducedMotionSafe();
-  const [ribbon, setRibbon] = useState(true);
-  const { scrollY } = useScroll();
-  // The ribbon gets out of the way while you read, and comes back when you stop near the end.
-  useMotionValueEvent(scrollY, "change", (v) => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    setRibbon(v < 40 || v > max - 400);
-  });
+  const [plan, setPlan] = useState<Tier | null>(null);
 
   return (
-    <div className="gx" id="top">
-      <Nav />
-      <main>
-        <Hero reduce={reduce} />
-        <Statement reduce={reduce} />
-        <Steps reduce={reduce} />
-        <Work />
-        <Compare />
-        <Pricing />
-        <Finale />
-      </main>
-      <Footer />
-      <div className="ribbon-wrap">
-      <AnimatePresence>
-        {ribbon ? (
-          <motion.div
-            key="ribbon"
-            className="ribbon"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 16 }}
-            transition={{ duration: 0.4, ease: EASE }}
-          >
-            Redesign preview
-            <a href="/">View current site</a>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+    <NicheProvider>
+      <div className="gx" id="top">
+        <Nav />
+        <main id="main" tabIndex={-1} style={{ outline: "none" }}>
+          <Hero reduce={reduce} />
+          <Statement reduce={reduce} />
+          <Steps reduce={reduce} />
+          <Work />
+          <Compare />
+          <Pricing onChoose={setPlan} />
+          <Finale />
+          <Enquire plan={plan} />
+        </main>
+        <Footer />
       </div>
-    </div>
+    </NicheProvider>
   );
 }
