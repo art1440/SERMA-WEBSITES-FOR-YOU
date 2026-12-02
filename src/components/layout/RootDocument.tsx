@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
+import { BootLoader } from "@/components/layout/BootLoader";
 import { Providers } from "@/components/layout/Providers";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { cinzel, displaySerif, geist, geistMono, workSans } from "@/app/fonts";
 import { buildCsp } from "@/config/csp";
 import { siteConfig } from "@/config/site";
 import { BASE_PATH } from "@/lib/asset";
+import { BOOT_SCRIPT, BOOT_SKIP_SCRIPT } from "@/lib/bootLoader";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import { WORK_SEEN_SCRIPT } from "@/lib/workSeen";
 
@@ -47,12 +49,18 @@ export function RootDocument({ lang, children }: { lang: "en" | "es"; children: 
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         {/* Unpins the phone "Our work" row before first paint if this visit already walked it (lib/workSeen.ts). */}
         <script dangerouslySetInnerHTML={{ __html: WORK_SEEN_SCRIPT }} />
+        {/* Hides the loading screen before first paint when this tab already showed it. */}
+        <script dangerouslySetInnerHTML={{ __html: BOOT_SKIP_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
       </head>
       <body>
+        {/* No-JS visitors and non-JS crawlers see the page, not a permanent cover. */}
+        <noscript dangerouslySetInnerHTML={{ __html: "<style>#boot-loader{display:none !important}</style>" }} />
+        <BootLoader lang={lang} />
+        <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
         <Providers>
           <SkipLink />
           {children}

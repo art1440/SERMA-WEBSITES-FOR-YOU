@@ -9,7 +9,10 @@ const generated = readdirSync(out).find((name) => name.startsWith("opengraph-ima
 if (!generated) process.exit(0);
 copyFileSync(join(out, generated), join(out, "opengraph-image"));
 
-const hashed = new RegExp(`/${generated}(\\?[^"'\\s]*)?`, "g");
+// Don't let the optional query swallow the backslash that escapes a quote in the
+// React flight payload (`.../opengraph-image-hash?...\""`). Eating it makes the
+// inline script invalid and the page never hydrates.
+const hashed = new RegExp(`/${generated}(\\?[^"'\\\\\\s]*)?`, "g");
 let pages = 0;
 function walk(dir) {
   for (const name of readdirSync(dir)) {
