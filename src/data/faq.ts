@@ -45,8 +45,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "Ya tengo Instagram o Facebook. ¿De verdad necesito un sitio web?",
     },
     a: {
-      en: "Your social pages are great for showing your work, keep them. But you don’t own them, and customers can’t easily find your hours, prices or a way to reach you there. A website is yours: it shows up when people search for you, puts your number one tap away, and doesn’t change when an app changes its rules. Your socials bring people in; your website turns them into calls.",
-      es: "Sus redes son buenas para mostrar su trabajo, consérvelas. Pero no son suyas, y ahí al cliente le cuesta encontrar su horario, sus precios o cómo contactarlo. Un sitio web es suyo: aparece cuando lo buscan, deja su número a un toque y no cambia cuando una aplicación cambia sus reglas. Las redes atraen a la gente; su sitio web la convierte en llamadas.",
+      en: "Your social pages are great for showing your work, keep them. But you don’t own them, and customers can’t easily find your hours, prices or a way to reach you there. A website shows up when people search for you, puts your number one tap away, and doesn’t change when an app changes its rules. Your socials bring people in; your website turns them into calls.",
+      es: "Sus redes son buenas para mostrar su trabajo, consérvelas. Pero no son suyas, y ahí al cliente le cuesta encontrar su horario, sus precios o cómo contactarlo. Un sitio web aparece cuando lo buscan, deja su número a un toque y no cambia cuando una aplicación cambia sus reglas. Las redes atraen a la gente; su sitio web la convierte en llamadas.",
     },
   },
   {
@@ -93,8 +93,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "Ya me fue mal con un diseñador web. ¿Por qué esto sería diferente?",
     },
     a: {
-      en: "We hear this a lot, and it’s exactly why we work this way. You see your finished site before you pay anything. Your price is agreed and written down before you commit. Your domain stays in your name. And a real person replies within one business day. If we don’t deliver something you love, you don’t pay.",
-      es: "Lo escuchamos mucho, y por eso trabajamos así. Usted ve su sitio terminado antes de pagar nada. Su precio se acuerda y queda por escrito antes de comprometerse. Su dominio queda a su nombre. Y una persona real le responde en un día hábil. Si no le entregamos algo que le encante, no paga.",
+      en: "We hear this a lot, and it’s exactly why we work this way. You see your finished site before you pay anything. Your price is agreed and written down before you commit. And a real person replies within one business day. If we don’t deliver something you love, you don’t pay.",
+      es: "Lo escuchamos mucho, y por eso trabajamos así. Usted ve su sitio terminado antes de pagar nada. Su precio se acuerda y queda por escrito antes de comprometerse. Y una persona real le responde en un día hábil. Si no le entregamos algo que le encante, no paga.",
     },
   },
   {
@@ -143,8 +143,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Qué incluye el precio mensual?",
     },
     a: {
-      en: "Everything. It covers building your site, with everything listed in your package, and keeping it running after that: hosting on your domain, speed, uptime, a real person when you need help, and the edits your plan includes. There’s no separate build fee and nothing to pay up front. Your first payment is due the day you approve your finished site.",
-      es: "Todo. Cubre la creación de su sitio, con todo lo que trae su paquete, y también mantenerlo funcionando después: el hospedaje en su dominio, la velocidad, que esté siempre en línea, una persona real cuando necesite ayuda y los cambios que incluye su plan. No hay un cobro aparte por la creación ni nada que pagar por adelantado. Su primer pago se cobra el día en que aprueba su sitio terminado.",
+      en: "Everything. It covers building your site, with everything listed in your package, and keeping it running after that: hosting, speed, uptime, a real person when you need help, and the edits your plan includes. There’s no separate build fee and nothing to pay up front. Your first payment is due the day you approve your finished site.",
+      es: "Todo. Cubre la creación de su sitio, con todo lo que trae su paquete, y también mantenerlo funcionando después: el hospedaje, la velocidad, que esté siempre en línea, una persona real cuando necesite ayuda y los cambios que incluye su plan. No hay un cobro aparte por la creación ni nada que pagar por adelantado. Su primer pago se cobra el día en que aprueba su sitio terminado.",
     },
   },
   {
@@ -167,8 +167,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Puedo hacer un solo pago en lugar de pagar cada mes?",
     },
     a: {
-      en: "Yes. If you’d rather own your site outright, choose a one-time build: Starter from {starterOnce}, Business from {businessOnce} and Growth from {growthOnce}, plus {care} a month for hosting and care. We quote the exact price after your call, based on how big and complex your site is, and you still only pay once you’ve seen and approved the finished site.",
-      es: "Sí. Si prefiere que el sitio sea completamente suyo, elija el pago único: Inicial desde {starterOnce}, Negocio desde {businessOnce} y Crecimiento desde {growthOnce}, más {care} al mes de hospedaje y mantenimiento. Le damos el precio exacto después de su llamada, según el tamaño y la complejidad de su sitio, y aun así solo paga cuando haya visto y aprobado el sitio terminado.",
+      en: "Yes. We can quote a one-time build: Starter from {starterOnce}, Business from {businessOnce} and Growth from {growthOnce}, plus {care} a month for hosting and care. We quote the exact price after your call, based on how big and complex your site is, and you still only pay once you’ve seen and approved the finished site. That payment does not transfer the website, its design or code, or any domain we register. Those stay with Serma Web Design unless a separate written buyout says otherwise.",
+      es: "Sí. Podemos cotizar un pago único: Inicial desde {starterOnce}, Negocio desde {businessOnce} y Crecimiento desde {growthOnce}, más {care} al mes de hospedaje y mantenimiento. Le damos el precio exacto después de su llamada, según el tamaño y la complejidad de su sitio, y aun así solo paga cuando haya visto y aprobado el sitio terminado. Ese pago no transfiere el sitio web, su diseño o su código, ni ningún dominio que registremos. Esos siguen siendo de Serma Web Design, salvo que una compra por escrito por separado diga otra cosa.",
     },
   },
   {
@@ -289,8 +289,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿El dominio y mis fotos son míos?",
     },
     a: {
-      en: "Yes. Your site goes live on your own domain, and the domain and your photos stay in your name. They’re yours, not ours.",
-      es: "Sí. Su sitio se publica en su propio dominio, y el dominio y sus fotos quedan a su nombre. Son suyos, no nuestros.",
+      en: "Photos you give us stay yours. The website, its design and code, and any domain we register for you do not: they stay with Serma Web Design the whole time, including after the 12-month term and after the account is paid in full. You have a license to use the site for your business only while you are paying. If you cancel or stop paying, that license ends and nothing transfers to you, unless a separate written buyout says otherwise.",
+      es: "Las fotos que usted nos entrega siguen siendo suyas. El sitio web, su diseño y su código, y cualquier dominio que registremos para usted, no: siguen siendo de Serma Web Design todo el tiempo, incluso después del plazo de 12 meses y después de que la cuenta se pague por completo. Usted tiene una licencia para usar el sitio en su negocio solo mientras esté pagando. Si cancela o deja de pagar, esa licencia termina y nada se le transfiere, salvo que una compra por escrito por separado diga otra cosa.",
     },
   },
   {

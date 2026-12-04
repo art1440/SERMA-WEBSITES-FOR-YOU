@@ -98,9 +98,9 @@ const en = {
       },
       {
         title: "Go live and get calls",
-        detail: "Live on your own domain, fast on any phone, with a call button one tap away.",
+        detail: "Live on a custom domain, fast on any phone, with a call button one tap away.",
         strong: "one tap away",
-        tags: ["Your domain, your name", "Replies within 1 business day"],
+        tags: ["Custom domain", "Replies within 1 business day"],
       },
     ],
     featuredBadge: "You pay here",
@@ -159,7 +159,7 @@ const en = {
       once: "Pay once",
       caption: {
         monthly: "Your build, hosting and care in one monthly price. Nothing to pay until you approve your finished site.",
-        once: "Prefer to own it outright? One-time builds are quoted after your call, based on how big and complex your site is.",
+        once: "One-time builds are quoted after your call, based on how big and complex your site is. Paying once does not transfer the site.",
       },
     },
     price: {
@@ -169,7 +169,7 @@ const en = {
       monthlyLead: "$0 up front · build and care included",
       monthlyTerm: "{term}-month minimum, then month to month",
       onceLead: "+ {care}/mo hosting and care",
-      onceTerm: "Quoted after your call · the site is yours",
+      onceTerm: "Quoted after your call · site stays with Serma",
     },
     anchor: {
       title: "What you pay to get a site like this",
@@ -219,7 +219,7 @@ const en = {
       ctaNote: "Free · 15 minutes · No obligation",
     },
     nextTitle: "What happens next (it's easy)",
-    next: ["Send your details below. It takes a minute.", "A quick 15-minute call, no pressure", "You see your finished site before you pay", "You go live on your own domain"],
+    next: ["Send your details below. It takes a minute.", "A quick 15-minute call, no pressure", "You see your finished site before you pay", "You go live on a custom domain"],
     selected: "Package: {plan}",
     prefill: "I'm interested in the {plan} package.",
     phoneCta: "Call {phone}",
@@ -407,9 +407,9 @@ const es: Dictionary = {
       },
       {
         title: "En línea y recibiendo llamadas",
-        detail: "En su propio dominio, rápido en cualquier teléfono, con el botón para llamar a un toque.",
+        detail: "En un dominio personalizado, rápido en cualquier teléfono, con el botón para llamar a un toque.",
         strong: "a un toque",
-        tags: ["Su dominio, a su nombre", "Respuesta en 1 día hábil"],
+        tags: ["Dominio personalizado", "Respuesta en 1 día hábil"],
       },
     ],
     featuredBadge: "Aquí paga",
@@ -467,7 +467,7 @@ const es: Dictionary = {
       once: "Pago único",
       caption: {
         monthly: "Su sitio, el hospedaje y el mantenimiento en un solo pago al mes. No paga nada hasta aprobar su sitio terminado.",
-        once: "¿Prefiere que el sitio sea completamente suyo? El pago único se cotiza después de su llamada, según el tamaño y la complejidad de su sitio.",
+        once: "El pago único se cotiza después de su llamada, según el tamaño y la complejidad de su sitio. Pagar una vez no transfiere el sitio.",
       },
     },
     price: {
@@ -477,7 +477,7 @@ const es: Dictionary = {
       monthlyLead: "Sin pago inicial · incluye creación y mantenimiento",
       monthlyTerm: "Mínimo {term} meses, luego mes a mes",
       onceLead: "+ {care}/mes de hospedaje y mantenimiento",
-      onceTerm: "Se cotiza tras su llamada · el sitio es suyo",
+      onceTerm: "Se cotiza tras su llamada · el sitio sigue siendo de Serma",
     },
     anchor: {
       title: "Lo que paga por tener un sitio así",
@@ -521,7 +521,7 @@ const es: Dictionary = {
       ctaNote: "Gratis · 15 minutos · Sin compromiso",
     },
     nextTitle: "Qué sigue (es muy fácil)",
-    next: ["Envíe sus datos aquí abajo. Toma un minuto.", "Una llamada rápida de 15 minutos, sin presión", "Ve su sitio terminado antes de pagar", "Su sitio sale en línea con su propio dominio"],
+    next: ["Envíe sus datos aquí abajo. Toma un minuto.", "Una llamada rápida de 15 minutos, sin presión", "Ve su sitio terminado antes de pagar", "Su sitio sale en línea en un dominio personalizado"],
     selected: "Paquete: {plan}",
     prefill: "Me interesa el paquete {plan}.",
     phoneCta: "Llamar al {phone}",

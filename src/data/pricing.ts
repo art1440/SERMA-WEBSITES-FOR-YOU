@@ -66,7 +66,7 @@ export const TIERS: Tier[] = [
       { en: "Your best photos, picked and cropped", es: "Sus mejores fotos, elegidas y recortadas" },
       { en: "Tap-to-call button on every screen", es: "Botón para llamar en cada pantalla" },
       { en: "Fast on any phone", es: "Rápido en cualquier teléfono" },
-      { en: "Live on your own domain", es: "Publicado en su propio dominio" },
+      { en: "Live on a custom domain", es: "Publicado en un dominio personalizado" },
       { en: "Free Google Business Profile makeover", es: "Renovación gratis de su Perfil de Google Business" },
       { en: "See the finished draft before you pay", es: "Vea el borrador terminado antes de pagar" },
       { en: "1 round of revisions", es: "1 ronda de cambios" },

@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal/LegalPage";
 
 export const metadata: Metadata = {
-  title: "Terms of Service",
-  description: "Terms governing use of the SermaWebDesign website, demo requests, and text-message communications.",
+  title: "Website Service Terms",
+  description:
+    "Terms for Serma Web Design's monthly website service: a 12-month minimum, then month to month with 30 days' notice. The site, design, code, and any domain Serma registers stay with Serma.",
   alternates: { canonical: "/terms" },
 };
 

@@ -63,7 +63,7 @@ export function LegalPage({ slug }: { slug: LegalSlug }) {
     care: usd(PLAN.careMonthly),
   };
   const updated = new Intl.DateTimeFormat(intlLocale, { dateStyle: "long", timeZone: "UTC" }).format(
-    new Date(`${siteConfig.legalLastUpdated}T00:00:00Z`),
+    new Date(`${doc.updated ?? siteConfig.legalLastUpdated}T00:00:00Z`),
   );
 
   return (
@@ -165,6 +165,11 @@ export function LegalPage({ slug }: { slug: LegalSlug }) {
                         ))}
                       </ul>
                     ) : null}
+                    {section.closing?.map((p, i) => (
+                      <p key={`c-${i}`} className="mt-4 text-pretty text-[1.0625rem] leading-[1.8] text-bone/[0.88]">
+                        <LegalText text={p} tokens={tokens} />
+                      </p>
+                    ))}
                   </section>
                 ))}
               </div>
