@@ -36,7 +36,7 @@ Set these in Netlify → Site configuration → Environment variables. See `.env
 
 ## The enquiry form
 
-The only form is on the pricing section. It posts to Netlify's form list **enquiries** (the static definition Netlify detects is `public/__forms.html`; the fields must match). Required: name, business name, phone, what you need, and a tick agreeing to the Privacy Policy and the Terms. Optional: package, industry, and monthly or one-time payment. The page adds the date and time. A hidden field is only there to catch bots.
+The only form is on the pricing section. It posts to Netlify's form list **enquiries** (the static definition Netlify detects is `public/__forms.html`; the fields must match). Required: name, business name, phone, what you need, and a tick saying they have read the Privacy Policy and the Terms and agree to be contacted. Optional: package, industry, and monthly or one-time payment. The page adds the date and time. A hidden field is only there to catch bots.
 
 Submissions are stored by Netlify. `/admin` reads them and keeps a follow-up stage and a private note in Netlify Blobs. The success message says we will text or call within one business day. There is no mailing list. The Privacy Policy in `src/i18n/legal.ts` describes this in English and Spanish; it is a draft for the owner and a lawyer to review, not a finished legal opinion. Do not embed a third-party policy script. The CSP would block it.
 

@@ -252,7 +252,7 @@ const termsEn: LegalDoc = {
   title: "Website Service Terms",
   updated: "2026-12-04",
   intro:
-    "These Website Service Terms (“Terms”) are an agreement between Serma Web Design doing business as Serma (“Serma,” “we,” or “us”) and the client who buys the monthly website service (“you” or “the Client”). By paying for the service, including through a Stripe checkout or payment link, you agree to these Terms.",
+    "These Website Service Terms (“Terms”) are an agreement between Serma Web Design doing business as Serma (“Serma,” “we,” or “us”) and the client who buys the monthly website service (“you” or “the Client”). By paying for the service, including through a Stripe checkout or payment link, you agree to these Terms. Sending the contact form, or asking for a preview, does not start the service and does not by itself mean you agree to these Terms.",
   sections: [
     {
       id: "service",
@@ -333,7 +333,7 @@ const termsEs: LegalDoc = {
   title: "Términos del servicio de sitios web",
   updated: "2026-12-04",
   intro:
-    "Estos Términos del servicio de sitios web (“Términos”) son un acuerdo entre Serma Web Design, que opera como Serma (“Serma”, “nosotros”), y el cliente que contrata el servicio mensual de sitio web (“usted” o “el Cliente”). Al pagar el servicio, incluso mediante un pago o un enlace de pago de Stripe, usted acepta estos Términos.",
+    "Estos Términos del servicio de sitios web (“Términos”) son un acuerdo entre Serma Web Design, que opera como Serma (“Serma”, “nosotros”), y el cliente que contrata el servicio mensual de sitio web (“usted” o “el Cliente”). Al pagar el servicio, incluso mediante un pago o un enlace de pago de Stripe, usted acepta estos Términos. Enviar el formulario de contacto, o pedir una vista previa, no inicia el servicio y no significa por sí solo que usted acepta estos Términos.",
   sections: [
     {
       id: "service",
