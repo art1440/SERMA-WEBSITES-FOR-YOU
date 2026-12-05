@@ -131,8 +131,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Los precios mensuales son el precio completo?",
     },
     a: {
-      en: "Yes. Starter is {starter} a month plus a one-time {setup} setup fee. Business is {business} a month and Growth is {growth} a month. Business and Growth have $0 setup. Through December 31, 2026, Growth’s first month is free. The monthly price does not go up based on pages.",
-      es: "Sí. Inicial cuesta {starter} al mes más un pago de arranque único de {setup}. Negocio cuesta {business} al mes y Crecimiento {growth} al mes. Negocio y Crecimiento tienen el arranque en $0. Hasta el 31 de diciembre de 2026, el primer mes de Crecimiento es gratis. El precio mensual no sube según las páginas.",
+      en: "Yes. Starter is {starter} a month plus a one-time {setup} setup fee. Business is {business} a month and Growth is {growth} a month. Business and Growth have $0 setup. The monthly price does not go up based on pages. A holiday note on the Growth card, when you see one, tells you what is free and the date it ends.",
+      es: "Sí. Inicial cuesta {starter} al mes más un pago de arranque único de {setup}. Negocio cuesta {business} al mes y Crecimiento {growth} al mes. Negocio y Crecimiento tienen el arranque en $0. El precio mensual no sube según las páginas. Si la tarjeta de Crecimiento muestra una oferta, ahí dice qué es gratis y hasta qué fecha.",
     },
   },
   {
@@ -167,8 +167,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Puedo hacer un solo pago en lugar de pagar cada mes?",
     },
     a: {
-      en: "Yes. The one-time prices are on the cards: Starter {starterOnce}, Business {businessOnce}, and Growth {growthOnce}. The first year of hosting is included. After that, hosting and support is {care} a month. Pay once and the site is yours. You still only pay after you’ve seen and approved the finished site.",
-      es: "Sí. Los precios de pago único están en las tarjetas: Inicial {starterOnce}, Negocio {businessOnce} y Crecimiento {growthOnce}. El primer año de hospedaje va incluido. Después, el hospedaje y el soporte cuestan {care} al mes. Pague una vez y el sitio es suyo. Aun así, solo paga después de ver y aprobar el sitio terminado.",
+      en: "Yes. Starter is {starterOnce}, Business is {businessOnce}, and Growth is {growthOnce}. The first year of hosting is included. After that, hosting and support is {care} a month. Pay once and the site is yours. You still only pay after you’ve seen and approved the finished site. If the Growth card shows a lower price, that price applies until the date printed on the card.",
+      es: "Sí. Inicial cuesta {starterOnce}, Negocio {businessOnce} y Crecimiento {growthOnce}. El primer año de hospedaje va incluido. Después, el hospedaje y el soporte cuestan {care} al mes. Pague una vez y el sitio es suyo. Aun así, solo paga después de ver y aprobar el sitio terminado. Si la tarjeta de Crecimiento muestra un precio más bajo, ese precio aplica hasta la fecha impresa en la tarjeta.",
     },
   },
   {

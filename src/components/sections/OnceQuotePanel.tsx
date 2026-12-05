@@ -5,7 +5,7 @@ import { ArrowUpRight, Check, Files, Languages, PenLine, Puzzle } from "lucide-r
 import { useId, useRef, type MouseEvent } from "react";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { useLanguage } from "@/context/LanguageContext";
-import { TIERS, displayPrice, priceTokens, usd } from "@/data/pricing";
+import { TIERS, priceTokens, usd } from "@/data/pricing";
 import { fill } from "@/i18n/types";
 import { EASE_EDITORIAL } from "@/lib/motion";
 
@@ -110,17 +110,23 @@ export function OnceQuotePanel({ still, onQuote }: { still: boolean; onQuote: ()
             </div>
             <ol className="mt-3 grid grid-cols-3 text-center">
               {TIERS.map((tier, i) => {
-                const shown = displayPrice(tier, "once");
+                const regular = tier.prices.once;
+                const sale = regular.sale;
                 return (
                 <motion.li key={tier.id} {...rise(reach(i) + 0.05)}>
                   <span className={`block text-[0.8125rem] font-semibold ${tier.featured ? "text-aqua-glow" : "text-bone/75"}`}>{tier.name[locale]}</span>
                   <span className="mt-0.5 flex flex-wrap items-baseline justify-center gap-x-1">
-                    {shown.was != null ? (
-                      <s className="text-[0.75rem] font-semibold text-ash sm:text-[0.8125rem]">{usd(shown.was)}</s>
+                    {sale != null ? (
+                      <s className="holiday-only text-[0.75rem] font-semibold text-ash sm:text-[0.8125rem]">{usd(regular.amount)}</s>
                     ) : null}
-                    {shown.from ? <span className="text-[0.75rem] font-semibold text-ash sm:text-[0.8125rem]">{t.pricing.price.from}</span> : null}
-                    <span className="whitespace-nowrap font-display text-[1.0625rem] font-bold tracking-[-0.01em] text-bone-50 sm:text-[1.125rem]">
-                      {usd(shown.amount)}
+                    {regular.from ? <span className="text-[0.75rem] font-semibold text-ash sm:text-[0.8125rem]">{t.pricing.price.from}</span> : null}
+                    {sale != null ? (
+                      <span className="holiday-only whitespace-nowrap font-display text-[1.0625rem] font-bold tracking-[-0.01em] text-bone-50 sm:text-[1.125rem]">
+                        {usd(sale)}
+                      </span>
+                    ) : null}
+                    <span className={`${sale != null ? "holiday-off " : ""}whitespace-nowrap font-display text-[1.0625rem] font-bold tracking-[-0.01em] text-bone-50 sm:text-[1.125rem]`}>
+                      {usd(regular.amount)}
                     </span>
                   </span>
                 </motion.li>

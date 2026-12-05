@@ -20,7 +20,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { NicheProvider } from "@/context/NicheContext";
 import { DEMOS, type DemoId } from "@/data/demos";
 import { NICHES } from "@/data/niches";
-import { OFFER_COPY, PLAN, SETUP_FEE, TIERS, displayPrice, offerActive, onceCareLine, onceSaveLabel, saveLabel, usd, type Tier } from "@/data/pricing";
+import { OFFER_COPY, PLAN, SETUP_FEE, TIERS, onceCareLine, onceSaveLabel, saveLabel, usd, type Tier } from "@/data/pricing";
 import { fill } from "@/i18n/types";
 import { asset } from "@/lib/asset";
 import { MOTION } from "@/lib/motion";
@@ -589,19 +589,19 @@ function Pricing({ onChoose }: { onChoose: (tier: Tier) => void }) {
         </Rise>
 
         <div data-pricing-board>
-        {billing === "monthly" && offerActive() ? <p className="offer">{OFFER_COPY.banner.en}</p> : null}
+        {billing === "monthly" ? <p className="offer holiday-only">{OFFER_COPY.banner.en}</p> : null}
 
         <div className="plans">
           {TIERS.map((tier, i) => {
-            const price = displayPrice(tier, billing);
-            const offer = offerActive();
+            const regular = tier.prices[billing];
+            const sale = billing === "once" ? regular.sale : undefined;
             return (
               <Rise key={tier.id} delay={i * 0.08} className={`plan${tier.featured ? " featured" : ""}`}>
                 {tier.featured ? <span className="flag">Most popular</span> : null}
                 <h3 className="h3">{tier.name.en}</h3>
                 <p className="tagline">{tier.tagline.en}</p>
-                <div className="save-slot">
-                  {billing === "monthly" && offer && tier.monthlySave ? (
+                <div className="save-slot holiday-only">
+                  {billing === "monthly" && tier.monthlySave ? (
                     <span className={`save${tier.monthlySaveProminent ? " big" : ""}`}>{saveLabel(tier.monthlySave, "en")}</span>
                   ) : null}
                 </div>
@@ -615,20 +615,28 @@ function Pricing({ onChoose }: { onChoose: (tier: Tier) => void }) {
                       exit={{ y: -28, opacity: 0 }}
                       transition={{ duration: 0.45, ease: EASE }}
                     >
-                      {price.was != null ? <s className="was">{usd(price.was)}</s> : null}
-                      {price.from ? <span className="from">from</span> : null}
-                      <span className="amt tabular">{usd(price.amount)}</span>
+                      {sale != null ? <s className="was holiday-only">{usd(regular.amount)}</s> : null}
+                      {regular.from ? <span className="from">from</span> : null}
+                      {sale != null ? <span className="amt tabular holiday-only">{usd(sale)}</span> : null}
+                      <span className={`amt tabular${sale != null ? " holiday-off" : ""}`}>{usd(regular.amount)}</span>
                       <span className="per">{billing === "monthly" ? "/mo" : "one-time"}</span>
                     </motion.span>
                   </AnimatePresence>
                 </div>
-                {price.was != null ? <p className="save-once">{onceSaveLabel(price.was - price.amount, "en")}</p> : <p className="save-once" />}
+                {sale != null ? <p className="save-once holiday-only">{onceSaveLabel(regular.amount - sale, "en")}</p> : <p className="save-once" />}
                 <p className="terms">
                   {billing === "monthly" ? (
                     <>
                       <span className="block">
-                        {offer && tier.monthlySave ? <s className="was-fee">{usd(SETUP_FEE)} </s> : null}
-                        {(offer && tier.setupOfferLine ? tier.setupOfferLine : tier.setupLine).en}
+                        {tier.monthlySave ? <s className="was-fee holiday-only">{usd(SETUP_FEE)} </s> : null}
+                        {tier.setupOfferLine ? (
+                          <>
+                            <span className="holiday-only">{tier.setupOfferLine.en}</span>
+                            <span className="holiday-off">{tier.setupLine.en}</span>
+                          </>
+                        ) : (
+                          tier.setupLine.en
+                        )}
                       </span>
                       <span className="block">{PLAN.termMonths}-month minimum, then month to month.</span>
                     </>
@@ -638,7 +646,14 @@ function Pricing({ onChoose }: { onChoose: (tier: Tier) => void }) {
                 </p>
                 <p className="closer">{billing === "monthly" && tier.closer ? tier.closer.en : ""}</p>
                 <a href={PREVIEW_CTA} className={`pill${tier.featured ? "" : " ghost"}`} onClick={() => onChoose(tier)}>
-                  {billing === "monthly" && offer && tier.offerCta ? tier.offerCta.en : `Choose ${tier.name.en}`}
+                  {billing === "monthly" && tier.offerCta ? (
+                    <>
+                      <span className="holiday-only">{tier.offerCta.en}</span>
+                      <span className="holiday-off">{`Choose ${tier.name.en}`}</span>
+                    </>
+                  ) : (
+                    `Choose ${tier.name.en}`
+                  )}
                 </a>
                 <ul>
                   {tier.inherits ? (

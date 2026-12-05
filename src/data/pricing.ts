@@ -74,6 +74,13 @@ export function offerActive(now = Date.now()): boolean {
   return now <= Date.parse(OFFER_ENDS);
 }
 
+/**
+ * Runs in <head> before first paint. Static HTML includes both the holiday price and the
+ * regular price. After OFFER_ENDS this sets data-offer="0" so CSS hides the sale. It does not
+ * run during React render, so the built HTML and the hydrated tree stay the same.
+ */
+export const OFFER_INIT_SCRIPT = `(function(){var end=Date.parse(${JSON.stringify(OFFER_ENDS)});if(!(Date.now()<=end))document.documentElement.setAttribute("data-offer","0");})();`;
+
 export const OFFER_COPY = {
   banner: {
     en: "Holiday special: $0 setup + first month free on Growth. Ends December 31, 2026.",
@@ -180,10 +187,13 @@ export function usd(amount: number): string {
   return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(amount);
 }
 
-/** The price a card shows. During the holiday, Growth pay-once uses its sale price. */
-export function displayPrice(t: Tier, billing: Billing): { amount: number; was?: number; from: boolean } {
+/**
+ * The price a card shows. `offer` is chosen by the caller. Render does not read the clock:
+ * both prices are in the HTML, and the head script hides the sale after OFFER_ENDS.
+ */
+export function displayPrice(t: Tier, billing: Billing, offer: boolean): { amount: number; was?: number; from: boolean } {
   const p = t.prices[billing];
-  if (billing === "once" && p.sale != null && offerActive()) {
+  if (offer && billing === "once" && p.sale != null) {
     return { amount: p.sale, was: p.amount, from: false };
   }
   return { amount: p.amount, from: p.from };
@@ -225,7 +235,7 @@ export function priceTokens(): Record<string, string> {
     growth: usd(tier("growth").prices.monthly.amount),
     starterOnce: usd(tier("starter").prices.once.amount),
     businessOnce: usd(tier("business").prices.once.amount),
-    growthOnce: usd(displayPrice(tier("growth"), "once").amount),
+    growthOnce: usd(tier("growth").prices.once.amount),
     growthOnceWas: usd(tier("growth").prices.once.amount),
     fromMonthly: usd(FROM_MONTHLY),
     care: usd(PLAN.careMonthly),
@@ -235,8 +245,8 @@ export function priceTokens(): Record<string, string> {
 }
 
 /** One package's price as words, for screen readers: "Business: $149 a month". */
-export function spokenPrice(t: Tier, billing: Billing, locale: Locale): string {
-  const p = displayPrice(t, billing);
+export function spokenPrice(t: Tier, billing: Billing, locale: Locale, offer = false): string {
+  const p = displayPrice(t, billing, offer);
   const words = {
     en: { from: "from ", monthly: " a month", once: " one-time", was: ", was " },
     es: { from: "desde ", monthly: " al mes", once: " en un solo pago", was: ", antes " },

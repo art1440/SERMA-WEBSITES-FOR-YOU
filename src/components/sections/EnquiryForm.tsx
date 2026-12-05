@@ -10,6 +10,7 @@ import { siteConfig } from "@/config/site";
 import { ENQUIRY, phoneValid } from "@/data/enquiry";
 import { NICHES } from "@/data/niches";
 import { TIERS, displayPrice, usd, type Billing, type Tier } from "@/data/pricing";
+import { useHolidayOffer } from "@/lib/useHolidayOffer";
 import { localeHref } from "@/lib/localeHref";
 import { SPRING_SNAPPY } from "@/lib/motion";
 import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
@@ -60,8 +61,9 @@ export function EnquiryForm({ prefill }: { prefill?: string } = {}) {
   const { billing, setBilling } = useBilling();
   const pr = t.pricing.price;
   /** "Business ($149/mo)", or "($1,499)" when paying once. */
+  const offer = useHolidayOffer();
   const packageLabel = (tier: Tier) => {
-    const price = displayPrice(tier, billing);
+    const price = displayPrice(tier, billing, offer);
     return `${tier.name[locale]} (${price.from ? `${pr.from} ` : ""}${usd(price.amount)}${billing === "monthly" ? pr.perMonth : ""})`;
   };
   const reduce = useReducedMotionSafe();

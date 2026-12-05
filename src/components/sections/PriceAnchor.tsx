@@ -6,7 +6,7 @@ import { Crossfade } from "@/components/ui/Odometer";
 import { useBilling } from "@/context/BillingContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMotionPause } from "@/context/MotionPauseContext";
-import { PLAN, TIERS, displayPrice, usd } from "@/data/pricing";
+import { PLAN, TIERS, usd } from "@/data/pricing";
 import { fill } from "@/i18n/types";
 import { EASE_EDITORIAL } from "@/lib/motion";
 import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
@@ -35,10 +35,10 @@ export function PriceAnchor() {
   const a = t.pricing.anchor;
   const once = billing === "once";
 
-  const starterOnce = displayPrice(TIERS[0], "once").amount;
+  const onceLow = TIERS[0].prices.once.amount;
+  const onceHigh = TIERS.find((t) => t.id === "growth")!.prices.once.amount;
   const fromMonthly = usd(Math.min(...TIERS.map((x) => x.prices.monthly.amount)));
-  const fromOnce = usd(starterOnce);
-  const onceWidth = Math.min(1, starterOnce / AGENCY_FROM);
+  const onceWidth = Math.min(1, onceHigh / AGENCY_FROM);
   const enter = (i: number, duration: number) =>
     reduce ? { duration: 0 } : { duration, ease: EASE_EDITORIAL, delay: inView ? 0.15 + i * 0.3 : 0 };
   const swap = still ? { duration: 0 } : { duration: 0.5, ease: EASE_EDITORIAL };
@@ -73,7 +73,7 @@ export function PriceAnchor() {
               className="justify-items-end text-right"
               items={[
                 ["monthly", a.usUpMonthly],
-                ["once", fill(a.usUpOnce, { price: fromOnce })],
+                ["once", fill(a.usUpOnce, { price: usd(onceLow), high: usd(onceHigh) })],
               ]}
             />
           }
