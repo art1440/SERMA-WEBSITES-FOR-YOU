@@ -605,7 +605,7 @@ function Pricing({ onChoose }: { onChoose: (tier: Tier) => void }) {
                 <p className="terms">
                   {billing === "monthly"
                     ? `$0 up front. ${PLAN.termMonths}-month minimum, then month to month.`
-                    : `One-time build, + ${usd(PLAN.careMonthly)}/mo hosting and care. The site is yours.`}
+                    : `One-time build, + ${usd(PLAN.careMonthly)}/mo hosting and care. The site stays with Serma.`}
                 </p>
                 <a href={PREVIEW_CTA} className={`pill${tier.featured ? "" : " ghost"}`} onClick={() => onChoose(tier)}>
                   Choose {tier.name.en}
