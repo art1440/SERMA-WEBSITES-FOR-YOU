@@ -623,7 +623,9 @@ function Pricing({ onChoose }: { onChoose: (tier: Tier) => void }) {
                     </motion.span>
                   </AnimatePresence>
                 </div>
-                {sale != null ? <p className="save-once holiday-only">{onceSaveLabel(regular.amount - sale, "en")}</p> : <p className="save-once" />}
+                <p className="save-once">
+                  {sale != null ? <span className="holiday-only">{onceSaveLabel(regular.amount - sale, "en")}</span> : null}
+                </p>
                 <p className="terms">
                   {billing === "monthly" ? (
                     <>

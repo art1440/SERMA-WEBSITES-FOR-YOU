@@ -158,23 +158,30 @@ function PriceCard({ tier, onPick }: { tier: Tier; onPick: (tier: Tier) => void 
               {sale != null ? <span className="holiday-only">{spokenPrice(tier, billing, locale, true)}</span> : null}
             </p>
             <div aria-hidden="true">
-              {/* "from" has its own line, kept even when empty, so no number ever shifts when it comes or goes. */}
-              {sale != null ? (
-                <p className="holiday-only h-5 text-[0.9375rem] font-semibold leading-5 text-bone/50">
-                  <s className="decoration-bone/60">{usd(regular.amount)}</s>
-                </p>
-              ) : still ? (
-                <p className="h-5 text-[0.9375rem] font-semibold leading-5 text-ash transition-none" style={{ opacity: regular.from ? 1 : 0 }}>
-                  {p.price.from}
+              {/* Reserved line on every card. The strike sits inside it and can hide after the
+                  holiday without dropping Growth's price above the other two. */}
+              {still ? (
+                <p className="h-5 text-[0.9375rem] font-semibold leading-5 text-ash">
+                  {sale != null ? (
+                    <s className="holiday-only text-bone/50 decoration-bone/60">{usd(regular.amount)}</s>
+                  ) : (
+                    <span className="transition-none" style={{ opacity: regular.from ? 1 : 0 }}>
+                      {p.price.from}
+                    </span>
+                  )}
                 </p>
               ) : (
                 <motion.p
                   className="h-5 text-[0.9375rem] font-semibold leading-5 text-ash"
                   initial={false}
-                  animate={{ opacity: regular.from ? 1 : 0, y: regular.from ? 0 : 4 }}
-                  transition={{ duration: 0.3, ease: EASE_EDITORIAL, delay: regular.from ? 0.1 : 0 }}
+                  animate={{ opacity: sale != null || regular.from ? 1 : 0, y: sale != null || regular.from ? 0 : 4 }}
+                  transition={{ duration: 0.3, ease: EASE_EDITORIAL, delay: sale != null || regular.from ? 0.1 : 0 }}
                 >
-                  {p.price.from}
+                  {sale != null ? (
+                    <s className="holiday-only text-bone/50 decoration-bone/60">{usd(regular.amount)}</s>
+                  ) : (
+                    p.price.from
+                  )}
                 </motion.p>
               )}
               <p className="mt-1 flex items-baseline gap-x-2 whitespace-nowrap">
@@ -244,8 +251,8 @@ function PriceCard({ tier, onPick }: { tier: Tier; onPick: (tier: Tier) => void 
                   <>
                     <span className="block font-semibold text-aqua-glow">{fill(p.price.onceLead, tokens)}</span>
                     <span className="mt-1 block font-medium text-bone/75">{fill(p.price.onceTerm, tokens)}</span>
-                    <span className="holiday-only mt-1 block min-h-[1.25em] text-sm font-bold text-aqua-glow">
-                      {sale != null ? onceSaveLabel(regular.amount - sale, locale) : ""}
+                    <span className="mt-1 block min-h-[1.25em] text-sm font-bold text-aqua-glow">
+                      {sale != null ? <span className="holiday-only">{onceSaveLabel(regular.amount - sale, locale)}</span> : null}
                     </span>
                   </>,
                 ],
