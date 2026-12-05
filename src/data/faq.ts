@@ -167,8 +167,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Puedo hacer un solo pago en lugar de pagar cada mes?",
     },
     a: {
-      en: "Yes. Starter is {starterOnce}, Business is {businessOnce}, and Growth is {growthOnce}. The first year of hosting is included. After that, hosting and support is {care} a month. Pay once and the site is yours. You still only pay after you’ve seen and approved the finished site. If the Growth card shows a lower price, that price applies until the date printed on the card.",
-      es: "Sí. Inicial cuesta {starterOnce}, Negocio {businessOnce} y Crecimiento {growthOnce}. El primer año de hospedaje va incluido. Después, el hospedaje y el soporte cuestan {care} al mes. Pague una vez y el sitio es suyo. Aun así, solo paga después de ver y aprobar el sitio terminado. Si la tarjeta de Crecimiento muestra un precio más bajo, ese precio aplica hasta la fecha impresa en la tarjeta.",
+      en: "Yes. Starter is {starterOnce}, Business is {businessOnce}, and Growth is {growthOnce}. That payment covers the design and build. We host and manage the site for you: the first year is included, then hosting and management is {care} a month. The site stays with Serma. You still only pay after you’ve seen and approved the finished site. If the Growth card shows a lower price, that price applies until the date printed on the card.",
+      es: "Sí. Inicial cuesta {starterOnce}, Negocio {businessOnce} y Crecimiento {growthOnce}. Ese pago cubre el diseño y la creación. Nosotros hospedamos y administramos el sitio: el primer año va incluido y después el hospedaje y la administración cuestan {care} al mes. El sitio sigue siendo de Serma. Aun así, solo paga después de ver y aprobar el sitio terminado. Si la tarjeta de Crecimiento muestra un precio más bajo, ese precio aplica hasta la fecha impresa en la tarjeta.",
     },
   },
   {
@@ -289,8 +289,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿El dominio y mis fotos son míos?",
     },
     a: {
-      en: "Photos you give us stay yours. The website, its design and code, and any domain we register for you do not: they stay with Serma Web Design the whole time, including after the 12-month term and after the account is paid in full. You have a license to use the site for your business only while you are paying. If you cancel or stop paying, that license ends and nothing transfers to you, unless a separate written buyout says otherwise.",
-      es: "Las fotos que usted nos entrega siguen siendo suyas. El sitio web, su diseño y su código, y cualquier dominio que registremos para usted, no: siguen siendo de Serma Web Design todo el tiempo, incluso después del plazo de 12 meses y después de que la cuenta se pague por completo. Usted tiene una licencia para usar el sitio en su negocio solo mientras esté pagando. Si cancela o deja de pagar, esa licencia termina y nada se le transfiere, salvo que una compra por escrito por separado diga otra cosa.",
+      en: "Photos you give us stay yours. The website, its design and code, and any domain we register for you do not: they stay with Serma Web Design the whole time. That is true on a monthly plan and if you pay once for the build. You have a license to use the site for your business only while you are paying, including the hosting fee after a pay-once build. If you cancel or stop paying, that license ends, the site goes offline, and nothing transfers to you, unless a separate written buyout says otherwise.",
+      es: "Las fotos que usted nos entrega siguen siendo suyas. El sitio web, su diseño y su código, y cualquier dominio que registremos para usted, no: siguen siendo de Serma Web Design todo el tiempo. Eso es así en un plan mensual y también si paga una vez por la creación. Usted tiene una licencia para usar el sitio en su negocio solo mientras esté pagando, incluida la cuota de hospedaje después de un pago único. Si cancela o deja de pagar, esa licencia termina, el sitio queda fuera de línea y nada se le transfiere, salvo que una compra por escrito por separado diga otra cosa.",
     },
   },
   {

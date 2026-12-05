@@ -9,9 +9,9 @@ import type { L10n, Locale } from "@/i18n/types";
  *  - monthly: a flat price a month. Starter adds SETUP_FEE once. Business and Growth are $0 setup.
  *    The first payment is due when the client approves the finished site. The plan then runs for
  *    PLAN.termMonths from the date of that first payment (see /terms), then month to month.
- *  - once: a flat price. The first year of hosting is included. After that, hosting and support
- *    is PLAN.careMonthly a month. Pay once and the site is yours. Growth is discounted through
- *    the holiday offer (OFFER_ENDS).
+ *  - once: a flat price for the design and build. Serma keeps the site and hosts it.
+ *    The first year of hosting is included. After that, hosting and management is PLAN.careMonthly
+ *    a month. Growth is discounted through the holiday offer (OFFER_ENDS).
  *
  * Monthly prices are flat: `from` is false, so no card says "from".
  * Every feature is a two-language string. `excluded: true` is a limit (Starter), shown without a check.
@@ -87,8 +87,8 @@ export const OFFER_COPY = {
     es: "Oferta de fin de año: arranque en $0 y el primer mes gratis en Crecimiento. Termina el 31 de diciembre de 2026.",
   },
   bridge: {
-    en: "Pay once and own it. Or start monthly with $0 down on Business and Growth.",
-    es: "Pague una vez y es suyo. O empiece al mes, sin pago inicial en Negocio y Crecimiento.",
+    en: `Pay once for your build. We host and manage it for you: first year included, then just ${usd(PLAN.careMonthly)}/mo.`,
+    es: `Pague una vez por la creación. Nosotros lo hospedamos y lo administramos: el primer año va incluido y después solo ${usd(PLAN.careMonthly)} al mes.`,
   },
 } as const;
 

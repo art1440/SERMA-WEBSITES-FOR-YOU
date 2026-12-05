@@ -191,8 +191,8 @@ const en = {
      */
     onceQuote: {
       eyebrow: "One-time builds",
-      title: "Pay once and own it.",
-      body: "One flat price for your package. The first year of hosting is included. After that, hosting and support is {care} a month. The price on the card is the price.",
+      title: "Pay once for your build.",
+      body: "One flat price for the design and build. We host and manage the site for you. The first year is included. After that, hosting and management is {care} a month. The price on the card is the price.",
       ladderLabel: "One-time price",
       driversTitle: "How the packages differ",
       drivers: [
@@ -485,8 +485,8 @@ const es: Dictionary = {
     },
     onceQuote: {
       eyebrow: "Pago único",
-      title: "Pague una vez y es suyo.",
-      body: "Un precio fijo por su paquete. El primer año de hospedaje va incluido. Después, el hospedaje y el soporte cuestan {care} al mes. El precio de la tarjeta es el precio.",
+      title: "Pague una vez por la creación.",
+      body: "Un precio fijo por el diseño y la creación. Nosotros hospedamos y administramos el sitio. El primer año va incluido. Después, el hospedaje y la administración cuestan {care} al mes. El precio de la tarjeta es el precio.",
       ladderLabel: "Precio de pago único",
       driversTitle: "En qué se diferencian los paquetes",
       drivers: [
