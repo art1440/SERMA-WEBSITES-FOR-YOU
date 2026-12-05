@@ -6,26 +6,29 @@ import type { L10n, Locale } from "@/i18n/types";
  * form and the FAQ all read their numbers from here (the FAQ through `priceTokens`).
  *
  * Two ways to pay. Monthly is the default and the first thing people see:
- *  - monthly: one price a month that includes the build, hosting and care (speed, uptime, support,
- *    and the edits listed in each package). $0 up front. The first payment is due the day the client
- *    approves the finished site, and the plan runs for PLAN.termMonths from that day, then month to month.
- *  - once: a one-time build fee quoted after the intro call, plus PLAN.careMonthly a month for hosting and care.
+ *  - monthly: a flat price a month. Starter adds SETUP_FEE once. Business and Growth are $0 setup.
+ *    The first payment is due when the client approves the finished site. The plan then runs for
+ *    PLAN.termMonths from the date of that first payment (see /terms), then month to month.
+ *  - once: a flat price. The first year of hosting is included. After that, hosting and support
+ *    is PLAN.careMonthly a month. Pay once and the site is yours. Growth is discounted through
+ *    the holiday offer (OFFER_ENDS).
  *
- * `from: true` shows "from" before a price: the exact figure is set on the 15-minute call.
- * Every feature is a two-language string. A feature with `soon: true` is shown with a
- * "When it launches" tag (the phone side is still being built).
+ * Monthly prices are flat: `from` is false, so no card says "from".
+ * Every feature is a two-language string. `excluded: true` is a limit (Starter), shown without a check.
  */
 export type Billing = "monthly" | "once";
 
 export const BILLINGS: readonly Billing[] = ["monthly", "once"] as const;
 
-export type Feature = L10n & { soon?: boolean };
+export type Feature = L10n & { soon?: boolean; excluded?: boolean };
 
 export type Price = {
-  /** Whole US dollars. */
+  /** Whole US dollars. The regular price. */
   amount: number;
-  /** True when the price is a starting point ("from $149/mo"). */
+  /** True when the price is a starting point. Monthly and pay-once prices are flat, so this stays false. */
   from: boolean;
+  /** Holiday price. Shown instead of `amount` until OFFER_ENDS, with `amount` struck through. */
+  sale?: number;
 };
 
 export type Tier = {
@@ -33,89 +36,141 @@ export type Tier = {
   name: L10n;
   tagline: L10n;
   prices: Record<Billing, Price>;
-  /** The middle card: lifted and marked "Most popular". */
+  /** Line under the monthly price: the setup fee, or "$0 setup". */
+  setupLine: L10n;
+  /** Replaces setupLine while the holiday offer is on (Growth: first month free). */
+  setupOfferLine?: L10n;
+  /** Holiday save on the monthly card, in whole dollars. Growth's is the large one. */
+  monthlySave?: number;
+  monthlySaveProminent?: boolean;
+  /** Monthly button label while the holiday offer is on. */
+  offerCta?: L10n;
+  /** The highlighted card: lifted and marked "Most popular". */
   featured?: boolean;
-  /** "Everything in X, plus:" line above the list (tiers 2 and 3). */
+  /** "Everything in X, plus:" line above the list (Business and Growth). */
   inherits?: L10n;
+  /** Short line under Growth's monthly price. */
+  closer?: L10n;
   features: Feature[];
 };
 
 export const PLAN = {
-  /** Minimum length of a monthly plan, in months, counted from the day the client approves the site. */
+  /** Minimum length of a monthly plan, in months, counted from the date of the first payment. */
   termMonths: 12,
-  /** Hosting and care on a one-time build, in US dollars a month. */
-  careMonthly: 49,
+  /** Hosting and support after the first year of a one-time purchase, in US dollars a month. */
+  careMonthly: 29,
 } as const;
+
+/** One-time setup on the Starter monthly plan. Business and Growth are $0. */
+export const SETUP_FEE = 399;
+
+/**
+ * Real end of the holiday offer: end of December 31, 2026, US Central (Texas).
+ * No countdown. After this instant the sale price, save badges, and first month free turn off.
+ */
+export const OFFER_ENDS = "2026-12-31T23:59:59-06:00";
+
+export function offerActive(now = Date.now()): boolean {
+  return now <= Date.parse(OFFER_ENDS);
+}
+
+export const OFFER_COPY = {
+  banner: {
+    en: "Holiday special: $0 setup + first month free on Growth. Ends December 31, 2026.",
+    es: "Oferta de fin de año: arranque en $0 y el primer mes gratis en Crecimiento. Termina el 31 de diciembre de 2026.",
+  },
+  bridge: {
+    en: "Pay once and own it. Or start monthly with $0 down on Business and Growth.",
+    es: "Pague una vez y es suyo. O empiece al mes, sin pago inicial en Negocio y Crecimiento.",
+  },
+} as const;
+
+const setupFee = usd(SETUP_FEE);
 
 export const TIERS: Tier[] = [
   {
     id: "starter",
     name: { en: "Starter", es: "Inicial" },
     tagline: {
-      en: "Everything a customer needs to call you, on one sharp page.",
-      es: "Todo lo que un cliente necesita para llamarle, en una página impecable.",
+      en: "One simple page so customers can find and call you.",
+      es: "Una página sencilla para que sus clientes lo encuentren y le llamen.",
     },
     prices: {
       monthly: { amount: 99, from: false },
-      once: { amount: 999, from: true },
+      once: { amount: 899, from: false },
+    },
+    setupLine: {
+      en: `${setupFee} one-time setup`,
+      es: `Pago de arranque: ${setupFee}, una sola vez`,
     },
     features: [
-      { en: "One-page website (services, hours, location, contact)", es: "Sitio de una página (servicios, horario, ubicación, contacto)" },
-      { en: "15-minute intro call to get your details", es: "Llamada de presentación de 15 minutos" },
-      { en: "Copy written for you, approved by you", es: "Textos redactados por nosotros, aprobados por usted" },
-      { en: "Your best photos, picked and cropped", es: "Sus mejores fotos, elegidas y recortadas" },
-      { en: "Tap-to-call button on every screen", es: "Botón para llamar en cada pantalla" },
-      { en: "Fast on any phone", es: "Rápido en cualquier teléfono" },
-      { en: "Live on a custom domain", es: "Publicado en un dominio personalizado" },
-      { en: "Free Google Business Profile makeover", es: "Renovación gratis de su Perfil de Google Business" },
-      { en: "See the finished draft before you pay", es: "Vea el borrador terminado antes de pagar" },
-      { en: "1 round of revisions", es: "1 ronda de cambios" },
+      { en: "One-page site with your services, hours, and location", es: "Sitio de una página con sus servicios, horario y ubicación" },
+      { en: "Tap-to-call button and map", es: "Botón para llamar y mapa" },
+      { en: "Hosting, domain, and security included", es: "Hospedaje, dominio y seguridad incluidos" },
+      { en: "1 small edit a month", es: "1 cambio pequeño al mes" },
+      {
+        en: "No extra pages, contact form, booking or social links, or Spanish",
+        es: "Sin páginas extra, formulario, enlaces de citas o redes, ni español",
+        excluded: true,
+      },
     ],
   },
   {
     id: "business",
     name: { en: "Business", es: "Negocio" },
     tagline: {
-      en: "The full website that makes you look like the best in town.",
-      es: "El sitio completo que lo hace ver como el mejor de la zona.",
+      en: "A full website that makes your business look professional.",
+      es: "Un sitio web completo que hace que su negocio se vea profesional.",
     },
     prices: {
-      monthly: { amount: 149, from: true },
-      once: { amount: 1299, from: true },
+      monthly: { amount: 149, from: false },
+      once: { amount: 1499, from: false },
     },
-    featured: true,
+    setupLine: { en: "$0 setup", es: "Pago de arranque: $0" },
+    monthlySave: 399,
     inherits: { en: "Everything in Starter, plus:", es: "Todo lo de Inicial, y además:" },
     features: [
-      { en: "Up to 5 pages (home, services, about, gallery, contact)", es: "Hasta 5 páginas (inicio, servicios, nosotros, galería, contacto)" },
-      { en: "Enquiry form that lands in your inbox", es: "Formulario de contacto que llega a su correo" },
-      { en: "Link to the booking tool you already use", es: "Enlace a la herramienta de citas que ya usa" },
-      { en: "Basic local SEO (titles, descriptions, map)", es: "SEO local básico (títulos, descripciones, mapa)" },
-      { en: "2 rounds of revisions", es: "2 rondas de cambios" },
-      { en: "Small text and photo edits each month", es: "Cambios pequeños de texto y fotos cada mes" },
-      { en: "Replies within one business day", es: "Respuesta en un día hábil" },
+      { en: "Up to 5 pages", es: "Hasta 5 páginas" },
+      { en: "Contact form that sends to your email", es: "Formulario de contacto que llega a su correo" },
+      { en: "Links to your booking tool, Instagram, and Facebook", es: "Enlaces a su herramienta de citas, Instagram y Facebook" },
+      { en: "Photo gallery", es: "Galería de fotos" },
+      { en: "3 edits a month", es: "3 cambios al mes" },
     ],
   },
   {
     id: "growth",
     name: { en: "Growth", es: "Crecimiento" },
     tagline: {
-      en: "Your site in English and Spanish, plus the phone tools as they launch.",
-      es: "Su sitio en inglés y español, más las herramientas del teléfono al lanzarse.",
+      en: "Your website in English and Spanish, plus tools that bring you more customers.",
+      es: "Su sitio en inglés y en español, más herramientas que le traen más clientes.",
     },
     prices: {
-      monthly: { amount: 199, from: true },
-      once: { amount: 1699, from: true },
+      monthly: { amount: 199, from: false },
+      once: { amount: 2399, from: false, sale: 2199 },
     },
+    setupLine: { en: "$0 setup", es: "Pago de arranque: $0" },
+    setupOfferLine: {
+      en: "$0 setup · first month free",
+      es: "Pago de arranque: $0 · primer mes gratis",
+    },
+    monthlySave: 598,
+    monthlySaveProminent: true,
+    offerCta: {
+      en: "Get Growth: first month free",
+      es: "Elija Crecimiento: primer mes gratis",
+    },
+    featured: true,
     inherits: { en: "Everything in Business, plus:", es: "Todo lo de Negocio, y además:" },
+    closer: {
+      en: "One extra customer a month pays for the difference.",
+      es: "Un cliente extra al mes paga la diferencia.",
+    },
     features: [
-      { en: "Up to 10 pages, one per service", es: "Hasta 10 páginas, una por servicio" },
-      { en: "Bilingual site (English and Spanish)", es: "Sitio bilingüe (inglés y español)" },
-      { en: "Unlimited revisions before launch", es: "Cambios ilimitados antes del lanzamiento" },
-      { en: "Priority same-day replies", es: "Respuesta prioritaria el mismo día" },
-      { en: "Quarterly refresh of photos and offers", es: "Actualización trimestral de fotos y ofertas" },
-      { en: "Missed calls answered by text in seconds", es: "Llamadas perdidas contestadas por mensaje de texto en segundos", soon: true },
-      { en: "Online booking with deposits", es: "Citas en línea con anticipo", soon: true },
-      { en: "Automatic reminder the day before", es: "Recordatorio automático un día antes", soon: true },
+      { en: "Full site in English and Spanish", es: "Sitio completo en inglés y en español" },
+      { en: "WhatsApp chat button so customers can message you", es: "Botón de WhatsApp para que sus clientes le escriban" },
+      { en: "Your Google reviews shown on your site", es: "Sus reseñas de Google, mostradas en su sitio" },
+      { en: "Monthly specials banner we update for you", es: "Banner de promociones del mes, que nosotros actualizamos" },
+      { en: "Unlimited edits and same-day support", es: "Cambios ilimitados y soporte el mismo día" },
     ],
   },
 ];
@@ -125,6 +180,34 @@ export function usd(amount: number): string {
   return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(amount);
 }
 
+/** The price a card shows. During the holiday, Growth pay-once uses its sale price. */
+export function displayPrice(t: Tier, billing: Billing): { amount: number; was?: number; from: boolean } {
+  const p = t.prices[billing];
+  if (billing === "once" && p.sale != null && offerActive()) {
+    return { amount: p.sale, was: p.amount, from: false };
+  }
+  return { amount: p.amount, from: p.from };
+}
+
+/** "SAVE $598" / "AHORRA $598". */
+export function saveLabel(amount: number, locale: Locale): string {
+  return locale === "es" ? `AHORRA ${usd(amount)}` : `SAVE ${usd(amount)}`;
+}
+
+/** Small pay-once chip. The dollars are the gap between the regular price and the sale. */
+export function onceSaveLabel(saved: number, locale: Locale): string {
+  const n = usd(saved);
+  return locale === "es" ? `Ahorra ${n} hasta el 31 de dic.` : `Save ${n} through Dec 31`;
+}
+
+/** Hosting line under a pay-once price. */
+export function onceCareLine(locale: Locale): string {
+  const n = usd(PLAN.careMonthly);
+  return locale === "es"
+    ? `El primer año de hospedaje va incluido. Después, ${n} al mes.`
+    : `First year of hosting included. Then ${n}/mo.`;
+}
+
 /** The lowest monthly price on the site ("Websites from $99/mo"). */
 export const FROM_MONTHLY = Math.min(...TIERS.map((t) => t.prices.monthly.amount));
 
@@ -132,7 +215,8 @@ const tier = (id: Tier["id"]) => TIERS.find((t) => t.id === id)!;
 
 /**
  * Price tokens for copy kept outside this file (FAQ answers, dictionary lines), so a price is
- * only ever typed once. Use them with `fill()`: "Starter is {starter}/mo".
+ * only ever typed once. Use them with `fill()`: "Starter is {starter}/mo". `{setup}` is the
+ * Starter one-time setup fee.
  */
 export function priceTokens(): Record<string, string> {
   return {
@@ -141,21 +225,24 @@ export function priceTokens(): Record<string, string> {
     growth: usd(tier("growth").prices.monthly.amount),
     starterOnce: usd(tier("starter").prices.once.amount),
     businessOnce: usd(tier("business").prices.once.amount),
-    growthOnce: usd(tier("growth").prices.once.amount),
+    growthOnce: usd(displayPrice(tier("growth"), "once").amount),
+    growthOnceWas: usd(tier("growth").prices.once.amount),
     fromMonthly: usd(FROM_MONTHLY),
     care: usd(PLAN.careMonthly),
+    setup: usd(SETUP_FEE),
     term: String(PLAN.termMonths),
   };
 }
 
-/** One package's price as words, for screen readers: "Business: from $149 a month". */
+/** One package's price as words, for screen readers: "Business: $149 a month". */
 export function spokenPrice(t: Tier, billing: Billing, locale: Locale): string {
-  const p = t.prices[billing];
+  const p = displayPrice(t, billing);
   const words = {
-    en: { from: "from ", monthly: " a month", once: " one-time" },
-    es: { from: "desde ", monthly: " al mes", once: " en un solo pago" },
+    en: { from: "from ", monthly: " a month", once: " one-time", was: ", was " },
+    es: { from: "desde ", monthly: " al mes", once: " en un solo pago", was: ", antes " },
   }[locale];
-  return `${t.name[locale]}: ${p.from ? words.from : ""}${usd(p.amount)}${words[billing]}`;
+  const was = p.was != null ? `${words.was}${usd(p.was)}` : "";
+  return `${t.name[locale]}: ${p.from ? words.from : ""}${usd(p.amount)}${words[billing]}${was}`;
 }
 
 /**

@@ -12,7 +12,7 @@ import type { L10n } from "@/i18n/types";
  *
  * PRICES: never type a price here. Use the tokens from `priceTokens()` in pricing.ts
  * ({starter}, {business}, {growth}, {starterOnce}, {businessOnce}, {growthOnce}, {care},
- * {term}); PricingFaq fills them, so the FAQ always matches the cards.
+ * {setup}, {term}); PricingFaq fills them, so the FAQ always matches the cards.
  */
 export type FaqGroupId = "start" | "money" | "after" | "why";
 
@@ -127,12 +127,12 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "from",
     group: "money",
     q: {
-      en: "What does “from” mean next to a price?",
-      es: "¿Qué significa “desde” junto al precio?",
+      en: "Are the monthly prices the full price?",
+      es: "¿Los precios mensuales son el precio completo?",
     },
     a: {
-      en: "It’s where that package starts. Starter is a flat {starter} a month. Business starts at {business} a month and Growth at {growth}, and the exact price depends on how many pages and features your site needs. We set it together on your free 15-minute call, and you see it in writing before you commit to anything.",
-      es: "Es el precio de partida de ese paquete. Inicial cuesta {starter} al mes, sin variación. Negocio empieza en {business} al mes y Crecimiento en {growth}, y el precio exacto depende de cuántas páginas y funciones necesite su sitio. Lo definimos juntos en su llamada gratis de 15 minutos, y lo ve por escrito antes de comprometerse a nada.",
+      en: "Yes. Starter is {starter} a month plus a one-time {setup} setup fee. Business is {business} a month and Growth is {growth} a month. Business and Growth have $0 setup. Through December 31, 2026, Growth’s first month is free. The monthly price does not go up based on pages.",
+      es: "Sí. Inicial cuesta {starter} al mes más un pago de arranque único de {setup}. Negocio cuesta {business} al mes y Crecimiento {growth} al mes. Negocio y Crecimiento tienen el arranque en $0. Hasta el 31 de diciembre de 2026, el primer mes de Crecimiento es gratis. El precio mensual no sube según las páginas.",
     },
   },
   {
@@ -143,8 +143,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Qué incluye el precio mensual?",
     },
     a: {
-      en: "Everything. It covers building your site, with everything listed in your package, and keeping it running after that: hosting, speed, uptime, a real person when you need help, and the edits your plan includes. There’s no separate build fee and nothing to pay up front. Your first payment is due the day you approve your finished site.",
-      es: "Todo. Cubre la creación de su sitio, con todo lo que trae su paquete, y también mantenerlo funcionando después: el hospedaje, la velocidad, que esté siempre en línea, una persona real cuando necesite ayuda y los cambios que incluye su plan. No hay un cobro aparte por la creación ni nada que pagar por adelantado. Su primer pago se cobra el día en que aprueba su sitio terminado.",
+      en: "Your monthly price covers the website in your package and keeping it running: hosting, your domain, security, a real person when you need help, and the edits your plan includes. Business and Growth have $0 setup. Starter adds a one-time {setup} setup fee. There is no hourly billing. Your first payment is due when you approve your finished site.",
+      es: "Su precio mensual cubre el sitio de su paquete y mantenerlo funcionando: el hospedaje, su dominio, la seguridad, una persona real cuando necesite ayuda y los cambios que incluye su plan. Negocio y Crecimiento no tienen pago de arranque. Inicial suma un pago de arranque único de {setup}. No hay cobro por hora. Su primer pago se cobra cuando aprueba su sitio terminado.",
     },
   },
   {
@@ -155,8 +155,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Hay contrato? ¿Cuánto tiempo tengo que quedarme?",
     },
     a: {
-      en: "Monthly plans have a {term}-month minimum. Those {term} months start the day you approve your finished site, not before. After that, it’s month to month and you can cancel whenever you like. If you leave before the first {term} months are up, you pay the months that are left in that first year. We’d rather tell you now than surprise you later.",
-      es: "Los planes mensuales tienen un plazo mínimo de {term} meses, que empiezan a contar el día en que aprueba su sitio terminado, no antes. Después, el plan sigue mes a mes y puede cancelarlo cuando quiera. Si se va antes de cumplir los primeros {term} meses, paga los meses que falten de ese primer año. Preferimos decírselo ahora y no sorprenderlo después.",
+      en: "Monthly plans have a {term}-month minimum. Those {term} months start on the date of your first payment. After that, the plan continues month to month and you can cancel with 30 days’ notice. If you leave before the first {term} months are up, you pay the months that are left in that first year. We’d rather tell you now than surprise you later.",
+      es: "Los planes mensuales tienen un plazo mínimo de {term} meses. Esos {term} meses empiezan a contar en la fecha de su primer pago. Después, el plan sigue mes a mes y puede cancelarlo con un aviso de 30 días. Si se va antes de cumplir los primeros {term} meses, paga los meses que falten de ese primer año. Preferimos decírselo ahora y no sorprenderlo después.",
     },
   },
   {
@@ -167,8 +167,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Puedo hacer un solo pago en lugar de pagar cada mes?",
     },
     a: {
-      en: "Yes. We can quote a one-time build: Starter from {starterOnce}, Business from {businessOnce} and Growth from {growthOnce}, plus {care} a month for hosting and care. We quote the exact price after your call, based on how big and complex your site is, and you still only pay once you’ve seen and approved the finished site. That payment does not transfer the website, its design or code, or any domain we register. Those stay with Serma Web Design unless a separate written buyout says otherwise.",
-      es: "Sí. Podemos cotizar un pago único: Inicial desde {starterOnce}, Negocio desde {businessOnce} y Crecimiento desde {growthOnce}, más {care} al mes de hospedaje y mantenimiento. Le damos el precio exacto después de su llamada, según el tamaño y la complejidad de su sitio, y aun así solo paga cuando haya visto y aprobado el sitio terminado. Ese pago no transfiere el sitio web, su diseño o su código, ni ningún dominio que registremos. Esos siguen siendo de Serma Web Design, salvo que una compra por escrito por separado diga otra cosa.",
+      en: "Yes. The one-time prices are on the cards: Starter {starterOnce}, Business {businessOnce}, and Growth {growthOnce}. The first year of hosting is included. After that, hosting and support is {care} a month. Pay once and the site is yours. You still only pay after you’ve seen and approved the finished site.",
+      es: "Sí. Los precios de pago único están en las tarjetas: Inicial {starterOnce}, Negocio {businessOnce} y Crecimiento {growthOnce}. El primer año de hospedaje va incluido. Después, el hospedaje y el soporte cuestan {care} al mes. Pague una vez y el sitio es suyo. Aun así, solo paga después de ver y aprobar el sitio terminado.",
     },
   },
   {
@@ -179,8 +179,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Y si no me gusta la vista previa?",
     },
     a: {
-      en: "Then you tell us what to change, and we change it. We send you a link to your finished site, you point out anything that reads or looks wrong, and we fix it. If you still don’t love it, you walk away and owe nothing: no first payment, no {term}-month plan, nothing. Your plan only starts when you approve.",
-      es: "Entonces nos dice qué cambiar, y lo cambiamos. Le mandamos un enlace a su sitio terminado, nos señala lo que se lee o se ve mal, y lo corregimos. Si aun así no le encanta, se va sin deber nada: ni primer pago, ni plan de {term} meses, nada. Su plan solo empieza cuando usted lo aprueba.",
+      en: "Then you tell us what to change, and we change it. We send you a link to your finished site, you point out anything that reads or looks wrong, and we fix it. If you still don’t love it, you walk away and owe nothing: no first payment, no {term}-month plan, nothing. The {term} months start on the date of your first payment, and that payment is only due when you approve.",
+      es: "Entonces nos dice qué cambiar, y lo cambiamos. Le mandamos un enlace a su sitio terminado, nos señala lo que se lee o se ve mal, y lo corregimos. Si aun así no le encanta, se va sin deber nada: ni primer pago, ni plan de {term} meses, nada. Los {term} meses empiezan en la fecha de su primer pago, y ese pago solo se cobra cuando usted aprueba.",
     },
   },
   {
@@ -191,8 +191,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Qué paquete me conviene?",
     },
     a: {
-      en: "Starter ({starter}/mo) is one sharp page with everything a customer needs to call you. Business (from {business}/mo) is the full site most owners choose: up to 5 pages, a gallery, a contact form, local SEO basics and monthly edits. Growth (from {growth}/mo) is for owners with many services or Spanish-speaking customers: up to 10 pages, in English and Spanish. Still not sure? Get the free preview first. We’ll tell you honestly which one fits, even if it’s the smallest.",
-      es: "Inicial ({starter}/mes) es una página impecable con todo lo que un cliente necesita para llamarle. Negocio (desde {business}/mes) es el sitio completo que elige la mayoría: hasta 5 páginas, galería, formulario de contacto, SEO local básico y cambios cada mes. Crecimiento (desde {growth}/mes) es para negocios con muchos servicios o clientes que hablan español: hasta 10 páginas, en inglés y español. ¿Aún no está seguro? Pida primero la vista previa gratis. Le diremos con honestidad cuál le conviene, aunque sea el más pequeño.",
+      en: "Starter ({starter}/mo plus a one-time {setup} setup) is one simple page so customers can find and call you. It has no extra pages, no contact form, no booking or social links, and no Spanish. Business ({business}/mo, $0 setup) is a full website: up to 5 pages, a contact form, links to your booking tool, Instagram, and Facebook, a photo gallery, and 3 edits a month. Growth ({growth}/mo, $0 setup) is the one to pick if you want more customers: everything in Business, in English and Spanish, plus a WhatsApp button, your Google reviews on the site, a monthly specials banner, and unlimited edits with same-day support. One extra customer a month pays for the difference. Not sure? Get the free preview first and we’ll tell you honestly which one fits.",
+      es: "Inicial ({starter}/mes más un pago de arranque único de {setup}) es una página sencilla para que sus clientes lo encuentren y le llamen. No tiene páginas extra, ni formulario, ni enlaces de citas o redes, ni español. Negocio ({business}/mes, arranque en $0) es un sitio completo: hasta 5 páginas, formulario de contacto, enlaces a su herramienta de citas, Instagram y Facebook, galería de fotos y 3 cambios al mes. Crecimiento ({growth}/mes, arranque en $0) es el que conviene si quiere más clientes: todo lo de Negocio, en inglés y en español, más un botón de WhatsApp, sus reseñas de Google en el sitio, un banner de promociones del mes y cambios ilimitados con soporte el mismo día. Un cliente extra al mes paga la diferencia. ¿No está seguro? Pida primero la vista previa gratis y le diremos con honestidad cuál le conviene.",
     },
   },
   {
@@ -215,8 +215,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Cómo funcionan los cambios?",
     },
     a: {
-      en: "Starter includes 1 round of revisions, Business includes 2, and Growth includes unlimited revisions before launch. In practice, most owners only need small tweaks, because we start from your call and your photos, not from a template.",
-      es: "Inicial incluye 1 ronda de cambios, Negocio incluye 2 y Crecimiento incluye cambios ilimitados antes del lanzamiento. En la práctica, la mayoría solo pide ajustes pequeños, porque partimos de su llamada y sus fotos, no de una plantilla.",
+      en: "Text or email us what to change. You never log in. Starter includes 1 small edit a month, Business includes 3 edits a month, and Growth includes unlimited edits with same-day support. Most owners only need small tweaks, because we start from your call and your photos, not from a template.",
+      es: "Mándenos por mensaje o correo lo que hay que cambiar. Usted nunca entra a ningún lado. Inicial incluye 1 cambio pequeño al mes, Negocio incluye 3 cambios al mes y Crecimiento incluye cambios ilimitados con soporte el mismo día. La mayoría solo pide ajustes pequeños, porque partimos de su llamada y sus fotos, no de una plantilla.",
     },
   },
   {
@@ -227,8 +227,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "Las agencias cobran miles. ¿Por qué ustedes cobran menos? ¿La calidad es menor?",
     },
     a: {
-      en: "No, and you can judge for yourself: look at “Our work”, or get your free preview. Agencies bill for account managers, long meetings and hourly changes, and usually want thousands before launch. We only build for local businesses, with clear packages and nothing to pay up front, so you pay for the website, not the overhead.",
-      es: "No, y usted mismo puede juzgarlo: vea “Nuestro trabajo” o pida su vista previa gratis. Las agencias cobran por gerentes de cuenta, reuniones largas y cambios por hora, y casi siempre piden miles antes de publicar. Nosotros solo hacemos sitios para negocios locales, con paquetes claros y sin pago inicial, así que paga por el sitio web, no por los gastos de la agencia.",
+      en: "No, and you can judge for yourself: look at “Our work”, or get your free preview. Agencies bill for account managers, long meetings and hourly changes, and usually want thousands before launch. We only build for local businesses, with flat packages, and you pay only after you approve the finished site, so you pay for the website, not the overhead.",
+      es: "No, y usted mismo puede juzgarlo: vea “Nuestro trabajo” o pida su vista previa gratis. Las agencias cobran por gerentes de cuenta, reuniones largas y cambios por hora, y casi siempre piden miles antes de publicar. Nosotros solo hacemos sitios para negocios locales, con paquetes de precio fijo, y usted paga solo después de aprobar el sitio terminado, así que paga por el sitio web, no por los gastos de la agencia.",
     },
   },
 
@@ -241,8 +241,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Los clientes me van a encontrar en Google?",
     },
     a: {
-      en: "We give you the best start Google offers. Every package includes a free Google Business Profile makeover (the box people see in Maps), and Business and Growth add local SEO basics like page titles, descriptions and your map. We won’t promise you the #1 spot, because nobody honest can. We will make sure you look like the best choice when people find you.",
-      es: "Le damos el mejor arranque posible en Google. Cada paquete incluye la renovación gratis de su Perfil de Google Business (el recuadro que la gente ve en Maps), y Negocio y Crecimiento suman SEO local básico como títulos, descripciones y su mapa. No le prometemos el primer lugar, porque nadie honesto puede. Sí nos aseguramos de que usted se vea como la mejor opción cuando lo encuentren.",
+      en: "We give you a clear site with your phone number one tap away, and with every package we set up or polish your Google Business Profile, the box people see in Maps. Growth also shows your Google reviews on your site. We won’t promise you the #1 spot, because nobody honest can. We will make sure you look like the best choice when people find you.",
+      es: "Le damos un sitio claro, con su teléfono a un toque, y con cada paquete creamos o arreglamos su Perfil de Google Business, el recuadro que la gente ve en Maps. Crecimiento además muestra sus reseñas de Google en su sitio. No le prometemos el primer lugar, porque nadie honesto puede. Sí nos aseguramos de que usted se vea como la mejor opción cuando lo encuentren.",
     },
   },
   {
@@ -277,8 +277,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Y si después necesito cambiar algo, como precios u horario?",
     },
     a: {
-      en: "Just text or email us the change. You never have to log in or learn anything. Business and Growth include small text and photo edits every month, and Growth adds a quarterly refresh of your photos and offers. On Starter, just ask: we’ll always tell you upfront if something costs extra, never after.",
-      es: "Solo mándenos el cambio por mensaje o correo. Nunca tiene que entrar a ningún lado ni aprender nada. Negocio y Crecimiento incluyen cambios pequeños de texto y fotos cada mes, y Crecimiento suma una actualización trimestral de fotos y ofertas. En Inicial, solo pregunte: siempre le diremos antes si algo cuesta extra, nunca después.",
+      en: "Just text or email us the change. You never have to log in or learn anything. Starter includes 1 small edit a month. Business includes 3 edits a month. Growth includes unlimited edits, same-day support, and a monthly specials banner we update for you. If something falls outside your plan, we’ll tell you the price before we do it, never after.",
+      es: "Solo mándenos el cambio por mensaje o correo. Nunca tiene que entrar a ningún lado ni aprender nada. Inicial incluye 1 cambio pequeño al mes. Negocio incluye 3 cambios al mes. Crecimiento incluye cambios ilimitados, soporte el mismo día y un banner de promociones del mes que nosotros actualizamos. Si algo queda fuera de su plan, le decimos el precio antes de hacerlo, nunca después.",
     },
   },
   {
@@ -301,20 +301,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Mi sitio puede estar en inglés y en español?",
     },
     a: {
-      en: "Yes. The Growth package includes a bilingual site, so your Spanish-speaking customers feel just as welcome as everyone else.",
-      es: "Sí. El paquete Crecimiento incluye un sitio bilingüe, para que sus clientes que hablan español se sientan igual de bienvenidos.",
-    },
-  },
-  {
-    id: "when-it-launches",
-    group: "after",
-    q: {
-      en: "What does “When it launches” mean on some features?",
-      es: "¿Qué significa “Cuando se lance” en algunas funciones?",
-    },
-    a: {
-      en: "Those features are the phone side, and we’re still building them: missed calls answered by text, online booking with deposits, and an automatic reminder the day before. We list them so you know what’s coming, but your price only covers what’s ready today. Ask us where it stands and we’ll tell you straight.",
-      es: "Esas funciones son el lado del teléfono y todavía las estamos construyendo: llamadas perdidas contestadas por mensaje de texto, citas en línea con anticipo y un recordatorio automático un día antes. Las mostramos para que sepa lo que viene, pero su precio solo cubre lo que ya está listo. Pregúntenos cómo vamos y le diremos la verdad.",
+      en: "Yes, on Growth. That package includes your whole site in English and Spanish, so Spanish-speaking customers feel just as welcome. Starter and Business are in English.",
+      es: "Sí, en Crecimiento. Ese paquete incluye su sitio completo en inglés y en español, para que sus clientes que hablan español se sientan igual de bienvenidos. Inicial y Negocio están en inglés.",
     },
   },
   {

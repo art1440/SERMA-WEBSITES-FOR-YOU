@@ -26,7 +26,7 @@ export function StickyCta() {
 
   useEffect(() => {
     const hero = document.getElementById("home");
-    const blockers = [document.getElementById("enquiry-form"), document.querySelector("footer")].filter(Boolean) as Element[];
+    const blockers = [document.querySelector("[data-pricing-board]"), document.getElementById("enquiry-form"), document.querySelector("footer")].filter(Boolean) as Element[];
     const seen = new Set<Element>();
     const io = new IntersectionObserver(
       (entries) => {

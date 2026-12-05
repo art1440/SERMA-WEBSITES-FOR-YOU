@@ -9,7 +9,7 @@ import { useNiche } from "@/context/NicheContext";
 import { siteConfig } from "@/config/site";
 import { ENQUIRY, phoneValid } from "@/data/enquiry";
 import { NICHES } from "@/data/niches";
-import { TIERS, usd, type Billing, type Tier } from "@/data/pricing";
+import { TIERS, displayPrice, usd, type Billing, type Tier } from "@/data/pricing";
 import { localeHref } from "@/lib/localeHref";
 import { SPRING_SNAPPY } from "@/lib/motion";
 import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
@@ -59,9 +59,9 @@ export function EnquiryForm({ prefill }: { prefill?: string } = {}) {
   // Shared with the Monthly / Pay once switch above the packages: whichever was touched last wins.
   const { billing, setBilling } = useBilling();
   const pr = t.pricing.price;
-  /** "Business (from $149/mo)", or "(from $1,299)" when paying once. */
+  /** "Business ($149/mo)", or "($1,499)" when paying once. */
   const packageLabel = (tier: Tier) => {
-    const price = tier.prices[billing];
+    const price = displayPrice(tier, billing);
     return `${tier.name[locale]} (${price.from ? `${pr.from} ` : ""}${usd(price.amount)}${billing === "monthly" ? pr.perMonth : ""})`;
   };
   const reduce = useReducedMotionSafe();
