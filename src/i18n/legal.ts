@@ -250,9 +250,9 @@ const privacyEs: LegalDoc = {
 
 const termsEn: LegalDoc = {
   title: "Website Service Terms",
-  updated: "2026-12-04",
+  updated: "2026-12-05",
   intro:
-    "These Website Service Terms (“Terms”) are an agreement between Serma Web Design doing business as Serma (“Serma,” “we,” or “us”) and the client who buys the monthly website service (“you” or “the Client”). By paying for the service, including through a Stripe checkout or payment link, you agree to these Terms. Sending the contact form, or asking for a preview, does not start the service and does not by itself mean you agree to these Terms.",
+    "These Website Service Terms (“Terms”) are an agreement between Serma Web Design doing business as Serma (“Serma,” “we,” or “us”) and the client who buys the monthly website service or the pay-once website build (“you” or “the Client”). By paying for the service, including through a Stripe checkout or payment link, you agree to these Terms. Sending the contact form, or asking for a preview, does not start the service and does not by itself mean you agree to these Terms.",
   sections: [
     {
       id: "service",
@@ -326,14 +326,24 @@ const termsEn: LegalDoc = {
         "These Terms are governed by the laws of the State of Texas, without regard to conflict-of-law rules.",
       ],
     },
+    {
+      id: "pay-once",
+      heading: "10. Pay once",
+      paragraphs: [
+        "You can pay once for the design and build instead of a monthly plan. That one-time payment is the price on your order. It covers the design and the build. It does not make you the owner of the website.",
+        "The first 12 months of hosting, security, and support are included in that payment. After those 12 months, hosting and management is {care} a month. You can cancel that monthly hosting with 30 days’ notice, sent as described in section 8.",
+        "If you cancel hosting, or if a hosting payment is unpaid, Serma may take the website offline. The 12-month minimum and the early-cancellation charge in section 4 apply to monthly plans only. They do not apply to the one-time build fee. That fee is paid once and is not refunded as unused months.",
+        "The website, its design and code, and any domain Serma registers for you stay Serma’s property, the same as in section 6. Paying once does not transfer them to you. You have a license to use the site for your business only while the included hosting lasts, or while you are paying the monthly hosting fee.",
+      ],
+    },
   ],
 };
 
 const termsEs: LegalDoc = {
   title: "Términos del servicio de sitios web",
-  updated: "2026-12-04",
+  updated: "2026-12-05",
   intro:
-    "Estos Términos del servicio de sitios web (“Términos”) son un acuerdo entre Serma Web Design, que opera como Serma (“Serma”, “nosotros”), y el cliente que contrata el servicio mensual de sitio web (“usted” o “el Cliente”). Al pagar el servicio, incluso mediante un pago o un enlace de pago de Stripe, usted acepta estos Términos. Enviar el formulario de contacto, o pedir una vista previa, no inicia el servicio y no significa por sí solo que usted acepta estos Términos.",
+    "Estos Términos del servicio de sitios web (“Términos”) son un acuerdo entre Serma Web Design, que opera como Serma (“Serma”, “nosotros”), y el cliente que contrata el servicio mensual de sitio web o la creación con pago único (“usted” o “el Cliente”). Al pagar el servicio, incluso mediante un pago o un enlace de pago de Stripe, usted acepta estos Términos. Enviar el formulario de contacto, o pedir una vista previa, no inicia el servicio y no significa por sí solo que usted acepta estos Términos.",
   sections: [
     {
       id: "service",
@@ -405,6 +415,16 @@ const termsEs: LegalDoc = {
       heading: "9. Ley aplicable",
       paragraphs: [
         "Estos Términos se rigen por las leyes del Estado de Texas, sin considerar las normas sobre conflicto de leyes.",
+      ],
+    },
+    {
+      id: "pay-once",
+      heading: "10. Pago único",
+      paragraphs: [
+        "Usted puede pagar una vez por el diseño y la creación, en lugar de un plan mensual. Ese pago único es el precio de su pedido. Cubre el diseño y la creación. No lo convierte en dueño del sitio web.",
+        "Los primeros 12 meses de hospedaje, seguridad y soporte están incluidos en ese pago. Después de esos 12 meses, el hospedaje y la administración cuestan {care} al mes. Puede cancelar ese hospedaje mensual con un aviso de 30 días, enviado como se describe en la sección 8.",
+        "Si cancela el hospedaje, o si un pago de hospedaje no se realiza, Serma puede dejar el sitio web fuera de línea. El plazo mínimo de 12 meses y el cargo por cancelación anticipada de la sección 4 aplican solo a los planes mensuales. No aplican al pago único de la creación. Ese pago se hace una vez y no se devuelve como meses no usados.",
+        "El sitio web, su diseño y su código, y cualquier dominio que Serma registre para usted, siguen siendo propiedad de Serma, igual que en la sección 6. Pagar una vez no se los transfiere. Usted tiene una licencia para usar el sitio en su negocio solo mientras dure el hospedaje incluido, o mientras esté pagando la cuota mensual de hospedaje.",
       ],
     },
   ],

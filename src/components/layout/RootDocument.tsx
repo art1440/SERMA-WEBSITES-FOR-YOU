@@ -7,6 +7,7 @@ import { buildCsp } from "@/config/csp";
 import { siteConfig } from "@/config/site";
 import { BASE_PATH } from "@/lib/asset";
 import { BOOT_SCRIPT, BOOT_SKIP_SCRIPT } from "@/lib/bootLoader";
+import { OFFER_INIT_SCRIPT } from "@/data/pricing";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import { WORK_SEEN_SCRIPT } from "@/lib/workSeen";
 
@@ -47,6 +48,8 @@ export function RootDocument({ lang, children }: { lang: "en" | "es"; children: 
         {cspMeta ? <meta httpEquiv="Content-Security-Policy" content={buildCsp({ meta: true })} /> : null}
         {/* Sets html.dark before first paint (no flash of the wrong theme). Inline scripts are allowed by the CSP. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        {/* Hides the holiday price before first paint once the printed end date has passed. */}
+        <script dangerouslySetInnerHTML={{ __html: OFFER_INIT_SCRIPT }} />
         {/* Unpins the phone "Our work" row before first paint if this visit already walked it (lib/workSeen.ts). */}
         <script dangerouslySetInnerHTML={{ __html: WORK_SEEN_SCRIPT }} />
         {/* Hides the loading screen before first paint when this tab already showed it. */}

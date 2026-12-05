@@ -5,7 +5,8 @@ import { ArrowUpRight, Check, Files, Languages, PenLine, Puzzle } from "lucide-r
 import { useId, useRef, type MouseEvent } from "react";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { useLanguage } from "@/context/LanguageContext";
-import { TIERS, usd } from "@/data/pricing";
+import { TIERS, priceTokens, usd } from "@/data/pricing";
+import { fill } from "@/i18n/types";
 import { EASE_EDITORIAL } from "@/lib/motion";
 
 const DRIVER_ICONS = [Files, Languages, Puzzle, PenLine] as const;
@@ -18,10 +19,10 @@ const STOPS = [1 / 6, 3 / 6, 5 / 6];
  * The persuasion is in the order, and every line is something the site already promises:
  *  1. Fairness frame first ("You only pay for what your business needs"): a variable price reads
  *     as tailored, not as a catch.
- *  2. One concrete contrast (a one-page barbershop vs a 10-page bilingual contractor site): people
+ *  2. One concrete contrast (a one-page site vs a full site in English and Spanish): people
  *     accept a difference they can picture.
  *  3. The price ladder: the three published starting prices on one line that keeps going. It
- *     anchors the range without inventing quotes, and the highlighted middle stop matches the
+ *     anchors the range without inventing quotes, and the highlighted stop matches the
  *     "Most popular" card.
  *  4. What moves the price: four plain levers, so "from" stops being a mystery (ambiguity is what
  *     makes people leave).
@@ -36,6 +37,8 @@ const STOPS = [1 / 6, 3 / 6, 5 / 6];
 export function OnceQuotePanel({ still, onQuote }: { still: boolean; onQuote: () => void }) {
   const { t, locale } = useLanguage();
   const q = t.pricing.onceQuote;
+  const tokens = priceTokens();
+  const line = (s: string) => fill(s, tokens);
   const titleId = useId();
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -12% 0px" });
@@ -70,7 +73,7 @@ export function OnceQuotePanel({ still, onQuote }: { still: boolean; onQuote: ()
           <h3 id={titleId} className="mt-3 text-balance font-display text-[clamp(1.6rem,2.8vw,2.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-bone-50">
             {q.title}
           </h3>
-          <p className="mt-4 max-w-xl text-pretty text-[0.9375rem] font-medium leading-relaxed text-bone/80 sm:text-base">{q.body}</p>
+          <p className="mt-4 max-w-xl text-pretty text-[0.9375rem] font-medium leading-relaxed text-bone/80 sm:text-base">{line(q.body)}</p>
 
           <div className="mt-8">
             <p className="text-[0.75rem] font-bold uppercase tracking-[0.12em] text-ash">{q.ladderLabel}</p>
@@ -106,18 +109,29 @@ export function OnceQuotePanel({ still, onQuote }: { still: boolean; onQuote: ()
               })}
             </div>
             <ol className="mt-3 grid grid-cols-3 text-center">
-              {TIERS.map((tier, i) => (
+              {TIERS.map((tier, i) => {
+                const regular = tier.prices.once;
+                const sale = regular.sale;
+                return (
                 <motion.li key={tier.id} {...rise(reach(i) + 0.05)}>
                   <span className={`block text-[0.8125rem] font-semibold ${tier.featured ? "text-aqua-glow" : "text-bone/75"}`}>{tier.name[locale]}</span>
-                  {/* "from" wraps above the amount when the column is narrow (Spanish on a phone). */}
                   <span className="mt-0.5 flex flex-wrap items-baseline justify-center gap-x-1">
-                    <span className="text-[0.75rem] font-semibold text-ash sm:text-[0.8125rem]">{t.pricing.price.from}</span>
-                    <span className="whitespace-nowrap font-display text-[1.0625rem] font-bold tracking-[-0.01em] text-bone-50 sm:text-[1.125rem]">
-                      {usd(tier.prices.once.amount)}
+                    {sale != null ? (
+                      <s className="holiday-only text-[0.75rem] font-semibold text-ash sm:text-[0.8125rem]">{usd(regular.amount)}</s>
+                    ) : null}
+                    {regular.from ? <span className="text-[0.75rem] font-semibold text-ash sm:text-[0.8125rem]">{t.pricing.price.from}</span> : null}
+                    {sale != null ? (
+                      <span className="holiday-only whitespace-nowrap font-display text-[1.0625rem] font-bold tracking-[-0.01em] text-bone-50 sm:text-[1.125rem]">
+                        {usd(sale)}
+                      </span>
+                    ) : null}
+                    <span className={`${sale != null ? "holiday-off " : ""}whitespace-nowrap font-display text-[1.0625rem] font-bold tracking-[-0.01em] text-bone-50 sm:text-[1.125rem]`}>
+                      {usd(regular.amount)}
                     </span>
                   </span>
                 </motion.li>
-              ))}
+                );
+              })}
             </ol>
           </div>
         </div>
@@ -139,7 +153,7 @@ export function OnceQuotePanel({ still, onQuote }: { still: boolean; onQuote: ()
                   </span>
                   <span className="min-w-0">
                     <span className="block font-bold leading-snug text-bone-50">{d.title}</span>
-                    <span className="mt-0.5 block text-pretty text-sm leading-snug text-bone/75">{d.detail}</span>
+                    <span className="mt-0.5 block text-pretty text-sm leading-snug text-bone/75">{line(d.detail)}</span>
                   </span>
                 </motion.li>
               );
@@ -151,12 +165,12 @@ export function OnceQuotePanel({ still, onQuote }: { still: boolean; onQuote: ()
       {/* The safety net, then one way forward. */}
       <div className="mt-10 grid gap-8 border-t border-bone/[0.14] pt-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-14">
         <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
-          {q.safety.map((line, i) => (
-            <motion.li key={line} {...rise(0.45 + i * 0.06)} className="flex items-start gap-3 text-[0.9375rem] font-semibold leading-snug text-bone">
+          {q.safety.map((item, i) => (
+            <motion.li key={item} {...rise(0.45 + i * 0.06)} className="flex items-start gap-3 text-[0.9375rem] font-semibold leading-snug text-bone">
               <span aria-hidden="true" className="mt-px grid h-[1.375rem] w-[1.375rem] shrink-0 place-items-center rounded-full bg-aqua text-ink shadow-[0_4px_10px_-3px_rgb(var(--aqua)/0.6)]">
                 <Check size={13} strokeWidth={3.5} />
               </span>
-              {line}
+              {line(item)}
             </motion.li>
           ))}
         </ul>

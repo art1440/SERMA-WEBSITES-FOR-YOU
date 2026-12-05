@@ -14,7 +14,7 @@ import { useBilling } from "@/context/BillingContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMotionPause } from "@/context/MotionPauseContext";
 import { useScene } from "@/context/SceneContext";
-import { PROMISES, TIERS, priceTokens, spokenPrice, type Tier } from "@/data/pricing";
+import { OFFER_COPY, PROMISES, SETUP_FEE, TIERS, onceSaveLabel, priceTokens, saveLabel, spokenPrice, usd, type Tier } from "@/data/pricing";
 import { BillingToggle } from "./BillingToggle";
 import { OnceQuotePanel } from "./OnceQuotePanel";
 import { PriceAnchor } from "./PriceAnchor";
@@ -47,17 +47,17 @@ const tickVariants: Variants = {
   shown: { pathLength: 1, transition: { duration: 0.45, ease: EASE_EDITORIAL, delay: 0.08 } },
 };
 
-/** A check mark that draws itself in as its row arrives. */
-function Tick({ soon }: { soon?: boolean }) {
+/** A check that draws itself in as its row arrives. A limit (Starter) is a quiet dash, not a check. */
+function Tick({ soon, excluded }: { soon?: boolean; excluded?: boolean }) {
   return (
     <span
       aria-hidden="true"
       className={`mt-px grid h-[1.375rem] w-[1.375rem] shrink-0 place-items-center rounded-full ${
-        soon ? "bg-transparent text-ash ring-[1.5px] ring-inset ring-bone/25" : "bg-aqua text-ink shadow-[0_4px_10px_-3px_rgb(var(--aqua)/0.6)]"
+        soon || excluded ? "bg-transparent text-ash ring-[1.5px] ring-inset ring-bone/25" : "bg-aqua text-ink shadow-[0_4px_10px_-3px_rgb(var(--aqua)/0.6)]"
       }`}
     >
       <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round">
-        <motion.path d="M4.5 12.5l5 5L19.5 7" variants={tickVariants} />
+        {excluded ? <motion.path d="M6 12h12" variants={tickVariants} /> : <motion.path d="M4.5 12.5l5 5L19.5 7" variants={tickVariants} />}
       </svg>
     </span>
   );
@@ -84,7 +84,8 @@ function PriceCard({ tier, onPick }: { tier: Tier; onPick: (tier: Tier) => void 
   const { paused } = useMotionPause();
   const { billing } = useBilling();
   const p = t.pricing;
-  const price = tier.prices[billing];
+  const regular = tier.prices[billing];
+  const sale = billing === "once" ? regular.sale : undefined;
   const delay = CARD_DELAY[tier.id];
   const name = tier.name[locale];
   const still = reduce || paused;
@@ -124,53 +125,86 @@ function PriceCard({ tier, onPick }: { tier: Tier; onPick: (tier: Tier) => void 
               : "glass-dark glass-solid ring-1 ring-inset ring-bone/10 [-webkit-backdrop-filter:none] [backdrop-filter:none]"
           }`}
         >
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
             <h3 className="font-display text-[2rem] font-extrabold leading-none tracking-[-0.035em] [font-variation-settings:'wght'_800]">{name}</h3>
             {tier.featured ? (
-              <motion.span
-                className="rounded-full bg-aqua-glow px-3.5 py-1.5 text-[0.75rem] font-bold uppercase tracking-[0.08em] text-ink"
-                initial={{ opacity: 0, scale: 0.6, y: 6 }}
-                whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ ...SPRING_SNAPPY, delay: delay + 0.45 }}
-              >
+              <span className="shrink-0 rounded-full bg-aqua-glow px-3 py-1.5 text-[0.75rem] font-bold uppercase tracking-[0.06em] text-ink sm:px-3.5 sm:tracking-[0.08em]">
                 {p.popular}
-              </motion.span>
+              </span>
             ) : null}
           </div>
           <p className="mt-3 min-h-[3em] text-pretty text-base font-medium leading-relaxed text-bone/80">{tier.tagline[locale]}</p>
+
+          <div className="holiday-only mt-4 flex items-center lg:min-h-11">
+            {billing === "monthly" && tier.monthlySave ? (
+              <span
+                className={
+                  tier.monthlySaveProminent
+                    ? "rounded-full bg-aqua-glow px-4 py-2 text-[1.05rem] font-black uppercase tracking-[0.06em] text-ink shadow-[0_8px_20px_-10px_rgb(var(--aqua-glow)/0.9)]"
+                    : "rounded-full bg-aqua/15 px-3 py-1.5 text-[0.8125rem] font-black uppercase tracking-[0.08em] text-aqua-glow ring-1 ring-inset ring-aqua/40"
+                }
+              >
+                {saveLabel(tier.monthlySave, locale)}
+              </span>
+            ) : null}
+          </div>
 
           {/* Price. Monthly / Pay once (BillingToggle) rolls the digits (Odometer) and crossfades the words. */}
           {/* A size container: the price below scales with the card, so "$1,699 pago único" always fits. */}
           <div className="mt-6 border-t border-bone/[0.14] pt-5 [container-type:inline-size]">
             {/* Screen readers: the whole price as words, announced politely when the switch changes it. */}
             <p className="sr-only" aria-live="polite" aria-atomic="true">
-              {spokenPrice(tier, billing, locale)}
+              <span className={sale != null ? "holiday-off" : undefined}>{spokenPrice(tier, billing, locale, false)}</span>
+              {sale != null ? <span className="holiday-only">{spokenPrice(tier, billing, locale, true)}</span> : null}
             </p>
             <div aria-hidden="true">
-              {/* "from" has its own line, kept even when empty, so no number ever shifts when it comes or goes. */}
+              {/* Reserved line on every card. The strike sits inside it and can hide after the
+                  holiday without dropping Growth's price above the other two. */}
               {still ? (
-                <p className="h-5 text-[0.9375rem] font-semibold leading-5 text-ash transition-none" style={{ opacity: price.from ? 1 : 0 }}>
-                  {p.price.from}
+                <p className="h-5 text-[0.9375rem] font-semibold leading-5 text-ash">
+                  {sale != null ? (
+                    <s className="holiday-only text-bone/50 decoration-bone/60">{usd(regular.amount)}</s>
+                  ) : (
+                    <span className="transition-none" style={{ opacity: regular.from ? 1 : 0 }}>
+                      {p.price.from}
+                    </span>
+                  )}
                 </p>
               ) : (
                 <motion.p
                   className="h-5 text-[0.9375rem] font-semibold leading-5 text-ash"
                   initial={false}
-                  animate={{ opacity: price.from ? 1 : 0, y: price.from ? 0 : 4 }}
-                  transition={{ duration: 0.3, ease: EASE_EDITORIAL, delay: price.from ? 0.1 : 0 }}
+                  animate={{ opacity: sale != null || regular.from ? 1 : 0, y: sale != null || regular.from ? 0 : 4 }}
+                  transition={{ duration: 0.3, ease: EASE_EDITORIAL, delay: sale != null || regular.from ? 0.1 : 0 }}
                 >
-                  {p.price.from}
+                  {sale != null ? (
+                    <s className="holiday-only text-bone/50 decoration-bone/60">{usd(regular.amount)}</s>
+                  ) : (
+                    p.price.from
+                  )}
                 </motion.p>
               )}
               <p className="mt-1 flex items-baseline gap-x-2 whitespace-nowrap">
-                <Odometer
-                  value={price.amount}
-                  still={still}
-                  prefix="$"
-                  className="font-display font-black tracking-[-0.05em] [font-size:clamp(2.5rem,calc((100cqi_-_8rem)/2.6),4.5rem)] [font-variation-settings:'wght'_900]"
-                  glyphClass={tier.featured ? "bg-gradient-to-b from-bone-50 to-aqua-glow bg-clip-text text-transparent" : "text-bone-50"}
-                />
+                {sale != null ? (
+                  <span className="holiday-only contents">
+                    <Odometer
+                      value={sale}
+                      still={still}
+                      prefix="$"
+                      className="font-display font-black tracking-[-0.05em] [font-size:clamp(2.5rem,calc((100cqi_-_8rem)/2.6),4.5rem)] [font-variation-settings:'wght'_900]"
+                      glyphClass={tier.featured ? "bg-gradient-to-b from-bone-50 to-aqua-glow bg-clip-text text-transparent" : "text-bone-50"}
+                    />
+                  </span>
+                ) : null}
+                <span className={sale != null ? "holiday-off contents" : "contents"}>
+                  <Odometer
+                    value={regular.amount}
+                    still={still}
+                    prefix="$"
+                    className="font-display font-black tracking-[-0.05em] [font-size:clamp(2.5rem,calc((100cqi_-_8rem)/2.6),4.5rem)] [font-variation-settings:'wght'_900]"
+                    glyphClass={tier.featured ? "bg-gradient-to-b from-bone-50 to-aqua-glow bg-clip-text text-transparent" : "text-bone-50"}
+                  />
+                </span>
                 {/* Glides along as the number widens or narrows (layout FLIP: transform only). */}
                 <motion.span layout={still ? false : "position"} transition={{ layout: glide }} className="inline-block">
                   <Crossfade
@@ -193,15 +227,33 @@ function PriceCard({ tier, onPick }: { tier: Tier; onPick: (tier: Tier) => void 
                 [
                   "monthly",
                   <>
-                    <span className="block font-semibold text-aqua-glow">{p.price.monthlyLead}</span>
+                    <span className="block font-semibold text-aqua-glow">
+                      {tier.monthlySave ? (
+                        <s className="holiday-only mr-1.5 font-semibold text-bone/75 decoration-bone/80">{usd(SETUP_FEE)}</s>
+                      ) : null}
+                      {tier.setupOfferLine ? (
+                        <>
+                          <span className="holiday-only">{tier.setupOfferLine[locale]}</span>
+                          <span className="holiday-off">{tier.setupLine[locale]}</span>
+                        </>
+                      ) : (
+                        tier.setupLine[locale]
+                      )}
+                    </span>
                     <span className="mt-1 block font-medium text-bone/75">{fill(p.price.monthlyTerm, tokens)}</span>
+                    <span className="mt-2 block min-h-[2.75em] text-pretty text-sm font-semibold leading-snug text-bone-50">
+                      {tier.closer ? tier.closer[locale] : ""}
+                    </span>
                   </>,
                 ],
                 [
                   "once",
                   <>
                     <span className="block font-semibold text-aqua-glow">{fill(p.price.onceLead, tokens)}</span>
-                    <span className="mt-1 block font-medium text-bone/75">{p.price.onceTerm}</span>
+                    <span className="mt-1 block font-medium text-bone/75">{fill(p.price.onceTerm, tokens)}</span>
+                    <span className="mt-1 block min-h-[1.25em] text-sm font-bold text-aqua-glow">
+                      {sale != null ? <span className="holiday-only">{onceSaveLabel(regular.amount - sale, locale)}</span> : null}
+                    </span>
                   </>,
                 ],
               ]}
@@ -214,9 +266,16 @@ function PriceCard({ tier, onPick }: { tier: Tier; onPick: (tier: Tier) => void 
               e.preventDefault();
               onPick(tier);
             }}
-            className="btn-aqua mt-6 w-full justify-center text-base"
+            className="btn-aqua mt-6 w-full justify-center !whitespace-normal px-4 text-center text-base leading-snug"
           >
-            {fill(p.choose, { plan: name })}
+            {billing === "monthly" && tier.offerCta ? (
+              <>
+                <span className="holiday-only">{tier.offerCta[locale]}</span>
+                <span className="holiday-off">{fill(p.choose, { plan: name })}</span>
+              </>
+            ) : (
+              fill(p.choose, { plan: name })
+            )}
             <ArrowUpRight aria-hidden="true" size={15} strokeWidth={1.75} />
           </MagneticButton>
 
@@ -232,8 +291,8 @@ function PriceCard({ tier, onPick }: { tier: Tier; onPick: (tier: Tier) => void 
           >
             {tier.features.map((f) => (
               <motion.li key={f.en} variants={itemVariants} className="flex items-start gap-3 text-[0.9375rem] font-medium leading-snug">
-                <Tick soon={f.soon} />
-                <span className={f.soon ? "text-ash" : "text-bone"}>
+                <Tick soon={f.soon} excluded={f.excluded} />
+                <span className={f.soon || f.excluded ? "text-ash" : "text-bone"}>
                   {f[locale]}
                   {f.soon ? (
                     <span className="ml-2 inline-block whitespace-nowrap rounded-full border border-bone/20 px-2 py-px align-[1px] text-[0.6875rem] font-medium text-ash">
@@ -264,6 +323,7 @@ export function PricingSection() {
   const reduce = useReducedMotionSafe();
   const still = sceneReduce || paused;
   const p = t.pricing;
+  const tokens = priceTokens();
   const [plan, setPlan] = useState<Tier | null>(null);
   const mailto = `mailto:${siteConfig.contactEmail}?subject=${encodeURIComponent(p.emailSubject)}&body=${encodeURIComponent(p.emailBody)}`;
   const phone = siteConfig.contactPhone;
@@ -321,22 +381,31 @@ export function PricingSection() {
         {/* How to pay: Monthly (default) or Pay once. Drives every card below. */}
         <div className="mt-12 flex flex-col items-center md:mt-16">
           <BillingToggle still={still} />
+          <p className="mt-4 max-w-xl text-center text-[0.9375rem] font-semibold leading-relaxed text-bone-50">{OFFER_COPY.bridge[locale]}</p>
           <Crossfade
             active={billing}
             still={still}
-            className="mt-4 max-w-xl text-center text-[0.9375rem] font-medium leading-relaxed text-bone/80"
+            className="mt-2 max-w-xl text-center text-sm font-medium leading-relaxed text-bone/75"
             items={[
               ["monthly", p.billing.caption.monthly],
-              ["once", p.billing.caption.once],
+              ["once", fill(p.billing.caption.once, tokens)],
             ]}
           />
         </div>
 
-        <ol className="mt-10 grid items-stretch gap-6 md:mt-12 lg:grid-cols-3 lg:gap-5 xl:gap-7">
+        <div data-pricing-board>
+        {billing === "monthly" ? (
+          <p className="holiday-only mx-auto mt-8 max-w-3xl rounded-2xl bg-aqua-glow px-4 py-2.5 text-center text-sm font-semibold leading-snug text-ink sm:rounded-full sm:px-5">
+            {OFFER_COPY.banner[locale]}
+          </p>
+        ) : null}
+
+        <ol className="mt-8 grid items-stretch gap-6 md:mt-10 lg:grid-cols-3 lg:gap-5 xl:gap-7">
           {TIERS.map((tier) => (
             <PriceCard key={tier.id} tier={tier} onPick={pick} />
           ))}
         </ol>
+        </div>
 
         {/* Under the packages: one line on Monthly; on Pay once, why one-time prices vary (OnceQuotePanel). */}
         <Reveal delay={0.1}>
@@ -350,7 +419,7 @@ export function PricingSection() {
                 exit={{ opacity: 0, transition: { duration: 0.14 } }}
                 transition={{ duration: 0.3 }}
               >
-                {p.footnote.monthly}
+                {fill(p.footnote.monthly, tokens)}
               </motion.p>
             ) : (
               <OnceQuotePanel key="once-quote" still={still} onQuote={goToForm} />

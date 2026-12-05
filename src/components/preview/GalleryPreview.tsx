@@ -20,7 +20,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { NicheProvider } from "@/context/NicheContext";
 import { DEMOS, type DemoId } from "@/data/demos";
 import { NICHES } from "@/data/niches";
-import { PLAN, TIERS, usd, type Tier } from "@/data/pricing";
+import { OFFER_COPY, PLAN, SETUP_FEE, TIERS, onceCareLine, onceSaveLabel, saveLabel, usd, type Tier } from "@/data/pricing";
 import { fill } from "@/i18n/types";
 import { asset } from "@/lib/asset";
 import { MOTION } from "@/lib/motion";
@@ -63,6 +63,15 @@ function Check({ size = 16 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true">
       <path d="m3.5 8.4 2.9 2.9 6.1-6.6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** A quiet dash for a limit ("no contact form"), so it does not read as something you get. */
+function Dash({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M3.5 8h9" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
     </svg>
   );
 }
@@ -575,40 +584,78 @@ function Pricing({ onChoose }: { onChoose: (tier: Tier) => void }) {
                 </button>
               ))}
             </div>
+            <p className="bridge">{OFFER_COPY.bridge.en}</p>
           </div>
         </Rise>
 
+        <div data-pricing-board>
+        {billing === "monthly" ? <p className="offer holiday-only">{OFFER_COPY.banner.en}</p> : null}
+
         <div className="plans">
           {TIERS.map((tier, i) => {
-            const price = tier.prices[billing];
+            const regular = tier.prices[billing];
+            const sale = billing === "once" ? regular.sale : undefined;
             return (
               <Rise key={tier.id} delay={i * 0.08} className={`plan${tier.featured ? " featured" : ""}`}>
                 {tier.featured ? <span className="flag">Most popular</span> : null}
                 <h3 className="h3">{tier.name.en}</h3>
                 <p className="tagline">{tier.tagline.en}</p>
+                <div className="save-slot holiday-only">
+                  {billing === "monthly" && tier.monthlySave ? (
+                    <span className={`save${tier.monthlySaveProminent ? " big" : ""}`}>{saveLabel(tier.monthlySave, "en")}</span>
+                  ) : null}
+                </div>
                 <div className="price" aria-live="polite">
                   <AnimatePresence mode="popLayout" initial={false}>
                     <motion.span
                       key={billing}
-                      style={{ display: "inline-flex", alignItems: "baseline", gap: 6 }}
+                      style={{ display: "inline-flex", alignItems: "baseline", gap: 6, flexWrap: "wrap", justifyContent: "center" }}
                       initial={{ y: 28, opacity: 0 }}
                       animate={{ y: 0, opacity: 1 }}
                       exit={{ y: -28, opacity: 0 }}
                       transition={{ duration: 0.45, ease: EASE }}
                     >
-                      {price.from ? <span className="from">from</span> : null}
-                      <span className="amt tabular">{usd(price.amount)}</span>
-                      {billing === "monthly" ? <span className="per">/mo</span> : null}
+                      {sale != null ? <s className="was holiday-only">{usd(regular.amount)}</s> : null}
+                      {regular.from ? <span className="from">from</span> : null}
+                      {sale != null ? <span className="amt tabular holiday-only">{usd(sale)}</span> : null}
+                      <span className={`amt tabular${sale != null ? " holiday-off" : ""}`}>{usd(regular.amount)}</span>
+                      <span className="per">{billing === "monthly" ? "/mo" : "one-time"}</span>
                     </motion.span>
                   </AnimatePresence>
                 </div>
-                <p className="terms">
-                  {billing === "monthly"
-                    ? `$0 up front. ${PLAN.termMonths}-month minimum, then month to month.`
-                    : `One-time build, + ${usd(PLAN.careMonthly)}/mo hosting and care. The site stays with Serma.`}
+                <p className="save-once">
+                  {sale != null ? <span className="holiday-only">{onceSaveLabel(regular.amount - sale, "en")}</span> : null}
                 </p>
+                <p className="terms">
+                  {billing === "monthly" ? (
+                    <>
+                      <span className="block">
+                        {tier.monthlySave ? <s className="was-fee holiday-only">{usd(SETUP_FEE)} </s> : null}
+                        {tier.setupOfferLine ? (
+                          <>
+                            <span className="holiday-only">{tier.setupOfferLine.en}</span>
+                            <span className="holiday-off">{tier.setupLine.en}</span>
+                          </>
+                        ) : (
+                          tier.setupLine.en
+                        )}
+                      </span>
+                      <span className="block">{PLAN.termMonths}-month minimum, then month to month.</span>
+                    </>
+                  ) : (
+                    onceCareLine("en")
+                  )}
+                </p>
+                <p className="closer">{billing === "monthly" && tier.closer ? tier.closer.en : ""}</p>
                 <a href={PREVIEW_CTA} className={`pill${tier.featured ? "" : " ghost"}`} onClick={() => onChoose(tier)}>
-                  Choose {tier.name.en}
+                  {billing === "monthly" && tier.offerCta ? (
+                    <>
+                      <span className="holiday-only">{tier.offerCta.en}</span>
+                      <span className="holiday-off">{`Choose ${tier.name.en}`}</span>
+                    </>
+                  ) : (
+                    `Choose ${tier.name.en}`
+                  )}
                 </a>
                 <ul>
                   {tier.inherits ? (
@@ -617,8 +664,8 @@ function Pricing({ onChoose }: { onChoose: (tier: Tier) => void }) {
                     </li>
                   ) : null}
                   {tier.features.map((f) => (
-                    <li key={f.en}>
-                      <Check />
+                    <li key={f.en} className={f.excluded ? "excluded" : undefined}>
+                      {f.excluded ? <Dash /> : <Check />}
                       <span>{f.en}</span>
                       {f.soon ? <span className="soon">When it launches</span> : null}
                     </li>
@@ -628,9 +675,11 @@ function Pricing({ onChoose }: { onChoose: (tier: Tier) => void }) {
             );
           })}
         </div>
-        <p className="fine center" style={{ marginTop: 28, maxWidth: 620, marginInline: "auto", fontSize: 13 }}>
-          Your exact price is set on your free 15-minute call, based on your pages and features. You see it before you
-          commit to anything.
+        </div>
+        <p className="fine center" style={{ marginTop: 28, maxWidth: 640, marginInline: "auto", fontSize: 13 }}>
+          {billing === "monthly"
+            ? `These prices are flat. Starter adds a one-time ${usd(SETUP_FEE)} setup fee. Business and Growth are $0 setup. You still see your finished site before you pay.`
+            : `The first year of hosting is included. After that, hosting and support is ${usd(PLAN.careMonthly)} a month. You still see your finished site before you pay.`}
         </p>
       </div>
     </section>
@@ -729,8 +778,8 @@ function Footer() {
     <footer className="foot">
       <div className="wrap">
         <p className="foot-note">
-          Demo sites shown are examples of our work; the businesses in them are fictional. Prices in US dollars. Monthly
-          plans start the day you approve your finished site.
+          Demo sites shown are examples of our work; the businesses in them are fictional. Prices in US dollars. The
+          12-month minimum starts on the date of your first payment, then the plan is month to month.
         </p>
         <div className="foot-cols">
           <div>
