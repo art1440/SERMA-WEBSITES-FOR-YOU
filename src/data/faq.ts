@@ -131,8 +131,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Los precios mensuales son el precio completo?",
     },
     a: {
-      en: "Yes. Starter is {starter} a month plus a one-time {setup} setup fee. Business is {business} a month and Growth is {growth} a month. Business and Growth have $0 setup for a limited time (normally $800 to $1,000+). The monthly price does not go up based on pages. A holiday note on the Growth card, when you see one, tells you what is free and the date it ends.",
-      es: "Sí. Inicial cuesta {starter} al mes más un pago de arranque único de {setup}. Negocio cuesta {business} al mes y Crecimiento {growth} al mes. Negocio y Crecimiento tienen el arranque en $0 por tiempo limitado (normalmente de $800 a más de $1,000). El precio mensual no sube según las páginas. Si la tarjeta de Crecimiento muestra una oferta, ahí dice qué es gratis y hasta qué fecha.",
+      en: "Yes. Starter is {starter} a month plus a one-time {setup} setup fee. Business is {business} a month and Growth is {growth} a month. Business and Growth have $0 setup for a limited time (normally $800 to $1,000+). The monthly price does not go up based on pages.",
+      es: "Sí. Inicial cuesta {starter} al mes más un pago de arranque único de {setup}. Negocio cuesta {business} al mes y Crecimiento {growth} al mes. Negocio y Crecimiento tienen el arranque en $0 por tiempo limitado (normalmente de $800 a más de $1,000). El precio mensual no sube según las páginas.",
     },
   },
   {

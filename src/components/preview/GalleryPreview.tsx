@@ -20,7 +20,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { NicheProvider } from "@/context/NicheContext";
 import { DEMOS, type DemoId } from "@/data/demos";
 import { NICHES } from "@/data/niches";
-import { OFFER_COPY, PLAN, SETUP_FEE, TIERS, normalSetupLabel, onceCareLine, perDay, onceSaveLabel, saveLabel, usd, type Tier } from "@/data/pricing";
+import { OFFER_COPY, PLAN, SETUP_FEE, TIERS, normalSetupLabel, onceCareLine, onceSaveLabel, saveLabel, usd, type Tier } from "@/data/pricing";
 import { fill } from "@/i18n/types";
 import { asset } from "@/lib/asset";
 import { MOTION } from "@/lib/motion";
@@ -645,19 +645,17 @@ function Compare() {
  * fee makes it the most expensive first payment, which is the point of showing it.
  */
 function DayOne() {
-  const first = (t: Tier, offer: boolean) =>
-    t.id === "starter" ? t.prices.monthly.amount + SETUP_FEE : offer && t.setupOfferLine ? 0 : t.prices.monthly.amount;
-  const row = (offer: boolean) =>
-    TIERS.map((t) => (
-      <span key={t.id} className={t.featured ? "hit" : undefined}>
-        {t.name.en} <strong className="tabular">{usd(first(t, offer))}</strong>
-      </span>
-    ));
+  const first = (t: Tier) => t.prices.monthly.amount + (t.id === "starter" ? SETUP_FEE : 0);
   return (
     <p className="day-one">
       <span className="day-one-label">Your first payment</span>
-      <span className="holiday-only day-one-row">{row(true)}</span>
-      <span className="holiday-off day-one-row">{row(false)}</span>
+      <span className="day-one-row">
+        {TIERS.map((t) => (
+          <span key={t.id} className={t.featured ? "hit" : undefined}>
+            {t.name.en} <strong className="tabular">{usd(first(t))}</strong>
+          </span>
+        ))}
+      </span>
     </p>
   );
 }
@@ -777,7 +775,6 @@ function Pricing({ onChoose }: { onChoose: (tier: Tier) => void }) {
                 </div>
                 <p className="save-once">
                   {sale != null ? <span className="holiday-only">{onceSaveLabel(regular.amount - sale, "en")}</span> : null}
-                  {billing === "monthly" && tier.featured ? <span className="per-day">About {perDay(regular.amount)} a day</span> : null}
                 </p>
                 <p className="terms">
                   {billing === "monthly" ? (

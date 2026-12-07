@@ -39,7 +39,7 @@ export type Tier = {
   prices: Record<Billing, Price>;
   /** Line under the monthly price: the setup fee, or "$0 setup". */
   setupLine: L10n;
-  /** Replaces setupLine while the holiday offer is on (Growth: first month free). */
+  /** Replaces setupLine while the holiday offer is on. */
   setupOfferLine?: L10n;
   /** Regular one-time setup, waived for a limited time (Business, Growth). `plus` reads "$1,000+". */
   normalSetup?: { amount: number; plus?: boolean };
@@ -75,7 +75,7 @@ export const SETUP_FEE = 399;
 
 /**
  * Real end of the holiday offer: end of December 31, 2026, US Central (Texas).
- * No countdown. After this instant the sale price, save badges, and first month free turn off.
+ * No countdown. After this instant the sale price and save badges turn off.
  */
 export const OFFER_ENDS = "2026-12-31T23:59:59-06:00";
 
@@ -92,8 +92,8 @@ export const OFFER_INIT_SCRIPT = `(function(){var end=Date.parse(${JSON.stringif
 
 export const OFFER_COPY = {
   banner: {
-    en: "Limited time: $0 setup on Business and Growth (normally $800 to $1,000+), plus your first month free on Growth. Ends December 31, 2026.",
-    es: "Por tiempo limitado: arranque en $0 en Negocio y Crecimiento (normalmente de $800 a más de $1,000), y el primer mes gratis en Crecimiento. Termina el 31 de diciembre de 2026.",
+    en: "Limited time: $0 setup on Business and Growth (normally $800 to $1,000+). Ends December 31, 2026.",
+    es: "Por tiempo limitado: arranque en $0 en Negocio y Crecimiento (normalmente de $800 a más de $1,000). Termina el 31 de diciembre de 2026.",
   },
   bridge: {
     en: `Pay once for your build. We host and manage it for you: first year included, then just ${usd(PLAN.careMonthly)}/mo.`,
@@ -174,17 +174,9 @@ export const TIERS: Tier[] = [
       once: { amount: 2399, from: false, sale: 2199 },
     },
     setupLine: { en: "$0 setup · limited time", es: "Arranque en $0 · por tiempo limitado" },
-    setupOfferLine: {
-      en: "$0 setup + first month free · limited time",
-      es: "Arranque en $0 + primer mes gratis · por tiempo limitado",
-    },
     normalSetup: { amount: 1000, plus: true },
-    monthlySave: 1199,
+    monthlySave: 1000,
     monthlySaveProminent: true,
-    offerCta: {
-      en: "Get more customers: first month free",
-      es: "Quiero más clientes: primer mes gratis",
-    },
     featured: true,
     inherits: { en: "Everything in Business, plus:", es: "Todo lo de Negocio, y además:" },
     closer: {
@@ -217,12 +209,6 @@ export const TIERS: Tier[] = [
 /** "$800" / "$1,000+": the regular setup a limited-time $0 setup replaces. */
 export function normalSetupLabel(t: Tier): string | null {
   return t.normalSetup ? `${usd(t.normalSetup.amount)}${t.normalSetup.plus ? "+" : ""}` : null;
-}
-
-/** Roughly what a monthly price costs a day, rounded down to the nearest 50 cents: $199 is "$6.50". */
-export function perDay(monthly: number): string {
-  const d = Math.floor(((monthly * 12) / 365) * 2) / 2;
-  return `$${d.toFixed(2)}`;
 }
 
 /** "$1,299". Both languages use U.S. number conventions. */
