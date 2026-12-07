@@ -60,7 +60,7 @@ const en = {
     close: "Close",
   },
   hero: {
-    eyebrow: "Food trucks. Barbershops. Beauty salons. Any business that runs on customers.",
+    eyebrow: "For all types of businesses. If your business runs on customers, we can build your website.",
     headline: ["Premium websites", "that really make", "your business stand out."],
     headlineEmphasis: "stand out",
     sub: "Your next customer is searching for you right now. We build the website that makes them call you, not the shop down the street, and you don't pay until you've seen it and said yes.",
@@ -360,7 +360,7 @@ const es: Dictionary = {
     close: "Cerrar",
   },
   hero: {
-    eyebrow: "Food trucks. Barberías. Salones de belleza. Todo negocio que vive de sus clientes.",
+    eyebrow: "Para todo tipo de negocio. Si su negocio vive de sus clientes, le hacemos su sitio web.",
     headline: ["Sitios web premium", "que hacen que su negocio", "de verdad destaque."],
     headlineEmphasis: "destaque",
     sub: "Su próximo cliente lo está buscando ahora mismo. Hacemos el sitio web que lo lleva a llamarle a usted, no al negocio de enfrente, y no paga hasta verlo y decir que sí.",

@@ -20,7 +20,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { NicheProvider } from "@/context/NicheContext";
 import { DEMOS, type DemoId } from "@/data/demos";
 import { NICHES } from "@/data/niches";
-import { OFFER_COPY, PLAN, SETUP_FEE, TIERS, normalSetupLabel, onceCareLine, onceSaveLabel, saveLabel, usd, type Tier } from "@/data/pricing";
+import { OFFER_COPY, PLAN, SETUP_FEE, TIERS, normalSetupLabel, onceCareLine, perDay, onceSaveLabel, saveLabel, usd, type Tier } from "@/data/pricing";
 import { fill } from "@/i18n/types";
 import { asset } from "@/lib/asset";
 import { MOTION } from "@/lib/motion";
@@ -201,7 +201,7 @@ function Hero({ reduce }: { reduce: boolean }) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: EASE, delay: 0.1 }}
             >
-              Food trucks. Barbershops. Beauty salons. Any business that runs on customers.
+              For all types of businesses. If your business runs on customers, we can build your website.
             </motion.p>
             <motion.h1
               id="hero-title"
@@ -641,6 +641,28 @@ function Compare() {
 /* ------------------------------------------------------------------ Pricing */
 
 /**
+ * What each package costs on the day it starts: the first month plus any setup. Starter's setup
+ * fee makes it the most expensive first payment, which is the point of showing it.
+ */
+function DayOne() {
+  const first = (t: Tier, offer: boolean) =>
+    t.id === "starter" ? t.prices.monthly.amount + SETUP_FEE : offer && t.setupOfferLine ? 0 : t.prices.monthly.amount;
+  const row = (offer: boolean) =>
+    TIERS.map((t) => (
+      <span key={t.id} className={t.featured ? "hit" : undefined}>
+        {t.name.en} <strong className="tabular">{usd(first(t, offer))}</strong>
+      </span>
+    ));
+  return (
+    <p className="day-one">
+      <span className="day-one-label">Your first payment</span>
+      <span className="holiday-only day-one-row">{row(true)}</span>
+      <span className="holiday-off day-one-row">{row(false)}</span>
+    </p>
+  );
+}
+
+/**
  * Cards lean toward the pointer and a soft light follows it. Fine pointers only; one listener
  * on the grid, CSS variables do the rest, so React never re-renders on pointer move.
  */
@@ -709,6 +731,7 @@ function Pricing({ onChoose }: { onChoose: (tier: Tier) => void }) {
               <span className="holiday-only">{OFFER_COPY.banner.en}</span>
               <span className="holiday-off">Limited time: $0 setup on Business and Growth (normally $800 to $1,000+).</span>
             </p>
+            <DayOne />
           </Rise>
         ) : null}
 
@@ -723,8 +746,12 @@ function Pricing({ onChoose }: { onChoose: (tier: Tier) => void }) {
                 {tier.featured ? <span className="plan-ring" aria-hidden="true" /> : null}
                 <span className="plan-light" aria-hidden="true" />
                 {tier.featured ? <span className="flag">Most popular</span> : null}
-                <h3 className="h3">{tier.name.en}</h3>
+                <h3 className="h3 plan-name">
+                  {tier.name.en}
+                  {tier.kicker ? <span className="kicker">{tier.kicker.en}</span> : null}
+                </h3>
                 <p className="tagline">{tier.tagline.en}</p>
+                <p className="best-for">{tier.bestFor.en}</p>
                 <div className="save-slot holiday-only">
                   {billing === "monthly" && tier.monthlySave ? (
                     <span className={`save${tier.monthlySaveProminent ? " big" : ""}`}>{saveLabel(tier.monthlySave, "en")}</span>
@@ -750,6 +777,7 @@ function Pricing({ onChoose }: { onChoose: (tier: Tier) => void }) {
                 </div>
                 <p className="save-once">
                   {sale != null ? <span className="holiday-only">{onceSaveLabel(regular.amount - sale, "en")}</span> : null}
+                  {billing === "monthly" && tier.featured ? <span className="per-day">About {perDay(regular.amount)} a day</span> : null}
                 </p>
                 <p className="terms">
                   {billing === "monthly" ? (
@@ -783,10 +811,10 @@ function Pricing({ onChoose }: { onChoose: (tier: Tier) => void }) {
                   {billing === "monthly" && tier.offerCta ? (
                     <>
                       <span className="holiday-only">{tier.offerCta.en}</span>
-                      <span className="holiday-off">{`Choose ${tier.name.en}`}</span>
+                      <span className="holiday-off">{tier.cta?.en ?? `Choose ${tier.name.en}`}</span>
                     </>
                   ) : (
-                    `Choose ${tier.name.en}`
+                    tier.cta?.en ?? `Choose ${tier.name.en}`
                   )}
                 </a>
                 <ul>

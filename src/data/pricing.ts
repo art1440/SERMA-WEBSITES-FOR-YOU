@@ -54,6 +54,12 @@ export type Tier = {
   inherits?: L10n;
   /** Short line under Growth's monthly price. */
   closer?: L10n;
+  /** One line under the name: who this package is for. */
+  bestFor: L10n;
+  /** Small label beside the name (Growth: "More customers"). */
+  kicker?: L10n;
+  /** Button label on the monthly card, when it differs from "Choose {name}". */
+  cta?: L10n;
   features: Feature[];
 };
 
@@ -105,6 +111,7 @@ export const TIERS: Tier[] = [
       en: "One simple page so customers can find and call you.",
       es: "Una página sencilla para que sus clientes lo encuentren y le llamen.",
     },
+    bestFor: { en: "Best for getting found and called, fast.", es: "Ideal para que lo encuentren y le llamen, rápido." },
     prices: {
       monthly: { amount: 99, from: false },
       once: { amount: 899, from: false },
@@ -132,6 +139,10 @@ export const TIERS: Tier[] = [
       en: "A full website that makes your business look professional.",
       es: "Un sitio web completo que hace que su negocio se vea profesional.",
     },
+    bestFor: {
+      en: "Best for businesses that already stay busy through word of mouth.",
+      es: "Ideal para negocios que ya se mantienen ocupados de boca en boca.",
+    },
     prices: {
       monthly: { amount: 149, from: false },
       once: { amount: 1499, from: false },
@@ -155,6 +166,9 @@ export const TIERS: Tier[] = [
       en: "Your website in English and Spanish, plus tools that bring you more customers.",
       es: "Su sitio en inglés y en español, más herramientas que le traen más clientes.",
     },
+    bestFor: { en: "Best for getting more customers every month.", es: "Ideal para conseguir más clientes cada mes." },
+    kicker: { en: "More customers", es: "Más clientes" },
+    cta: { en: "Get more customers", es: "Quiero más clientes" },
     prices: {
       monthly: { amount: 199, from: false },
       once: { amount: 2399, from: false, sale: 2199 },
@@ -168,8 +182,8 @@ export const TIERS: Tier[] = [
     monthlySave: 1199,
     monthlySaveProminent: true,
     offerCta: {
-      en: "Get Growth: first month free",
-      es: "Elija Crecimiento: primer mes gratis",
+      en: "Get more customers: first month free",
+      es: "Quiero más clientes: primer mes gratis",
     },
     featured: true,
     inherits: { en: "Everything in Business, plus:", es: "Todo lo de Negocio, y además:" },
@@ -179,10 +193,23 @@ export const TIERS: Tier[] = [
     },
     features: [
       { en: "Full site in English and Spanish", es: "Sitio completo en inglés y en español" },
-      { en: "WhatsApp chat button so customers can message you", es: "Botón de WhatsApp para que sus clientes le escriban" },
+      {
+        en: "Google Business Profile set up for you, so you show up on Google Maps",
+        es: "Le configuramos su Perfil de Empresa en Google, para que aparezca en Google Maps",
+      },
+      {
+        en: "Online booking or ordering built into your site",
+        es: "Citas o pedidos en línea dentro de su propio sitio",
+      },
       { en: "Your Google reviews shown on your site", es: "Sus reseñas de Google, mostradas en su sitio" },
-      { en: "Monthly specials banner we update for you", es: "Banner de promociones del mes, que nosotros actualizamos" },
-      { en: "Unlimited edits and same-day support", es: "Cambios ilimitados y soporte el mismo día" },
+      {
+        en: "WhatsApp button and a monthly specials banner we update for you",
+        es: "Botón de WhatsApp y un banner de promociones del mes que nosotros actualizamos",
+      },
+      {
+        en: "Unlimited text and photo edits, with same-day support",
+        es: "Cambios ilimitados de textos y fotos, con soporte el mismo día",
+      },
     ],
   },
 ];
@@ -190,6 +217,12 @@ export const TIERS: Tier[] = [
 /** "$800" / "$1,000+": the regular setup a limited-time $0 setup replaces. */
 export function normalSetupLabel(t: Tier): string | null {
   return t.normalSetup ? `${usd(t.normalSetup.amount)}${t.normalSetup.plus ? "+" : ""}` : null;
+}
+
+/** Roughly what a monthly price costs a day, rounded down to the nearest 50 cents: $199 is "$6.50". */
+export function perDay(monthly: number): string {
+  const d = Math.floor(((monthly * 12) / 365) * 2) / 2;
+  return `$${d.toFixed(2)}`;
 }
 
 /** "$1,299". Both languages use U.S. number conventions. */
