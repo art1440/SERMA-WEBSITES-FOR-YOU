@@ -6,7 +6,8 @@ import type { L10n, Locale } from "@/i18n/types";
  * form and the FAQ all read their numbers from here (the FAQ through `priceTokens`).
  *
  * Two ways to pay. Monthly is the default and the first thing people see:
- *  - monthly: a flat price a month. Starter adds SETUP_FEE once. Business and Growth are $0 setup.
+ *  - monthly: a flat price a month. Starter adds SETUP_FEE once. Business and Growth are $0 setup
+ *    for a limited time; their regular setup (`normalSetup`) is shown struck through.
  *    The first payment is due when the client approves the finished site. The plan then runs for
  *    PLAN.termMonths from the date of that first payment (see /terms), then month to month.
  *  - once: a flat price for the design and build. Serma keeps the site and hosts it.
@@ -40,6 +41,8 @@ export type Tier = {
   setupLine: L10n;
   /** Replaces setupLine while the holiday offer is on (Growth: first month free). */
   setupOfferLine?: L10n;
+  /** Regular one-time setup, waived for a limited time (Business, Growth). `plus` reads "$1,000+". */
+  normalSetup?: { amount: number; plus?: boolean };
   /** Holiday save on the monthly card, in whole dollars. Growth's is the large one. */
   monthlySave?: number;
   monthlySaveProminent?: boolean;
@@ -51,6 +54,12 @@ export type Tier = {
   inherits?: L10n;
   /** Short line under Growth's monthly price. */
   closer?: L10n;
+  /** One line under the name: who this package is for. */
+  bestFor: L10n;
+  /** Small label beside the name (Growth: "More customers"). */
+  kicker?: L10n;
+  /** Button label on the monthly card, when it differs from "Choose {name}". */
+  cta?: L10n;
   features: Feature[];
 };
 
@@ -83,8 +92,8 @@ export const OFFER_INIT_SCRIPT = `(function(){var end=Date.parse(${JSON.stringif
 
 export const OFFER_COPY = {
   banner: {
-    en: "Holiday special: $0 setup + first month free on Growth. Ends December 31, 2026.",
-    es: "Oferta de fin de año: arranque en $0 y el primer mes gratis en Crecimiento. Termina el 31 de diciembre de 2026.",
+    en: "Limited time: $0 setup on Business and Growth (normally $800 to $1,000+), plus your first month free on Growth. Ends December 31, 2026.",
+    es: "Por tiempo limitado: arranque en $0 en Negocio y Crecimiento (normalmente de $800 a más de $1,000), y el primer mes gratis en Crecimiento. Termina el 31 de diciembre de 2026.",
   },
   bridge: {
     en: `Pay once for your build. We host and manage it for you: first year included, then just ${usd(PLAN.careMonthly)}/mo.`,
@@ -102,6 +111,7 @@ export const TIERS: Tier[] = [
       en: "One simple page so customers can find and call you.",
       es: "Una página sencilla para que sus clientes lo encuentren y le llamen.",
     },
+    bestFor: { en: "Best for getting found and called, fast.", es: "Ideal para que lo encuentren y le llamen, rápido." },
     prices: {
       monthly: { amount: 99, from: false },
       once: { amount: 899, from: false },
@@ -129,12 +139,17 @@ export const TIERS: Tier[] = [
       en: "A full website that makes your business look professional.",
       es: "Un sitio web completo que hace que su negocio se vea profesional.",
     },
+    bestFor: {
+      en: "Best for businesses that already stay busy through word of mouth.",
+      es: "Ideal para negocios que ya se mantienen ocupados de boca en boca.",
+    },
     prices: {
       monthly: { amount: 149, from: false },
       once: { amount: 1499, from: false },
     },
-    setupLine: { en: "$0 setup", es: "Pago de arranque: $0" },
-    monthlySave: 399,
+    setupLine: { en: "$0 setup · limited time", es: "Arranque en $0 · por tiempo limitado" },
+    normalSetup: { amount: 800 },
+    monthlySave: 800,
     inherits: { en: "Everything in Starter, plus:", es: "Todo lo de Inicial, y además:" },
     features: [
       { en: "Up to 5 pages", es: "Hasta 5 páginas" },
@@ -151,20 +166,24 @@ export const TIERS: Tier[] = [
       en: "Your website in English and Spanish, plus tools that bring you more customers.",
       es: "Su sitio en inglés y en español, más herramientas que le traen más clientes.",
     },
+    bestFor: { en: "Best for getting more customers every month.", es: "Ideal para conseguir más clientes cada mes." },
+    kicker: { en: "More customers", es: "Más clientes" },
+    cta: { en: "Get more customers", es: "Quiero más clientes" },
     prices: {
       monthly: { amount: 199, from: false },
       once: { amount: 2399, from: false, sale: 2199 },
     },
-    setupLine: { en: "$0 setup", es: "Pago de arranque: $0" },
+    setupLine: { en: "$0 setup · limited time", es: "Arranque en $0 · por tiempo limitado" },
     setupOfferLine: {
-      en: "$0 setup · first month free",
-      es: "Pago de arranque: $0 · primer mes gratis",
+      en: "$0 setup + first month free · limited time",
+      es: "Arranque en $0 + primer mes gratis · por tiempo limitado",
     },
-    monthlySave: 598,
+    normalSetup: { amount: 1000, plus: true },
+    monthlySave: 1199,
     monthlySaveProminent: true,
     offerCta: {
-      en: "Get Growth: first month free",
-      es: "Elija Crecimiento: primer mes gratis",
+      en: "Get more customers: first month free",
+      es: "Quiero más clientes: primer mes gratis",
     },
     featured: true,
     inherits: { en: "Everything in Business, plus:", es: "Todo lo de Negocio, y además:" },
@@ -174,13 +193,37 @@ export const TIERS: Tier[] = [
     },
     features: [
       { en: "Full site in English and Spanish", es: "Sitio completo en inglés y en español" },
-      { en: "WhatsApp chat button so customers can message you", es: "Botón de WhatsApp para que sus clientes le escriban" },
+      {
+        en: "Google Business Profile set up and optimized every month, to help you rank higher on Google Maps and get found faster",
+        es: "Configuramos su Perfil de Empresa en Google y lo optimizamos cada mes, para ayudarle a subir en Google Maps y que lo encuentren más rápido",
+      },
+      {
+        en: "Online booking or ordering built into your site",
+        es: "Citas o pedidos en línea dentro de su propio sitio",
+      },
       { en: "Your Google reviews shown on your site", es: "Sus reseñas de Google, mostradas en su sitio" },
-      { en: "Monthly specials banner we update for you", es: "Banner de promociones del mes, que nosotros actualizamos" },
-      { en: "Unlimited edits and same-day support", es: "Cambios ilimitados y soporte el mismo día" },
+      {
+        en: "A specials banner on your site: send us your deals or promos and we post them, so customers see them first",
+        es: "Un banner de promociones en su sitio: nos manda sus ofertas y nosotros las publicamos, para que sus clientes las vean primero",
+      },
+      {
+        en: "Unlimited text and photo edits, with same-day support",
+        es: "Cambios ilimitados de textos y fotos, con soporte el mismo día",
+      },
     ],
   },
 ];
+
+/** "$800" / "$1,000+": the regular setup a limited-time $0 setup replaces. */
+export function normalSetupLabel(t: Tier): string | null {
+  return t.normalSetup ? `${usd(t.normalSetup.amount)}${t.normalSetup.plus ? "+" : ""}` : null;
+}
+
+/** Roughly what a monthly price costs a day, rounded down to the nearest 50 cents: $199 is "$6.50". */
+export function perDay(monthly: number): string {
+  const d = Math.floor(((monthly * 12) / 365) * 2) / 2;
+  return `$${d.toFixed(2)}`;
+}
 
 /** "$1,299". Both languages use U.S. number conventions. */
 export function usd(amount: number): string {

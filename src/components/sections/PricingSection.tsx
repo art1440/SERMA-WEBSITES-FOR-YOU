@@ -14,7 +14,7 @@ import { useBilling } from "@/context/BillingContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMotionPause } from "@/context/MotionPauseContext";
 import { useScene } from "@/context/SceneContext";
-import { OFFER_COPY, PROMISES, SETUP_FEE, TIERS, onceSaveLabel, priceTokens, saveLabel, spokenPrice, usd, type Tier } from "@/data/pricing";
+import { OFFER_COPY, PROMISES, TIERS, normalSetupLabel, onceSaveLabel, priceTokens, saveLabel, spokenPrice, usd, type Tier } from "@/data/pricing";
 import { BillingToggle } from "./BillingToggle";
 import { OnceQuotePanel } from "./OnceQuotePanel";
 import { PriceAnchor } from "./PriceAnchor";
@@ -228,8 +228,8 @@ function PriceCard({ tier, onPick }: { tier: Tier; onPick: (tier: Tier) => void 
                   "monthly",
                   <>
                     <span className="block font-semibold text-aqua-glow">
-                      {tier.monthlySave ? (
-                        <s className="holiday-only mr-1.5 font-semibold text-bone/75 decoration-bone/80">{usd(SETUP_FEE)}</s>
+                      {tier.normalSetup ? (
+                        <s className="mr-1.5 font-semibold text-bone/75 decoration-bone/80">{normalSetupLabel(tier)}</s>
                       ) : null}
                       {tier.setupOfferLine ? (
                         <>
