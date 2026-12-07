@@ -91,85 +91,6 @@ function Rise({ children, delay = 0, className }: { children: ReactNode; delay?:
   );
 }
 
-/* ------------------------------------------------------------------ Business ticker */
-
-/** Every kind of business we build for. The eyebrow rolls through them, one at a time. */
-const BUSINESSES = [
-  "food trucks",
-  "barbershops",
-  "bakeries",
-  "tattoo studios",
-  "taquerías",
-  "dental clinics",
-  "landscapers",
-  "yoga studios",
-  "auto shops",
-  "florists",
-  "law offices",
-  "pet groomers",
-  "coffee carts",
-  "plumbers",
-  "nail salons",
-  "wedding photographers",
-  "gyms",
-  "restaurants",
-];
-
-/**
- * "Built for [food trucks]. And every business in between." The word rolls up like a
- * departure board: the old one lifts away and blurs, the new one settles from below. The
- * slot's width springs to each word so the line never jumps. Screen readers get the sentence.
- */
-function BusinessTicker({ reduce }: { reduce: boolean }) {
-  const [i, setI] = useState(0);
-  const [w, setW] = useState<number | null>(null);
-  const measureRef = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    if (reduce) return;
-    const id = window.setInterval(() => setI((n) => (n + 1) % BUSINESSES.length), 1900);
-    return () => window.clearInterval(id);
-  }, [reduce]);
-
-  useIsoLayoutEffect(() => {
-    if (measureRef.current) setW(measureRef.current.offsetWidth);
-  }, [i]);
-
-  const label = "Built for every kind of business, from food trucks and barbershops to clinics and law offices.";
-  if (reduce) return <span>Built for every kind of business, from food trucks to law offices</span>;
-
-  return (
-    <span className="ticker">
-      <span className="sr-only">{label}</span>
-      <span aria-hidden="true">Built for </span>
-      <motion.span
-        className="ticker-slot"
-        aria-hidden="true"
-        animate={{ width: w ?? "auto" }}
-        transition={{ type: "spring", stiffness: 260, damping: 30 }}
-      >
-        <span ref={measureRef} className="ticker-measure">
-          {BUSINESSES[i]}
-        </span>
-        <AnimatePresence mode="popLayout" initial={false}>
-          <motion.span
-            key={BUSINESSES[i]}
-            className="ticker-word"
-            initial={{ y: "100%", opacity: 0, filter: "blur(6px)" }}
-            animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
-            exit={{ y: "-100%", opacity: 0, filter: "blur(6px)" }}
-            transition={{ duration: 0.55, ease: EASE }}
-          >
-            {BUSINESSES[i]}
-          </motion.span>
-        </AnimatePresence>
-      </motion.span>
-      <span aria-hidden="true">.</span>
-      <span className="ticker-tail" aria-hidden="true"> And every business in between.</span>
-    </span>
-  );
-}
-
 /* ------------------------------------------------------------------ Nav */
 
 function Nav() {
@@ -280,7 +201,7 @@ function Hero({ reduce }: { reduce: boolean }) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: EASE, delay: 0.1 }}
             >
-              <BusinessTicker reduce={reduce} />
+              Food trucks. Barbershops. Beauty salons. Any business that runs on customers.
             </motion.p>
             <motion.h1
               id="hero-title"

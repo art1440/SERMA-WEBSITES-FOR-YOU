@@ -319,14 +319,6 @@
 .gx .swipe-hint { display: inline-flex; align-items: center; gap: 6px; margin: 14px 0 0; font-size: 13px; animation: gx-nudge 2.4s var(--ease) infinite; }
 @keyframes gx-nudge { 0%, 60%, 100% { transform: translateX(0); } 30% { transform: translateX(6px); } }
 
-/* Hero eyebrow: a rolling list of the businesses we build for. */
-.gx .ticker { display: inline; }
-.gx .ticker-slot { position: relative; display: inline-block; vertical-align: baseline; white-space: nowrap; color: var(--ink); clip-path: inset(0 -6px); }
-.gx .ticker-measure { position: absolute; visibility: hidden; white-space: nowrap; }
-.gx .ticker-word { display: inline-block; white-space: nowrap; }
-.gx .ticker-tail { opacity: 0.78; }
-@media (max-width: 600px) { .gx .ticker-tail { display: block; } }
-
 /* ---------- Pricing: navy stage, drifting light, glass cards ---------- */
 @property --ring { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
 

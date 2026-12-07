@@ -81,8 +81,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Trabajan con negocios como el mío?",
     },
     a: {
-      en: "If you have customers, yes. Barbershops, food trucks, bakeries, tattoo studios, clinics, landscapers, law offices, gyms, pet groomers: if people search for it, we can build it. Scroll up to “Our work” to see a few demo sites.",
-      es: "Si tiene clientes, sí. Barberías, food trucks, panaderías, estudios de tatuaje, clínicas, jardinería, despachos, gimnasios, estéticas para mascotas: si la gente lo busca, nosotros lo construimos. Suba a “Nuestro trabajo” para ver algunos sitios de demostración.",
+      en: "If your business runs on customers, yes. Food trucks, barbershops, beauty salons, restaurants, contractors, cleaners, auto shops: if people search for you and call or book, we build for you. Scroll up to “Our work” to see a few demo sites.",
+      es: "Si su negocio vive de sus clientes, sí. Food trucks, barberías, salones de belleza, restaurantes, contratistas, limpieza, talleres: si la gente lo busca y le llama o hace cita, lo construimos para usted. Suba a “Nuestro trabajo” para ver algunos sitios de demostración.",
     },
   },
   {
