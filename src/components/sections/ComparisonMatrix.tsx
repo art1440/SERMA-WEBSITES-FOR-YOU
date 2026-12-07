@@ -199,7 +199,6 @@ export function ComparisonMatrix() {
               {/* Monthly first: the lowest monthly price, and nothing to pay before launch. */}
               <span role="cell" className="flex flex-col items-center justify-center border-t border-white/10 px-1.5 text-center leading-tight">
                 <span className="text-[0.8125rem] font-bold text-aqua-glow dark:text-aqua-on-pale sm:text-lg">{fill(c.usPrice, { price: usd(FROM_MONTHLY) })}</span>
-                <span className="mt-1 text-[0.6875rem] font-semibold text-ink-900/70 sm:text-[0.8125rem]">{c.usPriceNote}</span>
               </span>
             </div>
           </div>

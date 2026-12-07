@@ -60,7 +60,7 @@ const en = {
     close: "Close",
   },
   hero: {
-    eyebrow: "For barbershops, salons, restaurants and the trades",
+    eyebrow: "For every kind of business, from food trucks to law firms",
     headline: ["Premium websites", "that really make", "your business stand out."],
     headlineEmphasis: "stand out",
     sub: "Your next customer is searching for you right now. We build the website that makes them call you, not the shop down the street, and you don't pay until you've seen it and said yes.",
@@ -134,14 +134,13 @@ const en = {
     priceLabel: "Typical price",
     prices: ["Thousands up front", "Plan fees + your time"],
     usPrice: "From {price}/mo",
-    usPriceNote: "$0 setup on Growth",
     ctaNote: "Free · No card needed · Takes 1 minute",
   },
   pricing: {
     index: "(03)",
     eyebrow: "Pricing",
     title: "Pick your package. Pay only when you love it.",
-    body: "Flat monthly prices. Growth and Business are $0 setup. Starter is one simple page plus a one-time setup fee. You see your finished site before you pay anything.",
+    body: "Flat monthly prices. Business and Growth are $0 setup for a limited time (normally $800 to $1,000+). Starter is one simple page plus a one-time setup fee. You see your finished site before you pay anything.",
     popular: "Most popular",
     includes: "What's included:",
     /** The Monthly / Pay once switch above the packages. */
@@ -150,7 +149,7 @@ const en = {
       monthly: "Monthly",
       once: "Pay once",
       caption: {
-        monthly: "One flat monthly price for your site, hosting, and care. Business and Growth are $0 setup. Nothing is due until you approve your finished site.",
+        monthly: "One flat monthly price for your site, hosting, and care. Business and Growth are $0 setup for a limited time. Nothing is due until you approve your finished site.",
         once: "Flat one-time prices. The first year of hosting is included. Then {care}/mo for hosting and support.",
       },
     },
@@ -361,7 +360,7 @@ const es: Dictionary = {
     close: "Cerrar",
   },
   hero: {
-    eyebrow: "Para barberías, salones, restaurantes y contratistas",
+    eyebrow: "Para todo tipo de negocio, de food trucks a despachos",
     headline: ["Sitios web premium", "que hacen que su negocio", "de verdad destaque."],
     headlineEmphasis: "destaque",
     sub: "Su próximo cliente lo está buscando ahora mismo. Hacemos el sitio web que lo lleva a llamarle a usted, no al negocio de enfrente, y no paga hasta verlo y decir que sí.",
@@ -435,7 +434,6 @@ const es: Dictionary = {
     priceLabel: "Precio típico",
     prices: ["Miles por adelantado", "Cuota del plan + su tiempo"],
     usPrice: "Desde {price}/mes",
-    usPriceNote: "Crecimiento: arranque $0",
     ctaNote: "Gratis · Sin tarjeta · Toma 1 minuto",
   },
   pricing: {
@@ -450,7 +448,7 @@ const es: Dictionary = {
       monthly: "Mensual",
       once: "Pago único",
       caption: {
-        monthly: "Un precio mensual fijo por su sitio, el hospedaje y el mantenimiento. Negocio y Crecimiento tienen arranque en $0. No paga nada hasta aprobar su sitio terminado.",
+        monthly: "Un precio mensual fijo por su sitio, el hospedaje y el mantenimiento. Negocio y Crecimiento tienen arranque en $0 por tiempo limitado. No paga nada hasta aprobar su sitio terminado.",
         once: "Precios de pago único fijos. El primer año de hospedaje va incluido. Después, {care} al mes de hospedaje y soporte.",
       },
     },
@@ -481,7 +479,7 @@ const es: Dictionary = {
     choose: "Elegir {plan}",
     soon: "Próximamente",
     footnote: {
-      monthly: "Estos precios son fijos. Inicial suma un pago de arranque único de {setup}. Negocio y Crecimiento tienen arranque en $0. Usted igual ve su sitio terminado antes de pagar.",
+      monthly: "Estos precios son fijos. Inicial suma un pago de arranque único de {setup}. Negocio y Crecimiento tienen arranque en $0 por tiempo limitado. Usted igual ve su sitio terminado antes de pagar.",
     },
     onceQuote: {
       eyebrow: "Pago único",

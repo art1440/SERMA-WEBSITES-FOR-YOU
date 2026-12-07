@@ -81,8 +81,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Trabajan con negocios como el mío?",
     },
     a: {
-      en: "If your customers call you or book with you, yes. We build for barbershops, salons, beauty studios, restaurants, contractors and home services. Scroll up to “Our work” to see a demo site for each.",
-      es: "Si sus clientes le llaman o hacen cita con usted, sí. Hacemos sitios para barberías, salones, estudios de belleza, restaurantes, contratistas y servicios para el hogar. Suba a “Nuestro trabajo” para ver un sitio de demostración de cada uno.",
+      en: "If you have customers, yes. Barbershops, food trucks, bakeries, tattoo studios, clinics, landscapers, law offices, gyms, pet groomers: if people search for it, we can build it. Scroll up to “Our work” to see a few demo sites.",
+      es: "Si tiene clientes, sí. Barberías, food trucks, panaderías, estudios de tatuaje, clínicas, jardinería, despachos, gimnasios, estéticas para mascotas: si la gente lo busca, nosotros lo construimos. Suba a “Nuestro trabajo” para ver algunos sitios de demostración.",
     },
   },
   {
@@ -131,8 +131,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Los precios mensuales son el precio completo?",
     },
     a: {
-      en: "Yes. Starter is {starter} a month plus a one-time {setup} setup fee. Business is {business} a month and Growth is {growth} a month. Business and Growth have $0 setup. The monthly price does not go up based on pages. A holiday note on the Growth card, when you see one, tells you what is free and the date it ends.",
-      es: "Sí. Inicial cuesta {starter} al mes más un pago de arranque único de {setup}. Negocio cuesta {business} al mes y Crecimiento {growth} al mes. Negocio y Crecimiento tienen el arranque en $0. El precio mensual no sube según las páginas. Si la tarjeta de Crecimiento muestra una oferta, ahí dice qué es gratis y hasta qué fecha.",
+      en: "Yes. Starter is {starter} a month plus a one-time {setup} setup fee. Business is {business} a month and Growth is {growth} a month. Business and Growth have $0 setup for a limited time (normally $800 to $1,000+). The monthly price does not go up based on pages. A holiday note on the Growth card, when you see one, tells you what is free and the date it ends.",
+      es: "Sí. Inicial cuesta {starter} al mes más un pago de arranque único de {setup}. Negocio cuesta {business} al mes y Crecimiento {growth} al mes. Negocio y Crecimiento tienen el arranque en $0 por tiempo limitado (normalmente de $800 a más de $1,000). El precio mensual no sube según las páginas. Si la tarjeta de Crecimiento muestra una oferta, ahí dice qué es gratis y hasta qué fecha.",
     },
   },
   {
@@ -143,8 +143,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Qué incluye el precio mensual?",
     },
     a: {
-      en: "Your monthly price covers the website in your package and keeping it running: hosting, your domain, security, a real person when you need help, and the edits your plan includes. Business and Growth have $0 setup. Starter adds a one-time {setup} setup fee. There is no hourly billing. Your first payment is due when you approve your finished site.",
-      es: "Su precio mensual cubre el sitio de su paquete y mantenerlo funcionando: el hospedaje, su dominio, la seguridad, una persona real cuando necesite ayuda y los cambios que incluye su plan. Negocio y Crecimiento no tienen pago de arranque. Inicial suma un pago de arranque único de {setup}. No hay cobro por hora. Su primer pago se cobra cuando aprueba su sitio terminado.",
+      en: "Your monthly price covers the website in your package and keeping it running: hosting, your domain, security, a real person when you need help, and the edits your plan includes. Business and Growth have $0 setup for a limited time (normally $800 to $1,000+). Starter adds a one-time {setup} setup fee. There is no hourly billing. Your first payment is due when you approve your finished site.",
+      es: "Su precio mensual cubre el sitio de su paquete y mantenerlo funcionando: el hospedaje, su dominio, la seguridad, una persona real cuando necesite ayuda y los cambios que incluye su plan. Negocio y Crecimiento no tienen pago de arranque por tiempo limitado. Inicial suma un pago de arranque único de {setup}. No hay cobro por hora. Su primer pago se cobra cuando aprueba su sitio terminado.",
     },
   },
   {
@@ -191,7 +191,7 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Qué paquete me conviene?",
     },
     a: {
-      en: "Starter ({starter}/mo plus a one-time {setup} setup) is one simple page so customers can find and call you. It has no extra pages, no contact form, no booking or social links, and no Spanish. Business ({business}/mo, $0 setup) is a full website: up to 5 pages, a contact form, links to your booking tool, Instagram, and Facebook, a photo gallery, and 3 edits a month. Growth ({growth}/mo, $0 setup) is the one to pick if you want more customers: everything in Business, in English and Spanish, plus a WhatsApp button, your Google reviews on the site, a monthly specials banner, and unlimited edits with same-day support. One extra customer a month pays for the difference. Not sure? Get the free preview first and we’ll tell you honestly which one fits.",
+      en: "Starter ({starter}/mo plus a one-time {setup} setup) is one simple page so customers can find and call you. It has no extra pages, no contact form, no booking or social links, and no Spanish. Business ({business}/mo, $0 setup for a limited time) is a full website: up to 5 pages, a contact form, links to your booking tool, Instagram, and Facebook, a photo gallery, and 3 edits a month. Growth ({growth}/mo, $0 setup for a limited time) is the one to pick if you want more customers: everything in Business, in English and Spanish, plus a WhatsApp button, your Google reviews on the site, a monthly specials banner, and unlimited edits with same-day support. One extra customer a month pays for the difference. Not sure? Get the free preview first and we’ll tell you honestly which one fits.",
       es: "Inicial ({starter}/mes más un pago de arranque único de {setup}) es una página sencilla para que sus clientes lo encuentren y le llamen. No tiene páginas extra, ni formulario, ni enlaces de citas o redes, ni español. Negocio ({business}/mes, arranque en $0) es un sitio completo: hasta 5 páginas, formulario de contacto, enlaces a su herramienta de citas, Instagram y Facebook, galería de fotos y 3 cambios al mes. Crecimiento ({growth}/mes, arranque en $0) es el que conviene si quiere más clientes: todo lo de Negocio, en inglés y en español, más un botón de WhatsApp, sus reseñas de Google en el sitio, un banner de promociones del mes y cambios ilimitados con soporte el mismo día. Un cliente extra al mes paga la diferencia. ¿No está seguro? Pida primero la vista previa gratis y le diremos con honestidad cuál le conviene.",
     },
   },

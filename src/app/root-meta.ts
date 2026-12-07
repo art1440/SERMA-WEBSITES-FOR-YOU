@@ -4,7 +4,7 @@ import { BASE_PATH } from "@/lib/asset";
 const siteUrl = process.env.SITE_URL ?? "https://sermawebdesign.com";
 
 const SITE_DESCRIPTION =
-  "Websites for barbershops, salons, restaurants and contractors that turn searches into calls. We write and build it for you, and you only pay once you’ve seen it and said yes. Get your free preview.";
+  "Websites for any business, from food trucks and barbershops to clinics and contractors, that turn searches into calls. We write and build it for you, and you only pay once you’ve seen it and said yes. Get your free preview.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

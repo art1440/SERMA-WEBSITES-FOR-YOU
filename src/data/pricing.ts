@@ -6,7 +6,8 @@ import type { L10n, Locale } from "@/i18n/types";
  * form and the FAQ all read their numbers from here (the FAQ through `priceTokens`).
  *
  * Two ways to pay. Monthly is the default and the first thing people see:
- *  - monthly: a flat price a month. Starter adds SETUP_FEE once. Business and Growth are $0 setup.
+ *  - monthly: a flat price a month. Starter adds SETUP_FEE once. Business and Growth are $0 setup
+ *    for a limited time; their regular setup (`normalSetup`) is shown struck through.
  *    The first payment is due when the client approves the finished site. The plan then runs for
  *    PLAN.termMonths from the date of that first payment (see /terms), then month to month.
  *  - once: a flat price for the design and build. Serma keeps the site and hosts it.
@@ -40,6 +41,8 @@ export type Tier = {
   setupLine: L10n;
   /** Replaces setupLine while the holiday offer is on (Growth: first month free). */
   setupOfferLine?: L10n;
+  /** Regular one-time setup, waived for a limited time (Business, Growth). `plus` reads "$1,000+". */
+  normalSetup?: { amount: number; plus?: boolean };
   /** Holiday save on the monthly card, in whole dollars. Growth's is the large one. */
   monthlySave?: number;
   monthlySaveProminent?: boolean;
@@ -83,8 +86,8 @@ export const OFFER_INIT_SCRIPT = `(function(){var end=Date.parse(${JSON.stringif
 
 export const OFFER_COPY = {
   banner: {
-    en: "Holiday special: $0 setup + first month free on Growth. Ends December 31, 2026.",
-    es: "Oferta de fin de año: arranque en $0 y el primer mes gratis en Crecimiento. Termina el 31 de diciembre de 2026.",
+    en: "Limited time: $0 setup on Business and Growth (normally $800 to $1,000+), plus your first month free on Growth. Ends December 31, 2026.",
+    es: "Por tiempo limitado: arranque en $0 en Negocio y Crecimiento (normalmente de $800 a más de $1,000), y el primer mes gratis en Crecimiento. Termina el 31 de diciembre de 2026.",
   },
   bridge: {
     en: `Pay once for your build. We host and manage it for you: first year included, then just ${usd(PLAN.careMonthly)}/mo.`,
@@ -133,8 +136,9 @@ export const TIERS: Tier[] = [
       monthly: { amount: 149, from: false },
       once: { amount: 1499, from: false },
     },
-    setupLine: { en: "$0 setup", es: "Pago de arranque: $0" },
-    monthlySave: 399,
+    setupLine: { en: "$0 setup · limited time", es: "Arranque en $0 · por tiempo limitado" },
+    normalSetup: { amount: 800 },
+    monthlySave: 800,
     inherits: { en: "Everything in Starter, plus:", es: "Todo lo de Inicial, y además:" },
     features: [
       { en: "Up to 5 pages", es: "Hasta 5 páginas" },
@@ -155,12 +159,13 @@ export const TIERS: Tier[] = [
       monthly: { amount: 199, from: false },
       once: { amount: 2399, from: false, sale: 2199 },
     },
-    setupLine: { en: "$0 setup", es: "Pago de arranque: $0" },
+    setupLine: { en: "$0 setup · limited time", es: "Arranque en $0 · por tiempo limitado" },
     setupOfferLine: {
-      en: "$0 setup · first month free",
-      es: "Pago de arranque: $0 · primer mes gratis",
+      en: "$0 setup + first month free · limited time",
+      es: "Arranque en $0 + primer mes gratis · por tiempo limitado",
     },
-    monthlySave: 598,
+    normalSetup: { amount: 1000, plus: true },
+    monthlySave: 1199,
     monthlySaveProminent: true,
     offerCta: {
       en: "Get Growth: first month free",
@@ -181,6 +186,11 @@ export const TIERS: Tier[] = [
     ],
   },
 ];
+
+/** "$800" / "$1,000+": the regular setup a limited-time $0 setup replaces. */
+export function normalSetupLabel(t: Tier): string | null {
+  return t.normalSetup ? `${usd(t.normalSetup.amount)}${t.normalSetup.plus ? "+" : ""}` : null;
+}
 
 /** "$1,299". Both languages use U.S. number conventions. */
 export function usd(amount: number): string {

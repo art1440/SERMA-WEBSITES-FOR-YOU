@@ -20,7 +20,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { NicheProvider } from "@/context/NicheContext";
 import { DEMOS, type DemoId } from "@/data/demos";
 import { NICHES } from "@/data/niches";
-import { OFFER_COPY, PLAN, SETUP_FEE, TIERS, onceCareLine, onceSaveLabel, saveLabel, usd, type Tier } from "@/data/pricing";
+import { OFFER_COPY, PLAN, SETUP_FEE, TIERS, normalSetupLabel, onceCareLine, onceSaveLabel, saveLabel, usd, type Tier } from "@/data/pricing";
 import { fill } from "@/i18n/types";
 import { asset } from "@/lib/asset";
 import { MOTION } from "@/lib/motion";
@@ -88,6 +88,85 @@ function Rise({ children, delay = 0, className }: { children: ReactNode; delay?:
     >
       {children}
     </motion.div>
+  );
+}
+
+/* ------------------------------------------------------------------ Business ticker */
+
+/** Every kind of business we build for. The eyebrow rolls through them, one at a time. */
+const BUSINESSES = [
+  "food trucks",
+  "barbershops",
+  "bakeries",
+  "tattoo studios",
+  "taquerías",
+  "dental clinics",
+  "landscapers",
+  "yoga studios",
+  "auto shops",
+  "florists",
+  "law offices",
+  "pet groomers",
+  "coffee carts",
+  "plumbers",
+  "nail salons",
+  "wedding photographers",
+  "gyms",
+  "restaurants",
+];
+
+/**
+ * "Built for [food trucks]. And every business in between." The word rolls up like a
+ * departure board: the old one lifts away and blurs, the new one settles from below. The
+ * slot's width springs to each word so the line never jumps. Screen readers get the sentence.
+ */
+function BusinessTicker({ reduce }: { reduce: boolean }) {
+  const [i, setI] = useState(0);
+  const [w, setW] = useState<number | null>(null);
+  const measureRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    if (reduce) return;
+    const id = window.setInterval(() => setI((n) => (n + 1) % BUSINESSES.length), 1900);
+    return () => window.clearInterval(id);
+  }, [reduce]);
+
+  useIsoLayoutEffect(() => {
+    if (measureRef.current) setW(measureRef.current.offsetWidth);
+  }, [i]);
+
+  const label = "Built for every kind of business, from food trucks and barbershops to clinics and law offices.";
+  if (reduce) return <span>Built for every kind of business, from food trucks to law offices</span>;
+
+  return (
+    <span className="ticker">
+      <span className="sr-only">{label}</span>
+      <span aria-hidden="true">Built for </span>
+      <motion.span
+        className="ticker-slot"
+        aria-hidden="true"
+        animate={{ width: w ?? "auto" }}
+        transition={{ type: "spring", stiffness: 260, damping: 30 }}
+      >
+        <span ref={measureRef} className="ticker-measure">
+          {BUSINESSES[i]}
+        </span>
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.span
+            key={BUSINESSES[i]}
+            className="ticker-word"
+            initial={{ y: "100%", opacity: 0, filter: "blur(6px)" }}
+            animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
+            exit={{ y: "-100%", opacity: 0, filter: "blur(6px)" }}
+            transition={{ duration: 0.55, ease: EASE }}
+          >
+            {BUSINESSES[i]}
+          </motion.span>
+        </AnimatePresence>
+      </motion.span>
+      <span aria-hidden="true">.</span>
+      <span className="ticker-tail" aria-hidden="true"> And every business in between.</span>
+    </span>
   );
 }
 
@@ -201,7 +280,7 @@ function Hero({ reduce }: { reduce: boolean }) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: EASE, delay: 0.1 }}
             >
-              For barbershops, salons, restaurants and the trades
+              <BusinessTicker reduce={reduce} />
             </motion.p>
             <motion.h1
               id="hero-title"
@@ -335,19 +414,40 @@ function Statement({ reduce }: { reduce: boolean }) {
 
 /* ------------------------------------------------------------------ Steps */
 
+/** Set once the visitor has scrolled through the steps; the carousel stays swipeable after that. */
+const STEPS_SEEN_KEY = "serma:steps-seen";
+
 function Steps({ reduce }: { reduce: boolean }) {
   const { t } = useLanguage();
   const ref = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [distance, setDistance] = useState(0);
+  /*
+   * Two modes. First pass: the section pins and the reader's vertical scroll drives the cards
+   * sideways, so the four steps are read in order. Once they have reached the end, the scene
+   * hands control to the finger: the pin collapses, and the row becomes a native swipe carousel
+   * with snap points. Scrolling back up the page now passes it in one screen instead of four.
+   */
+  const [free, setFree] = useState(false);
+  const seen = useRef(false);
+  const release = useRef<{ above: boolean; before: number; y: number } | null>(null);
   const p = useScene(ref);
   // Hold still for the first and last 8% so each end gets a beat to be read.
   const x = useTransform(p, [0.08, 0.92], [0, -distance]);
   const bar = useTransform(p, [0.08, 0.92], [0, 1]);
+  const { scrollXProgress } = useScroll({ container: trackRef });
+
+  useIsoLayoutEffect(() => {
+    try {
+      if (sessionStorage.getItem(STEPS_SEEN_KEY)) setFree(true);
+    } catch {
+      /* storage blocked: start pinned */
+    }
+  }, []);
 
   useIsoLayoutEffect(() => {
     const el = trackRef.current;
-    if (!el) return;
+    if (!el || free) return;
     const measure = () => setDistance(Math.max(0, el.scrollWidth - window.innerWidth));
     measure();
     const ro = new ResizeObserver(measure);
@@ -357,15 +457,63 @@ function Steps({ reduce }: { reduce: boolean }) {
       ro.disconnect();
       window.removeEventListener("resize", measure);
     };
-  }, []);
+  }, [free]);
 
+  // Watch for the end of the first pass, then release once the section is off screen,
+  // so the collapse never happens under the reader's eyes.
+  useEffect(() => {
+    if (free || reduce) return;
+    const unsub = p.on("change", (v) => {
+      if (v >= 0.97) seen.current = true;
+    });
+    const onScroll = () => {
+      const sec = ref.current;
+      if (!seen.current || !sec) return;
+      const r = sec.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < window.innerHeight) return;
+      release.current = { above: r.bottom <= 0, before: sec.offsetHeight, y: window.scrollY };
+      try {
+        sessionStorage.setItem(STEPS_SEEN_KEY, "1");
+      } catch {
+        /* ignore */
+      }
+      setFree(true);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      unsub();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [free, reduce, p]);
+
+  // The section shrinks on release. If it sits above the viewport, pull the page up by the same
+  // amount before the frame paints, so nothing under the reader's finger moves.
+  useIsoLayoutEffect(() => {
+    const r = release.current;
+    const sec = ref.current;
+    if (!free || !r || !sec) return;
+    release.current = null;
+    if (!r.above) return;
+    const delta = r.before - sec.offsetHeight;
+    const target = r.y - delta;
+    // Chrome's scroll anchoring may already have made this correction; only do what is left.
+    if (delta > 0 && Math.abs(window.scrollY - target) > 1) {
+      const root = document.documentElement;
+      const prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      window.scrollTo(0, target);
+      root.style.scrollBehavior = prev;
+    }
+  }, [free]);
+
+  const pinned = !reduce && !free;
   const items = t.included.items;
   return (
     <section
       id="how"
       ref={ref}
-      className={`steps${reduce ? " static" : ""}`}
-      style={{ height: reduce ? undefined : `calc(100vh + ${distance * 1.15}px)` }}
+      className={`steps${reduce ? " static" : ""}${free ? " free" : ""}`}
+      style={{ height: pinned ? `calc(100vh + ${distance * 1.15}px)` : undefined }}
       aria-labelledby="how-title"
     >
       <div className="steps-pin">
@@ -383,7 +531,14 @@ function Steps({ reduce }: { reduce: boolean }) {
           </Rise>
         </div>
 
-        <motion.div ref={trackRef} className="track" style={{ x: reduce ? undefined : x }}>
+        <motion.div
+          ref={trackRef}
+          className="track"
+          style={{ x: pinned ? x : 0 }}
+          tabIndex={free ? 0 : undefined}
+          role={free ? "region" : undefined}
+          aria-label={free ? "The four steps. Swipe or scroll sideways." : undefined}
+        >
           {items.map((item, i) => {
             const feature = i === 2;
             return (
@@ -408,8 +563,13 @@ function Steps({ reduce }: { reduce: boolean }) {
 
         <div className="wrap">
           <div className="progress" aria-hidden="true">
-            <motion.span style={{ scaleX: reduce ? 1 : bar }} />
+            <motion.span style={{ scaleX: reduce ? 1 : free ? scrollXProgress : bar }} />
           </div>
+          {free ? (
+            <p className="swipe-hint fine" aria-hidden="true">
+              Swipe to see all four <Chevron />
+            </p>
+          ) : null}
         </div>
       </div>
     </section>
@@ -549,7 +709,6 @@ function Compare() {
             ))}
             <div className="us last" role="cell" style={{ flexDirection: "column", gap: 2 }}>
               <strong style={{ fontWeight: 600 }}>From {usd(TIERS[0].prices.monthly.amount)}/mo</strong>
-              <span className="fine">{c.usPriceNote}</span>
             </div>
           </div>
         </Rise>
@@ -560,18 +719,51 @@ function Compare() {
 
 /* ------------------------------------------------------------------ Pricing */
 
+/**
+ * Cards lean toward the pointer and a soft light follows it. Fine pointers only; one listener
+ * on the grid, CSS variables do the rest, so React never re-renders on pointer move.
+ */
+function useCardLight() {
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const card = (e.target as HTMLElement).closest<HTMLElement>(".plan");
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    card.style.setProperty("--mx", `${px * 100}%`);
+    card.style.setProperty("--my", `${py * 100}%`);
+    card.style.setProperty("--rx", `${(px - 0.5) * 6}deg`);
+    card.style.setProperty("--ry", `${(0.5 - py) * 5}deg`);
+  };
+  const onPointerLeave = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.querySelectorAll<HTMLElement>(".plan").forEach((c) => {
+      c.style.setProperty("--rx", "0deg");
+      c.style.setProperty("--ry", "0deg");
+    });
+  };
+  return { onPointerMove, onPointerLeave };
+}
+
 function Pricing({ onChoose }: { onChoose: (tier: Tier) => void }) {
   // Shared with the enquiry form, so the payment choice it sends matches the switch.
   const { billing, setBilling } = useBilling();
+  const light = useCardLight();
   return (
-    <section id="pricing" className="tile parchment" aria-labelledby="pricing-title">
+    <section id="pricing" className="tile dark pricing-x" aria-labelledby="pricing-title" data-nav-dark>
+      {/* Slow drifting light behind the cards: navy, royal blue and a warm sand. */}
+      <div className="aurora" aria-hidden="true">
+        <span className="blob b1" />
+        <span className="blob b2" />
+        <span className="blob b3" />
+      </div>
       <div className="wrap">
         <Rise className="center">
           <p className="eyebrow">Pricing</p>
           <h2 id="pricing-title" className="h2" style={{ marginTop: 10 }}>
             Pick your package.
             <br />
-            Pay only when you love it.
+            <span className="glow-text">Pay only when you love it.</span>
           </h2>
           <div style={{ marginTop: 32 }}>
             <div className="seg" role="group" aria-label="How would you like to pay?">
@@ -589,14 +781,26 @@ function Pricing({ onChoose }: { onChoose: (tier: Tier) => void }) {
         </Rise>
 
         <div data-pricing-board>
-        {billing === "monthly" ? <p className="offer holiday-only">{OFFER_COPY.banner.en}</p> : null}
+        {billing === "monthly" ? (
+          <Rise>
+            <p className="offer">
+              <span className="offer-dot" aria-hidden="true" />
+              <span className="holiday-only">{OFFER_COPY.banner.en}</span>
+              <span className="holiday-off">Limited time: $0 setup on Business and Growth (normally $800 to $1,000+).</span>
+            </p>
+          </Rise>
+        ) : null}
 
-        <div className="plans">
+        <div className="plans" onPointerMove={light.onPointerMove} onPointerLeave={light.onPointerLeave}>
           {TIERS.map((tier, i) => {
             const regular = tier.prices[billing];
             const sale = billing === "once" ? regular.sale : undefined;
+            const normal = normalSetupLabel(tier);
             return (
-              <Rise key={tier.id} delay={i * 0.08} className={`plan${tier.featured ? " featured" : ""}`}>
+              <Rise key={tier.id} delay={i * 0.1} className="plan-cell">
+              <div className={`plan${tier.featured ? " featured" : ""}`}>
+                {tier.featured ? <span className="plan-ring" aria-hidden="true" /> : null}
+                <span className="plan-light" aria-hidden="true" />
                 {tier.featured ? <span className="flag">Most popular</span> : null}
                 <h3 className="h3">{tier.name.en}</h3>
                 <p className="tagline">{tier.tagline.en}</p>
@@ -610,10 +814,10 @@ function Pricing({ onChoose }: { onChoose: (tier: Tier) => void }) {
                     <motion.span
                       key={billing}
                       style={{ display: "inline-flex", alignItems: "baseline", gap: 6, flexWrap: "wrap", justifyContent: "center" }}
-                      initial={{ y: 28, opacity: 0 }}
-                      animate={{ y: 0, opacity: 1 }}
-                      exit={{ y: -28, opacity: 0 }}
-                      transition={{ duration: 0.45, ease: EASE }}
+                      initial={{ y: 28, opacity: 0, filter: "blur(8px)" }}
+                      animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+                      exit={{ y: -28, opacity: 0, filter: "blur(8px)" }}
+                      transition={{ duration: 0.5, ease: EASE }}
                     >
                       {sale != null ? <s className="was holiday-only">{usd(regular.amount)}</s> : null}
                       {regular.from ? <span className="from">from</span> : null}
@@ -629,8 +833,15 @@ function Pricing({ onChoose }: { onChoose: (tier: Tier) => void }) {
                 <p className="terms">
                   {billing === "monthly" ? (
                     <>
+                      <span className="block setup">
+                        {normal ? (
+                          <>
+                            <s className="was-fee">{normal} setup</s>
+                            <span className="limited">Limited time</span>
+                          </>
+                        ) : null}
+                      </span>
                       <span className="block">
-                        {tier.monthlySave ? <s className="was-fee holiday-only">{usd(SETUP_FEE)} </s> : null}
                         {tier.setupOfferLine ? (
                           <>
                             <span className="holiday-only">{tier.setupOfferLine.en}</span>
@@ -647,7 +858,7 @@ function Pricing({ onChoose }: { onChoose: (tier: Tier) => void }) {
                   )}
                 </p>
                 <p className="closer">{billing === "monthly" && tier.closer ? tier.closer.en : ""}</p>
-                <a href={PREVIEW_CTA} className={`pill${tier.featured ? "" : " ghost"}`} onClick={() => onChoose(tier)}>
+                <a href={PREVIEW_CTA} className={`pill${tier.featured ? " glow" : " ghost"}`} onClick={() => onChoose(tier)}>
                   {billing === "monthly" && tier.offerCta ? (
                     <>
                       <span className="holiday-only">{tier.offerCta.en}</span>
@@ -671,6 +882,7 @@ function Pricing({ onChoose }: { onChoose: (tier: Tier) => void }) {
                     </li>
                   ))}
                 </ul>
+              </div>
               </Rise>
             );
           })}
@@ -678,7 +890,7 @@ function Pricing({ onChoose }: { onChoose: (tier: Tier) => void }) {
         </div>
         <p className="fine center" style={{ marginTop: 28, maxWidth: 640, marginInline: "auto", fontSize: 13 }}>
           {billing === "monthly"
-            ? `These prices are flat. Starter adds a one-time ${usd(SETUP_FEE)} setup fee. Business and Growth are $0 setup. You still see your finished site before you pay.`
+            ? `These prices are flat. Starter adds a one-time ${usd(SETUP_FEE)} setup fee. Business and Growth are $0 setup for a limited time (normally $800 to $1,000+). You still see your finished site before you pay.`
             : `The first year of hosting is included. After that, hosting and support is ${usd(PLAN.careMonthly)} a month. You still see your finished site before you pay.`}
         </p>
       </div>
