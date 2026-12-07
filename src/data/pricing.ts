@@ -194,8 +194,8 @@ export const TIERS: Tier[] = [
     features: [
       { en: "Full site in English and Spanish", es: "Sitio completo en inglés y en español" },
       {
-        en: "Google Business Profile set up for you, so you show up on Google Maps",
-        es: "Le configuramos su Perfil de Empresa en Google, para que aparezca en Google Maps",
+        en: "Google Business Profile set up and optimized every month, to help you rank higher on Google Maps and get found faster",
+        es: "Configuramos su Perfil de Empresa en Google y lo optimizamos cada mes, para ayudarle a subir en Google Maps y que lo encuentren más rápido",
       },
       {
         en: "Online booking or ordering built into your site",
@@ -203,8 +203,8 @@ export const TIERS: Tier[] = [
       },
       { en: "Your Google reviews shown on your site", es: "Sus reseñas de Google, mostradas en su sitio" },
       {
-        en: "WhatsApp button and a monthly specials banner we update for you",
-        es: "Botón de WhatsApp y un banner de promociones del mes que nosotros actualizamos",
+        en: "A specials banner on your site: send us your deals or promos and we post them, so customers see them first",
+        es: "Un banner de promociones en su sitio: nos manda sus ofertas y nosotros las publicamos, para que sus clientes las vean primero",
       },
       {
         en: "Unlimited text and photo edits, with same-day support",

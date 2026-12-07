@@ -197,7 +197,7 @@ const en = {
       drivers: [
         { title: "Pages", detail: "One simple page, or up to 5." },
         { title: "Languages", detail: "English only, or English and Spanish." },
-        { title: "Features", detail: "A contact form, photo gallery, booking and social links, WhatsApp, or your Google reviews." },
+        { title: "Features", detail: "A contact form, photo gallery, booking and social links, or your Google reviews." },
         { title: "Content", detail: "How many services, prices and photos we write up and lay out." },
       ],
       safety: [
@@ -490,7 +490,7 @@ const es: Dictionary = {
       drivers: [
         { title: "Páginas", detail: "Una página sencilla, o hasta 5." },
         { title: "Idiomas", detail: "Solo inglés, o inglés y español." },
-        { title: "Funciones", detail: "Un formulario de contacto, galería de fotos, enlaces de citas y redes, WhatsApp o sus reseñas de Google." },
+        { title: "Funciones", detail: "Un formulario de contacto, galería de fotos, enlaces de citas y redes, o sus reseñas de Google." },
         { title: "Contenido", detail: "Cuántos servicios, precios y fotos redactamos y acomodamos." },
       ],
       safety: [
