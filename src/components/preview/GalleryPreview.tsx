@@ -15,12 +15,11 @@ import { ClientLoginModal } from "@/components/layout/ClientLoginModal";
 import { EnquiryForm } from "@/components/sections/EnquiryForm";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { siteConfig } from "@/config/site";
-import { useBilling } from "@/context/BillingContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { NicheProvider } from "@/context/NicheContext";
 import { DEMOS, type DemoId } from "@/data/demos";
 import { NICHES } from "@/data/niches";
-import { OFFER_COPY, PLAN, SETUP_FEE, TIERS, normalSetupLabel, onceCareLine, onceSaveLabel, saveLabel, usd, type Tier } from "@/data/pricing";
+import { BUILD_FEE, PLAN, TIERS, usd, type Tier } from "@/data/pricing";
 import { fill } from "@/i18n/types";
 import { asset } from "@/lib/asset";
 import { MOTION } from "@/lib/motion";
@@ -235,7 +234,7 @@ function Hero({ reduce }: { reduce: boolean }) {
                 Get your free preview
               </a>
               <a href="#pricing" className="link">
-                From {usd(TIERS[0].prices.monthly.amount)}/mo <Chevron />
+                From {usd(TIERS[0].price.amount)}/mo <Chevron />
               </a>
             </motion.div>
           </div>
@@ -629,7 +628,7 @@ function Compare() {
               </div>
             ))}
             <div className="us last" role="cell" style={{ flexDirection: "column", gap: 2 }}>
-              <strong style={{ fontWeight: 600 }}>From {usd(TIERS[0].prices.monthly.amount)}/mo</strong>
+              <strong style={{ fontWeight: 600 }}>From {usd(TIERS[0].price.amount)}/mo</strong>
             </div>
           </div>
         </Rise>
@@ -641,22 +640,58 @@ function Compare() {
 /* ------------------------------------------------------------------ Pricing */
 
 /**
- * What each package costs on the day it starts: the first month plus any setup. Starter's setup
- * fee makes it the most expensive first payment, which is the point of showing it.
+ * The build fee, explained once under the packages. No number on purpose: it is sized to the
+ * business. The meter fills left to right as it scrolls in and three example businesses light up
+ * along it, so "it depends" reads as a scale, not a dodge.
  */
-function DayOne() {
-  const first = (t: Tier) => t.prices.monthly.amount + (t.id === "starter" ? SETUP_FEE : 0);
+const FEE_STOPS = [
+  { at: 0.12, label: "Food truck", note: "one menu" },
+  { at: 0.5, label: "Barbershop", note: "a few services" },
+  { at: 0.88, label: "Salon", note: "10 services + booking" },
+] as const;
+
+function BuildFee() {
+  const reduce = useReducedMotionSafe();
   return (
-    <p className="day-one">
-      <span className="day-one-label">Your first payment</span>
-      <span className="day-one-row">
-        {TIERS.map((t) => (
-          <span key={t.id} className={t.featured ? "hit" : undefined}>
-            {t.name.en} <strong className="tabular">{usd(first(t))}</strong>
-          </span>
+    <Rise className="fee-card">
+      <div className="fee-copy">
+        <p className="fee-eyebrow">One-time build fee</p>
+        <h3 className="h3">Sized to your business, not a fixed price.</h3>
+        <p className="fee-body">{BUILD_FEE.body.en}</p>
+      </div>
+      <motion.div
+        className="fee-scale"
+        aria-hidden="true"
+        initial={reduce ? false : "off"}
+        whileInView="on"
+        viewport={{ once: true, amount: 0.7 }}
+      >
+        <div className="fee-track">
+          <motion.span
+            className="fee-fill"
+            variants={{ off: { scaleX: 0 }, on: { scaleX: 1 } }}
+            transition={{ duration: 1.6, ease: EASE }}
+          />
+        </div>
+        {FEE_STOPS.map((stop) => (
+          <motion.span
+            key={stop.label}
+            className="fee-stop"
+            style={{ left: `${stop.at * 100}%` }}
+            variants={{ off: { opacity: 0.25, y: 6 }, on: { opacity: 1, y: 0 } }}
+            transition={{ duration: 0.5, ease: EASE, delay: stop.at * 1.6 }}
+          >
+            <span className="fee-dot" />
+            <strong>{stop.label}</strong>
+            <span>{stop.note}</span>
+          </motion.span>
         ))}
-      </span>
-    </p>
+        <div className="fee-ends">
+          <span>Smaller build</span>
+          <span>Bigger build</span>
+        </div>
+      </motion.div>
+    </Rise>
   );
 }
 
@@ -687,8 +722,6 @@ function useCardLight() {
 }
 
 function Pricing({ onChoose }: { onChoose: (tier: Tier) => void }) {
-  // Shared with the enquiry form, so the payment choice it sends matches the switch.
-  const { billing, setBilling } = useBilling();
   const light = useCardLight();
   return (
     <section id="pricing" className="tile dark pricing-x" aria-labelledby="pricing-title" data-nav-dark>
@@ -706,139 +739,59 @@ function Pricing({ onChoose }: { onChoose: (tier: Tier) => void }) {
             <br />
             <span className="glow-text">Pay only when you love it.</span>
           </h2>
-          <div style={{ marginTop: 32 }}>
-            <div className="seg" role="group" aria-label="How would you like to pay?">
-              {(["monthly", "once"] as const).map((b) => (
-                <button key={b} type="button" aria-pressed={billing === b} onClick={() => setBilling(b)}>
-                  {billing === b ? (
-                    <motion.span layoutId="seg-thumb" className="seg-thumb" transition={{ type: "spring", ...MOTION.snappy }} />
-                  ) : null}
-                  {b === "monthly" ? "Monthly" : "Pay once"}
-                </button>
-              ))}
-            </div>
-            <p className="bridge">{OFFER_COPY.bridge.en}</p>
-          </div>
+          <p className="bridge">
+            Simple monthly plans. Every site also has a one-time build fee, and that depends on your business.
+          </p>
         </Rise>
 
         <div data-pricing-board>
-        {billing === "monthly" ? (
-          <Rise>
-            <p className="offer">
-              <span className="offer-dot" aria-hidden="true" />
-              <span className="holiday-only">{OFFER_COPY.banner.en}</span>
-              <span className="holiday-off">Limited time: $0 setup on Business and Growth (normally $800 to $1,000+).</span>
-            </p>
-            <DayOne />
-          </Rise>
-        ) : null}
-
-        <div className="plans" onPointerMove={light.onPointerMove} onPointerLeave={light.onPointerLeave}>
-          {TIERS.map((tier, i) => {
-            const regular = tier.prices[billing];
-            const sale = billing === "once" ? regular.sale : undefined;
-            const normal = normalSetupLabel(tier);
-            return (
+          <div className="plans" onPointerMove={light.onPointerMove} onPointerLeave={light.onPointerLeave}>
+            {TIERS.map((tier, i) => (
               <Rise key={tier.id} delay={i * 0.1} className="plan-cell">
-              <div className={`plan${tier.featured ? " featured" : ""}`}>
-                {tier.featured ? <span className="plan-ring" aria-hidden="true" /> : null}
-                <span className="plan-light" aria-hidden="true" />
-                {tier.featured ? <span className="flag">Most popular</span> : null}
-                <h3 className="h3 plan-name">
-                  {tier.name.en}
-                  {tier.kicker ? <span className="kicker">{tier.kicker.en}</span> : null}
-                </h3>
-                <p className="tagline">{tier.tagline.en}</p>
-                <p className="best-for">{tier.bestFor.en}</p>
-                <div className="save-slot holiday-only">
-                  {billing === "monthly" && tier.monthlySave ? (
-                    <span className={`save${tier.monthlySaveProminent ? " big" : ""}`}>{saveLabel(tier.monthlySave, "en")}</span>
-                  ) : null}
+                <div className={`plan${tier.featured ? " featured" : ""}`}>
+                  {tier.featured ? <span className="plan-ring" aria-hidden="true" /> : null}
+                  <span className="plan-light" aria-hidden="true" />
+                  {tier.featured ? <span className="flag">Most popular</span> : null}
+                  <h3 className="h3 plan-name">
+                    {tier.name.en}
+                    {tier.kicker ? <span className="kicker">{tier.kicker.en}</span> : null}
+                  </h3>
+                  <p className="tagline">{tier.tagline.en}</p>
+                  <p className="best-for">{tier.bestFor.en}</p>
+                  <div className="price">
+                    {tier.price.from ? <span className="from">from</span> : null}
+                    <span className="amt tabular">{usd(tier.price.amount)}</span>
+                    <span className="per">/mo</span>
+                  </div>
+                  <p className="terms">
+                    <span className="block fee-line">{BUILD_FEE.line.en}</span>
+                    <span className="block">{PLAN.termMonths}-month minimum, then month to month.</span>
+                  </p>
+                  <p className="closer">{tier.closer ? tier.closer.en : ""}</p>
+                  <a href={PREVIEW_CTA} className={`pill${tier.featured ? " glow" : " ghost"}`} onClick={() => onChoose(tier)}>
+                    {tier.cta?.en ?? `Choose ${tier.name.en}`}
+                  </a>
+                  <ul>
+                    {tier.inherits ? (
+                      <li className="inherits">
+                        <span>{tier.inherits.en}</span>
+                      </li>
+                    ) : null}
+                    {tier.features.map((f) => (
+                      <li key={f.en} className={f.excluded ? "excluded" : undefined}>
+                        {f.excluded ? <Dash /> : <Check />}
+                        <span>{f.en}</span>
+                        {f.soon ? <span className="soon">When it launches</span> : null}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <div className="price" aria-live="polite">
-                  <AnimatePresence mode="popLayout" initial={false}>
-                    <motion.span
-                      key={billing}
-                      style={{ display: "inline-flex", alignItems: "baseline", gap: 6, flexWrap: "wrap", justifyContent: "center" }}
-                      initial={{ y: 28, opacity: 0, filter: "blur(8px)" }}
-                      animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-                      exit={{ y: -28, opacity: 0, filter: "blur(8px)" }}
-                      transition={{ duration: 0.5, ease: EASE }}
-                    >
-                      {sale != null ? <s className="was holiday-only">{usd(regular.amount)}</s> : null}
-                      {regular.from ? <span className="from">from</span> : null}
-                      {sale != null ? <span className="amt tabular holiday-only">{usd(sale)}</span> : null}
-                      <span className={`amt tabular${sale != null ? " holiday-off" : ""}`}>{usd(regular.amount)}</span>
-                      <span className="per">{billing === "monthly" ? "/mo" : "one-time"}</span>
-                    </motion.span>
-                  </AnimatePresence>
-                </div>
-                <p className="save-once">
-                  {sale != null ? <span className="holiday-only">{onceSaveLabel(regular.amount - sale, "en")}</span> : null}
-                </p>
-                <p className="terms">
-                  {billing === "monthly" ? (
-                    <>
-                      <span className="block setup">
-                        {normal ? (
-                          <>
-                            <s className="was-fee">{normal} setup</s>
-                            <span className="limited">Limited time</span>
-                          </>
-                        ) : null}
-                      </span>
-                      <span className="block">
-                        {tier.setupOfferLine ? (
-                          <>
-                            <span className="holiday-only">{tier.setupOfferLine.en}</span>
-                            <span className="holiday-off">{tier.setupLine.en}</span>
-                          </>
-                        ) : (
-                          tier.setupLine.en
-                        )}
-                      </span>
-                      <span className="block">{PLAN.termMonths}-month minimum, then month to month.</span>
-                    </>
-                  ) : (
-                    onceCareLine("en")
-                  )}
-                </p>
-                <p className="closer">{billing === "monthly" && tier.closer ? tier.closer.en : ""}</p>
-                <a href={PREVIEW_CTA} className={`pill${tier.featured ? " glow" : " ghost"}`} onClick={() => onChoose(tier)}>
-                  {billing === "monthly" && tier.offerCta ? (
-                    <>
-                      <span className="holiday-only">{tier.offerCta.en}</span>
-                      <span className="holiday-off">{tier.cta?.en ?? `Choose ${tier.name.en}`}</span>
-                    </>
-                  ) : (
-                    tier.cta?.en ?? `Choose ${tier.name.en}`
-                  )}
-                </a>
-                <ul>
-                  {tier.inherits ? (
-                    <li className="inherits">
-                      <span>{tier.inherits.en}</span>
-                    </li>
-                  ) : null}
-                  {tier.features.map((f) => (
-                    <li key={f.en} className={f.excluded ? "excluded" : undefined}>
-                      {f.excluded ? <Dash /> : <Check />}
-                      <span>{f.en}</span>
-                      {f.soon ? <span className="soon">When it launches</span> : null}
-                    </li>
-                  ))}
-                </ul>
-              </div>
               </Rise>
-            );
-          })}
+            ))}
+          </div>
         </div>
-        </div>
-        <p className="fine center" style={{ marginTop: 28, maxWidth: 640, marginInline: "auto", fontSize: 13 }}>
-          {billing === "monthly"
-            ? `These prices are flat. Starter adds a one-time ${usd(SETUP_FEE)} setup fee. Business and Growth are $0 setup for a limited time (normally $800 to $1,000+). You still see your finished site before you pay.`
-            : `The first year of hosting is included. After that, hosting and support is ${usd(PLAN.careMonthly)} a month. You still see your finished site before you pay.`}
-        </p>
+
+        <BuildFee />
       </div>
     </section>
   );

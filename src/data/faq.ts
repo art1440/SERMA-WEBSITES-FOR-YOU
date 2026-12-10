@@ -11,8 +11,7 @@ import type { L10n } from "@/i18n/types";
  * cost are stated plainly here on purpose: no one should learn about them at signing.
  *
  * PRICES: never type a price here. Use the tokens from `priceTokens()` in pricing.ts
- * ({starter}, {business}, {growth}, {starterOnce}, {businessOnce}, {growthOnce}, {care},
- * {setup}, {term}); PricingFaq fills them, so the FAQ always matches the cards.
+ * ({starter}, {business}, {growth}, {care}, {term}); PricingFaq fills them, so the FAQ always matches the cards.
  */
 export type FaqGroupId = "start" | "money" | "after" | "why";
 
@@ -127,12 +126,12 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "from",
     group: "money",
     q: {
-      en: "Are the monthly prices the full price?",
-      es: "¿Los precios mensuales son el precio completo?",
+      en: "Is the monthly price everything I pay?",
+      es: "¿El precio mensual es todo lo que pago?",
     },
     a: {
-      en: "Yes. Starter is {starter} a month plus a one-time {setup} setup fee. Business is {business} a month and Growth is {growth} a month. Business and Growth have $0 setup for a limited time (normally $800 to $1,000+). The monthly price does not go up based on pages.",
-      es: "Sí. Inicial cuesta {starter} al mes más un pago de arranque único de {setup}. Negocio cuesta {business} al mes y Crecimiento {growth} al mes. Negocio y Crecimiento tienen el arranque en $0 por tiempo limitado (normalmente de $800 a más de $1,000). El precio mensual no sube según las páginas.",
+      en: "Almost. Starter is {starter} a month, Business is {business} a month and Growth is {growth} a month. On top of that there is a one-time build fee for designing and building your site. That fee is different for every business, because it depends on how big your business is and how much you want on your site. We quote it before you commit to anything. The monthly price never goes up based on pages.",
+      es: "Casi. Inicial cuesta {starter} al mes, Negocio {business} al mes y Crecimiento {growth} al mes. Además hay un pago único de creación por diseñar y construir su sitio. Ese pago es diferente para cada negocio, porque depende del tamaño de su negocio y de lo que quiera en su sitio. Se lo cotizamos antes de que se comprometa a nada. El precio mensual nunca sube según las páginas.",
     },
   },
   {
@@ -143,8 +142,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Qué incluye el precio mensual?",
     },
     a: {
-      en: "Your monthly price covers the website in your package and keeping it running: hosting, your domain, security, a real person when you need help, and the edits your plan includes. Business and Growth have $0 setup for a limited time (normally $800 to $1,000+). Starter adds a one-time {setup} setup fee. There is no hourly billing. Your first payment is due when you approve your finished site.",
-      es: "Su precio mensual cubre el sitio de su paquete y mantenerlo funcionando: el hospedaje, su dominio, la seguridad, una persona real cuando necesite ayuda y los cambios que incluye su plan. Negocio y Crecimiento no tienen pago de arranque por tiempo limitado. Inicial suma un pago de arranque único de {setup}. No hay cobro por hora. Su primer pago se cobra cuando aprueba su sitio terminado.",
+      en: "Your monthly price covers the website in your package and keeping it running: hosting, your domain, security, a real person when you need help, and the edits your plan includes. Designing and building the site is a separate one-time build fee, quoted for your business. There is no hourly billing. Your first payment is due when you approve your finished site.",
+      es: "Su precio mensual cubre el sitio de su paquete y mantenerlo funcionando: el hospedaje, su dominio, la seguridad, una persona real cuando necesite ayuda y los cambios que incluye su plan. Diseñar y construir el sitio es un pago único de creación aparte, cotizado para su negocio. No hay cobro por hora. Su primer pago se cobra cuando aprueba su sitio terminado.",
     },
   },
   {
@@ -160,15 +159,15 @@ export const FAQ_ITEMS: FaqItem[] = [
     },
   },
   {
-    id: "pay-once",
+    id: "build-fee",
     group: "money",
     q: {
-      en: "Can I pay once instead of monthly?",
-      es: "¿Puedo hacer un solo pago en lugar de pagar cada mes?",
+      en: "How much is the one-time build fee?",
+      es: "¿Cuánto cuesta el pago único de creación?",
     },
     a: {
-      en: "Yes. Starter is {starterOnce}, Business is {businessOnce}, and Growth is {growthOnce}. That payment covers the design and build. We host and manage the site for you: the first year is included, then hosting and management is {care} a month. The site stays with Serma. You still only pay after you’ve seen and approved the finished site. If the Growth card shows a lower price, that price applies until the date printed on the card.",
-      es: "Sí. Inicial cuesta {starterOnce}, Negocio {businessOnce} y Crecimiento {growthOnce}. Ese pago cubre el diseño y la creación. Nosotros hospedamos y administramos el sitio: el primer año va incluido y después el hospedaje y la administración cuestan {care} al mes. El sitio sigue siendo de Serma. Aun así, solo paga después de ver y aprobar el sitio terminado. Si la tarjeta de Crecimiento muestra un precio más bajo, ese precio aplica hasta la fecha impresa en la tarjeta.",
+      en: "It depends on your business, so it varies from one business to the next. What moves it: how many pages you need, how many services, prices or menu items we write up, how many photos we lay out, and features like online booking or ordering. A food truck with one menu costs less to build than a salon with ten services and online booking. We tell you the exact amount before you commit, it is paid once, and you still only pay after you’ve seen and approved the finished site.",
+      es: "Depende de su negocio, así que varía de un negocio a otro. Lo que lo mueve: cuántas páginas necesita, cuántos servicios, precios o platillos redactamos, cuántas fotos acomodamos y funciones como citas o pedidos en línea. Un food truck con un solo menú cuesta menos que un salón con diez servicios y citas en línea. Le damos el monto exacto antes de que se comprometa, se paga una sola vez, y aun así solo paga después de ver y aprobar el sitio terminado.",
     },
   },
   {
@@ -191,8 +190,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Qué paquete me conviene?",
     },
     a: {
-      en: "Starter ({starter}/mo plus a one-time {setup} setup) is one simple page so customers can find and call you. It has no extra pages, no contact form, no booking or social links, and no Spanish. Business ({business}/mo, $0 setup for a limited time) is a full website: up to 5 pages, a contact form, links to your booking tool, Instagram, and Facebook, a photo gallery, and 3 edits a month. Growth ({growth}/mo, $0 setup for a limited time) is the one to pick if you want more customers: everything in Business, in English and Spanish, plus your Google Business Profile set up and optimized every month to help you rank higher on Google Maps, online booking or ordering built into your site, your Google reviews on the site, a specials banner we update whenever you send us a deal, and unlimited text and photo edits with same-day support. One extra customer a month pays for the difference. Not sure? Get the free preview first and we’ll tell you honestly which one fits.",
-      es: "Inicial ({starter}/mes más un pago de arranque único de {setup}) es una página sencilla para que sus clientes lo encuentren y le llamen. No tiene páginas extra, ni formulario, ni enlaces de citas o redes, ni español. Negocio ({business}/mes, arranque en $0) es un sitio completo: hasta 5 páginas, formulario de contacto, enlaces a su herramienta de citas, Instagram y Facebook, galería de fotos y 3 cambios al mes. Crecimiento ({growth}/mes, arranque en $0) es el que conviene si quiere más clientes: todo lo de Negocio, en inglés y en español, más su Perfil de Empresa en Google configurado y optimizado cada mes para ayudarle a subir en Google Maps, citas o pedidos en línea dentro de su sitio, sus reseñas de Google en el sitio, un banner de promociones que actualizamos cada vez que nos manda una oferta y cambios ilimitados de textos y fotos con soporte el mismo día. Un cliente extra al mes paga la diferencia. ¿No está seguro? Pida primero la vista previa gratis y le diremos con honestidad cuál le conviene.",
+      en: "Starter ({starter}/mo) is one simple page so customers can find and call you. It has no extra pages, no contact form, no booking or social links, and no Spanish. Business ({business}/mo) is a full website: up to 5 pages, a contact form, links to your booking tool, Instagram, and Facebook, a photo gallery, and 3 edits a month. Growth ({growth}/mo) is the one to pick if you want more customers: everything in Business, in English and Spanish, plus your Google Business Profile set up and optimized every month to help you rank higher on Google Maps, online booking or ordering built into your site, your Google reviews on the site, a specials banner we update whenever you send us a deal, and unlimited text and photo edits with same-day support. One extra customer a month pays for the difference. Each also has a one-time build fee sized to your business. Not sure? Get the free preview first and we’ll tell you honestly which one fits.",
+      es: "Inicial ({starter}/mes) es una página sencilla para que sus clientes lo encuentren y le llamen. No tiene páginas extra, ni formulario, ni enlaces de citas o redes, ni español. Negocio ({business}/mes) es un sitio completo: hasta 5 páginas, formulario de contacto, enlaces a su herramienta de citas, Instagram y Facebook, galería de fotos y 3 cambios al mes. Crecimiento ({growth}/mes) es el que conviene si quiere más clientes: todo lo de Negocio, en inglés y en español, más su Perfil de Empresa en Google configurado y optimizado cada mes para ayudarle a subir en Google Maps, citas o pedidos en línea dentro de su sitio, sus reseñas de Google en el sitio, un banner de promociones que actualizamos cada vez que nos manda una oferta y cambios ilimitados de textos y fotos con soporte el mismo día. Un cliente extra al mes paga la diferencia. Cada uno lleva además un pago único de creación según su negocio. ¿No está seguro? Pida primero la vista previa gratis y le diremos con honestidad cuál le conviene.",
     },
   },
   {
@@ -289,8 +288,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿El dominio y mis fotos son míos?",
     },
     a: {
-      en: "Photos you give us stay yours. The website, its design and code, and any domain we register for you do not: they stay with Serma Web Design the whole time. That is true on a monthly plan and if you pay once for the build. You have a license to use the site for your business only while you are paying, including the hosting fee after a pay-once build. If you cancel or stop paying, that license ends, the site goes offline, and nothing transfers to you, unless a separate written buyout says otherwise.",
-      es: "Las fotos que usted nos entrega siguen siendo suyas. El sitio web, su diseño y su código, y cualquier dominio que registremos para usted, no: siguen siendo de Serma Web Design todo el tiempo. Eso es así en un plan mensual y también si paga una vez por la creación. Usted tiene una licencia para usar el sitio en su negocio solo mientras esté pagando, incluida la cuota de hospedaje después de un pago único. Si cancela o deja de pagar, esa licencia termina, el sitio queda fuera de línea y nada se le transfiere, salvo que una compra por escrito por separado diga otra cosa.",
+      en: "Photos you give us stay yours. The website, its design and code, and any domain we register for you do not: they stay with Serma Web Design the whole time. Paying the build fee does not change that. You have a license to use the site for your business only while your plan is active. If you cancel or stop paying, that license ends, the site goes offline, and nothing transfers to you, unless a separate written buyout says otherwise.",
+      es: "Las fotos que usted nos entrega siguen siendo suyas. El sitio web, su diseño y su código, y cualquier dominio que registremos para usted, no: siguen siendo de Serma Web Design todo el tiempo. Pagar la creación no cambia eso. Usted tiene una licencia para usar el sitio en su negocio solo mientras su plan esté activo. Si cancela o deja de pagar, esa licencia termina, el sitio queda fuera de línea y nada se le transfiere, salvo que una compra por escrito por separado diga otra cosa.",
     },
   },
   {

@@ -6,7 +6,7 @@ import { EASE_EDITORIAL } from "@/lib/motion";
 
 /**
  * Odometer: a whole number whose digits roll vertically when it changes, like the wheels of a
- * car's odometer. Built for the Monthly / Pay once price switch ($99 ⇄ $999, $149 ⇄ $1,299).
+ * car's odometer. Rolls each price in as the cards arrive.
  *
  * How it moves (transform and opacity only):
  *  - Every digit is a window onto a vertical strip of 0–9 (repeated, so a roll never runs out).

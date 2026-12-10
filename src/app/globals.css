@@ -2,11 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Holiday offer. Both prices are in the HTML. The head script sets data-offer="0"
-   after December 31, 2026, before first paint, and these rules hide the sale. */
-html[data-offer="0"] .holiday-only { display: none !important; }
-html:not([data-offer="0"]) .holiday-off { display: none !important; }
-
 /* ------------------------------------------------------------------ *
  * Colour tokens (channel form, consumed by tailwind.config.ts as
  * rgb(var(--x) / <alpha-value>)). Light = :root, dark = html.dark.
