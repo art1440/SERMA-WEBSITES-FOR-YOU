@@ -3,6 +3,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, type ReactNode } from "react";
 import { useLanguage } from "@/context/LanguageContext";
+import { useMotionPause } from "@/context/MotionPauseContext";
 import { FROM_MONTHLY, usd } from "@/data/pricing";
 import { fill } from "@/i18n/types";
 import { EASE_EDITORIAL } from "@/lib/motion";
@@ -18,6 +19,8 @@ import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 export function PriceAnchor() {
   const { t } = useLanguage();
   const reduce = useReducedMotionSafe();
+  // The pause switch only stops CSS keyframes, so the looping light checks it itself.
+  const { paused } = useMotionPause();
   // useInView on the block (not whileInView on each bar): inside the pricing section the per-bar trigger never fired.
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
@@ -47,7 +50,7 @@ export function PriceAnchor() {
 
         {/* Serma: the build fee is quoted per business, so no amount is drawn. */}
         <Row us label={a.us} up={a.usUp} then={fill(a.usMonthly, { price: usd(FROM_MONTHLY) })} dashed>
-          {reduce ? null : (
+          {reduce || paused ? null : (
             <motion.span
               className="absolute inset-y-0 left-0 block w-1/5 rounded-full bg-[linear-gradient(90deg,transparent,rgb(var(--aqua-glow)/0.9),transparent)]"
               initial={{ x: "0%", opacity: 0 }}

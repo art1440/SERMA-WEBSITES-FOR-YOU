@@ -642,12 +642,13 @@ function Compare() {
 /**
  * The build fee, explained once under the packages. No number on purpose: it is sized to the
  * business. The meter fills left to right as it scrolls in and three example businesses light up
- * along it, so "it depends" reads as a scale, not a dodge.
+ * along it, so "it depends" reads as a scale, not a dodge. Each label owns a third of the meter,
+ * so they can wrap but never overlap, however narrow the screen.
  */
 const FEE_STOPS = [
-  { at: 0.12, label: "Food truck", note: "one menu" },
+  { at: 1 / 6, label: "Food truck", note: "one menu" },
   { at: 0.5, label: "Barbershop", note: "a few services" },
-  { at: 0.88, label: "Salon", note: "10 services + booking" },
+  { at: 5 / 6, label: "Salon", note: "10 services + booking" },
 ] as const;
 
 function BuildFee() {
