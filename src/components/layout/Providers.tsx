@@ -3,7 +3,6 @@
 import { MotionConfig } from "framer-motion";
 import type { ReactNode } from "react";
 import { BootLoaderGuard } from "@/components/layout/BootLoaderReady";
-import { BillingProvider } from "@/context/BillingContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { MockupProvider } from "@/context/MockupContext";
 import { MotionPauseProvider } from "@/context/MotionPauseContext";
@@ -17,14 +16,12 @@ export function Providers({ children }: { children: ReactNode }) {
   return (
     <LanguageProvider>
       <BootLoaderGuard />
-      <BillingProvider>
-        <MotionPauseProvider>
-          <MotionConfig reducedMotion="user">
-            <GlassSheen />
-            <MockupProvider>{children}</MockupProvider>
-          </MotionConfig>
-        </MotionPauseProvider>
-      </BillingProvider>
+      <MotionPauseProvider>
+        <MotionConfig reducedMotion="user">
+          <GlassSheen />
+          <MockupProvider>{children}</MockupProvider>
+        </MotionConfig>
+      </MotionPauseProvider>
     </LanguageProvider>
   );
 }

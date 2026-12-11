@@ -2,52 +2,33 @@ import type { L10n, Locale } from "@/i18n/types";
 
 /**
  * The three packages on the Pricing tab, and the single source of truth for every price on the
- * site: the cards, the price comparison bars, the "Why Serma" table, the hero chip, the enquiry
- * form and the FAQ all read their numbers from here (the FAQ through `priceTokens`).
+ * site: the cards, the "Why Serma" table, the hero chip, the enquiry form and the FAQ all read
+ * their numbers from here (the FAQ through `priceTokens`).
  *
- * Two ways to pay. Monthly is the default and the first thing people see:
- *  - monthly: a flat price a month. Starter adds SETUP_FEE once. Business and Growth are $0 setup
- *    for a limited time; their regular setup (`normalSetup`) is shown struck through.
- *    The first payment is due when the client approves the finished site. The plan then runs for
- *    PLAN.termMonths from the date of that first payment (see /terms), then month to month.
- *  - once: a flat price for the design and build. Serma keeps the site and hosts it.
- *    The first year of hosting is included. After that, hosting and management is PLAN.careMonthly
- *    a month. Growth is discounted through the holiday offer (OFFER_ENDS).
+ * The site shows monthly prices only. Every new site also has a one-time build fee, and that fee
+ * is never printed as a number: it depends on the business and how much goes on the site, so it
+ * is quoted on the intro call (BUILD_FEE). The build fee and the first month are due when the
+ * client approves the finished site. The plan then runs for PLAN.termMonths from the date of that
+ * first payment (see /terms), then month to month.
  *
  * Monthly prices are flat: `from` is false, so no card says "from".
  * Every feature is a two-language string. `excluded: true` is a limit (Starter), shown without a check.
  */
-export type Billing = "monthly" | "once";
-
-export const BILLINGS: readonly Billing[] = ["monthly", "once"] as const;
-
 export type Feature = L10n & { soon?: boolean; excluded?: boolean };
 
 export type Price = {
-  /** Whole US dollars. The regular price. */
+  /** Whole US dollars a month. */
   amount: number;
-  /** True when the price is a starting point. Monthly and pay-once prices are flat, so this stays false. */
+  /** True when the price is a starting point. Monthly prices are flat, so this stays false. */
   from: boolean;
-  /** Holiday price. Shown instead of `amount` until OFFER_ENDS, with `amount` struck through. */
-  sale?: number;
 };
 
 export type Tier = {
   id: "starter" | "business" | "growth";
   name: L10n;
   tagline: L10n;
-  prices: Record<Billing, Price>;
-  /** Line under the monthly price: the setup fee, or "$0 setup". */
-  setupLine: L10n;
-  /** Replaces setupLine while the holiday offer is on. */
-  setupOfferLine?: L10n;
-  /** Regular one-time setup, waived for a limited time (Business, Growth). `plus` reads "$1,000+". */
-  normalSetup?: { amount: number; plus?: boolean };
-  /** Holiday save on the monthly card, in whole dollars. Growth's is the large one. */
-  monthlySave?: number;
-  monthlySaveProminent?: boolean;
-  /** Monthly button label while the holiday offer is on. */
-  offerCta?: L10n;
+  /** The monthly price. */
+  price: Price;
   /** The highlighted card: lifted and marked "Most popular". */
   featured?: boolean;
   /** "Everything in X, plus:" line above the list (Business and Growth). */
@@ -58,7 +39,7 @@ export type Tier = {
   bestFor: L10n;
   /** Small label beside the name (Growth: "More customers"). */
   kicker?: L10n;
-  /** Button label on the monthly card, when it differs from "Choose {name}". */
+  /** Button label, when it differs from "Choose {name}". */
   cta?: L10n;
   features: Feature[];
 };
@@ -66,42 +47,28 @@ export type Tier = {
 export const PLAN = {
   /** Minimum length of a monthly plan, in months, counted from the date of the first payment. */
   termMonths: 12,
-  /** Hosting and support after the first year of a one-time purchase, in US dollars a month. */
+  /** Hosting fee named in the terms for older pay-once builds, in US dollars a month. Not shown on the pricing cards. */
   careMonthly: 29,
 } as const;
 
-/** One-time setup on the Starter monthly plan. Business and Growth are $0. */
-export const SETUP_FEE = 399;
-
 /**
- * Real end of the holiday offer: end of December 31, 2026, US Central (Texas).
- * No countdown. After this instant the sale price and save badges turn off.
+ * The one-time build fee. Deliberately no number: it varies from business to business.
+ * `line` sits under every monthly price; `title` and `body` explain it once under the packages.
  */
-export const OFFER_ENDS = "2026-12-31T23:59:59-06:00";
-
-export function offerActive(now = Date.now()): boolean {
-  return now <= Date.parse(OFFER_ENDS);
-}
-
-/**
- * Runs in <head> before first paint. Static HTML includes both the holiday price and the
- * regular price. After OFFER_ENDS this sets data-offer="0" so CSS hides the sale. It does not
- * run during React render, so the built HTML and the hydrated tree stay the same.
- */
-export const OFFER_INIT_SCRIPT = `(function(){var end=Date.parse(${JSON.stringify(OFFER_ENDS)});if(!(Date.now()<=end))document.documentElement.setAttribute("data-offer","0");})();`;
-
-export const OFFER_COPY = {
-  banner: {
-    en: "Limited time: $0 setup on Business and Growth (normally $800 to $1,000+). Ends December 31, 2026.",
-    es: "Por tiempo limitado: arranque en $0 en Negocio y Crecimiento (normalmente de $800 a más de $1,000). Termina el 31 de diciembre de 2026.",
+export const BUILD_FEE = {
+  line: {
+    en: "+ a one-time build fee, quoted for your business",
+    es: "+ un pago único de creación, cotizado para su negocio",
   },
-  bridge: {
-    en: `Pay once for your build. We host and manage it for you: first year included, then just ${usd(PLAN.careMonthly)}/mo.`,
-    es: `Pague una vez por la creación. Nosotros lo hospedamos y lo administramos: el primer año va incluido y después solo ${usd(PLAN.careMonthly)} al mes.`,
+  title: {
+    en: "About the one-time build fee",
+    es: "Sobre el pago único de creación",
+  },
+  body: {
+    en: "Every business is different, so every build is too. Your one-time build fee depends on the size of your business and how much you want on your site: how many pages, services or menu items, photos, and features like booking or ordering. A food truck with one menu costs less to build than a salon with ten services and online booking. We quote you the exact amount when we get back to you, before you commit to anything, and nothing is due until you’ve seen your finished site and said yes.",
+    es: "Cada negocio es diferente, y cada sitio también. Su pago único de creación depende del tamaño de su negocio y de lo que quiera en su sitio: cuántas páginas, servicios o platillos, fotos y funciones como citas o pedidos. Un food truck con un solo menú cuesta menos que un salón con diez servicios y citas en línea. Le damos el monto exacto cuando le contactemos, antes de que se comprometa a nada, y no paga nada hasta ver su sitio terminado y decir que sí.",
   },
 } as const;
-
-const setupFee = usd(SETUP_FEE);
 
 export const TIERS: Tier[] = [
   {
@@ -112,14 +79,7 @@ export const TIERS: Tier[] = [
       es: "Una página sencilla para que sus clientes lo encuentren y le llamen.",
     },
     bestFor: { en: "Best for getting found and called, fast.", es: "Ideal para que lo encuentren y le llamen, rápido." },
-    prices: {
-      monthly: { amount: 99, from: false },
-      once: { amount: 899, from: false },
-    },
-    setupLine: {
-      en: `${setupFee} one-time setup`,
-      es: `Pago de arranque: ${setupFee}, una sola vez`,
-    },
+    price: { amount: 99, from: false },
     features: [
       { en: "One-page site with your services, hours, and location", es: "Sitio de una página con sus servicios, horario y ubicación" },
       { en: "Tap-to-call button and map", es: "Botón para llamar y mapa" },
@@ -143,13 +103,7 @@ export const TIERS: Tier[] = [
       en: "Best for businesses that already stay busy through word of mouth.",
       es: "Ideal para negocios que ya se mantienen ocupados de boca en boca.",
     },
-    prices: {
-      monthly: { amount: 149, from: false },
-      once: { amount: 1499, from: false },
-    },
-    setupLine: { en: "$0 setup · limited time", es: "Arranque en $0 · por tiempo limitado" },
-    normalSetup: { amount: 800 },
-    monthlySave: 800,
+    price: { amount: 149, from: false },
     inherits: { en: "Everything in Starter, plus:", es: "Todo lo de Inicial, y además:" },
     features: [
       { en: "Up to 5 pages", es: "Hasta 5 páginas" },
@@ -169,14 +123,7 @@ export const TIERS: Tier[] = [
     bestFor: { en: "Best for getting more customers every month.", es: "Ideal para conseguir más clientes cada mes." },
     kicker: { en: "More customers", es: "Más clientes" },
     cta: { en: "Get more customers", es: "Quiero más clientes" },
-    prices: {
-      monthly: { amount: 199, from: false },
-      once: { amount: 2399, from: false, sale: 2199 },
-    },
-    setupLine: { en: "$0 setup · limited time", es: "Arranque en $0 · por tiempo limitado" },
-    normalSetup: { amount: 1000, plus: true },
-    monthlySave: 1000,
-    monthlySaveProminent: true,
+    price: { amount: 199, from: false },
     featured: true,
     inherits: { en: "Everything in Business, plus:", es: "Todo lo de Negocio, y además:" },
     closer: {
@@ -206,82 +153,38 @@ export const TIERS: Tier[] = [
   },
 ];
 
-/** "$800" / "$1,000+": the regular setup a limited-time $0 setup replaces. */
-export function normalSetupLabel(t: Tier): string | null {
-  return t.normalSetup ? `${usd(t.normalSetup.amount)}${t.normalSetup.plus ? "+" : ""}` : null;
-}
-
 /** "$1,299". Both languages use U.S. number conventions. */
 export function usd(amount: number): string {
   return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(amount);
 }
 
-/**
- * The price a card shows. `offer` is chosen by the caller. Render does not read the clock:
- * both prices are in the HTML, and the head script hides the sale after OFFER_ENDS.
- */
-export function displayPrice(t: Tier, billing: Billing, offer: boolean): { amount: number; was?: number; from: boolean } {
-  const p = t.prices[billing];
-  if (offer && billing === "once" && p.sale != null) {
-    return { amount: p.sale, was: p.amount, from: false };
-  }
-  return { amount: p.amount, from: p.from };
-}
-
-/** "SAVE $598" / "AHORRA $598". */
-export function saveLabel(amount: number, locale: Locale): string {
-  return locale === "es" ? `AHORRA ${usd(amount)}` : `SAVE ${usd(amount)}`;
-}
-
-/** Small pay-once chip. The dollars are the gap between the regular price and the sale. */
-export function onceSaveLabel(saved: number, locale: Locale): string {
-  const n = usd(saved);
-  return locale === "es" ? `Ahorra ${n} hasta el 31 de dic.` : `Save ${n} through Dec 31`;
-}
-
-/** Hosting line under a pay-once price. */
-export function onceCareLine(locale: Locale): string {
-  const n = usd(PLAN.careMonthly);
-  return locale === "es"
-    ? `El primer año de hospedaje va incluido. Después, ${n} al mes.`
-    : `First year of hosting included. Then ${n}/mo.`;
-}
-
 /** The lowest monthly price on the site ("Websites from $99/mo"). */
-export const FROM_MONTHLY = Math.min(...TIERS.map((t) => t.prices.monthly.amount));
+export const FROM_MONTHLY = Math.min(...TIERS.map((t) => t.price.amount));
 
 const tier = (id: Tier["id"]) => TIERS.find((t) => t.id === id)!;
 
 /**
  * Price tokens for copy kept outside this file (FAQ answers, dictionary lines), so a price is
- * only ever typed once. Use them with `fill()`: "Starter is {starter}/mo". `{setup}` is the
- * Starter one-time setup fee.
+ * only ever typed once. Use them with `fill()`: "Starter is {starter}/mo".
  */
 export function priceTokens(): Record<string, string> {
   return {
-    starter: usd(tier("starter").prices.monthly.amount),
-    business: usd(tier("business").prices.monthly.amount),
-    growth: usd(tier("growth").prices.monthly.amount),
-    starterOnce: usd(tier("starter").prices.once.amount),
-    businessOnce: usd(tier("business").prices.once.amount),
-    growthOnce: usd(tier("growth").prices.once.amount),
-    growthOnceWas: usd(tier("growth").prices.once.amount),
+    starter: usd(tier("starter").price.amount),
+    business: usd(tier("business").price.amount),
+    growth: usd(tier("growth").price.amount),
     fromMonthly: usd(FROM_MONTHLY),
     care: usd(PLAN.careMonthly),
-    setup: usd(SETUP_FEE),
     term: String(PLAN.termMonths),
   };
 }
 
-/** One package's price as words, for screen readers: "Business: $149 a month". */
-export function spokenPrice(t: Tier, billing: Billing, locale: Locale, offer = false): string {
-  const p = displayPrice(t, billing, offer);
-  const words = {
-    en: { from: "from ", monthly: " a month", once: " one-time", was: ", was " },
-    es: { from: "desde ", monthly: " al mes", once: " en un solo pago", was: ", antes " },
+/** One package's price as words, for screen readers: "Business: $149 a month, plus a one-time build fee". */
+export function spokenPrice(t: Tier, locale: Locale): string {
+  const w = {
+    en: { from: "from ", month: " a month, plus a one-time build fee" },
+    es: { from: "desde ", month: " al mes, más un pago único de creación" },
   }[locale];
-  const was = p.was != null ? `${words.was}${usd(p.was)}` : "";
-  return `${t.name[locale]}: ${p.from ? words.from : ""}${usd(p.amount)}${words[billing]}${was}`;
+  return `${t.name[locale]}: ${t.price.from ? w.from : ""}${usd(t.price.amount)}${w.month}`;
 }
 
 /**
