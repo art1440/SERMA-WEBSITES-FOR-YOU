@@ -615,9 +615,9 @@
 }
 .gx .b-panel .builder { margin-top: 0; }
 .gx .b-panel .wrap, .gx .b-panel .b-grid { margin-inline: auto; }
+/* The Spanish page keeps its own fixed call bar at the bottom below md (768px, ~88px tall): ride above it. */
+@media (max-width: 767px) { .gx .b-panel .b-bar { bottom: 100px; } }
 @media (max-width: 900px) {
-  /* The Spanish page keeps its own fixed call bar at the bottom (about 88px): ride above it. */
-  .gx .b-panel .b-bar { bottom: 100px; }
   /* Inside the page's own margins, give the tiles the room instead of the panel. */
   .gx .b-panel { padding: 36px 8px 28px; border-radius: 28px; }
   .gx .b-panel .builder .center { padding-inline: 10px; }

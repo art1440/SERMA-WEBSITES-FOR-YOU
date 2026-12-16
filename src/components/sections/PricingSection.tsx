@@ -211,8 +211,11 @@ export function PricingSection() {
   const reduce = useReducedMotionSafe();
   const p = t.pricing;
   const [plan, setPlan] = useState<Tier | null>(null);
-  /** A plan built in the plan builder: its written summary goes into the form instead of the one-liner. */
-  const [built, setBuilt] = useState<string | undefined>();
+  /**
+   * A plan built in the plan builder: its written summary goes into the form instead of the
+   * one-liner. Kept with its language, so a language switch falls back to the one-liner.
+   */
+  const [built, setBuilt] = useState<{ text: string; locale: typeof locale } | undefined>();
   const [builderPlan, setBuilderPlan] = useState<Tier["id"]>("growth");
   const mailto = `mailto:${siteConfig.contactEmail}?subject=${encodeURIComponent(p.emailSubject)}&body=${encodeURIComponent(p.emailBody)}`;
   const phone = siteConfig.contactPhone;
@@ -288,7 +291,7 @@ export function PricingSection() {
               onSend={(tier, summary, e) => {
                 e.preventDefault();
                 setPlan(tier);
-                setBuilt(summary);
+                setBuilt({ text: summary, locale });
                 goToForm();
               }}
             />
@@ -341,7 +344,7 @@ export function PricingSection() {
                 </AnimatePresence>
               </div>
 
-              <EnquiryForm prefill={plan ? (built ?? fill(p.prefill, { plan: plan.name[locale] })) : undefined} />
+              <EnquiryForm prefill={plan ? (built?.locale === locale ? built.text : fill(p.prefill, { plan: plan.name[locale] })) : undefined} />
 
               <div className="mt-7 flex flex-col gap-2.5 border-t border-bone/[0.14] pt-6 text-[0.9375rem]">
                 <a href={mailto} className="link-quiet break-all">
