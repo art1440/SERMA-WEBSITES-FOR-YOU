@@ -171,6 +171,18 @@ export const FAQ_ITEMS: FaqItem[] = [
     },
   },
   {
+    id: "add-later",
+    group: "money",
+    q: {
+      en: "Can I add or remove extras later?",
+      es: "¿Puedo agregar o quitar extras después?",
+    },
+    a: {
+      en: "Yes. Start with what you need today and add extras like online booking, a Spanish version or business email whenever you’re ready. Each one is a flat monthly price. If your extras add up to more than Growth, we’ll tell you and switch you to Growth, so you never pay more than you have to.",
+      es: "Sí. Empiece con lo que necesita hoy y agregue extras como citas en línea, una versión en español o correo de negocio cuando quiera. Cada uno tiene un precio mensual fijo. Si sus extras suman más que Crecimiento, se lo decimos y lo pasamos a Crecimiento, para que nunca pague de más.",
+    },
+  },
+  {
     id: "dont-like-it",
     group: "money",
     q: {

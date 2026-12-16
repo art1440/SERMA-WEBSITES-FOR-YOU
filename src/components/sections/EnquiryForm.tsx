@@ -36,11 +36,17 @@ export function clean(value: FormDataEntryValue | null, max: number, keepLines =
   return v.trim().slice(0, max);
 }
 
-/** A plan picked on the Pricing tab arrives as a sentence naming it; find which tier that is. */
+/**
+ * A plan picked on the Pricing tab arrives as a sentence naming it; find which tier that is.
+ * The first package named wins: a built plan names the main package first, then any extra sites.
+ */
 function tierFromPrefill(prefill?: string) {
   if (!prefill) return null;
   const hay = prefill.toLowerCase();
-  return TIERS.find((t) => hay.includes(t.name.en.toLowerCase()) || hay.includes(t.name.es.toLowerCase())) ?? null;
+  const at = (t: Tier) =>
+    Math.min(...[t.name.en, t.name.es].map((n) => hay.indexOf(n.toLowerCase())).filter((i) => i >= 0), Infinity);
+  const best = [...TIERS].sort((a, b) => at(a) - at(b))[0];
+  return best && at(best) < Infinity ? best : null;
 }
 
 /** Payment field sent to Netlify and shown in the CRM. Every plan is monthly now (plus a quoted build fee). */
