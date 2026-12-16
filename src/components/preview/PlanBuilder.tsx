@@ -95,7 +95,7 @@ function Seg<T extends string>({
 
 export function PlanBuilder({ plan, onPlan, onSend, href }: Props) {
   const reduce = useReducedMotionSafe();
-  const [addons, setAddons] = useState<AddonId[]>(["booking", "gbp"]);
+  const [addons, setAddons] = useState<AddonId[]>([]);
   const [extraSites, setExtraSites] = useState<Tier["id"][]>([]);
   const [term, setTerm] = useState<TermId>("12");
   const [prepay, setPrepay] = useState(false);
@@ -114,7 +114,7 @@ export function PlanBuilder({ plan, onPlan, onSend, href }: Props) {
       ? plan === "growth"
         ? { kind: "have" as const }
         : null
-      : q.switchGap >= 0
+      : q.switchGap > 0
         ? { kind: "save" as const, amount: q.switchGap }
         : q.switchGap >= -50
           ? { kind: "more" as const, amount: -q.switchGap }
@@ -164,7 +164,7 @@ export function PlanBuilder({ plan, onPlan, onSend, href }: Props) {
               {ADDONS.map((a, i) => {
                 const blocked = a.notOn?.includes(plan);
                 const included = plan === "growth" && !!a.growth;
-                const on = included || addons.includes(a.id);
+                const on = !blocked && (included || addons.includes(a.id));
                 return (
                   <button
                     key={a.id}
@@ -372,7 +372,10 @@ export function PlanBuilder({ plan, onPlan, onSend, href }: Props) {
           </motion.ul>
           <motion.div className="b-total" layout={!reduce}>
             <span className="b-total-label">Per month</span>
-            <span className="b-total-num" aria-live="polite">
+            <span className="sr-only" aria-live="polite">
+              {usd(q.monthly)} a month
+            </span>
+            <span className="b-total-num" aria-hidden="true">
               <Odometer value={q.monthly} still={reduce} prefix="$" />
               <small>/mo</small>
             </span>
@@ -420,7 +423,7 @@ export function PlanBuilder({ plan, onPlan, onSend, href }: Props) {
                         </>
                       ) : (
                         <>
-                          <strong>For just {usd(nudge.amount)} more,</strong> Growth includes all {growthExtraCount} extras: Spanish,
+                          <strong>{nudge.amount === 0 ? "For the same price," : `For just ${usd(nudge.amount)} more,`}</strong> Growth includes all {growthExtraCount} extras: Spanish,
                           booking, Google profile and more.
                         </>
                       )}
