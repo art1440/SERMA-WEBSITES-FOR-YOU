@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 import { Odometer } from "@/components/ui/Odometer";
 import {
   ADDONS,
@@ -21,8 +21,10 @@ import {
   type TermId,
   type Tier,
 } from "@/data/pricing";
+import type { Locale } from "@/i18n/types";
 import { MOTION } from "@/lib/motion";
 import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
+import "./gallery.css";
 
 /*
  * "Build your plan": pick a package, toggle add-ons, add locations, choose how to pay, and watch
@@ -42,12 +44,111 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const PLAN_ORDER: Tier["id"][] = ["starter", "business", "growth"];
 const tierOf = (id: Tier["id"]) => TIERS.find((t) => t.id === id)!;
 
+/** Every word the builder shows, in both languages. Prices and plan names come from data/pricing. */
+const COPY = {
+  en: {
+    eyebrow: "Build your plan",
+    title: "Make it exactly yours.",
+    lead: "Pick a package, add what your business needs, and watch your price as you go.",
+    s1: "Your package",
+    s2: "Add what you need",
+    s3: "More than one location?",
+    s4: "How you want to pay",
+    mo: "/mo",
+    hintGrowth: (n: number, v: string) => `Growth already includes ${n} extras worth ${v} a month.`,
+    hintBusiness: "Up to 5 pages, a contact form, photo gallery and 3 edits a month.",
+    hintStarter: "One simple page so customers can find and call you.",
+    needsBigger: "Needs Business or Growth",
+    included: "Included",
+    sitesHint: "Every extra site costs less, and each one can be on any package.",
+    sitesGroup: "Number of sites",
+    removeSite: "Remove a site",
+    addSite: "Add a site",
+    sites: (n: number) => `${n} ${n === 1 ? "site" : "sites"}`,
+    site: (n: number) => `Site ${n}`,
+    sitePkg: (n: number) => `Package for site ${n}`,
+    length: "Plan length",
+    save: (v: string) => `Save ${v}/mo`,
+    prepay: (n: number) => `Pay the year up front, get ${n} months free`,
+    prepayOff: "Available on 12 and 24 month plans",
+    prepayOn: (n: number) => `12 months for the price of ${n}`,
+    fee: "One-time build fee",
+    feeFlex: " ($0 down needs a 12 or 24 month plan)",
+    feeGroup: "How to pay the build fee",
+    yourPlan: "Your plan",
+    barLabel: (v: string) => `Your plan: ${v} a month. See summary.`,
+    review: "Review",
+    perMonth: "Per month",
+    aMonth: (v: string) => `${v} a month`,
+    yearly: (y: string, s: string) => `Billed ${y} a year. You save ${s}.`,
+    feeLine: "+ one-time build fee, quoted for your business ·",
+    haveTitle: (v: string) => `${v}/mo of extras, included.`,
+    haveBody: "Spanish, booking, Google profile, reviews, specials and unlimited edits all come with Growth.",
+    saveTitle: (n: number, v: string) => `Growth includes ${n === 1 ? "this" : `all ${n} of these`} for ${v}.`,
+    saveBody: (v: string) => `Switch and save ${v} a month.`,
+    same: "For the same price,",
+    more: (v: string) => `For just ${v} more,`,
+    moreBody: (n: number) => `Growth includes all ${n} extras: Spanish, booking, Google profile and more.`,
+    switchTo: "Switch to Growth",
+    send: "Get this plan: free preview first",
+    safe: "You see your finished site before you pay anything. No card needed.",
+  },
+  es: {
+    eyebrow: "Arme su plan",
+    title: "Hágalo a su medida.",
+    lead: "Elija un paquete, agregue lo que su negocio necesita y vea su precio mientras arma.",
+    s1: "Su paquete",
+    s2: "Agregue lo que necesita",
+    s3: "¿Tiene más de un local?",
+    s4: "Cómo quiere pagar",
+    mo: "/mes",
+    hintGrowth: (n: number, v: string) => `Crecimiento ya incluye ${n} extras que valen ${v} al mes.`,
+    hintBusiness: "Hasta 5 páginas, formulario de contacto, galería de fotos y 3 cambios al mes.",
+    hintStarter: "Una página sencilla para que sus clientes lo encuentren y le llamen.",
+    needsBigger: "Requiere Negocio o Crecimiento",
+    included: "Incluido",
+    sitesHint: "Cada sitio extra cuesta menos, y cada uno puede tener cualquier paquete.",
+    sitesGroup: "Número de sitios",
+    removeSite: "Quitar un sitio",
+    addSite: "Agregar un sitio",
+    sites: (n: number) => `${n} ${n === 1 ? "sitio" : "sitios"}`,
+    site: (n: number) => `Sitio ${n}`,
+    sitePkg: (n: number) => `Paquete del sitio ${n}`,
+    length: "Duración del plan",
+    save: (v: string) => `Ahorre ${v}/mes`,
+    prepay: (n: number) => `Pague el año por adelantado y reciba ${n} meses gratis`,
+    prepayOff: "Disponible en planes de 12 y 24 meses",
+    prepayOn: (n: number) => `12 meses por el precio de ${n}`,
+    fee: "Pago único de creación",
+    feeFlex: " ($0 de entrada requiere un plan de 12 o 24 meses)",
+    feeGroup: "Cómo pagar la creación",
+    yourPlan: "Su plan",
+    barLabel: (v: string) => `Su plan: ${v} al mes. Ver resumen.`,
+    review: "Ver",
+    perMonth: "Al mes",
+    aMonth: (v: string) => `${v} al mes`,
+    yearly: (y: string, s: string) => `Se cobra ${y} al año. Ahorra ${s}.`,
+    feeLine: "+ pago único de creación, cotizado para su negocio ·",
+    haveTitle: (v: string) => `${v}/mes en extras, incluidos.`,
+    haveBody: "Español, citas, perfil de Google, reseñas, promociones y cambios ilimitados vienen con Crecimiento.",
+    saveTitle: (n: number, v: string) => `Crecimiento incluye ${n === 1 ? "esto" : `estos ${n} extras`} por ${v}.`,
+    saveBody: (v: string) => `Cámbiese y ahorre ${v} al mes.`,
+    same: "Por el mismo precio,",
+    more: (v: string) => `Por solo ${v} más,`,
+    moreBody: (n: number) => `Crecimiento incluye los ${n} extras: español, citas, perfil de Google y más.`,
+    switchTo: "Cambiar a Crecimiento",
+    send: "Quiero este plan: vista previa gratis",
+    safe: "Ve su sitio terminado antes de pagar nada. Sin tarjeta.",
+  },
+} as const;
+
 type Props = {
   plan: Tier["id"];
   onPlan: (id: Tier["id"]) => void;
   /** The visitor sends the plan: the enquiry form gets the package and a written summary. */
-  onSend: (tier: Tier, summary: string) => void;
+  onSend: (tier: Tier, summary: string, e: MouseEvent<HTMLAnchorElement>) => void;
   href: string;
+  locale?: Locale;
 };
 
 function Tick() {
@@ -93,8 +194,10 @@ function Seg<T extends string>({
   );
 }
 
-export function PlanBuilder({ plan, onPlan, onSend, href }: Props) {
+export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en" }: Props) {
   const reduce = useReducedMotionSafe();
+  const T = COPY[locale];
+  const name = (id: Tier["id"]) => tierOf(id).name[locale];
   const [addons, setAddons] = useState<AddonId[]>([]);
   const [extraSites, setExtraSites] = useState<Tier["id"][]>([]);
   const [term, setTerm] = useState<TermId>("12");
@@ -102,7 +205,7 @@ export function PlanBuilder({ plan, onPlan, onSend, href }: Props) {
   const [buildPay, setBuildPay] = useState<BuildPayId>("spread");
 
   const choice: PlanChoice = { plan, addons, extraSites, term, prepay, buildPay };
-  const q = quote(choice);
+  const q = quote(choice, locale);
   const growthPrice = tierOf("growth").price.amount;
   const flip = (i: number) => (reduce ? { duration: 0 } : { duration: 0.35, ease: EASE, delay: i * 0.04 });
 
@@ -125,11 +228,11 @@ export function PlanBuilder({ plan, onPlan, onSend, href }: Props) {
   return (
     <section className="builder" id="build" aria-labelledby="build-title">
       <div className="center">
-        <p className="eyebrow">Build your plan</p>
+        <p className="eyebrow">{T.eyebrow}</p>
         <h2 id="build-title" className="h2" style={{ marginTop: 10 }}>
-          Make it exactly yours.
+          {T.title}
         </h2>
-        <p className="bridge">Pick a package, add what your business needs, and watch your price as you go.</p>
+        <p className="bridge">{T.lead}</p>
       </div>
 
       <div className="b-grid">
@@ -137,28 +240,28 @@ export function PlanBuilder({ plan, onPlan, onSend, href }: Props) {
           {/* 1. Package */}
           <div className="b-step">
             <p className="b-step-title">
-              <span className="b-num">1</span> Your package
+              <span className="b-num">1</span> {T.s1}
             </p>
             <Seg
               id="plan"
-              label="Your package"
+              label={T.s1}
               value={plan}
               onChange={onPlan}
-              options={PLAN_ORDER.map((id) => ({ id, label: tierOf(id).name.en, sub: `${usd(tierOf(id).price.amount)}/mo` }))}
+              options={PLAN_ORDER.map((id) => ({ id, label: name(id), sub: `${usd(tierOf(id).price.amount)}${T.mo}` }))}
             />
             <p className="b-hint">
               {plan === "growth"
-                ? `Growth already includes ${growthExtraCount} extras worth ${usd(q.includedValue)} a month.`
+                ? T.hintGrowth(growthExtraCount, usd(q.includedValue))
                 : plan === "business"
-                  ? "Up to 5 pages, a contact form, photo gallery and 3 edits a month."
-                  : "One simple page so customers can find and call you."}
+                  ? T.hintBusiness
+                  : T.hintStarter}
             </p>
           </div>
 
           {/* 2. Add-ons */}
           <div className="b-step">
             <p className="b-step-title">
-              <span className="b-num">2</span> Add what you need
+              <span className="b-num">2</span> {T.s2}
             </p>
             <div className="b-addons">
               {ADDONS.map((a, i) => {
@@ -191,8 +294,8 @@ export function PlanBuilder({ plan, onPlan, onSend, href }: Props) {
                       </AnimatePresence>
                     </span>
                     <span className="b-addon-text">
-                      <strong>{a.name.en}</strong>
-                      <span>{blocked ? "Needs Business or Growth" : a.note.en}</span>
+                      <strong>{a.name[locale]}</strong>
+                      <span>{blocked ? T.needsBigger : a.note[locale]}</span>
                     </span>
                     <span className="b-addon-price">
                       <AnimatePresence mode="popLayout" initial={false}>
@@ -205,7 +308,7 @@ export function PlanBuilder({ plan, onPlan, onSend, href }: Props) {
                             exit={reduce ? undefined : { rotateX: 90, opacity: 0 }}
                             transition={flip(i)}
                           >
-                            <s>+{usd(a.monthly)}</s> Included
+                            <s>+{usd(a.monthly)}</s> {T.included}
                           </motion.span>
                         ) : (
                           <motion.span
@@ -216,7 +319,7 @@ export function PlanBuilder({ plan, onPlan, onSend, href }: Props) {
                             transition={flip(i)}
                           >
                             +{usd(a.monthly)}
-                            <small>/mo</small>
+                            <small>{T.mo}</small>
                           </motion.span>
                         )}
                       </AnimatePresence>
@@ -230,27 +333,27 @@ export function PlanBuilder({ plan, onPlan, onSend, href }: Props) {
           {/* 3. Locations */}
           <div className="b-step">
             <p className="b-step-title">
-              <span className="b-num">3</span> More than one location?
+              <span className="b-num">3</span> {T.s3}
             </p>
             <div className="b-sites-head">
               <p className="b-hint" style={{ margin: 0 }}>
-                Every extra site costs less, and each one can be on any package.
+                {T.sitesHint}
               </p>
-              <div className="b-stepper" role="group" aria-label="Number of sites">
+              <div className="b-stepper" role="group" aria-label={T.sitesGroup}>
                 <button
                   type="button"
-                  aria-label="Remove a site"
+                  aria-label={T.removeSite}
                   disabled={extraSites.length === 0}
                   onClick={() => setExtraSites((s) => s.slice(0, -1))}
                 >
                   −
                 </button>
                 <output aria-live="polite">
-                  {1 + extraSites.length} {extraSites.length === 0 ? "site" : "sites"}
+                  {T.sites(1 + extraSites.length)}
                 </output>
                 <button
                   type="button"
-                  aria-label="Add a site"
+                  aria-label={T.addSite}
                   disabled={extraSites.length >= MAX_SITES - 1}
                   onClick={() => setExtraSites((s) => [...s, "starter"])}
                 >
@@ -269,16 +372,16 @@ export function PlanBuilder({ plan, onPlan, onSend, href }: Props) {
                     exit={reduce ? undefined : { opacity: 0, y: -8, scale: 0.97 }}
                     transition={reduce ? { duration: 0 } : { duration: 0.4, ease: EASE }}
                   >
-                    <span className="b-site-name">Site {i + 2}</span>
+                    <span className="b-site-name">{T.site(i + 2)}</span>
                     <Seg
                       id={`site-${i}`}
                       small
-                      label={`Package for site ${i + 2}`}
+                      label={T.sitePkg(i + 2)}
                       value={id}
                       onChange={(v) => setExtraSites((s) => s.map((x, j) => (j === i ? v : x)))}
                       options={PLAN_ORDER.map((p) => ({
                         id: p,
-                        label: tierOf(p).name.en,
+                        label: name(p),
                         sub: `${usd(i === 0 ? EXTRA_SITE[p].second : EXTRA_SITE[p].more)}`,
                       }))}
                     />
@@ -291,12 +394,12 @@ export function PlanBuilder({ plan, onPlan, onSend, href }: Props) {
           {/* 4. Paying */}
           <div className="b-step">
             <p className="b-step-title">
-              <span className="b-num">4</span> How you want to pay
+              <span className="b-num">4</span> {T.s4}
             </p>
-            <p className="b-label">Plan length</p>
+            <p className="b-label">{T.length}</p>
             <Seg
               id="term"
-              label="Plan length"
+              label={T.length}
               value={term}
               onChange={(v) => {
                 setTerm(v);
@@ -307,8 +410,8 @@ export function PlanBuilder({ plan, onPlan, onSend, href }: Props) {
               }}
               options={TERMS.map((t) => ({
                 id: t.id,
-                label: t.label.en,
-                sub: t.perSite > 0 ? `+${usd(t.perSite)}/mo` : t.perSite < 0 ? `Save ${usd(-t.perSite)}/mo` : t.note.en,
+                label: t.label[locale],
+                sub: t.perSite > 0 ? `+${usd(t.perSite)}${T.mo}` : t.perSite < 0 ? T.save(usd(-t.perSite)) : t.note[locale],
               }))}
             />
             <button
@@ -323,33 +426,36 @@ export function PlanBuilder({ plan, onPlan, onSend, href }: Props) {
                 <motion.span className="b-switch-knob" layout={!reduce} transition={{ type: "spring", ...MOTION.snappy }} />
               </span>
               <span>
-                <strong>Pay the year up front, get {12 - PREPAY_MONTHS} months free</strong>
-                <span>{term === "flex" ? "Available on 12 and 24 month plans" : `12 months for the price of ${PREPAY_MONTHS}`}</span>
+                <strong>{T.prepay(12 - PREPAY_MONTHS)}</strong>
+                <span>{term === "flex" ? T.prepayOff : T.prepayOn(PREPAY_MONTHS)}</span>
               </span>
             </button>
-            <p className="b-label">One-time build fee{term === "flex" ? " ($0 down needs a 12 or 24 month plan)" : ""}</p>
+            <p className="b-label">
+              {T.fee}
+              {term === "flex" ? T.feeFlex : ""}
+            </p>
             <Seg
               id="build"
-              label="How to pay the build fee"
+              label={T.feeGroup}
               value={buildPay}
               onChange={setBuildPay}
-              options={BUILD_PAY.filter((b) => buildPayAllowed(b.id, term)).map((b) => ({ id: b.id, label: b.label.en, sub: b.note.en }))}
+              options={BUILD_PAY.filter((b) => buildPayAllowed(b.id, term)).map((b) => ({ id: b.id, label: b.label[locale], sub: b.note[locale] }))}
             />
           </div>
         </div>
 
         {/* Mobile: the running total rides along the bottom while the steps scroll past. */}
-        <a href="#build-summary" className="b-bar" aria-label={`Your plan: ${usd(q.monthly)} a month. See summary.`}>
-          <span>Your plan</span>
+        <a href="#build-summary" className="b-bar" aria-label={T.barLabel(usd(q.monthly))}>
+          <span>{T.yourPlan}</span>
           <strong className="tabular">
             {usd(q.monthly)}
-            <small>/mo</small>
+            <small>{T.mo}</small>
           </strong>
-          <span className="b-bar-cta">Review</span>
+          <span className="b-bar-cta">{T.review}</span>
         </a>
 
-        <aside className="b-summary" id="build-summary" aria-label="Your plan">
-          <p className="b-sum-title">Your plan</p>
+        <aside className="b-summary" id="build-summary" aria-label={T.yourPlan}>
+          <p className="b-sum-title">{T.yourPlan}</p>
           <motion.ul className="b-lines" layout={!reduce}>
             <AnimatePresence initial={false}>
               {q.lines.map((l) => (
@@ -364,20 +470,20 @@ export function PlanBuilder({ plan, onPlan, onSend, href }: Props) {
                 >
                   <span>{l.label}</span>
                   <span className="tabular">
-                    {l.included ? "Included" : `${l.key === "plan" ? "" : l.amount < 0 ? "−" : "+"}${usd(Math.abs(l.amount))}`}
+                    {l.included ? T.included : `${l.key === "plan" ? "" : l.amount < 0 ? "−" : "+"}${usd(Math.abs(l.amount))}`}
                   </span>
                 </motion.li>
               ))}
             </AnimatePresence>
           </motion.ul>
           <motion.div className="b-total" layout={!reduce}>
-            <span className="b-total-label">Per month</span>
+            <span className="b-total-label">{T.perMonth}</span>
             <span className="sr-only" aria-live="polite">
-              {usd(q.monthly)} a month
+              {T.aMonth(usd(q.monthly))}
             </span>
             <span className="b-total-num" aria-hidden="true">
               <Odometer value={q.monthly} still={reduce} prefix="$" />
-              <small>/mo</small>
+              <small>{T.mo}</small>
             </span>
           </motion.div>
           <AnimatePresence initial={false}>
@@ -389,13 +495,12 @@ export function PlanBuilder({ plan, onPlan, onSend, href }: Props) {
                 animate={{ opacity: 1, height: "auto" }}
                 exit={reduce ? undefined : { opacity: 0, height: 0 }}
               >
-                Billed {usd(q.yearly)} a year. You save {usd(q.monthly * (12 - PREPAY_MONTHS))}.
+                {T.yearly(usd(q.yearly), usd(q.monthly * (12 - PREPAY_MONTHS)))}
               </motion.p>
             ) : null}
           </AnimatePresence>
           <p className="b-fee">
-            + one-time build fee, quoted for your business ·{" "}
-            <strong>{BUILD_PAY.find((b) => b.id === buildPay)!.label.en}</strong>
+            {T.feeLine} <strong>{BUILD_PAY.find((b) => b.id === buildPay)!.label[locale]}</strong>
           </p>
 
           <AnimatePresence mode="wait" initial={false}>
@@ -410,26 +515,23 @@ export function PlanBuilder({ plan, onPlan, onSend, href }: Props) {
               >
                 {nudge.kind === "have" ? (
                   <p>
-                    <strong>{usd(q.includedValue)}/mo of extras, included.</strong> Spanish, booking, Google profile, reviews,
-                    specials and unlimited edits all come with Growth.
+                    <strong>{T.haveTitle(usd(q.includedValue))}</strong> {T.haveBody}
                   </p>
                 ) : (
                   <>
                     <p>
                       {nudge.kind === "save" ? (
                         <>
-                          <strong>Growth includes {q.growthExtras === 1 ? "this" : `all ${q.growthExtras} of these`} for {usd(growthPrice)}.</strong>{" "}
-                          Switch and save {usd(nudge.amount)} a month.
+                          <strong>{T.saveTitle(q.growthExtras, usd(growthPrice))}</strong> {T.saveBody(usd(nudge.amount))}
                         </>
                       ) : (
                         <>
-                          <strong>{nudge.amount === 0 ? "For the same price," : `For just ${usd(nudge.amount)} more,`}</strong> Growth includes all {growthExtraCount} extras: Spanish,
-                          booking, Google profile and more.
+                          <strong>{nudge.amount === 0 ? T.same : T.more(usd(nudge.amount))}</strong> {T.moreBody(growthExtraCount)}
                         </>
                       )}
                     </p>
                     <button type="button" className="pill sm glow" onClick={() => onPlan("growth")}>
-                      Switch to Growth
+                      {T.switchTo}
                     </button>
                   </>
                 )}
@@ -437,10 +539,10 @@ export function PlanBuilder({ plan, onPlan, onSend, href }: Props) {
             ) : null}
           </AnimatePresence>
 
-          <a href={href} className="pill glow b-send" onClick={() => onSend(tierOf(plan), quoteSummary(choice))}>
-            Get this plan: free preview first
+          <a href={href} className="pill glow b-send" onClick={(e) => onSend(tierOf(plan), quoteSummary(choice, locale), e)}>
+            {T.send}
           </a>
-          <p className="b-safe">You see your finished site before you pay anything. No card needed.</p>
+          <p className="b-safe">{T.safe}</p>
         </aside>
       </div>
     </section>

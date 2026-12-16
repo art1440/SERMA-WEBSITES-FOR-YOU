@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, type Variants } from "framer-motion";
 import { ArrowUpRight, Mail, MapPin, Phone, ShieldCheck, Timer } from "lucide-react";
 import { useState, type MouseEvent } from "react";
+import { PlanBuilder } from "@/components/preview/PlanBuilder";
 import { AmbientField } from "@/components/ui/AmbientField";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { Odometer } from "@/components/ui/Odometer";
@@ -210,11 +211,16 @@ export function PricingSection() {
   const reduce = useReducedMotionSafe();
   const p = t.pricing;
   const [plan, setPlan] = useState<Tier | null>(null);
+  /** A plan built in the plan builder: its written summary goes into the form instead of the one-liner. */
+  const [built, setBuilt] = useState<string | undefined>();
+  const [builderPlan, setBuilderPlan] = useState<Tier["id"]>("growth");
   const mailto = `mailto:${siteConfig.contactEmail}?subject=${encodeURIComponent(p.emailSubject)}&body=${encodeURIComponent(p.emailBody)}`;
   const phone = siteConfig.contactPhone;
 
   const pick = (tier: Tier) => {
     setPlan(tier);
+    setBuilt(undefined);
+    setBuilderPlan(tier.id);
     goToForm();
   };
 
@@ -224,7 +230,7 @@ export function PricingSection() {
       ref={finale.ref}
       aria-labelledby="pricing-title"
       data-theme="dark"
-      className="relative isolate z-10 overflow-hidden py-24 text-bone lg:py-32"
+      className="relative isolate z-10 overflow-clip py-24 text-bone lg:py-32"
     >
       <AmbientField variant={0} />
 
@@ -269,6 +275,24 @@ export function PricingSection() {
             <PriceCard key={tier.id} tier={tier} onPick={pick} />
           ))}
         </ol>
+        </div>
+
+        {/* Build your plan: the same builder as the English page, in a navy panel of its own. */}
+        <div className="gx b-host mt-16 lg:mt-24">
+          <div className="pricing-x dark b-panel">
+            <PlanBuilder
+              locale={locale}
+              plan={builderPlan}
+              onPlan={setBuilderPlan}
+              href="#enquiry-form"
+              onSend={(tier, summary, e) => {
+                e.preventDefault();
+                setPlan(tier);
+                setBuilt(summary);
+                goToForm();
+              }}
+            />
+          </div>
         </div>
 
         {/* Under the packages: why the build fee is quoted, not printed. */}
@@ -317,7 +341,7 @@ export function PricingSection() {
                 </AnimatePresence>
               </div>
 
-              <EnquiryForm prefill={plan ? fill(p.prefill, { plan: plan.name[locale] }) : undefined} />
+              <EnquiryForm prefill={plan ? (built ?? fill(p.prefill, { plan: plan.name[locale] })) : undefined} />
 
               <div className="mt-7 flex flex-col gap-2.5 border-t border-bone/[0.14] pt-6 text-[0.9375rem]">
                 <a href={mailto} className="link-quiet break-all">
