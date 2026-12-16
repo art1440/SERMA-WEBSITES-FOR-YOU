@@ -147,6 +147,24 @@ const PHONE_DEMO = DEMOS.find((d) => d.id === "barbershop")!;
 
 const START_SCALE = 0.74;
 
+/** The headline, word by word; "stand out." is set apart as the accent. */
+const HERO_WORDS = ["Premium", "websites", "that", "really", "make", "your", "business"];
+/** The marquee under the buttons: proof, at a glance, that it is for any business. */
+const HERO_BUSINESSES = [
+  "Barbershops",
+  "Food trucks",
+  "Beauty salons",
+  "Restaurants",
+  "Contractors",
+  "Auto shops",
+  "Bakeries",
+  "Gyms",
+  "Cleaning services",
+  "Nail studios",
+  "Landscapers",
+  "Coffee shops",
+];
+
 function Hero({ reduce }: { reduce: boolean }) {
   const ref = useRef<HTMLElement>(null);
   const p = useScene(ref);
@@ -191,52 +209,112 @@ function Hero({ reduce }: { reduce: boolean }) {
   const s = <T,>(v: MotionValue<T>) => (reduce ? undefined : v);
 
   return (
-    <section ref={ref} className={`hero${reduce ? " static" : ""}`} aria-labelledby="hero-title">
+    <section ref={ref} className={`hero dark${reduce ? " static" : ""}`} aria-labelledby="hero-title" data-nav-dark>
       <div className="hero-pin">
+        {/* Slow drifting light: royal blue, warm sand and a peach, behind everything. */}
+        <div className="hero-aurora" aria-hidden="true">
+          <span className="hb hb1" />
+          <span className="hb hb2" />
+          <span className="hb hb3" />
+        </div>
         <motion.div ref={copyRef} className="hero-copy" style={{ y: s(copyY), opacity: s(copyOpacity) }}>
           <div className="wrap">
             <motion.p
-              className="eyebrow"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
+              className="hero-chip"
+              initial={reduce ? false : { opacity: 0, y: 12, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.8, ease: EASE, delay: 0.1 }}
             >
-              For all types of businesses. If your business runs on customers, we can build your website.
+              <span className="hero-chip-dot" aria-hidden="true" />
+              <strong>For all types of businesses.</strong> <span>If your business runs on customers, we can build your website.</span>
             </motion.p>
-            <motion.h1
-              id="hero-title"
-              className="display"
-              style={{ marginTop: 14 }}
-              initial={{ opacity: 0, y: 22 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.1, ease: EASE, delay: 0.18 }}
-            >
-              Premium websites
-              <br />
-              that really make
-              <br />
-              your business stand out.
-            </motion.h1>
+            <h1 id="hero-title" className="display hero-title">
+              {/* Each word rises out of its own line mask, 50ms apart; the accent lands last and its
+                  underline draws itself, so the eye ends on "stand out." */}
+              {HERO_WORDS.map((w, i) => (
+                <Fragment key={i}>
+                  <span className="wmask">
+                    <motion.span
+                      className="wword"
+                      initial={reduce ? false : { y: "105%" }}
+                      animate={{ y: "0%" }}
+                      transition={{ duration: 0.9, ease: EASE, delay: 0.2 + i * 0.05 }}
+                    >
+                      {w}
+                    </motion.span>
+                  </span>{" "}
+                </Fragment>
+              ))}
+              <span className="wmask accent-mask">
+                <motion.span
+                  className="accent"
+                  initial={reduce ? false : { y: "105%" }}
+                  animate={{ y: "0%" }}
+                  transition={{ duration: 1, ease: EASE, delay: 0.2 + HERO_WORDS.length * 0.05 + 0.05 }}
+                >
+                  stand out.
+                  <svg className="swoosh" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="swoosh-g" x1="0" x2="1" y1="0" y2="0">
+                        <stop offset="0" stopColor="#f0c987" />
+                        <stop offset="0.55" stopColor="#ffb38a" />
+                        <stop offset="1" stopColor="#7fa2ff" />
+                      </linearGradient>
+                    </defs>
+                    <motion.path
+                      d="M4 17 C 70 6, 150 4, 296 12"
+                      fill="none"
+                      stroke="url(#swoosh-g)"
+                      strokeWidth="5"
+                      strokeLinecap="round"
+                      initial={reduce ? false : { pathLength: 0 }}
+                      animate={{ pathLength: 1 }}
+                      transition={{ duration: 0.9, ease: EASE, delay: 0.95 }}
+                    />
+                  </svg>
+                </motion.span>
+              </span>
+            </h1>
             <motion.p
               className="lead"
-              initial={{ opacity: 0, y: 16 }}
+              initial={reduce ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, ease: EASE, delay: 0.32 }}
+              transition={{ duration: 1, ease: EASE, delay: 0.7 }}
             >
-              We write it, design it and build it for you. You see it finished before you pay anything.
+              We write it, design it and build it for you. <em>You see it finished before you pay anything.</em>
             </motion.p>
             <motion.div
               className="ctas"
-              initial={{ opacity: 0, y: 12 }}
+              initial={reduce ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, ease: EASE, delay: 0.44 }}
+              transition={{ duration: 0.9, ease: EASE, delay: 0.82 }}
             >
-              <a href={PREVIEW_CTA} className="pill">
-                Get your free preview
+              <a href={PREVIEW_CTA} className="pill hero-cta">
+                Get your free preview <span aria-hidden="true">→</span>
               </a>
-              <a href="#pricing" className="link">
-                From {usd(TIERS[0].price.amount)}/mo <Chevron />
+              <a href="#pricing" className="hero-price">
+                From <strong>{usd(TIERS[0].price.amount)}</strong>/mo <Chevron />
               </a>
+            </motion.div>
+            <motion.div
+              className="hero-marquee"
+              aria-label={`We build for ${HERO_BUSINESSES.join(", ")} and more.`}
+              role="img"
+              initial={reduce ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 1.2, ease: EASE, delay: 1.05 }}
+            >
+              <div className="hero-marquee-track" aria-hidden="true">
+                {[0, 1].map((k) => (
+                  <span key={k} className="hero-marquee-set">
+                    {HERO_BUSINESSES.map((b) => (
+                      <span key={b} className="hero-biz">
+                        {b}
+                      </span>
+                    ))}
+                  </span>
+                ))}
+              </div>
             </motion.div>
           </div>
         </motion.div>

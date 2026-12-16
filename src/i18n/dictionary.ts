@@ -97,7 +97,7 @@ const en = {
         tags: ["Nothing due until you approve", "Pay after you approve"],
       },
       {
-        title: "Go live and get calls",
+        title: "Go live and get more customers",
         detail: "Live on a custom domain, fast on any phone, with a call button one tap away.",
         strong: "one tap away",
         tags: ["Custom domain", "Replies within 1 business day"],
@@ -352,7 +352,7 @@ const es: Dictionary = {
         tags: ["Nada que pagar hasta que apruebe", "Paga después de aprobar"],
       },
       {
-        title: "En línea y recibiendo llamadas",
+        title: "En línea y ganando más clientes",
         detail: "En un dominio personalizado, rápido en cualquier teléfono, con el botón para llamar a un toque.",
         strong: "a un toque",
         tags: ["Dominio personalizado", "Respuesta en 1 día hábil"],
