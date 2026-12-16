@@ -13,6 +13,7 @@ import { Lock, Mail, Phone } from "lucide-react";
 import { BootLoaderReady } from "@/components/layout/BootLoaderReady";
 import { ClientLoginModal } from "@/components/layout/ClientLoginModal";
 import { EnquiryForm } from "@/components/sections/EnquiryForm";
+import { PlanBuilder } from "@/components/preview/PlanBuilder";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { siteConfig } from "@/config/site";
 import { useLanguage } from "@/context/LanguageContext";
@@ -722,8 +723,13 @@ function useCardLight() {
   return { onPointerMove, onPointerLeave };
 }
 
-function Pricing({ onChoose }: { onChoose: (tier: Tier) => void }) {
+/** A package picked on a card or built in the plan builder; the summary rides into the enquiry form. */
+type Pick = { tier: Tier; summary?: string };
+
+function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
   const light = useCardLight();
+  // Growth by default: most visitors keep the default, and it is the best value.
+  const [builderPlan, setBuilderPlan] = useState<Tier["id"]>("growth");
   return (
     <section id="pricing" className="tile dark pricing-x" aria-labelledby="pricing-title" data-nav-dark>
       {/* Slow drifting light behind the cards: navy, royal blue and a warm sand. */}
@@ -769,7 +775,10 @@ function Pricing({ onChoose }: { onChoose: (tier: Tier) => void }) {
                     <span className="block">{PLAN.termMonths}-month minimum, then month to month.</span>
                   </p>
                   <p className="closer">{tier.closer ? tier.closer.en : ""}</p>
-                  <a href={PREVIEW_CTA} className={`pill${tier.featured ? " glow" : " ghost"}`} onClick={() => onChoose(tier)}>
+                  <a href={PREVIEW_CTA} className={`pill${tier.featured ? " glow" : " ghost"}`} onClick={() => {
+                      setBuilderPlan(tier.id);
+                      onChoose({ tier });
+                    }}>
                     {tier.cta?.en ?? `Choose ${tier.name.en}`}
                   </a>
                   <ul>
@@ -791,6 +800,13 @@ function Pricing({ onChoose }: { onChoose: (tier: Tier) => void }) {
             ))}
           </div>
         </div>
+
+        <PlanBuilder
+          plan={builderPlan}
+          onPlan={setBuilderPlan}
+          href={PREVIEW_CTA}
+          onSend={(tier, summary) => onChoose({ tier, summary })}
+        />
 
         <BuildFee />
       </div>
@@ -831,7 +847,8 @@ function Finale() {
 
 /* ------------------------------------------------------------------ Enquire */
 
-function Enquire({ plan }: { plan: Tier | null }) {
+function Enquire({ pick }: { pick: Pick | null }) {
+  const plan = pick?.tier ?? null;
   const { t } = useLanguage();
   const p = t.pricing;
   const phone = siteConfig.contactPhone;
@@ -878,7 +895,7 @@ function Enquire({ plan }: { plan: Tier | null }) {
               ) : null}
             </AnimatePresence>
           </div>
-          <EnquiryForm prefill={plan ? fill(p.prefill, { plan: plan.name.en }) : undefined} />
+          <EnquiryForm prefill={pick ? (pick.summary ?? fill(p.prefill, { plan: pick.tier.name.en })) : undefined} />
         </Rise>
       </div>
     </section>
@@ -935,7 +952,7 @@ function Footer() {
 
 export function GalleryPreview() {
   const reduce = useReducedMotionSafe();
-  const [plan, setPlan] = useState<Tier | null>(null);
+  const [pick, setPick] = useState<Pick | null>(null);
 
   return (
     <NicheProvider>
@@ -948,9 +965,9 @@ export function GalleryPreview() {
           <Steps reduce={reduce} />
           <Work />
           <Compare />
-          <Pricing onChoose={setPlan} />
+          <Pricing onChoose={setPick} />
           <Finale />
-          <Enquire plan={plan} />
+          <Enquire pick={pick} />
         </main>
         <Footer />
       </div>

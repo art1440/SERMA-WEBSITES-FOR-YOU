@@ -226,3 +226,121 @@ export const PROMISES: Promise[] = [
     },
   },
 ];
+
+/* ------------------------------------------------------------------ Plan builder */
+
+/**
+ * Add-ons for the "Build your plan" panel under the packages. Growth's own extras are priced so
+ * that Business plus all of them costs far more than Growth: the builder shows the gap as a saving
+ * ("Switch to Growth and save $X a month"). `growth: true` means Growth already includes it.
+ * Prices are whole US dollars a month.
+ */
+export type AddonId = "spanish" | "booking" | "gbp" | "reviews" | "specials" | "edits" | "email" | "pages" | "social" | "ads";
+export type Addon = {
+  id: AddonId;
+  name: L10n;
+  note: L10n;
+  monthly: number;
+  growth?: boolean;
+  /** Plans that can't take it (Starter is one page, so no extra pages). */
+  notOn?: Tier["id"][];
+};
+
+export const ADDONS: Addon[] = [
+  { id: "spanish", monthly: 25, growth: true, name: { en: "Spanish version", es: "Versión en español" }, note: { en: "Your whole site in English and Spanish", es: "Todo su sitio en inglés y en español" } },
+  { id: "booking", monthly: 30, growth: true, name: { en: "Online booking or ordering", es: "Citas o pedidos en línea" }, note: { en: "Customers book or order right on your site", es: "Sus clientes reservan o piden en su sitio" } },
+  { id: "gbp", monthly: 49, growth: true, name: { en: "Google profile, optimized monthly", es: "Perfil de Google, optimizado cada mes" }, note: { en: "Rank higher on Google Maps, get found faster", es: "Suba en Google Maps y lo encuentran más rápido" } },
+  { id: "reviews", monthly: 10, growth: true, name: { en: "Google reviews on your site", es: "Reseñas de Google en su sitio" }, note: { en: "Your best reviews, updated automatically", es: "Sus mejores reseñas, al día" } },
+  { id: "specials", monthly: 10, growth: true, name: { en: "Specials banner", es: "Banner de promociones" }, note: { en: "Send us a deal, we post it the same day", es: "Mándenos una oferta y la publicamos el mismo día" } },
+  { id: "edits", monthly: 25, growth: true, name: { en: "Unlimited edits", es: "Cambios ilimitados" }, note: { en: "Text and photo changes, same-day support", es: "Textos y fotos, soporte el mismo día" } },
+  { id: "email", monthly: 6, name: { en: "Business email", es: "Correo de negocio" }, note: { en: "you@yourbusiness.com, per inbox", es: "usted@sunegocio.com, por buzón" } },
+  { id: "pages", monthly: 15, notOn: ["starter"], name: { en: "5 more pages", es: "5 páginas más" }, note: { en: "For a bigger menu, more services, or a blog", es: "Para un menú más grande, más servicios o un blog" } },
+  { id: "social", monthly: 99, name: { en: "Social media posts", es: "Publicaciones en redes" }, note: { en: "8 posts a month, written and designed for you", es: "8 publicaciones al mes, escritas y diseñadas" } },
+  { id: "ads", monthly: 149, name: { en: "Google Ads management", es: "Manejo de Google Ads" }, note: { en: "We run your ads. Ad spend is separate", es: "Manejamos sus anuncios. El gasto en anuncios va aparte" } },
+];
+
+/** Every extra site costs less: the 2nd, then the 3rd and beyond. Each site can be on any plan. */
+export const EXTRA_SITE: Record<Tier["id"], { second: number; more: number }> = {
+  starter: { second: 89, more: 79 },
+  business: { second: 129, more: 109 },
+  growth: { second: 169, more: 149 },
+};
+export const MAX_SITES = 6;
+
+/** Contract length. `perSite` is added to every site each month. 12 months is the standard plan. */
+export type TermId = "flex" | "12" | "24";
+export const TERMS: { id: TermId; label: L10n; note: L10n; perSite: number }[] = [
+  { id: "flex", perSite: 20, label: { en: "Month to month", es: "Mes a mes" }, note: { en: "Cancel any time", es: "Cancele cuando quiera" } },
+  { id: "12", perSite: 0, label: { en: "12 months", es: "12 meses" }, note: { en: "Standard", es: "Estándar" } },
+  { id: "24", perSite: -10, label: { en: "24 months", es: "24 meses" }, note: { en: "Price locked", es: "Precio congelado" } },
+];
+
+/** Paying a year up front: 12 months for the price of this many. Not with month to month. */
+export const PREPAY_MONTHS = 10;
+
+/** How the client wants to pay the one-time build fee (the amount itself is always quoted). */
+export type BuildPayId = "spread" | "split" | "full";
+/** "$0 down" spreads the build fee over the first year, so it needs a 12 or 24 month plan. */
+export const buildPayAllowed = (id: BuildPayId, term: TermId) => !(id === "spread" && term === "flex");
+export const BUILD_PAY: { id: BuildPayId; label: L10n; note: L10n }[] = [
+  { id: "spread", label: { en: "$0 down", es: "$0 de entrada" }, note: { en: "Spread over your first 12 months", es: "Repartido en sus primeros 12 meses" } },
+  { id: "split", label: { en: "3 payments", es: "3 pagos" }, note: { en: "Split into three monthly payments", es: "Dividido en tres pagos mensuales" } },
+  { id: "full", label: { en: "Pay in full", es: "Pago completo" }, note: { en: "Save 10% on the build fee", es: "Ahorre 10% en la creación" } },
+];
+
+export type PlanChoice = {
+  plan: Tier["id"];
+  addons: AddonId[];
+  /** Plans of the 2nd, 3rd… sites, in order. */
+  extraSites: Tier["id"][];
+  term: TermId;
+  prepay: boolean;
+  buildPay: BuildPayId;
+};
+
+export type QuoteLine = { key: string; label: string; amount: number; included?: boolean };
+
+/** Prices a plan choice. Pure, so the panel and the enquiry summary always agree. */
+export function quote(c: PlanChoice) {
+  const main = tier(c.plan);
+  const lines: QuoteLine[] = [{ key: "plan", label: `${main.name.en} plan`, amount: main.price.amount }];
+  // On Growth, every extra it includes is listed (as "Included"), picked or not: that is the value.
+  const usable = ADDONS.filter(
+    (a) => (c.addons.includes(a.id) || (c.plan === "growth" && a.growth)) && !a.notOn?.includes(c.plan),
+  );
+  for (const a of usable) {
+    const included = c.plan === "growth" && !!a.growth;
+    lines.push({ key: a.id, label: a.name.en, amount: included ? 0 : a.monthly, included });
+  }
+  c.extraSites.forEach((id, i) => {
+    const p = i === 0 ? EXTRA_SITE[id].second : EXTRA_SITE[id].more;
+    lines.push({ key: `site-${i}`, label: `Site ${i + 2}: ${tier(id).name.en}`, amount: p });
+  });
+  const term = TERMS.find((t) => t.id === c.term)!;
+  const sites = 1 + c.extraSites.length;
+  if (term.perSite !== 0) {
+    lines.push({ key: "term", label: `${term.label.en}${sites > 1 ? ` (${sites} sites)` : ""}`, amount: term.perSite * sites });
+  }
+  const monthly = lines.reduce((s, l) => s + l.amount, 0);
+  const prepay = c.prepay && c.term !== "flex";
+  // What Growth's extras would cost on top of this plan, and whether Growth would be cheaper.
+  const growthExtras = usable.filter((a) => a.growth);
+  const extrasCost = growthExtras.reduce((s, a) => s + a.monthly, 0);
+  const growth = tier("growth").price.amount;
+  const switchGap = c.plan === "growth" || growthExtras.length === 0 ? null : main.price.amount + extrasCost - growth;
+  const includedValue = ADDONS.filter((a) => a.growth).reduce((s, a) => s + a.monthly, 0);
+  return { lines, monthly, prepay, yearly: monthly * PREPAY_MONTHS, switchGap, growthExtras: growthExtras.length, includedValue };
+}
+
+/** One plain-text paragraph for the enquiry form, so the lead arrives with the plan they built. */
+export function quoteSummary(c: PlanChoice): string {
+  const q = quote(c);
+  const parts = q.lines.map((l) => (l.included ? `${l.label} (included)` : `${l.label} (${l.amount < 0 ? "-" : "+"}${usd(Math.abs(l.amount))}/mo)`));
+  parts[0] = `${q.lines[0].label} (${usd(q.lines[0].amount)}/mo)`;
+  const pay = BUILD_PAY.find((b) => b.id === c.buildPay)!;
+  return [
+    `I built this plan: ${parts.join(", ")}.`,
+    `Estimated ${usd(q.monthly)}/mo${q.prepay ? `, paid yearly (${usd(q.yearly)}/yr)` : ""}.`,
+    `Build fee: ${pay.label.en} (${pay.note.en.toLowerCase()}).`,
+  ].join(" ");
+}
