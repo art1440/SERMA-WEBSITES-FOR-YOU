@@ -301,25 +301,26 @@ export type PlanChoice = {
 export type QuoteLine = { key: string; label: string; amount: number; included?: boolean };
 
 /** Prices a plan choice. Pure, so the panel and the enquiry summary always agree. */
-export function quote(c: PlanChoice) {
+export function quote(c: PlanChoice, locale: Locale = "en") {
   const main = tier(c.plan);
-  const lines: QuoteLine[] = [{ key: "plan", label: `${main.name.en} plan`, amount: main.price.amount }];
+  const planLabel = locale === "es" ? `Plan ${main.name.es}` : `${main.name.en} plan`;
+  const lines: QuoteLine[] = [{ key: "plan", label: planLabel, amount: main.price.amount }];
   // On Growth, every extra it includes is listed (as "Included"), picked or not: that is the value.
   const usable = ADDONS.filter(
     (a) => (c.addons.includes(a.id) || (c.plan === "growth" && a.growth)) && !a.notOn?.includes(c.plan),
   );
   for (const a of usable) {
     const included = c.plan === "growth" && !!a.growth;
-    lines.push({ key: a.id, label: a.name.en, amount: included ? 0 : a.monthly, included });
+    lines.push({ key: a.id, label: a.name[locale], amount: included ? 0 : a.monthly, included });
   }
   c.extraSites.forEach((id, i) => {
     const p = i === 0 ? EXTRA_SITE[id].second : EXTRA_SITE[id].more;
-    lines.push({ key: `site-${i}`, label: `Site ${i + 2}: ${tier(id).name.en}`, amount: p });
+    lines.push({ key: `site-${i}`, label: `${locale === "es" ? "Sitio" : "Site"} ${i + 2}: ${tier(id).name[locale]}`, amount: p });
   });
   const term = TERMS.find((t) => t.id === c.term)!;
   const sites = 1 + c.extraSites.length;
   if (term.perSite !== 0) {
-    lines.push({ key: "term", label: `${term.label.en}${sites > 1 ? ` (${sites} sites)` : ""}`, amount: term.perSite * sites });
+    lines.push({ key: "term", label: `${term.label[locale]}${sites > 1 ? ` (${sites} ${locale === "es" ? "sitios" : "sites"})` : ""}`, amount: term.perSite * sites });
   }
   const monthly = lines.reduce((s, l) => s + l.amount, 0);
   const prepay = c.prepay && c.term !== "flex";
@@ -333,14 +334,28 @@ export function quote(c: PlanChoice) {
 }
 
 /** One plain-text paragraph for the enquiry form, so the lead arrives with the plan they built. */
-export function quoteSummary(c: PlanChoice): string {
-  const q = quote(c);
-  const parts = q.lines.map((l) => (l.included ? `${l.label} (included)` : `${l.label} (${l.amount < 0 ? "-" : "+"}${usd(Math.abs(l.amount))}/mo)`));
-  parts[0] = `${q.lines[0].label} (${usd(q.lines[0].amount)}/mo)`;
+export function quoteSummary(c: PlanChoice, locale: Locale = "en"): string {
+  const q = quote(c, locale);
+  const es = locale === "es";
+  const mo = es ? "/mes" : "/mo";
+  const parts = q.lines.map((l, i) =>
+    i === 0
+      ? `${l.label} (${usd(l.amount)}${mo})`
+      : l.included
+        ? `${l.label} (${es ? "incluido" : "included"})`
+        : `${l.label} (${l.amount < 0 ? "-" : "+"}${usd(Math.abs(l.amount))}${mo})`,
+  );
   const pay = BUILD_PAY.find((b) => b.id === c.buildPay)!;
-  return [
-    `I built this plan: ${parts.join(", ")}.`,
-    `Estimated ${usd(q.monthly)}/mo${q.prepay ? `, paid yearly (${usd(q.yearly)}/yr)` : ""}.`,
-    `Build fee: ${pay.label.en} (${pay.note.en.toLowerCase()}).`,
-  ].join(" ");
+  const yearly = q.prepay ? (es ? `, pagado por año (${usd(q.yearly)}/año)` : `, paid yearly (${usd(q.yearly)}/yr)`) : "";
+  return es
+    ? [
+        `Armé este plan: ${parts.join(", ")}.`,
+        `Estimado ${usd(q.monthly)}/mes${yearly}.`,
+        `Pago de creación: ${pay.label.es} (${pay.note.es.toLowerCase()}).`,
+      ].join(" ")
+    : [
+        `I built this plan: ${parts.join(", ")}.`,
+        `Estimated ${usd(q.monthly)}/mo${yearly}.`,
+        `Build fee: ${pay.label.en} (${pay.note.en.toLowerCase()}).`,
+      ].join(" ");
 }
