@@ -224,6 +224,10 @@ function Hero({ reduce }: { reduce: boolean }) {
           {/* `reduce` arrives after hydration; MotionConfig checks the OS setting before the first
               frame, so reduced-motion visitors never see the words rise (fades still play). */}
           <MotionConfig reducedMotion="user">
+          {/* The reveal starts hidden in the server HTML; without JavaScript it would never play. */}
+          <noscript>
+            <style>{`.gx .hero-title .wword, .gx .hero-title .accent { transform: none !important; opacity: 1 !important; }`}</style>
+          </noscript>
           <div className="wrap">
             <motion.p
               className="hero-chip"
