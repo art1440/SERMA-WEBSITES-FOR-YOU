@@ -2,6 +2,7 @@
 
 import {
   AnimatePresence,
+  MotionConfig,
   motion,
   useScroll,
   useSpring,
@@ -95,7 +96,9 @@ function Rise({ children, delay = 0, className }: { children: ReactNode; delay?:
 
 function Nav() {
   const [scrolled, setScrolled] = useState(false);
-  const [onDark, setOnDark] = useState(false);
+  // True from the first paint: the page opens on the navy hero, so the bar must not flash light
+  // before hydration. The scroll check below corrects it at once anywhere else.
+  const [onDark, setOnDark] = useState(true);
   const [loginOpen, setLoginOpen] = useState(false);
   useEffect(() => {
     // The bar takes on the tone of whatever is passing beneath it (checked at its mid-line).
@@ -218,6 +221,9 @@ function Hero({ reduce }: { reduce: boolean }) {
           <span className="hb hb3" />
         </div>
         <motion.div ref={copyRef} className="hero-copy" style={{ y: s(copyY), opacity: s(copyOpacity) }}>
+          {/* `reduce` arrives after hydration; MotionConfig checks the OS setting before the first
+              frame, so reduced-motion visitors never see the words rise (fades still play). */}
+          <MotionConfig reducedMotion="user">
           <div className="wrap">
             <motion.p
               className="hero-chip"
@@ -248,8 +254,8 @@ function Hero({ reduce }: { reduce: boolean }) {
               <span className="wmask accent-mask">
                 <motion.span
                   className="accent"
-                  initial={reduce ? false : { y: "105%" }}
-                  animate={{ y: "0%" }}
+                  initial={reduce ? false : { y: "45%", opacity: 0 }}
+                  animate={{ y: "0%", opacity: 1 }}
                   transition={{ duration: 1, ease: EASE, delay: 0.2 + HERO_WORDS.length * 0.05 + 0.05 }}
                 >
                   stand out.
@@ -317,6 +323,7 @@ function Hero({ reduce }: { reduce: boolean }) {
               </div>
             </motion.div>
           </div>
+          </MotionConfig>
         </motion.div>
 
         <div className="hero-stage">

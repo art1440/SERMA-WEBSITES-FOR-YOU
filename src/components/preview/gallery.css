@@ -176,7 +176,20 @@
 }
 .gx .hero-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .gx .hero-copy { position: absolute; inset: 0 0 auto 0; padding-top: calc(52px + clamp(48px, 9vh, 110px)); text-align: center; z-index: 2; }
-.gx .hero-copy .display { font-size: clamp(42px, 6.2vw, 84px); }
+.gx .hero-copy .display { font-size: min(clamp(42px, 6.2vw, 84px), 10vh); }
+/* Short screens (landscape phones, small laptops): everything above the laptop must still fit the
+   pinned viewport, so the extras step aside and the type scales with the height. */
+@media (max-height: 720px) {
+  .gx .hero-marquee { display: none; }
+  .gx .hero-copy { padding-top: calc(52px + 18px); }
+  .gx .hero-copy .lead { margin-top: 12px; font-size: 16px; }
+  .gx .hero-copy .ctas { margin-top: 16px; }
+  .gx .hero .hero-cta, .gx .hero-price { min-height: 44px; padding-block: 8px; }
+}
+@media (max-height: 520px) {
+  .gx .hero-chip > span:not(.hero-chip-dot) { display: none; }
+  .gx .hero-copy .lead { display: none; }
+}
 
 /* Light behind the hero: three slow blobs (transform only), held still under reduced motion. */
 .gx .hero-aurora { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
