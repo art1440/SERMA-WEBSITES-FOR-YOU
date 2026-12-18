@@ -154,8 +154,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Hay contrato? ¿Cuánto tiempo tengo que quedarme?",
     },
     a: {
-      en: "You choose. The standard plan is {term} months. Pick 24 months and you pay $10 less a month, locked in. Or go month to month for $20 more a month and cancel any time with 30 days’ notice. Plan lengths start on the date of your first payment, and when a {term}- or 24-month plan ends it simply continues month to month at the same price. If you leave a {term}- or 24-month plan early, you pay the months that are left. We’d rather tell you now than surprise you later.",
-      es: "Usted elige. El plan estándar es de {term} meses. Con 24 meses paga $10 menos al mes, con el precio congelado. O vaya mes a mes por $20 más al mes y cancele cuando quiera con un aviso de 30 días. La duración empieza en la fecha de su primer pago, y cuando termina un plan de {term} o 24 meses simplemente sigue mes a mes al mismo precio. Si deja un plan de {term} o 24 meses antes de tiempo, paga los meses que falten. Preferimos decírselo ahora y no sorprenderlo después.",
+      en: "You choose. The standard plan is {term} months. Pick 24 months and you pay $10 less a month per site, locked in. Or go month to month for $20 more a month per site and cancel any time with 30 days’ notice. Plan lengths start on the date of your first payment, and when a {term}- or 24-month plan ends it simply continues month to month at the same price. If you leave a {term}- or 24-month plan early, you pay the months that are left. We’d rather tell you now than surprise you later.",
+      es: "Usted elige. El plan estándar es de {term} meses. Con 24 meses paga $10 menos al mes por sitio, con el precio congelado. O vaya mes a mes por $20 más al mes por sitio y cancele cuando quiera con un aviso de 30 días. La duración empieza en la fecha de su primer pago, y cuando termina un plan de {term} o 24 meses simplemente sigue mes a mes al mismo precio. Si deja un plan de {term} o 24 meses antes de tiempo, paga los meses que falten. Preferimos decírselo ahora y no sorprenderlo después.",
     },
   },
   {
