@@ -377,6 +377,15 @@ export type PlanChoice = {
 /** Largest build fee the calculator accepts (a typo guard, not a price cap). */
 export const MAX_BUILD_FEE = 50000;
 
+/**
+ * Reads a typed build fee as whole dollars. Trailing cents are dropped ("1200.50", "1200,50"),
+ * and dots or commas used between thousands are ignored ("1,200", "1.200"). NaN when empty.
+ */
+export function parseFee(text: string): number {
+  const digits = text.trim().replace(/[.,]\d{1,2}$/, "").replace(/[^0-9]/g, "");
+  return digits ? Number(digits) : NaN;
+}
+
 /** A run of months that cost the same. `to` = `from` for a single month. */
 export type PaySegment = { from: number; to: number; amount: number };
 
@@ -398,7 +407,9 @@ export function paySchedule(o: {
   const fee = o.buildPay === "full" ? o.fee * 0.9 : o.fee;
   const parts = o.buildPay === "spread" ? 12 : o.buildPay === "split" ? 3 : 1;
   const base = (m: number) => (o.prepay ? (m === 1 ? o.yearly : 0) : o.monthly);
-  const feePart = (m: number) => (m <= parts ? cents(fee / parts) : 0);
+  // Equal installments in cents; the last one takes the leftover cents so they add up to the fee exactly.
+  const each = Math.floor((fee * 100) / parts) / 100;
+  const feePart = (m: number) => (m < parts ? each : m === parts ? cents(fee - each * (parts - 1)) : 0);
   const month = (m: number) => cents(base(m) + feePart(m) + (m === 1 ? o.onceTotal : 0));
   const segments: PaySegment[] = [];
   for (let m = 2; m <= 12; m++) {
@@ -452,7 +463,7 @@ export function quote(c: PlanChoice, locale: Locale = "en") {
   const includedValue = ADDONS.filter((a) => a.growth).reduce((s, a) => s + a.monthly, 0);
   const oneTime = ONCE.filter((o) => c.once?.includes(o.id)).map((o) => ({ key: o.id, label: o.name[locale], amount: o.price }));
   const oneTimeTotal = oneTime.reduce((s, o) => s + o.amount, 0);
-  const fee = c.buildFee && c.buildFee > 0 ? Math.min(c.buildFee, MAX_BUILD_FEE) : 0;
+  const fee = c.buildFee && c.buildFee > 0 && c.buildFee <= MAX_BUILD_FEE ? Math.round(c.buildFee) : 0;
   const schedule = fee
     ? paySchedule({ monthly, prepay, yearly: monthly * PREPAY_MONTHS, buildPay: c.buildPay, fee, onceTotal: oneTimeTotal })
     : null;

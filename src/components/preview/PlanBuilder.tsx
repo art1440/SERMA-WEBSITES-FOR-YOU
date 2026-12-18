@@ -10,6 +10,7 @@ import {
   MAX_BUILD_FEE,
   MAX_SITES,
   ONCE,
+  parseFee,
   PREPAY_MONTHS,
   TERMS,
   TIERS,
@@ -101,7 +102,8 @@ const COPY = {
     schedTitle: (v: string) => `With your ${v} build fee`,
     start: "Due when you start",
     months: (a: number, b: number) => (a === b ? `Month ${a}` : `Months ${a}–${b}`),
-    after: "After that",
+    after: "From month 13",
+    feeTooBig: (v: string) => `That’s more than ${v}. Please check the number.`,
     firstYear: "First 12 months, all in",
     savedFull: (v: string) => `You save ${v} by paying the build fee in full.`,
     perYr: "/yr",
@@ -163,7 +165,8 @@ const COPY = {
     schedTitle: (v: string) => `Con su pago de creación de ${v}`,
     start: "Al empezar",
     months: (a: number, b: number) => (a === b ? `Mes ${a}` : `Meses ${a}–${b}`),
-    after: "Después",
+    after: "Desde el mes 13",
+    feeTooBig: (v: string) => `Eso es más de ${v}. Revise el número, por favor.`,
     firstYear: "Primeros 12 meses, todo incluido",
     savedFull: (v: string) => `Ahorra ${v} pagando la creación completa.`,
     perYr: "/año",
@@ -259,12 +262,13 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
   // The build fee the client was quoted, as typed. Also prefilled from a link: ?fee=1500#build
   const [feeText, setFeeText] = useState("");
   useEffect(() => {
+    // Same reading as the field, so a link and typing behave the same (an oversized fee shows the warning).
     const raw = new URLSearchParams(window.location.search).get("fee");
-    const n = raw ? Number(raw.replace(/[^0-9.]/g, "")) : NaN;
-    if (Number.isFinite(n) && n > 0 && n <= MAX_BUILD_FEE) setFeeText(String(Math.round(n)));
+    if (raw && Number.isFinite(parseFee(raw))) setFeeText(String(parseFee(raw)));
   }, []);
-  const feeNum = Number(feeText.replace(/[^0-9.]/g, ""));
-  const buildFee = Number.isFinite(feeNum) && feeNum > 0 ? Math.min(feeNum, MAX_BUILD_FEE) : undefined;
+  const feeNum = parseFee(feeText);
+  const feeTooBig = Number.isFinite(feeNum) && feeNum > MAX_BUILD_FEE;
+  const buildFee = Number.isFinite(feeNum) && feeNum > 0 && !feeTooBig ? feeNum : undefined;
 
   const choice: PlanChoice = { plan, addons, extraSites, term, prepay, buildPay, once, buildFee };
   const q = quote(choice, locale);
@@ -583,8 +587,12 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
                 onChange={(e) => setFeeText(e.target.value.replace(/[^0-9.,]/g, ""))}
               />
             </div>
-            <p className="b-hint" style={{ marginTop: 8 }}>
-              {T.feeInputHint}
+            <p
+              className={`b-hint${feeTooBig ? " b-warn" : ""}`}
+              style={{ marginTop: 8 }}
+              role={feeTooBig ? "alert" : undefined}
+            >
+              {feeTooBig ? T.feeTooBig(usd(MAX_BUILD_FEE)) : T.feeInputHint}
             </p>
           </div>
         </div>
