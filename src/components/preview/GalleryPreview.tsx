@@ -4,6 +4,7 @@ import {
   AnimatePresence,
   MotionConfig,
   motion,
+  useMotionValue,
   useScroll,
   useSpring,
   useTransform,
@@ -380,45 +381,141 @@ function Hero({ reduce }: { reduce: boolean }) {
 
 /* ------------------------------------------------------------------ Statement */
 
-const STATEMENT: { text: string; em?: boolean }[] = [
-  { text: "Your next customer is searching for you right now." },
-  { text: "We build the website that makes them call you, not the shop down the street." },
-  { text: "And you don't pay until you've seen it and said yes.", em: true },
+/*
+ * "Win the search." One pinned scene the reader scrolls through:
+ * a search is typed, three results land, the visitor's own business climbs past the
+ * competition to #1, lights up, and a call comes in. The copy beside it says the same thing
+ * in words. Reduced motion shows the finished state, unpinned.
+ */
+const SEARCH_QUERY = "barbershop near me";
+const RESULTS = [
+  { id: "a", name: "The shop down the street", stars: "3.8", meta: "No website", you: false },
+  { id: "b", name: "Another place in town", stars: "4.1", meta: "Site from 2014, not mobile", you: false },
+  { id: "you", name: "Your business", stars: "4.9", meta: "Fast new site · Open now", you: true },
 ];
-
-function Word({ word, p, range, em }: { word: string; p: MotionValue<number>; range: [number, number]; em?: boolean }) {
-  const opacity = useTransform(p, range, [0.16, 1]);
-  return (
-    <motion.span className={`w${em ? " em" : ""}`} style={{ opacity }}>
-      {word}{" "}
-    </motion.span>
-  );
-}
+/** Row pitch in the results list, in px (row height + gap). Mirrors .sr-row in gallery.css. */
+const ROW = 82;
 
 function Statement({ reduce }: { reduce: boolean }) {
   const ref = useRef<HTMLElement>(null);
-  const p = useScene(ref);
-  const words = STATEMENT.flatMap((s) => s.text.split(" ").map((w) => ({ w, em: s.em })));
-  const n = words.length;
+  const scene = useScene(ref);
+  const still = useMotionValue(1);
+  const p = reduce ? still : scene;
+
+  const typed = useTransform(p, [0.02, 0.24], [0, 1]);
+  const query = useTransform(typed, (v) => SEARCH_QUERY.slice(0, Math.round(v * SEARCH_QUERY.length)));
+  const climb = useTransform(p, [0.4, 0.62], [0, 1]);
+  const youY = useTransform(climb, [0, 1], [ROW * 2, 0]);
+  const aY = useTransform(climb, [0, 1], [0, ROW]);
+  const bY = useTransform(climb, [0, 1], [ROW, ROW * 2]);
+  const rivals = useTransform(climb, [0, 1], [1, 0.42]);
+  const youGlow = useTransform(p, [0.58, 0.68], [0, 1]);
+  const rank = useTransform(climb, (v): string => (v < 0.34 ? "#3" : v < 0.67 ? "#2" : "#1"));
+  const toastY = useTransform(p, [0.7, 0.8], [26, 0]);
+  const toastO = useTransform(p, [0.7, 0.8], [0, 1]);
+  const line2 = useTransform(p, [0.6, 0.72], [0, 1]);
+  const line2Y = useTransform(p, [0.6, 0.72], [28, 0]);
+  const sub = useTransform(p, [0.76, 0.88], [0, 1]);
+  const ys = [aY, bY, youY];
+
   return (
-    <section ref={ref} className={`statement dark${reduce ? " static" : ""}`} aria-label="Why it works" data-nav-dark>
+    <section ref={ref} className={`statement dark${reduce ? " static" : ""}`} aria-labelledby="statement-title" data-nav-dark>
       <div className="statement-pin">
-        <div className="narrow">
-          <p>
-            {words.map(({ w, em }, i) =>
-              reduce ? (
-                <span key={i} className={`w${em ? " em" : ""}`}>
-                  {w}{" "}
-                </span>
-              ) : (
-                // Each word lights up across a short window; windows overlap so the line reads as a sweep.
-                <Word key={i} word={w} em={em} p={p} range={[0.08 + (i / n) * 0.72, 0.08 + (i / n) * 0.72 + 0.08]} />
-              ),
-            )}
-          </p>
+        <div className="hero-aurora st-aurora" aria-hidden="true">
+          <span className="hb hb1" />
+          <span className="hb hb2" />
+        </div>
+        <div className="st-grid wrap">
+          <div className="st-copy">
+            <p className="eyebrow st-eyebrow">
+              <span className="hero-chip-dot" aria-hidden="true" />
+              Right now, near you
+            </p>
+            <h2 id="statement-title" className="display st-title">
+              Someone is searching for exactly what you sell.{" "}
+              <motion.span className="st-win" style={{ opacity: line2, y: line2Y }}>
+                Make sure they find you.
+              </motion.span>
+            </h2>
+            <motion.p className="st-sub" style={{ opacity: sub }}>
+              We build the website that wins that search, so they call <em>you</em>, not the shop down the street. And
+              you don&rsquo;t pay a cent until you&rsquo;ve seen it and said yes.
+            </motion.p>
+          </div>
+
+          <div className="st-card" aria-hidden="true">
+            <div className="st-tabs">
+              <span className="on">Google</span>
+              <span>Maps</span>
+              <span className="ai">✦ AI answers</span>
+            </div>
+            <div className="st-search">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <motion.span>{query}</motion.span>
+              <span className="st-caret" />
+            </div>
+            <div className="st-results" style={{ height: ROW * 3 - 10 }}>
+              {RESULTS.map((r, i) => (
+                <Result key={r.id} r={r} i={i} p={p} y={ys[i]} dim={rivals} glow={youGlow} rank={rank} />
+              ))}
+            </div>
+            <motion.div className="st-toast" style={{ y: toastY, opacity: toastO }}>
+              <span className="st-toast-icon">
+                <Phone size={16} strokeWidth={2.4} />
+              </span>
+              <span>
+                <strong>Incoming call</strong>
+                <small>A new customer found you · just now</small>
+              </span>
+            </motion.div>
+          </div>
         </div>
       </div>
     </section>
+  );
+}
+
+function Result({
+  r,
+  i,
+  p,
+  y,
+  dim,
+  glow,
+  rank,
+}: {
+  r: (typeof RESULTS)[number];
+  i: number;
+  p: MotionValue<number>;
+  y: MotionValue<number>;
+  dim: MotionValue<number>;
+  glow: MotionValue<number>;
+  rank: MotionValue<string>;
+}) {
+  const inO = useTransform(p, [0.22 + i * 0.05, 0.3 + i * 0.05], [0, 1]);
+  const inX = useTransform(p, [0.22 + i * 0.05, 0.3 + i * 0.05], [24, 0]);
+  const opacity = useTransform([inO, dim] as MotionValue<number>[], ([a, d]: number[]) => (r.you ? a : a * d));
+  const callScale = useTransform(glow, [0, 1], [0.8, 1]);
+  const shadow = useTransform(glow, (g) =>
+    r.you ? `0 0 0 ${1 + g * 0.5}px rgba(240,201,135,${0.25 + g * 0.65}), 0 18px 50px -12px rgba(240,201,135,${g * 0.7})` : "none",
+  );
+  return (
+    <motion.div className={`sr-row${r.you ? " you" : ""}`} style={{ y, x: inX, opacity, boxShadow: shadow }}>
+      <span className="sr-pin">{r.you ? <motion.span>{rank}</motion.span> : r.name[0]}</span>
+      <span className="sr-text">
+        <strong>
+          {r.name}
+          {r.you ? <em>That&rsquo;s you</em> : null}
+        </strong>
+        <small>
+          <b>★ {r.stars}</b> · {r.meta}
+        </small>
+      </span>
+      {r.you ? <motion.span className="sr-call" style={{ opacity: glow, scale: callScale }}>Call</motion.span> : null}
+    </motion.div>
   );
 }
 

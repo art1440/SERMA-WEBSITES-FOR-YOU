@@ -272,7 +272,7 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en" }: Props
                   <button
                     key={a.id}
                     type="button"
-                    className={`b-addon${on ? " on" : ""}${included ? " included" : ""}`}
+                    className={`b-addon${on ? " on" : ""}${included ? " included" : ""}${a.featured ? " featured" : ""}`}
                     aria-pressed={on}
                     disabled={blocked || included}
                     onClick={() => toggle(a.id)}
@@ -294,6 +294,7 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en" }: Props
                       </AnimatePresence>
                     </span>
                     <span className="b-addon-text">
+                      {a.badge ? <em className="b-badge">{a.badge[locale]}</em> : null}
                       <strong>{a.name[locale]}</strong>
                       <span>{blocked ? T.needsBigger : a.note[locale]}</span>
                     </span>

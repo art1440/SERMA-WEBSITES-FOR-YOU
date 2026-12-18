@@ -235,7 +235,7 @@ export const PROMISES: Promise[] = [
  * ("Switch to Growth and save $X a month"). `growth: true` means Growth already includes it.
  * Prices are whole US dollars a month.
  */
-export type AddonId = "spanish" | "booking" | "gbp" | "reviews" | "specials" | "edits" | "email" | "pages" | "social" | "ads";
+export type AddonId = "spanish" | "booking" | "gbp" | "reviews" | "specials" | "edits" | "ai" | "textback" | "pages" | "social" | "ads";
 export type Addon = {
   id: AddonId;
   name: L10n;
@@ -244,6 +244,10 @@ export type Addon = {
   growth?: boolean;
   /** Plans that can't take it (Starter is one page, so no extra pages). */
   notOn?: Tier["id"][];
+  /** A short ribbon on the tile ("New", "More customers"). */
+  badge?: L10n;
+  /** Gets a full-width, highlighted tile in the builder. */
+  featured?: boolean;
 };
 
 export const ADDONS: Addon[] = [
@@ -253,10 +257,41 @@ export const ADDONS: Addon[] = [
   { id: "reviews", monthly: 10, growth: true, name: { en: "Google reviews on your site", es: "Reseñas de Google en su sitio" }, note: { en: "Your best reviews, updated automatically", es: "Sus mejores reseñas, al día" } },
   { id: "specials", monthly: 10, growth: true, name: { en: "Specials banner", es: "Banner de promociones" }, note: { en: "Send us a deal, we post it the same day", es: "Mándenos una oferta y la publicamos el mismo día" } },
   { id: "edits", monthly: 25, growth: true, name: { en: "Unlimited edits", es: "Cambios ilimitados" }, note: { en: "Text and photo changes, same-day support", es: "Textos y fotos, soporte el mismo día" } },
-  { id: "email", monthly: 6, name: { en: "Business email", es: "Correo de negocio" }, note: { en: "you@yourbusiness.com, per inbox", es: "usted@sunegocio.com, por buzón" } },
+  {
+    id: "ai",
+    monthly: 40,
+    featured: true,
+    badge: { en: "New", es: "Nuevo" },
+    name: { en: "Get recommended by AI", es: "Que la IA lo recomiende" },
+    note: {
+      en: "People now ask ChatGPT, Gemini and Google’s AI who to call. We set up your business so the answer is you",
+      es: "Hoy la gente le pregunta a ChatGPT, Gemini y la IA de Google a quién llamar. Preparamos su negocio para que la respuesta sea usted",
+    },
+  },
+  {
+    id: "textback",
+    monthly: 29,
+    featured: true,
+    badge: { en: "Stop losing calls", es: "No pierda más llamadas" },
+    name: { en: "Missed-call text back", es: "Respuesta a llamadas perdidas" },
+    note: {
+      en: "Miss a call and they get a text from you in seconds, before they call someone else",
+      es: "Si pierde una llamada, le llega un texto suyo en segundos, antes de que llame a otro",
+    },
+  },
   { id: "pages", monthly: 15, notOn: ["starter"], name: { en: "5 more pages", es: "5 páginas más" }, note: { en: "For a bigger menu, more services, or a blog", es: "Para un menú más grande, más servicios o un blog" } },
   { id: "social", monthly: 99, name: { en: "Social media posts", es: "Publicaciones en redes" }, note: { en: "8 posts a month, written and designed for you", es: "8 publicaciones al mes, escritas y diseñadas" } },
-  { id: "ads", monthly: 149, name: { en: "Google Ads management", es: "Manejo de Google Ads" }, note: { en: "We run your ads. Ad spend is separate", es: "Manejamos sus anuncios. El gasto en anuncios va aparte" } },
+  {
+    id: "ads",
+    monthly: 149,
+    featured: true,
+    badge: { en: "Fastest way to more customers", es: "La vía más rápida a más clientes" },
+    name: { en: "Google Ads that bring in customers", es: "Google Ads que le traen clientes" },
+    note: {
+      en: "Be the first business people see when they search, starting this week. More visibility, more calls. We run it all; ad budget is separate",
+      es: "Sea el primer negocio que ven al buscar, desde esta semana. Más visibilidad, más llamadas. Nosotros lo manejamos; el presupuesto de anuncios va aparte",
+    },
+  },
 ];
 
 /** Every extra site costs less: the 2nd, then the 3rd and beyond. Each site can be on any plan. */

@@ -178,8 +178,20 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Puedo agregar o quitar extras después?",
     },
     a: {
-      en: "Yes. Start with what you need today and add extras like online booking, a Spanish version or business email whenever you’re ready. Each one is a flat monthly price. If your extras add up to more than Growth, we’ll tell you and switch you to Growth, so you never pay more than you have to.",
-      es: "Sí. Empiece con lo que necesita hoy y agregue extras como citas en línea, una versión en español o correo de negocio cuando quiera. Cada uno tiene un precio mensual fijo. Si sus extras suman más que Crecimiento, se lo decimos y lo pasamos a Crecimiento, para que nunca pague de más.",
+      en: "Yes. Start with what you need today and add extras like online booking, a Spanish version or AI search visibility whenever you’re ready. Each one is a flat monthly price. If your extras add up to more than Growth, we’ll tell you and switch you to Growth, so you never pay more than you have to.",
+      es: "Sí. Empiece con lo que necesita hoy y agregue extras como citas en línea, una versión en español o visibilidad en búsquedas con IA cuando quiera. Cada uno tiene un precio mensual fijo. Si sus extras suman más que Crecimiento, se lo decimos y lo pasamos a Crecimiento, para que nunca pague de más.",
+    },
+  },
+  {
+    id: "ai-search",
+    group: "money",
+    q: {
+      en: "What does “Get recommended by AI” do?",
+      es: "¿Qué hace “Que la IA lo recomiende”?",
+    },
+    a: {
+      en: "More and more people skip the list of links and just ask ChatGPT, Gemini or Google’s AI answer: “Who’s the best barber near me?” Those tools only recommend businesses they can read and trust. Every month we keep your business details, services, hours and reviews clear and consistent across your site and the places AI tools read, and we check what they say about you. Nobody can promise a spot in an AI answer, but businesses that skip this are easy to leave out. It’s $40 a month and works on any plan.",
+      es: "Cada vez más gente no mira la lista de enlaces y le pregunta directamente a ChatGPT, Gemini o la IA de Google: “¿Cuál es la mejor barbería cerca de mí?” Esas herramientas solo recomiendan negocios que pueden leer y en los que confían. Cada mes mantenemos los datos, servicios, horario y reseñas de su negocio claros y consistentes en su sitio y en los lugares que leen las herramientas de IA, y revisamos lo que dicen de usted. Nadie puede prometer un lugar en una respuesta de IA, pero los negocios que no lo hacen quedan fuera fácilmente. Son $40 al mes y funciona con cualquier plan.",
     },
   },
   {
