@@ -16,6 +16,7 @@ import { BootLoaderReady } from "@/components/layout/BootLoaderReady";
 import { ClientLoginModal } from "@/components/layout/ClientLoginModal";
 import { EnquiryForm } from "@/components/sections/EnquiryForm";
 import { PlanBuilder } from "@/components/preview/PlanBuilder";
+import { ReferralBand } from "@/components/preview/ReferralBand";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { siteConfig } from "@/config/site";
 import { useLanguage } from "@/context/LanguageContext";
@@ -995,6 +996,7 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
         />
 
         <BuildFee />
+        <ReferralBand />
       </div>
     </section>
   );

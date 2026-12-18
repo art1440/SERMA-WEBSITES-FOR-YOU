@@ -294,6 +294,32 @@ export const ADDONS: Addon[] = [
   },
 ];
 
+/** Referral rewards: the referrer gets a free month, the business they send gets money off its build fee. */
+export const REFERRAL = { month: { en: "a month", es: "un mes" } as L10n, offBuild: 100 };
+
+/** One-time extras: paid once, on top of the build fee. */
+export type OnceId = "logo" | "photos";
+export const ONCE: { id: OnceId; price: number; name: L10n; note: L10n }[] = [
+  {
+    id: "logo",
+    price: 249,
+    name: { en: "Logo refresh", es: "Logo renovado" },
+    note: {
+      en: "A clean, modern logo that looks sharp on your site, sign, truck and Google",
+      es: "Un logo limpio y moderno que se ve bien en su sitio, letrero, camioneta y Google",
+    },
+  },
+  {
+    id: "photos",
+    price: 399,
+    name: { en: "Pro photo shoot", es: "Sesión de fotos profesional" },
+    note: {
+      en: "A photographer at your business. Real photos of your work win more customers than stock ever will",
+      es: "Un fotógrafo en su negocio. Fotos reales de su trabajo atraen más clientes que cualquier foto genérica",
+    },
+  },
+];
+
 /** Every extra site costs less: the 2nd, then the 3rd and beyond. Each site can be on any plan. */
 export const EXTRA_SITE: Record<Tier["id"], { second: number; more: number }> = {
   starter: { second: 89, more: 79 },
@@ -331,6 +357,8 @@ export type PlanChoice = {
   term: TermId;
   prepay: boolean;
   buildPay: BuildPayId;
+  /** One-time extras, paid once. */
+  once?: OnceId[];
 };
 
 export type QuoteLine = { key: string; label: string; amount: number; included?: boolean };
@@ -365,7 +393,19 @@ export function quote(c: PlanChoice, locale: Locale = "en") {
   const growth = tier("growth").price.amount;
   const switchGap = c.plan === "growth" || growthExtras.length === 0 ? null : main.price.amount + extrasCost - growth;
   const includedValue = ADDONS.filter((a) => a.growth).reduce((s, a) => s + a.monthly, 0);
-  return { lines, monthly, prepay, yearly: monthly * PREPAY_MONTHS, switchGap, growthExtras: growthExtras.length, includedValue };
+  const oneTime = ONCE.filter((o) => c.once?.includes(o.id)).map((o) => ({ key: o.id, label: o.name[locale], amount: o.price }));
+  const oneTimeTotal = oneTime.reduce((s, o) => s + o.amount, 0);
+  return {
+    lines,
+    monthly,
+    prepay,
+    yearly: monthly * PREPAY_MONTHS,
+    switchGap,
+    growthExtras: growthExtras.length,
+    includedValue,
+    oneTime,
+    oneTimeTotal,
+  };
 }
 
 /** One plain-text paragraph for the enquiry form, so the lead arrives with the plan they built. */
@@ -381,16 +421,21 @@ export function quoteSummary(c: PlanChoice, locale: Locale = "en"): string {
         : `${l.label} (${l.amount < 0 ? "-" : "+"}${usd(Math.abs(l.amount))}${mo})`,
   );
   const pay = BUILD_PAY.find((b) => b.id === c.buildPay)!;
+  const once = q.oneTime.length
+    ? es
+      ? ` Extras únicos: ${q.oneTime.map((o) => `${o.label} (${usd(o.amount)})`).join(", ")}.`
+      : ` One-time extras: ${q.oneTime.map((o) => `${o.label} (${usd(o.amount)})`).join(", ")}.`
+    : "";
   const yearly = q.prepay ? (es ? `, pagado por año (${usd(q.yearly)}/año)` : `, paid yearly (${usd(q.yearly)}/yr)`) : "";
   return es
     ? [
         `Armé este plan: ${parts.join(", ")}.`,
         `Estimado ${usd(q.monthly)}/mes${yearly}.`,
         `Pago de creación: ${pay.label.es} (${pay.note.es.toLowerCase()}).`,
-      ].join(" ")
+      ].join(" ") + once
     : [
         `I built this plan: ${parts.join(", ")}.`,
         `Estimated ${usd(q.monthly)}/mo${yearly}.`,
         `Build fee: ${pay.label.en} (${pay.note.en.toLowerCase()}).`,
-      ].join(" ");
+      ].join(" ") + once;
 }

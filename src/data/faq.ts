@@ -195,6 +195,24 @@ export const FAQ_ITEMS: FaqItem[] = [
     },
   },
   {
+    id: "referral",
+    group: "money",
+    q: { en: "Do you reward referrals?", es: "¿Dan recompensas por recomendar?" },
+    a: {
+      en: "Yes. If you’re a SERMA client and you send us a business, they get $100 off their build fee, and once their site goes live and their plan starts, your next month is free. There’s no limit: refer three businesses, get three free months. Just text us their name and number, or tell them to mention you.",
+      es: "Sí. Si es cliente de SERMA y nos recomienda un negocio, ese negocio recibe $100 de descuento en su creación y, cuando su sitio esté en línea y empiece su plan, su próximo mes es gratis. No hay límite: recomiende tres negocios y reciba tres meses gratis. Solo mándenos su nombre y número, o dígale que lo mencione.",
+    },
+  },
+  {
+    id: "one-time-extras",
+    group: "money",
+    q: { en: "Can you do my logo and photos too?", es: "¿También pueden hacer mi logo y mis fotos?" },
+    a: {
+      en: "Yes, as one-time extras: a logo refresh is $249 and a pro photo shoot at your business is $399. Both are paid once, together with your build fee. Real photos of your work and a sharp logo make your new site convert noticeably better than stock photos and an old logo.",
+      es: "Sí, como extras de un solo pago: un logo renovado cuesta $249 y una sesión de fotos profesional en su negocio cuesta $399. Ambos se pagan una vez, junto con la creación. Fotos reales de su trabajo y un logo nítido hacen que su nuevo sitio convierta mucho mejor que fotos genéricas y un logo viejo.",
+    },
+  },
+  {
     id: "dont-like-it",
     group: "money",
     q: {

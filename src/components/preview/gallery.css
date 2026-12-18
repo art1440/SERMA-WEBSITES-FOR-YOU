@@ -597,6 +597,41 @@
 .gx .plan .fee-line { font-weight: 600; color: var(--on-dark); }
 .gx .plan.featured .fee-line { color: var(--glow-sand); }
 
+/* On the Spanish page the card sits in its own navy panel, with no extra card padding around it. */
+.gx .b-panel.ref-panel { padding: 0; }
+.gx .b-panel.ref-panel .ref-card { margin: 0; max-width: none; }
+
+/* Referral rewards: a warm card under the build fee. A dotted line draws from you to them. */
+.gx .ref-card {
+  position: relative; display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center;
+  margin: 24px auto 0; max-width: 1040px; padding: 36px 40px; border-radius: 28px; text-align: left; overflow: hidden;
+  background: linear-gradient(125deg, rgba(240, 201, 135, 0.16), rgba(255, 143, 115, 0.08) 45%, rgba(79, 125, 255, 0.12));
+  box-shadow: inset 0 0 0 1px rgba(240, 201, 135, 0.3), 0 30px 80px -30px rgba(240, 201, 135, 0.35);
+  color: var(--on-dark);
+}
+.gx .ref-title { margin-top: 8px; }
+.gx .ref-steps { display: grid; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.gx .ref-steps li { display: flex; align-items: center; gap: 12px; font-size: 14.5px; font-weight: 600; line-height: 1.35; }
+.gx .ref-n { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: 13px; font-weight: 800; background: rgba(240, 201, 135, 0.18); color: var(--glow-sand); box-shadow: inset 0 0 0 1px rgba(240, 201, 135, 0.45); }
+.gx .ref-cta { margin-top: 22px; }
+.gx .ref-fine { margin: 12px 0 0; font-size: 12.5px; color: var(--muted-dark); }
+.gx .ref-visual { position: relative; aspect-ratio: 320 / 190; }
+.gx .ref-arc { position: absolute; inset: 0 0 auto; width: 100%; height: auto; }
+.gx .ref-node { position: absolute; bottom: 0; display: grid; justify-items: center; gap: 8px; width: 34%; font-size: 13px; font-weight: 600; text-align: center; color: var(--muted-dark); }
+.gx .ref-node.you { left: 0; transform: translateX(-12%); }
+.gx .ref-node.them { right: 0; transform: translateX(12%); }
+.gx .ref-dot { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 18px; font-size: 24px; color: var(--tile); background: linear-gradient(140deg, #f0c987, #ffb38a); box-shadow: 0 14px 30px -10px rgba(240, 201, 135, 0.7); }
+.gx .ref-node.them .ref-dot { background: linear-gradient(140deg, #b9c9ff, #7fa2ff); box-shadow: 0 14px 30px -10px rgba(127, 162, 255, 0.7); }
+.gx .ref-chip { position: absolute; top: 38%; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 800; white-space: nowrap; color: var(--tile); }
+.gx .ref-chip.gift { left: 2%; background: var(--glow-sand); box-shadow: 0 10px 30px -8px rgba(240, 201, 135, 0.9); }
+.gx .ref-chip.off { right: 2%; background: #b9c9ff; box-shadow: 0 10px 30px -8px rgba(127, 162, 255, 0.9); }
+@media (max-width: 760px) {
+  .gx .ref-card { grid-template-columns: 1fr; gap: 26px; padding: 26px 20px; }
+  .gx .ref-visual { order: -1; max-width: 340px; width: 100%; margin-inline: auto; }
+  .gx .ref-chip { top: 0; padding: 6px 11px; font-size: 12.5px; }
+  .gx .ref-visual { margin-top: 10px; }
+}
+
 /* Build fee: one glass card under the packages. The meter fills as it arrives; stops light in turn. */
 .gx .fee-card {
   position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center;
@@ -682,6 +717,10 @@
 .gx .b-addon-price { display: grid; justify-items: end; perspective: 400px; font-size: 14px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .gx .b-addon-price > span { grid-area: 1 / 1; display: inline-block; transform-origin: 50% 50%; }
 .gx .b-addon-price small { font-size: 11px; font-weight: 500; color: var(--muted-dark); }
+/* One-time extras: the receipt's extra line. */
+.gx .b-once-sum { overflow: hidden; margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(240, 201, 135, 0.08); box-shadow: inset 0 0 0 1px rgba(240, 201, 135, 0.3); }
+.gx .b-once-sum p { display: flex; justify-content: space-between; gap: 12px; margin: 0; font-size: 14px; font-weight: 600; }
+.gx .b-once-sum small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--muted-dark); }
 /* Featured extras (AI, Ads) span the row and carry a moving edge light, so the eye stops on them. */
 .gx .b-addon.featured { grid-column: 1 / -1; position: relative; overflow: hidden; background: linear-gradient(120deg, rgba(79, 125, 255, 0.14), rgba(240, 201, 135, 0.08) 60%, rgba(255, 143, 115, 0.1)); box-shadow: inset 0 0 0 1px rgba(159, 184, 255, 0.35); }
 .gx .b-addon.featured::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.09) 50%, transparent 65%); background-size: 260% 100%; animation: gx-sheen 5.5s linear infinite; }
