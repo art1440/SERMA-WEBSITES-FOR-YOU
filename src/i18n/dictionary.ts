@@ -147,7 +147,7 @@ const en = {
       from: "from",
       perMonth: "/mo",
       monthlyLead: "Hosting, domain, and care included",
-      monthlyTerm: "{term}-month minimum, then month to month",
+      monthlyTerm: "{term}-month plan. Month to month available.",
     },
     anchor: {
       title: "What you pay to get a site like this",
@@ -402,7 +402,7 @@ const es: Dictionary = {
       from: "desde",
       perMonth: "/mes",
       monthlyLead: "Hospedaje, dominio y mantenimiento incluidos",
-      monthlyTerm: "Mínimo {term} meses, luego mes a mes",
+      monthlyTerm: "Plan de {term} meses. También mes a mes.",
     },
     anchor: {
       title: "Lo que paga por tener un sitio así",

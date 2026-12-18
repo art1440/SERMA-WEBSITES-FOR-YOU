@@ -158,6 +158,17 @@ export function usd(amount: number): string {
   return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(amount);
 }
 
+/** Like usd, but keeps cents when there are any ($1,200 / $108.33). For the build-fee schedule. */
+export function usdc(amount: number): string {
+  const cents = Math.round(amount * 100) % 100 !== 0;
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    minimumFractionDigits: cents ? 2 : 0,
+    maximumFractionDigits: 2,
+  }).format(amount);
+}
+
 /** The lowest monthly price on the site ("Websites from $99/mo"). */
 export const FROM_MONTHLY = Math.min(...TIERS.map((t) => t.price.amount));
 
@@ -359,7 +370,64 @@ export type PlanChoice = {
   buildPay: BuildPayId;
   /** One-time extras, paid once. */
   once?: OnceId[];
+  /** The build fee Serma quoted, typed in by the client to see the full schedule. Optional. */
+  buildFee?: number;
 };
+
+/** Largest build fee the calculator accepts (a typo guard, not a price cap). */
+export const MAX_BUILD_FEE = 50000;
+
+/**
+ * Reads a typed build fee as whole dollars. Trailing cents are dropped ("1200.50", "1200,50"),
+ * and dots or commas used between thousands are ignored ("1,200", "1.200"). NaN when empty.
+ */
+export function parseFee(text: string): number {
+  const digits = text.trim().replace(/[.,]\d{1,2}$/, "").replace(/[^0-9]/g, "");
+  return digits ? Number(digits) : NaN;
+}
+
+/** A run of months that cost the same. `to` = `from` for a single month. */
+export type PaySegment = { from: number; to: number; amount: number };
+
+/**
+ * What the client actually pays over the first year, once they know their build fee:
+ * the first payment, the months after it (grouped where the amount is the same), the first-year
+ * total, and the regular price after the build fee is paid off. Pure, so the panel and the
+ * enquiry summary agree.
+ */
+export function paySchedule(o: {
+  monthly: number;
+  prepay: boolean;
+  yearly: number;
+  buildPay: BuildPayId;
+  fee: number;
+  onceTotal: number;
+}) {
+  const cents = (n: number) => Math.round(n * 100) / 100;
+  const fee = o.buildPay === "full" ? o.fee * 0.9 : o.fee;
+  const parts = o.buildPay === "spread" ? 12 : o.buildPay === "split" ? 3 : 1;
+  const base = (m: number) => (o.prepay ? (m === 1 ? o.yearly : 0) : o.monthly);
+  // Equal installments in cents; the last one takes the leftover cents so they add up to the fee exactly.
+  const each = Math.floor((fee * 100) / parts) / 100;
+  const feePart = (m: number) => (m < parts ? each : m === parts ? cents(fee - each * (parts - 1)) : 0);
+  const month = (m: number) => cents(base(m) + feePart(m) + (m === 1 ? o.onceTotal : 0));
+  const segments: PaySegment[] = [];
+  for (let m = 2; m <= 12; m++) {
+    const amount = month(m);
+    const last = segments[segments.length - 1];
+    if (last && last.amount === amount) last.to = m;
+    else segments.push({ from: m, to: m, amount });
+  }
+  let firstYear = 0;
+  for (let m = 1; m <= 12; m++) firstYear += month(m);
+  return {
+    dueAtStart: month(1),
+    segments: segments.filter((g) => g.amount > 0),
+    firstYear: cents(firstYear),
+    feePaid: cents(fee),
+    saved: cents(o.fee - fee),
+  };
+}
 
 export type QuoteLine = { key: string; label: string; amount: number; included?: boolean };
 
@@ -395,6 +463,10 @@ export function quote(c: PlanChoice, locale: Locale = "en") {
   const includedValue = ADDONS.filter((a) => a.growth).reduce((s, a) => s + a.monthly, 0);
   const oneTime = ONCE.filter((o) => c.once?.includes(o.id)).map((o) => ({ key: o.id, label: o.name[locale], amount: o.price }));
   const oneTimeTotal = oneTime.reduce((s, o) => s + o.amount, 0);
+  const fee = c.buildFee && c.buildFee > 0 && c.buildFee <= MAX_BUILD_FEE ? Math.round(c.buildFee) : 0;
+  const schedule = fee
+    ? paySchedule({ monthly, prepay, yearly: monthly * PREPAY_MONTHS, buildPay: c.buildPay, fee, onceTotal: oneTimeTotal })
+    : null;
   return {
     lines,
     monthly,
@@ -405,6 +477,8 @@ export function quote(c: PlanChoice, locale: Locale = "en") {
     includedValue,
     oneTime,
     oneTimeTotal,
+    fee,
+    schedule,
   };
 }
 
@@ -426,16 +500,25 @@ export function quoteSummary(c: PlanChoice, locale: Locale = "en"): string {
       ? ` Extras únicos: ${q.oneTime.map((o) => `${o.label} (${usd(o.amount)})`).join(", ")}.`
       : ` One-time extras: ${q.oneTime.map((o) => `${o.label} (${usd(o.amount)})`).join(", ")}.`
     : "";
+  const seg = (g: PaySegment) =>
+    es
+      ? `${g.from === g.to ? `mes ${g.from}` : `meses ${g.from}–${g.to}`}: ${usdc(g.amount)}`
+      : `${g.from === g.to ? `month ${g.from}` : `months ${g.from}–${g.to}`}: ${usdc(g.amount)}`;
+  const sched = q.schedule
+    ? es
+      ? ` Con un pago de creación de ${usd(q.fee)}: ${usdc(q.schedule.dueAtStart)} al empezar${q.schedule.segments.length ? `, ${q.schedule.segments.map(seg).join(", ")}` : ""}. Total del primer año: ${usdc(q.schedule.firstYear)}.`
+      : ` With a ${usd(q.fee)} build fee: ${usdc(q.schedule.dueAtStart)} at the start${q.schedule.segments.length ? `, ${q.schedule.segments.map(seg).join(", ")}` : ""}. First-year total: ${usdc(q.schedule.firstYear)}.`
+    : "";
   const yearly = q.prepay ? (es ? `, pagado por año (${usd(q.yearly)}/año)` : `, paid yearly (${usd(q.yearly)}/yr)`) : "";
   return es
     ? [
         `Armé este plan: ${parts.join(", ")}.`,
         `Estimado ${usd(q.monthly)}/mes${yearly}.`,
         `Pago de creación: ${pay.label.es} (${pay.note.es.toLowerCase()}).`,
-      ].join(" ") + once
+      ].join(" ") + once + sched
     : [
         `I built this plan: ${parts.join(", ")}.`,
         `Estimated ${usd(q.monthly)}/mo${yearly}.`,
         `Build fee: ${pay.label.en} (${pay.note.en.toLowerCase()}).`,
-      ].join(" ") + once;
+      ].join(" ") + once + sched;
 }

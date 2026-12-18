@@ -15,6 +15,7 @@ import { Lock, Mail, Phone } from "lucide-react";
 import { BootLoaderReady } from "@/components/layout/BootLoaderReady";
 import { ClientLoginModal } from "@/components/layout/ClientLoginModal";
 import { EnquiryForm } from "@/components/sections/EnquiryForm";
+import { ExtrasRail } from "@/components/preview/ExtrasRail";
 import { PlanBuilder } from "@/components/preview/PlanBuilder";
 import { ReferralBand } from "@/components/preview/ReferralBand";
 import { Wordmark } from "@/components/ui/Wordmark";
@@ -23,7 +24,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { NicheProvider } from "@/context/NicheContext";
 import { DEMOS, type DemoId } from "@/data/demos";
 import { NICHES } from "@/data/niches";
-import { BUILD_FEE, PLAN, TIERS, usd, type Tier } from "@/data/pricing";
+import { BUILD_FEE, PLAN, TIERS, usd, type AddonId, type OnceId, type Tier } from "@/data/pricing";
 import { fill } from "@/i18n/types";
 import { asset } from "@/lib/asset";
 import { MOTION } from "@/lib/motion";
@@ -917,6 +918,9 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
   const light = useCardLight();
   // Growth by default: most visitors keep the default, and it is the best value.
   const [builderPlan, setBuilderPlan] = useState<Tier["id"]>("growth");
+  // Shared with the extras strip under the cards, so a tap there lands in the builder.
+  const [addons, setAddons] = useState<AddonId[]>([]);
+  const [once, setOnce] = useState<OnceId[]>([]);
   return (
     <section id="pricing" className="tile dark pricing-x" aria-labelledby="pricing-title" data-nav-dark>
       {/* Slow drifting light behind the cards: navy, royal blue and a warm sand. */}
@@ -959,7 +963,7 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
                   </div>
                   <p className="terms">
                     <span className="block fee-line">{BUILD_FEE.line.en}</span>
-                    <span className="block">{PLAN.termMonths}-month minimum, then month to month.</span>
+                    <span className="block">{PLAN.termMonths}-month plan. Month to month available.</span>
                   </p>
                   <p className="closer">{tier.closer ? tier.closer.en : ""}</p>
                   <a href={PREVIEW_CTA} className={`pill${tier.featured ? " glow" : " ghost"}`} onClick={() => {
@@ -988,9 +992,16 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
           </div>
         </div>
 
+        {/* Every extra, right under the prices: tap one and it lands in the builder below. */}
+        <ExtrasRail plan={builderPlan} addons={addons} onAddons={setAddons} once={once} onOnce={setOnce} href="#build" />
+
         <PlanBuilder
           plan={builderPlan}
           onPlan={setBuilderPlan}
+          addons={addons}
+          onAddons={setAddons}
+          once={once}
+          onOnce={setOnce}
           href={PREVIEW_CTA}
           onSend={(tier, summary) => onChoose({ tier, summary })}
         />
@@ -1095,8 +1106,8 @@ function Footer() {
     <footer className="foot">
       <div className="wrap">
         <p className="foot-note">
-          Demo sites shown are examples of our work; the businesses in them are fictional. Prices in US dollars. The
-          12-month minimum starts on the date of your first payment, then the plan is month to month.
+          Demo sites shown are examples of our work; the businesses in them are fictional. Prices in US dollars. Plans run 12
+          months, 24 months or month to month, counted from the date of your first payment. See the terms.
         </p>
         <div className="foot-cols">
           <div>
