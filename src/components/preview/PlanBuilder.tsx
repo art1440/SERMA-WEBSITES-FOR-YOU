@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useState, type MouseEvent } from "react";
+import { useState, type Dispatch, type MouseEvent, type SetStateAction } from "react";
 import { Odometer } from "@/components/ui/Odometer";
 import {
   ADDONS,
@@ -159,6 +159,11 @@ type Props = {
   onSend: (tier: Tier, summary: string, e: MouseEvent<HTMLAnchorElement>) => void;
   href: string;
   locale?: Locale;
+  /** Optional shared selections, so the extras strip under the price cards can add to this builder. */
+  addons?: AddonId[];
+  onAddons?: Dispatch<SetStateAction<AddonId[]>>;
+  once?: OnceId[];
+  onOnce?: Dispatch<SetStateAction<OnceId[]>>;
 };
 
 function Tick() {
@@ -204,16 +209,20 @@ function Seg<T extends string>({
   );
 }
 
-export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en" }: Props) {
+export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shared }: Props) {
   const reduce = useReducedMotionSafe();
   const T = COPY[locale];
   const name = (id: Tier["id"]) => tierOf(id).name[locale];
-  const [addons, setAddons] = useState<AddonId[]>([]);
+  const [ownAddons, setOwnAddons] = useState<AddonId[]>([]);
+  const addons = shared.addons ?? ownAddons;
+  const setAddons = shared.onAddons ?? setOwnAddons;
   const [extraSites, setExtraSites] = useState<Tier["id"][]>([]);
   const [term, setTerm] = useState<TermId>("12");
   const [prepay, setPrepay] = useState(false);
   const [buildPay, setBuildPay] = useState<BuildPayId>("spread");
-  const [once, setOnce] = useState<OnceId[]>([]);
+  const [ownOnce, setOwnOnce] = useState<OnceId[]>([]);
+  const once = shared.once ?? ownOnce;
+  const setOnce = shared.onOnce ?? setOwnOnce;
 
   const choice: PlanChoice = { plan, addons, extraSites, term, prepay, buildPay, once };
   const q = quote(choice, locale);

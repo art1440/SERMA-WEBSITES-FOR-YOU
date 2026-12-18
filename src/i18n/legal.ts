@@ -56,7 +56,7 @@ const privacyEn: LegalDoc = {
       id: "collect",
       heading: "2. Information we collect",
       paragraphs: [
-        "The contact form asks for your name, your business name, a phone number, and a short note about what you need. Those four are required. You can also choose a package, your industry, and whether you would rather pay monthly or once. Those three are optional; if you leave them on “not sure,” that is what we record. You tick a box to say you have read this policy and the Terms of Service before the form can send. We add the date and time of the submission. A hidden field exists only to catch automated spam. On a real submission it is empty, and it is not about you.",
+        "The contact form asks for your name, your business name, a phone number, and a short note about what you need. Those four are required. You can also choose a package and your industry, and a plan you built on our site can be included in your note. Those are optional; if you leave them on “not sure,” that is what we record. You tick a box to say you have read this policy and the Terms of Service before the form can send. We add the date and time of the submission. A hidden field exists only to catch automated spam. On a real submission it is empty, and it is not about you.",
         "That submission is the only personal information this site collects from you. Our host, Netlify, stores it in the form list named “enquiries.” We read those submissions in a private dashboard on this site so we can reply, prepare a quote, and keep a follow-up stage and a private note on the enquiry. We use your phone number to call or text you back about the enquiry you sent. The form tells you we reply within one business day. We do not add you to a mailing list, and we do not sell or share what you send.",
         "We keep a submission for as long as it takes to answer you and keep a record of the job, and no longer. Ask us to delete it at {email} and we delete the submission and the note we kept with it, unless the law requires us to keep it.",
         "There are no sign-ups, accounts, chat widgets, or analytics. The demo websites run entirely in your browser; nothing you do with them is sent to us.",
@@ -162,7 +162,7 @@ const privacyEs: LegalDoc = {
       id: "collect",
       heading: "2. Información que recopilamos",
       paragraphs: [
-        "El formulario de contacto pide su nombre, el nombre de su negocio, un número de teléfono y una nota breve sobre lo que necesita. Esos cuatro datos son obligatorios. También puede elegir un paquete, su tipo de negocio y si prefiere pagar por mes o de una sola vez. Esos tres son opcionales; si los deja en “aún no lo sé”, eso es lo que registramos. Antes de que el formulario pueda enviarse, usted marca una casilla para decir que ha leído esta política y los Términos de Servicio. Agregamos la fecha y la hora del envío. Hay un campo oculto solo para detectar envíos automáticos. En un envío real queda vacío y no trata de usted.",
+        "El formulario de contacto pide su nombre, el nombre de su negocio, un número de teléfono y una nota breve sobre lo que necesita. Esos cuatro datos son obligatorios. También puede elegir un paquete y su tipo de negocio, y un plan que haya armado en nuestro sitio puede ir incluido en su nota. Esos datos son opcionales; si los deja en “aún no lo sé”, eso es lo que registramos. Antes de que el formulario pueda enviarse, usted marca una casilla para decir que ha leído esta política y los Términos de Servicio. Agregamos la fecha y la hora del envío. Hay un campo oculto solo para detectar envíos automáticos. En un envío real queda vacío y no trata de usted.",
         "Ese envío es la única información personal que este sitio recopila de usted. Nuestro proveedor de alojamiento, Netlify, lo guarda en la lista de formularios llamada “enquiries”. Leemos esos envíos en un panel privado de este sitio para responderle, preparar una cotización y llevar una etapa de seguimiento y una nota privada sobre la consulta. Usamos su teléfono para llamarle o enviarle un mensaje de texto sobre la consulta que envió. El formulario le dice que respondemos en un día hábil. No lo agregamos a ninguna lista de correo y no vendemos ni compartimos lo que usted envía.",
         "Conservamos el envío el tiempo necesario para responderle y llevar un registro del trabajo, y no más. Si nos pide eliminarlo en {email}, eliminamos el envío y la nota que guardamos con él, salvo que la ley nos obligue a conservarlo.",
         "No hay inscripciones, cuentas, ventanas de chat ni analítica. Los sitios web de demostración funcionan completamente en su navegador; nada de lo que haga con ellos se nos envía.",
@@ -250,182 +250,448 @@ const privacyEs: LegalDoc = {
 
 const termsEn: LegalDoc = {
   title: "Website Service Terms",
-  updated: "2026-12-05",
+  updated: "2026-12-18",
   intro:
-    "These Website Service Terms (“Terms”) are an agreement between Serma Web Design doing business as Serma (“Serma,” “we,” or “us”) and the client who buys the monthly website service or the pay-once website build (“you” or “the Client”). By paying for the service, including through a Stripe checkout or payment link, you agree to these Terms. Sending the contact form, or asking for a preview, does not start the service and does not by itself mean you agree to these Terms.",
+    "These Website Service Terms (“Terms”) are an agreement between Serma Web Design doing business as Serma (“Serma,” “we,” or “us”) and the business that buys Serma’s website service (“you” or “the Client”). By approving your preview and paying, including through a Stripe checkout or payment link, you agree to these Terms. Sending the contact form, building a plan on our website or asking for a preview does not start the service and does not by itself mean you agree to these Terms.",
   sections: [
     {
       id: "service",
-      heading: "1. The service",
+      heading: "1. The service and your free preview",
       paragraphs: [
-        "Serma provides a monthly website service. That service includes website design, hosting, and updates as described in your project, proposal, or order.",
+        "Serma designs, builds, hosts and looks after websites for local businesses, for a monthly fee. What your plan includes is what our pricing page or your written order showed when you signed up.",
+        "Before you pay anything, we build a preview of your website. Looking at the preview is free and you are under no obligation. The service, and these Terms, start only when you approve the preview and make your first payment.",
       ],
+      draft: true,
+    },
+    {
+      id: "plans",
+      heading: "2. Plans and what they include",
+      paragraphs: [
+        "Each plan (Starter, Business or Growth) comes with the pages, features and monthly edits listed for it when you signed up. Edits are text and photo changes to your existing pages. Monthly edit allowances do not roll over to the next month.",
+        "Bigger changes, such as new pages, new features or a redesign, are not edits. We tell you the price before we do them, never after.",
+      ],
+      draft: true,
     },
     {
       id: "term",
-      heading: "2. Term",
+      heading: "3. Plan length",
       paragraphs: [
-        "The service has a 12-month minimum term that starts on the date of your first payment.",
-        "After those 12 months, the service continues month to month. You may cancel it with 30 days’ notice, sent as described in section 8.",
+        "You choose how long your plan runs when you sign up. Your plan length starts on the date of your first payment.",
       ],
+      list: [
+        "12 months: the standard plan, at the monthly price on your order.",
+        "24 months: your monthly price is $10 lower per site and is locked for the full 24 months.",
+        "Month to month: $20 more per site each month, with no minimum. You can cancel with 30 days’ notice.",
+      ],
+      closing: [
+        "When a 12- or 24-month plan ends, it continues month to month at the same monthly price, and you can then cancel with 30 days’ notice. The month-to-month surcharge does not apply to a plan that rolls over this way.",
+      ],
+      draft: true,
     },
     {
       id: "payments",
-      heading: "3. Payments",
+      heading: "4. Payments and taxes",
       paragraphs: [
-        "Your monthly fee is the amount shown at checkout or in your order. Payments are charged automatically each month to the payment method you have on file.",
+        "Monthly fees are charged automatically each month to the payment method you have on file.",
+        "On a 12- or 24-month plan you may instead pay a year up front: 12 months of service for the price of 10. A prepaid year is not refunded if you cancel during it, except where the law requires a refund or where Serma ends the service for reasons that are not your fault, in which case we refund the unused months.",
+        "Prices are in US dollars and do not include sales or other taxes. Where tax applies, we add it to your invoice.",
       ],
+      draft: true,
+    },
+    {
+      id: "build-fee",
+      heading: "5. The build fee",
+      paragraphs: [
+        "Every website has a one-time build fee for the design and build. It depends on the size of your business and your site, and we quote it in writing before you pay anything. You choose how to pay it:",
+      ],
+      list: [
+        "$0 down: the build fee is spread evenly over your first 12 monthly payments. Available on 12- and 24-month plans only.",
+        "3 payments: the build fee is split into three equal payments, charged with your first three monthly payments.",
+        "Pay in full: you pay the whole build fee with your first payment and get 10% off it.",
+      ],
+      closing: [
+        "If your plan ends early for any reason while part of the build fee is still unpaid, the unpaid part becomes due at once. The build fee pays for work already done, so it is not refunded once you have approved the preview and the site has gone live.",
+      ],
+      draft: true,
     },
     {
       id: "early-cancellation",
-      heading: "4. Early cancellation",
+      heading: "6. Early cancellation",
       paragraphs: [
-        "If you cancel during the first 12 months, the remaining monthly payments for the 12-month term are due. For example, if you cancel after 4 months, the 8 remaining monthly payments for that term are due.",
-        "This early-cancellation amount does not apply once the first 12 months are complete. After that, cancellation follows the month-to-month rule in section 2.",
+        "If you cancel a 12- or 24-month plan before it ends, the remaining monthly payments for that plan length are due. For example, if you cancel a 12-month plan after 4 months, the 8 remaining monthly payments are due. Any unpaid part of the build fee is also due, as section 5 says.",
+        "Month-to-month plans, and 12- or 24-month plans that have rolled over to month to month, have no early-cancellation charge.",
       ],
+      draft: true,
     },
     {
       id: "late-payment",
-      heading: "5. Late payment",
+      heading: "7. Late payment",
       paragraphs: [
-        "If a payment is 10 days past due, Serma may take the website offline until the account is paid. Taking the site offline does not cancel the service or waive amounts you already owe.",
+        "If a payment is 10 days past due, Serma may take the website and any add-on services offline until the account is paid. Taking them offline does not cancel the service or waive amounts you already owe.",
       ],
+      draft: true,
+    },
+    {
+      id: "addons",
+      heading: "8. Add-ons",
+      paragraphs: [
+        "Add-ons are optional extras with their own monthly price. You can add one at any time, and it starts with your next bill. You can remove one with 30 days’ notice; it ends at the close of that billing month. Growth includes some add-ons at no extra cost, as shown when you signed up. They stay included only while you are on Growth.",
+      ],
+      list: [
+        "Google Ads: the monthly fee pays for us to set up and manage your ads. Your ad budget is separate and is paid by you directly to Google. We agree on the budget with you first, and we never spend it without your approval.",
+        "Social media posts: the number of posts in your add-on is per month and does not roll over.",
+        "Missed-call text back: texts are sent on your behalf only to people who called your business. You agree to use it only for replying to those callers and to follow the texting laws that apply to you. Business texting needs carrier registration (A2P 10DLC); carriers decide on approval and timing, and their fees, if any, are passed on at cost. Anyone who replies STOP is not texted again.",
+        "Google profile and “Get recommended by AI”: we do the monthly work described for these add-ons, but Google and the companies behind AI assistants decide what they show. No one can guarantee a ranking, a placement or a mention.",
+      ],
+      draft: true,
+    },
+    {
+      id: "extra-sites",
+      heading: "9. More than one location",
+      paragraphs: [
+        "Each extra website has its own plan and its own build fee. The lower price for a second and further sites applies while your first site’s plan is active. If the first site’s plan ends, each remaining site moves to the regular monthly price for its plan, starting with the next bill.",
+      ],
+      draft: true,
+    },
+    {
+      id: "one-time-extras",
+      heading: "10. Logo refresh and photo shoot",
+      paragraphs: ["These are one-time extras, charged once with your build fee unless we agree otherwise in writing."],
+      list: [
+        "Logo refresh: we design a new or refreshed logo and include up to two rounds of changes. Once it is paid for, you own the final logo and receive its files, and you may keep using it if your website service ends. Serma may show it in our portfolio.",
+        "Pro photo shoot: we schedule a session at your business at a time that suits you. You can move it once for free with at least 24 hours’ notice; later changes or no-shows may be charged at the cost we incur. Travel outside our usual service area is quoted before you book. Once paid for, you may use the delivered photos for your business, on any channel, for as long as you like, including after your website service ends. Serma keeps the copyright and may show the photos in our portfolio.",
+      ],
+      closing: ["One-time extras are not refunded once the work has been delivered."],
+      draft: true,
+    },
+    {
+      id: "referrals",
+      heading: "11. Referral rewards",
+      paragraphs: [
+        "If you are a Serma client whose account is paid up and you refer a business that becomes a Serma client, that business gets $100 off its build fee, and you get one month of your monthly plan fee free. The free month is credited to your next bill after the referred business makes its first monthly payment.",
+        "Each new business counts once, and only for the first client who referred it. You cannot refer yourself or another location of your own business. Rewards have no cash value and cannot be exchanged for money. There is no limit on how many businesses you can refer. Serma may change or end the program for future referrals by updating these Terms; rewards already earned are kept.",
+      ],
+      draft: true,
+    },
+    {
+      id: "content",
+      heading: "12. Your content",
+      paragraphs: [
+        "You confirm that you have the right to use the text, photos, logos and other material you give us, and that your business information on the site is accurate. You are responsible for that material. If a third party makes a claim about it, you agree to cover Serma’s reasonable costs of dealing with that claim.",
+        "Serma may show your website in our portfolio. If you would rather we didn’t, email us and we will remove it.",
+      ],
+      draft: true,
     },
     {
       id: "ownership",
-      heading: "6. Ownership and license",
+      heading: "13. Ownership and license",
       paragraphs: [
-        "The website, its design and code, and any domain Serma registers for you stay Serma’s property at all times. That does not change after the 12-month term, after the account is paid in full, or if the service continues month to month.",
-        "You get a license to use the website for your business only while you are paying for the service. If you stop paying, or if you cancel, that license ends, the site goes offline, and nothing transfers to you.",
+        "The website, its design and code, and any domain Serma registers for you stay Serma’s property at all times. That does not change after your plan length ends, after the account is paid in full, or if the service continues month to month.",
+        "You get a license to use the website for your business only while you are paying for the service. If you stop paying, or if you cancel, that license ends, the site goes offline, and nothing transfers to you, except a logo refresh or photo shoot as section 10 describes.",
         "A buyout or transfer of the website, design, code, or domain happens only under a separate written agreement and price. These Terms do not give you any right to own or take over those things.",
       ],
     },
     {
       id: "domains",
-      heading: "7. Domains",
+      heading: "14. Domains",
       paragraphs: [
-        "If Serma registers a domain for you, that domain remains Serma’s property. It is not transferred to you when the 12-month term ends or when the account is paid in full. Any transfer would require a separate written agreement and price, as described in section 6.",
+        "If Serma registers a domain for you, that domain remains Serma’s property. It is not transferred to you when your plan length ends or when the account is paid in full. Any transfer would require a separate written agreement and price, as described in section 13.",
       ],
+    },
+    {
+      id: "results",
+      heading: "15. Results and third-party services",
+      paragraphs: [
+        "We build your site and run your add-ons to help you get found and get more customers, but results depend on your market, your competition and your business. We do not guarantee any number of calls, leads, bookings, reviews, rankings or revenue.",
+        "Some parts of the service depend on other companies, such as Google, carriers, hosting and payment providers. Serma is not responsible for their outages, decisions or policy changes, but we will do what we reasonably can to keep your site and add-ons working.",
+      ],
+      draft: true,
+    },
+    {
+      id: "prices",
+      heading: "16. Price changes",
+      paragraphs: [
+        "Your monthly price does not change during your 12- or 24-month plan. After that, or on a month-to-month plan, Serma may change prices with at least 30 days’ written notice. You can cancel before the new price starts.",
+      ],
+      draft: true,
+    },
+    {
+      id: "liability",
+      heading: "17. Limits of liability",
+      paragraphs: [
+        "We provide the service with reasonable care and skill. Apart from that, and to the extent the law allows, the service is provided “as is,” and Serma is not liable for indirect, incidental or consequential losses, such as lost profits or lost business. Serma’s total liability for any claim relating to the service is limited to the amount you paid Serma in the three months before the claim arose.",
+      ],
+      draft: true,
     },
     {
       id: "cancel",
-      heading: "8. How to cancel",
+      heading: "18. How to cancel",
       paragraphs: ["Send cancellation requests to Serma by email at {email}."],
       list: [
-        "During the first 12 months, section 4 applies.",
-        "After the first 12 months, you must give 30 days’ notice.",
+        "12- and 24-month plans: section 6 applies until the plan length ends.",
+        "Month-to-month plans, and plans that have rolled over: 30 days’ notice.",
       ],
       closing: [
-        "If you cancel, the website goes offline and nothing—including the design, code, or any Serma-registered domain—transfers to you.",
+        "If you cancel, the website and add-on services go offline and nothing transfers to you except what section 10 says you own or may keep using (your logo refresh and your photo shoot). That includes the design, code and any Serma-registered domain.",
       ],
+      draft: true,
+    },
+    {
+      id: "changes",
+      heading: "19. Changes to these Terms",
+      paragraphs: [
+        "We may update these Terms. If a change affects current clients, we email you at least 30 days before it takes effect. Changes do not alter the price or length of a plan you already have.",
+      ],
+      draft: true,
     },
     {
       id: "law",
-      heading: "9. Governing law",
+      heading: "20. Governing law",
       paragraphs: [
         "These Terms are governed by the laws of the State of Texas, without regard to conflict-of-law rules.",
       ],
+      draft: true,
     },
     {
       id: "pay-once",
-      heading: "10. Pay once",
+      heading: "21. Older pay-once builds",
       paragraphs: [
+        "This section applies only to clients who bought a pay-once website build before December 2026. Pay-once builds are no longer offered.",
         "You can pay once for the design and build instead of a monthly plan. That one-time payment is the price on your order. It covers the design and the build. It does not make you the owner of the website.",
-        "The first 12 months of hosting, security, and support are included in that payment. After those 12 months, hosting and management is {care} a month. You can cancel that monthly hosting with 30 days’ notice, sent as described in section 8.",
-        "If you cancel hosting, or if a hosting payment is unpaid, Serma may take the website offline. The 12-month minimum and the early-cancellation charge in section 4 apply to monthly plans only. They do not apply to the one-time build fee. That fee is paid once and is not refunded as unused months.",
-        "The website, its design and code, and any domain Serma registers for you stay Serma’s property, the same as in section 6. Paying once does not transfer them to you. You have a license to use the site for your business only while the included hosting lasts, or while you are paying the monthly hosting fee.",
+        "The first 12 months of hosting, security, and support are included in that payment. After those 12 months, hosting and management is {care} a month. You can cancel that monthly hosting with 30 days’ notice, sent as described in section 18.",
+        "If you cancel hosting, or if a hosting payment is unpaid, Serma may take the website offline. The minimum plan length and the early-cancellation charge in section 6 apply to monthly plans only. They do not apply to the one-time build fee. That fee is paid once and is not refunded as unused months.",
+        "The website, its design and code, and any domain Serma registers for you stay Serma’s property, the same as in section 13. Paying once does not transfer them to you. You have a license to use the site for your business only while the included hosting lasts, or while you are paying the monthly hosting fee.",
       ],
+    },
+    {
+      id: "contact",
+      heading: "22. Contact",
+      paragraphs: ["Questions about these Terms: {email}."],
     },
   ],
 };
 
 const termsEs: LegalDoc = {
   title: "Términos del servicio de sitios web",
-  updated: "2026-12-05",
+  updated: "2026-12-18",
   intro:
-    "Estos Términos del servicio de sitios web (“Términos”) son un acuerdo entre Serma Web Design, que opera como Serma (“Serma”, “nosotros”), y el cliente que contrata el servicio mensual de sitio web o la creación con pago único (“usted” o “el Cliente”). Al pagar el servicio, incluso mediante un pago o un enlace de pago de Stripe, usted acepta estos Términos. Enviar el formulario de contacto, o pedir una vista previa, no inicia el servicio y no significa por sí solo que usted acepta estos Términos.",
+    "Estos Términos del servicio de sitios web (“Términos”) son un acuerdo entre Serma Web Design, que opera como Serma (“Serma” o “nosotros”), y el negocio que compra el servicio de sitios web de Serma (“usted” o “el Cliente”). Al aprobar su vista previa y pagar, incluso mediante un pago o enlace de pago de Stripe, usted acepta estos Términos. Enviar el formulario de contacto, armar un plan en nuestro sitio o pedir una vista previa no inicia el servicio y no significa por sí solo que acepta estos Términos.",
   sections: [
     {
       id: "service",
-      heading: "1. El servicio",
+      heading: "1. El servicio y su vista previa gratis",
       paragraphs: [
-        "Serma presta un servicio mensual de sitio web. Ese servicio incluye el diseño del sitio, el hospedaje y las actualizaciones descritas en su proyecto, propuesta o pedido.",
+        "Serma diseña, crea, hospeda y mantiene sitios web para negocios locales, por una cuota mensual. Lo que incluye su plan es lo que mostraba nuestra página de precios o su orden por escrito cuando se inscribió.",
+        "Antes de que pague nada, creamos una vista previa de su sitio. Ver la vista previa es gratis y no le obliga a nada. El servicio, y estos Términos, empiezan solo cuando usted aprueba la vista previa y hace su primer pago.",
       ],
+      draft: true,
+    },
+    {
+      id: "plans",
+      heading: "2. Planes y lo que incluyen",
+      paragraphs: [
+        "Cada plan (Básico, Negocio o Crecimiento) incluye las páginas, funciones y cambios mensuales que se indicaban cuando se inscribió. Los cambios son modificaciones de textos y fotos en sus páginas existentes. Los cambios mensuales incluidos no se acumulan al mes siguiente.",
+        "Los cambios más grandes, como páginas nuevas, funciones nuevas o un rediseño, no cuentan como cambios. Le decimos el precio antes de hacerlos, nunca después.",
+      ],
+      draft: true,
     },
     {
       id: "term",
-      heading: "2. Plazo",
+      heading: "3. Duración del plan",
       paragraphs: [
-        "El servicio tiene un plazo mínimo de 12 meses que comienza en la fecha de su primer pago.",
-        "Después de esos 12 meses, el servicio continúa mes a mes. Puede cancelarlo con un aviso de 30 días, enviado como se describe en la sección 8.",
+        "Usted elige la duración de su plan al inscribirse. La duración empieza en la fecha de su primer pago.",
       ],
+      list: [
+        "12 meses: el plan estándar, al precio mensual de su orden.",
+        "24 meses: su precio mensual es $10 menos por sitio y queda congelado durante los 24 meses.",
+        "Mes a mes: $20 más por sitio cada mes, sin mínimo. Puede cancelar con un aviso de 30 días.",
+      ],
+      closing: [
+        "Cuando termina un plan de 12 o 24 meses, continúa mes a mes al mismo precio mensual, y desde entonces puede cancelar con un aviso de 30 días. El recargo de mes a mes no aplica a un plan que continúa de esta forma.",
+      ],
+      draft: true,
     },
     {
       id: "payments",
-      heading: "3. Pagos",
+      heading: "4. Pagos e impuestos",
       paragraphs: [
-        "Su cuota mensual es el monto que se muestra al pagar o en su pedido. Los pagos se cobran automáticamente cada mes al método de pago que tenga registrado.",
+        "Las cuotas mensuales se cobran automáticamente cada mes al método de pago que tenga registrado.",
+        "En un plan de 12 o 24 meses puede pagar un año por adelantado: 12 meses de servicio por el precio de 10. Un año pagado por adelantado no se reembolsa si cancela durante ese año, salvo cuando la ley exija un reembolso o cuando Serma termine el servicio por razones que no sean culpa suya; en ese caso le devolvemos los meses no usados.",
+        "Los precios están en dólares estadounidenses y no incluyen impuestos sobre las ventas ni otros impuestos. Cuando corresponda, los agregamos a su factura.",
       ],
+      draft: true,
+    },
+    {
+      id: "build-fee",
+      heading: "5. El pago de creación",
+      paragraphs: [
+        "Cada sitio web tiene un pago único de creación por el diseño y la construcción. Depende del tamaño de su negocio y de su sitio, y se lo cotizamos por escrito antes de que pague nada. Usted elige cómo pagarlo:",
+      ],
+      list: [
+        "$0 de entrada: el pago de creación se reparte en partes iguales en sus primeros 12 pagos mensuales. Disponible solo en planes de 12 y 24 meses.",
+        "3 pagos: el pago de creación se divide en tres pagos iguales, cobrados con sus tres primeros pagos mensuales.",
+        "Pago completo: paga todo el pago de creación con su primer pago y recibe un 10% de descuento.",
+      ],
+      closing: [
+        "Si su plan termina antes por cualquier motivo y queda una parte del pago de creación sin pagar, esa parte vence de inmediato. El pago de creación cubre trabajo ya hecho, por lo que no se reembolsa una vez que usted aprobó la vista previa y el sitio está en línea.",
+      ],
+      draft: true,
     },
     {
       id: "early-cancellation",
-      heading: "4. Cancelación anticipada",
+      heading: "6. Cancelación anticipada",
       paragraphs: [
-        "Si usted cancela durante los primeros 12 meses, se deben las mensualidades restantes del plazo de 12 meses. Por ejemplo, si cancela después de 4 meses, se deben los 8 pagos mensuales restantes de ese plazo.",
-        "Este monto por cancelación anticipada no aplica una vez completados los primeros 12 meses. Después de eso, la cancelación sigue la regla de mes a mes de la sección 2.",
+        "Si cancela un plan de 12 o 24 meses antes de que termine, vencen los pagos mensuales restantes de esa duración. Por ejemplo, si cancela un plan de 12 meses después de 4 meses, vencen los 8 pagos mensuales restantes. También vence cualquier parte no pagada del pago de creación, como indica la sección 5.",
+        "Los planes mes a mes, y los planes de 12 o 24 meses que ya continúan mes a mes, no tienen cargo por cancelación anticipada.",
       ],
+      draft: true,
     },
     {
       id: "late-payment",
-      heading: "5. Pago atrasado",
+      heading: "7. Pagos atrasados",
       paragraphs: [
-        "Si un pago está vencido desde hace 10 días, Serma puede dejar el sitio web fuera de línea hasta que la cuenta quede pagada. Dejar el sitio fuera de línea no cancela el servicio ni condona los montos que usted ya debe.",
+        "Si un pago tiene 10 días de atraso, Serma puede dejar fuera de línea el sitio web y cualquier servicio adicional hasta que la cuenta esté al día. Dejarlos fuera de línea no cancela el servicio ni elimina lo que ya debe.",
       ],
+      draft: true,
+    },
+    {
+      id: "addons",
+      heading: "8. Servicios adicionales",
+      paragraphs: [
+        "Los servicios adicionales son extras opcionales con su propio precio mensual. Puede agregar uno en cualquier momento y empieza con su siguiente factura. Puede quitar uno con un aviso de 30 días; termina al cierre de ese mes de facturación. Crecimiento incluye algunos servicios adicionales sin costo extra, como se mostraba cuando se inscribió. Siguen incluidos solo mientras esté en Crecimiento.",
+      ],
+      list: [
+        "Google Ads: la cuota mensual paga para que configuremos y manejemos sus anuncios. Su presupuesto de anuncios va aparte y lo paga usted directamente a Google. Acordamos el presupuesto con usted primero y nunca lo gastamos sin su aprobación.",
+        "Publicaciones en redes: el número de publicaciones de su servicio es por mes y no se acumula.",
+        "Respuesta a llamadas perdidas: los textos se envían en su nombre solo a personas que llamaron a su negocio. Usted acepta usarlo solo para responder a esas llamadas y cumplir las leyes de mensajes de texto que le apliquen. Los mensajes de texto de negocios requieren registro con los operadores (A2P 10DLC); los operadores deciden la aprobación y los plazos, y sus cargos, si los hay, se le trasladan al costo. Quien responda STOP no vuelve a recibir textos.",
+        "Perfil de Google y “Que la IA lo recomiende”: hacemos el trabajo mensual descrito para estos servicios, pero Google y las empresas detrás de los asistentes de IA deciden lo que muestran. Nadie puede garantizar una posición, un lugar ni una mención.",
+      ],
+      draft: true,
+    },
+    {
+      id: "extra-sites",
+      heading: "9. Más de un local",
+      paragraphs: [
+        "Cada sitio web adicional tiene su propio plan y su propio pago de creación. El precio más bajo del segundo sitio y los siguientes aplica mientras el plan de su primer sitio esté activo. Si el plan del primer sitio termina, cada sitio restante pasa al precio mensual normal de su plan a partir de la siguiente factura.",
+      ],
+      draft: true,
+    },
+    {
+      id: "one-time-extras",
+      heading: "10. Logo renovado y sesión de fotos",
+      paragraphs: [
+        "Estos son extras de un solo pago, que se cobran una vez junto con el pago de creación, salvo que acordemos otra cosa por escrito.",
+      ],
+      list: [
+        "Logo renovado: diseñamos un logo nuevo o renovado e incluimos hasta dos rondas de cambios. Una vez pagado, el logo final es suyo y recibe sus archivos, y puede seguir usándolo aunque termine su servicio de sitio web. Serma puede mostrarlo en su portafolio.",
+        "Sesión de fotos profesional: programamos una sesión en su negocio a una hora que le convenga. Puede cambiarla una vez sin costo con al menos 24 horas de aviso; los cambios posteriores o las ausencias pueden cobrarse al costo que tengamos. Los viajes fuera de nuestra zona habitual se cotizan antes de reservar. Una vez pagada, puede usar las fotos entregadas para su negocio, en cualquier medio y por el tiempo que quiera, incluso después de que termine su servicio de sitio web. Serma conserva los derechos de autor y puede mostrar las fotos en su portafolio.",
+      ],
+      closing: ["Los extras de un solo pago no se reembolsan una vez entregado el trabajo."],
+      draft: true,
+    },
+    {
+      id: "referrals",
+      heading: "11. Recompensas por recomendar",
+      paragraphs: [
+        "Si es cliente de Serma con su cuenta al día y recomienda un negocio que se hace cliente de Serma, ese negocio recibe $100 de descuento en su pago de creación y usted recibe gratis un mes de la cuota de su plan mensual. El mes gratis se acredita en su siguiente factura después de que el negocio recomendado haga su primer pago mensual.",
+        "Cada negocio nuevo cuenta una sola vez, y solo para el primer cliente que lo recomendó. No puede recomendarse a sí mismo ni a otro local de su propio negocio. Las recompensas no tienen valor en efectivo ni se cambian por dinero. No hay límite de negocios que puede recomendar. Serma puede cambiar o terminar el programa para recomendaciones futuras actualizando estos Términos; las recompensas ya ganadas se mantienen.",
+      ],
+      draft: true,
+    },
+    {
+      id: "content",
+      heading: "12. Su contenido",
+      paragraphs: [
+        "Usted confirma que tiene derecho a usar los textos, fotos, logos y demás material que nos entrega, y que la información de su negocio en el sitio es correcta. Usted es responsable de ese material. Si un tercero presenta un reclamo sobre él, acepta cubrir los costos razonables de Serma para atender ese reclamo.",
+        "Serma puede mostrar su sitio web en su portafolio. Si prefiere que no lo hagamos, escríbanos y lo quitamos.",
+      ],
+      draft: true,
     },
     {
       id: "ownership",
-      heading: "6. Propiedad y licencia",
+      heading: "13. Propiedad y licencia",
       paragraphs: [
-        "El sitio web, su diseño y su código, y cualquier dominio que Serma registre para usted, siguen siendo propiedad de Serma en todo momento. Eso no cambia después del plazo de 12 meses, después de que la cuenta se pague por completo, ni si el servicio continúa mes a mes.",
-        "Usted recibe una licencia para usar el sitio web en su negocio solo mientras esté pagando el servicio. Si deja de pagar, o si cancela, esa licencia termina, el sitio queda fuera de línea y nada se le transfiere.",
+        "El sitio web, su diseño y su código, y cualquier dominio que Serma registre para usted, siguen siendo propiedad de Serma en todo momento. Eso no cambia después de que termine la duración de su plan, después de que la cuenta se pague por completo, ni si el servicio continúa mes a mes.",
+        "Usted recibe una licencia para usar el sitio web en su negocio solo mientras esté pagando el servicio. Si deja de pagar, o si cancela, esa licencia termina, el sitio queda fuera de línea y nada se le transfiere, salvo un logo renovado o una sesión de fotos según la sección 10.",
         "Una compra o transferencia del sitio web, del diseño, del código o del dominio ocurre únicamente mediante un acuerdo escrito y un precio por separado. Estos Términos no le dan ningún derecho a ser propietario de esas cosas ni a tomarlas.",
       ],
     },
     {
       id: "domains",
-      heading: "7. Dominios",
+      heading: "14. Dominios",
       paragraphs: [
-        "Si Serma registra un dominio para usted, ese dominio sigue siendo propiedad de Serma. No se le transfiere cuando termina el plazo de 12 meses ni cuando la cuenta se paga por completo. Cualquier transferencia requeriría un acuerdo escrito y un precio por separado, como se describe en la sección 6.",
+        "Si Serma registra un dominio para usted, ese dominio sigue siendo propiedad de Serma. No se le transfiere cuando termina la duración de su plan ni cuando la cuenta se paga por completo. Cualquier transferencia requeriría un acuerdo escrito y un precio por separado, como se describe en la sección 13.",
       ],
+    },
+    {
+      id: "results",
+      heading: "15. Resultados y servicios de terceros",
+      paragraphs: [
+        "Creamos su sitio y manejamos sus servicios adicionales para ayudarle a que lo encuentren y a conseguir más clientes, pero los resultados dependen de su mercado, su competencia y su negocio. No garantizamos ningún número de llamadas, prospectos, citas, reseñas, posiciones ni ingresos.",
+        "Algunas partes del servicio dependen de otras empresas, como Google, los operadores telefónicos y los proveedores de hospedaje y de pagos. Serma no es responsable de sus fallas, decisiones o cambios de políticas, pero haremos lo razonablemente posible para que su sitio y sus servicios sigan funcionando.",
+      ],
+      draft: true,
+    },
+    {
+      id: "prices",
+      heading: "16. Cambios de precio",
+      paragraphs: [
+        "Su precio mensual no cambia durante su plan de 12 o 24 meses. Después, o en un plan mes a mes, Serma puede cambiar los precios con al menos 30 días de aviso por escrito. Usted puede cancelar antes de que empiece el nuevo precio.",
+      ],
+      draft: true,
+    },
+    {
+      id: "liability",
+      heading: "17. Límites de responsabilidad",
+      paragraphs: [
+        "Prestamos el servicio con cuidado y habilidad razonables. Fuera de eso, y en la medida que la ley lo permita, el servicio se presta “tal cual”, y Serma no es responsable de pérdidas indirectas, incidentales o consecuentes, como ganancias o negocios perdidos. La responsabilidad total de Serma por cualquier reclamo relacionado con el servicio se limita a lo que usted le pagó a Serma en los tres meses anteriores al reclamo.",
+      ],
+      draft: true,
     },
     {
       id: "cancel",
-      heading: "8. Cómo cancelar",
-      paragraphs: ["Envíe las solicitudes de cancelación a Serma por correo electrónico a {email}."],
+      heading: "18. Cómo cancelar",
+      paragraphs: ["Envíe su solicitud de cancelación a Serma por correo a {email}."],
       list: [
-        "Durante los primeros 12 meses, aplica la sección 4.",
-        "Después de los primeros 12 meses, debe dar un aviso de 30 días.",
+        "Planes de 12 y 24 meses: aplica la sección 6 hasta que termine la duración del plan.",
+        "Planes mes a mes, y planes que ya continúan mes a mes: aviso de 30 días.",
       ],
       closing: [
-        "Si cancela, el sitio web queda fuera de línea y nada —incluido el diseño, el código o cualquier dominio registrado por Serma— se le transfiere.",
+        "Si cancela, el sitio web y los servicios adicionales quedan fuera de línea y nada se le transfiere, salvo lo que la sección 10 dice que es suyo o puede seguir usando (su logo renovado y su sesión de fotos). Eso incluye el diseño, el código y cualquier dominio registrado por Serma.",
       ],
+      draft: true,
+    },
+    {
+      id: "changes",
+      heading: "19. Cambios a estos Términos",
+      paragraphs: [
+        "Podemos actualizar estos Términos. Si un cambio afecta a los clientes actuales, le escribimos al menos 30 días antes de que entre en vigor. Los cambios no modifican el precio ni la duración de un plan que ya tiene.",
+      ],
+      draft: true,
     },
     {
       id: "law",
-      heading: "9. Ley aplicable",
+      heading: "20. Ley aplicable",
       paragraphs: [
-        "Estos Términos se rigen por las leyes del Estado de Texas, sin considerar las normas sobre conflicto de leyes.",
+        "Estos Términos se rigen por las leyes del Estado de Texas, sin tener en cuenta sus normas sobre conflicto de leyes.",
       ],
+      draft: true,
     },
     {
       id: "pay-once",
-      heading: "10. Pago único",
+      heading: "21. Creaciones de pago único anteriores",
       paragraphs: [
+        "Esta sección aplica solo a clientes que compraron una creación de sitio web de pago único antes de diciembre de 2026. Ya no ofrecemos creaciones de pago único.",
         "Usted puede pagar una vez por el diseño y la creación, en lugar de un plan mensual. Ese pago único es el precio de su pedido. Cubre el diseño y la creación. No lo convierte en dueño del sitio web.",
-        "Los primeros 12 meses de hospedaje, seguridad y soporte están incluidos en ese pago. Después de esos 12 meses, el hospedaje y la administración cuestan {care} al mes. Puede cancelar ese hospedaje mensual con un aviso de 30 días, enviado como se describe en la sección 8.",
-        "Si cancela el hospedaje, o si un pago de hospedaje no se realiza, Serma puede dejar el sitio web fuera de línea. El plazo mínimo de 12 meses y el cargo por cancelación anticipada de la sección 4 aplican solo a los planes mensuales. No aplican al pago único de la creación. Ese pago se hace una vez y no se devuelve como meses no usados.",
-        "El sitio web, su diseño y su código, y cualquier dominio que Serma registre para usted, siguen siendo propiedad de Serma, igual que en la sección 6. Pagar una vez no se los transfiere. Usted tiene una licencia para usar el sitio en su negocio solo mientras dure el hospedaje incluido, o mientras esté pagando la cuota mensual de hospedaje.",
+        "Los primeros 12 meses de hospedaje, seguridad y soporte están incluidos en ese pago. Después de esos 12 meses, el hospedaje y la administración cuestan {care} al mes. Puede cancelar ese hospedaje mensual con un aviso de 30 días, enviado como se describe en la sección 18.",
+        "Si cancela el hospedaje, o si un pago de hospedaje no se realiza, Serma puede dejar el sitio web fuera de línea. La duración mínima del plan y el cargo por cancelación anticipada de la sección 6 aplican solo a los planes mensuales. No aplican al pago único de la creación. Ese pago se hace una vez y no se devuelve como meses no usados.",
+        "El sitio web, su diseño y su código, y cualquier dominio que Serma registre para usted, siguen siendo propiedad de Serma, igual que en la sección 13. Pagar una vez no se los transfiere. Usted tiene una licencia para usar el sitio en su negocio solo mientras dure el hospedaje incluido, o mientras esté pagando la cuota mensual de hospedaje.",
       ],
+    },
+    {
+      id: "contact",
+      heading: "22. Contacto",
+      paragraphs: ["Preguntas sobre estos Términos: {email}."],
     },
   ],
 };
@@ -445,9 +711,7 @@ const disclaimerEn: LegalDoc = {
     {
       id: "no-guarantee",
       heading: "2. No guarantee of results",
-      paragraphs: [
-        "We do not guarantee any specific number of leads, calls, bookings, reviews, rankings, or revenue.",
-      ],
+      paragraphs: ["We do not guarantee any specific number of leads, calls, bookings, reviews, rankings, or revenue."],
     },
     {
       id: "not-advice",
