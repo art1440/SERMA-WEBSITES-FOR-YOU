@@ -4,6 +4,7 @@ import { AnimatePresence, motion, type Variants } from "framer-motion";
 import { ArrowUpRight, Mail, MapPin, Phone, ShieldCheck, Timer } from "lucide-react";
 import { useState, type MouseEvent } from "react";
 import { PlanBuilder } from "@/components/preview/PlanBuilder";
+import { ReferralBand } from "@/components/preview/ReferralBand";
 import { AmbientField } from "@/components/ui/AmbientField";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { Odometer } from "@/components/ui/Odometer";
@@ -305,6 +306,13 @@ export function PricingSection() {
             <p className="mt-2 text-pretty text-[0.9375rem] leading-relaxed text-bone/80">{BUILD_FEE.body[locale]}</p>
           </div>
         </Reveal>
+
+        {/* Referral rewards: the same card as the English page, on its navy panel. */}
+        <div className="gx b-host mt-10">
+          <div className="pricing-x dark b-panel ref-panel">
+            <ReferralBand locale={locale} />
+          </div>
+        </div>
 
         {/* Start: what happens next + the form. */}
         <div className="mt-20 grid grid-cols-12 gap-x-4 gap-y-10 lg:mt-28 lg:gap-x-10">

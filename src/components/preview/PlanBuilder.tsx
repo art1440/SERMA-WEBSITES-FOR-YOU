@@ -8,6 +8,7 @@ import {
   BUILD_PAY,
   EXTRA_SITE,
   MAX_SITES,
+  ONCE,
   PREPAY_MONTHS,
   TERMS,
   TIERS,
@@ -17,6 +18,7 @@ import {
   usd,
   type AddonId,
   type BuildPayId,
+  type OnceId,
   type PlanChoice,
   type TermId,
   type Tier,
@@ -90,6 +92,10 @@ const COPY = {
     more: (v: string) => `For just ${v} more,`,
     moreBody: (n: number) => `Growth includes all ${n} extras: Spanish, booking, Google profile and more.`,
     switchTo: "Switch to Growth",
+    onceTitle: "One-time extras",
+    onceHint: "Paid once, with your build fee. Real photos and a sharp logo make the whole site look premium.",
+    once: "once",
+    onceLine: "One-time extras",
     send: "Get this plan: free preview first",
     safe: "You see your finished site before you pay anything. No card needed.",
   },
@@ -137,6 +143,10 @@ const COPY = {
     more: (v: string) => `Por solo ${v} más,`,
     moreBody: (n: number) => `Crecimiento incluye los ${n} extras: español, citas, perfil de Google y más.`,
     switchTo: "Cambiar a Crecimiento",
+    onceTitle: "Extras de un solo pago",
+    onceHint: "Se pagan una vez, junto con la creación. Fotos reales y un logo nítido hacen que todo el sitio se vea premium.",
+    once: "una vez",
+    onceLine: "Extras de un solo pago",
     send: "Quiero este plan: vista previa gratis",
     safe: "Ve su sitio terminado antes de pagar nada. Sin tarjeta.",
   },
@@ -203,8 +213,9 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en" }: Props
   const [term, setTerm] = useState<TermId>("12");
   const [prepay, setPrepay] = useState(false);
   const [buildPay, setBuildPay] = useState<BuildPayId>("spread");
+  const [once, setOnce] = useState<OnceId[]>([]);
 
-  const choice: PlanChoice = { plan, addons, extraSites, term, prepay, buildPay };
+  const choice: PlanChoice = { plan, addons, extraSites, term, prepay, buildPay, once };
   const q = quote(choice, locale);
   const growthPrice = tierOf("growth").price.amount;
   const flip = (i: number) => (reduce ? { duration: 0 } : { duration: 0.35, ease: EASE, delay: i * 0.04 });
@@ -272,7 +283,7 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en" }: Props
                   <button
                     key={a.id}
                     type="button"
-                    className={`b-addon${on ? " on" : ""}${included ? " included" : ""}`}
+                    className={`b-addon${on ? " on" : ""}${included ? " included" : ""}${a.featured ? " featured" : ""}`}
                     aria-pressed={on}
                     disabled={blocked || included}
                     onClick={() => toggle(a.id)}
@@ -294,6 +305,7 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en" }: Props
                       </AnimatePresence>
                     </span>
                     <span className="b-addon-text">
+                      {a.badge ? <em className="b-badge">{a.badge[locale]}</em> : null}
                       <strong>{a.name[locale]}</strong>
                       <span>{blocked ? T.needsBigger : a.note[locale]}</span>
                     </span>
@@ -323,6 +335,57 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en" }: Props
                           </motion.span>
                         )}
                       </AnimatePresence>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* 2b. One-time extras */}
+          <div className="b-step b-once">
+            <p className="b-step-title">
+              <span className="b-num">+</span> {T.onceTitle}
+            </p>
+            <p className="b-hint" style={{ marginTop: 0 }}>
+              {T.onceHint}
+            </p>
+            <div className="b-addons">
+              {ONCE.map((o) => {
+                const on = once.includes(o.id);
+                return (
+                  <button
+                    key={o.id}
+                    type="button"
+                    className={`b-addon once${on ? " on" : ""}`}
+                    aria-pressed={on}
+                    onClick={() => setOnce((l) => (l.includes(o.id) ? l.filter((x) => x !== o.id) : [...l, o.id]))}
+                  >
+                    <span className="b-box" aria-hidden="true">
+                      <AnimatePresence initial={false}>
+                        {on ? (
+                          <motion.span
+                            key="tick"
+                            initial={reduce ? false : { scale: 0.4, opacity: 0 }}
+                            animate={{ scale: 1, opacity: 1 }}
+                            exit={reduce ? undefined : { scale: 0.4, opacity: 0 }}
+                            transition={reduce ? { duration: 0 } : { type: "spring", ...MOTION.snappy }}
+                            style={{ display: "grid" }}
+                          >
+                            <Tick />
+                          </motion.span>
+                        ) : null}
+                      </AnimatePresence>
+                    </span>
+                    <span className="b-addon-text">
+                      <strong>{o.name[locale]}</strong>
+                      <span>{o.note[locale]}</span>
+                    </span>
+                    <span className="b-addon-price">
+                      <span>
+                        {usd(o.price)}
+                        <small> {T.once}</small>
+                      </span>
                     </span>
                   </button>
                 );
@@ -502,6 +565,24 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en" }: Props
           <p className="b-fee">
             {T.feeLine} <strong>{BUILD_PAY.find((b) => b.id === buildPay)!.label[locale]}</strong>
           </p>
+          <AnimatePresence initial={false}>
+            {q.oneTime.length ? (
+              <motion.div
+                key="once"
+                className="b-once-sum"
+                initial={reduce ? false : { opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={reduce ? undefined : { opacity: 0, height: 0 }}
+                transition={reduce ? { duration: 0 } : { duration: 0.3, ease: EASE }}
+              >
+                <p>
+                  <span>{T.onceLine}</span>
+                  <strong className="tabular">{usd(q.oneTimeTotal)}</strong>
+                </p>
+                <small>{q.oneTime.map((o) => o.label).join(" · ")}</small>
+              </motion.div>
+            ) : null}
+          </AnimatePresence>
 
           <AnimatePresence mode="wait" initial={false}>
             {nudge ? (

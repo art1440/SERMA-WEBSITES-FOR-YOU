@@ -235,7 +235,7 @@ export const PROMISES: Promise[] = [
  * ("Switch to Growth and save $X a month"). `growth: true` means Growth already includes it.
  * Prices are whole US dollars a month.
  */
-export type AddonId = "spanish" | "booking" | "gbp" | "reviews" | "specials" | "edits" | "email" | "pages" | "social" | "ads";
+export type AddonId = "spanish" | "booking" | "gbp" | "reviews" | "specials" | "edits" | "ai" | "textback" | "pages" | "social" | "ads";
 export type Addon = {
   id: AddonId;
   name: L10n;
@@ -244,6 +244,10 @@ export type Addon = {
   growth?: boolean;
   /** Plans that can't take it (Starter is one page, so no extra pages). */
   notOn?: Tier["id"][];
+  /** A short ribbon on the tile ("New", "More customers"). */
+  badge?: L10n;
+  /** Gets a full-width, highlighted tile in the builder. */
+  featured?: boolean;
 };
 
 export const ADDONS: Addon[] = [
@@ -253,10 +257,67 @@ export const ADDONS: Addon[] = [
   { id: "reviews", monthly: 10, growth: true, name: { en: "Google reviews on your site", es: "Reseñas de Google en su sitio" }, note: { en: "Your best reviews, updated automatically", es: "Sus mejores reseñas, al día" } },
   { id: "specials", monthly: 10, growth: true, name: { en: "Specials banner", es: "Banner de promociones" }, note: { en: "Send us a deal, we post it the same day", es: "Mándenos una oferta y la publicamos el mismo día" } },
   { id: "edits", monthly: 25, growth: true, name: { en: "Unlimited edits", es: "Cambios ilimitados" }, note: { en: "Text and photo changes, same-day support", es: "Textos y fotos, soporte el mismo día" } },
-  { id: "email", monthly: 6, name: { en: "Business email", es: "Correo de negocio" }, note: { en: "you@yourbusiness.com, per inbox", es: "usted@sunegocio.com, por buzón" } },
+  {
+    id: "ai",
+    monthly: 40,
+    featured: true,
+    badge: { en: "New", es: "Nuevo" },
+    name: { en: "Get recommended by AI", es: "Que la IA lo recomiende" },
+    note: {
+      en: "People now ask ChatGPT, Gemini and Google’s AI who to call. We set up your business so the answer is you",
+      es: "Hoy la gente le pregunta a ChatGPT, Gemini y la IA de Google a quién llamar. Preparamos su negocio para que la respuesta sea usted",
+    },
+  },
+  {
+    id: "textback",
+    monthly: 29,
+    featured: true,
+    badge: { en: "Stop losing calls", es: "No pierda más llamadas" },
+    name: { en: "Missed-call text back", es: "Respuesta a llamadas perdidas" },
+    note: {
+      en: "Miss a call and they get a text from you in seconds, before they call someone else",
+      es: "Si pierde una llamada, le llega un texto suyo en segundos, antes de que llame a otro",
+    },
+  },
   { id: "pages", monthly: 15, notOn: ["starter"], name: { en: "5 more pages", es: "5 páginas más" }, note: { en: "For a bigger menu, more services, or a blog", es: "Para un menú más grande, más servicios o un blog" } },
   { id: "social", monthly: 99, name: { en: "Social media posts", es: "Publicaciones en redes" }, note: { en: "8 posts a month, written and designed for you", es: "8 publicaciones al mes, escritas y diseñadas" } },
-  { id: "ads", monthly: 149, name: { en: "Google Ads management", es: "Manejo de Google Ads" }, note: { en: "We run your ads. Ad spend is separate", es: "Manejamos sus anuncios. El gasto en anuncios va aparte" } },
+  {
+    id: "ads",
+    monthly: 149,
+    featured: true,
+    badge: { en: "Fastest way to more customers", es: "La vía más rápida a más clientes" },
+    name: { en: "Google Ads that bring in customers", es: "Google Ads que le traen clientes" },
+    note: {
+      en: "Be the first business people see when they search, starting this week. More visibility, more calls. We run it all; ad budget is separate",
+      es: "Sea el primer negocio que ven al buscar, desde esta semana. Más visibilidad, más llamadas. Nosotros lo manejamos; el presupuesto de anuncios va aparte",
+    },
+  },
+];
+
+/** Referral rewards: the referrer gets a free month, the business they send gets money off its build fee. */
+export const REFERRAL = { month: { en: "a month", es: "un mes" } as L10n, offBuild: 100 };
+
+/** One-time extras: paid once, on top of the build fee. */
+export type OnceId = "logo" | "photos";
+export const ONCE: { id: OnceId; price: number; name: L10n; note: L10n }[] = [
+  {
+    id: "logo",
+    price: 249,
+    name: { en: "Logo refresh", es: "Logo renovado" },
+    note: {
+      en: "A clean, modern logo that looks sharp on your site, sign, truck and Google",
+      es: "Un logo limpio y moderno que se ve bien en su sitio, letrero, camioneta y Google",
+    },
+  },
+  {
+    id: "photos",
+    price: 399,
+    name: { en: "Pro photo shoot", es: "Sesión de fotos profesional" },
+    note: {
+      en: "A photographer at your business. Real photos of your work win more customers than stock ever will",
+      es: "Un fotógrafo en su negocio. Fotos reales de su trabajo atraen más clientes que cualquier foto genérica",
+    },
+  },
 ];
 
 /** Every extra site costs less: the 2nd, then the 3rd and beyond. Each site can be on any plan. */
@@ -296,6 +357,8 @@ export type PlanChoice = {
   term: TermId;
   prepay: boolean;
   buildPay: BuildPayId;
+  /** One-time extras, paid once. */
+  once?: OnceId[];
 };
 
 export type QuoteLine = { key: string; label: string; amount: number; included?: boolean };
@@ -330,7 +393,19 @@ export function quote(c: PlanChoice, locale: Locale = "en") {
   const growth = tier("growth").price.amount;
   const switchGap = c.plan === "growth" || growthExtras.length === 0 ? null : main.price.amount + extrasCost - growth;
   const includedValue = ADDONS.filter((a) => a.growth).reduce((s, a) => s + a.monthly, 0);
-  return { lines, monthly, prepay, yearly: monthly * PREPAY_MONTHS, switchGap, growthExtras: growthExtras.length, includedValue };
+  const oneTime = ONCE.filter((o) => c.once?.includes(o.id)).map((o) => ({ key: o.id, label: o.name[locale], amount: o.price }));
+  const oneTimeTotal = oneTime.reduce((s, o) => s + o.amount, 0);
+  return {
+    lines,
+    monthly,
+    prepay,
+    yearly: monthly * PREPAY_MONTHS,
+    switchGap,
+    growthExtras: growthExtras.length,
+    includedValue,
+    oneTime,
+    oneTimeTotal,
+  };
 }
 
 /** One plain-text paragraph for the enquiry form, so the lead arrives with the plan they built. */
@@ -346,16 +421,21 @@ export function quoteSummary(c: PlanChoice, locale: Locale = "en"): string {
         : `${l.label} (${l.amount < 0 ? "-" : "+"}${usd(Math.abs(l.amount))}${mo})`,
   );
   const pay = BUILD_PAY.find((b) => b.id === c.buildPay)!;
+  const once = q.oneTime.length
+    ? es
+      ? ` Extras únicos: ${q.oneTime.map((o) => `${o.label} (${usd(o.amount)})`).join(", ")}.`
+      : ` One-time extras: ${q.oneTime.map((o) => `${o.label} (${usd(o.amount)})`).join(", ")}.`
+    : "";
   const yearly = q.prepay ? (es ? `, pagado por año (${usd(q.yearly)}/año)` : `, paid yearly (${usd(q.yearly)}/yr)`) : "";
   return es
     ? [
         `Armé este plan: ${parts.join(", ")}.`,
         `Estimado ${usd(q.monthly)}/mes${yearly}.`,
         `Pago de creación: ${pay.label.es} (${pay.note.es.toLowerCase()}).`,
-      ].join(" ")
+      ].join(" ") + once
     : [
         `I built this plan: ${parts.join(", ")}.`,
         `Estimated ${usd(q.monthly)}/mo${yearly}.`,
         `Build fee: ${pay.label.en} (${pay.note.en.toLowerCase()}).`,
-      ].join(" ");
+      ].join(" ") + once;
 }
