@@ -622,10 +622,10 @@
 .gx .ref-node.them { right: 0; transform: translateX(12%); }
 .gx .ref-dot { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 18px; font-size: 24px; color: var(--tile); background: linear-gradient(140deg, #f0c987, #ffb38a); box-shadow: 0 14px 30px -10px rgba(240, 201, 135, 0.7); }
 .gx .ref-node.them .ref-dot { background: linear-gradient(140deg, #b9c9ff, #7fa2ff); box-shadow: 0 14px 30px -10px rgba(127, 162, 255, 0.7); }
-.gx .ref-chip { position: absolute; top: 38%; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 800; white-space: nowrap; color: var(--tile); }
+.gx .ref-chip { position: absolute; top: 38%; max-width: 46%; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 800; line-height: 1.2; text-align: center; color: var(--tile); }
 .gx .ref-chip.gift { left: 2%; background: var(--glow-sand); box-shadow: 0 10px 30px -8px rgba(240, 201, 135, 0.9); }
 .gx .ref-chip.off { right: 2%; background: #b9c9ff; box-shadow: 0 10px 30px -8px rgba(127, 162, 255, 0.9); }
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   .gx .ref-card { grid-template-columns: 1fr; gap: 26px; padding: 26px 20px; }
   .gx .ref-visual { order: -1; max-width: 340px; width: 100%; margin-inline: auto; }
   .gx .ref-chip { top: 0; padding: 6px 11px; font-size: 12.5px; }

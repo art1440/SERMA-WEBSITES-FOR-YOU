@@ -105,15 +105,26 @@ export function ReferralBand({ locale = "en" }: { locale?: Locale }) {
               <stop offset="1" stopColor="#9fb8ff" />
             </linearGradient>
           </defs>
-          <motion.path
+          {/* The dots stay dots: a solid stroke draws inside a mask and reveals the dotted line. */}
+          <mask id="ref-reveal" maskUnits="userSpaceOnUse">
+            <motion.path
+              d="M48 128 C 90 20, 230 20, 272 128"
+              fill="none"
+              stroke="#fff"
+              strokeWidth="10"
+              strokeLinecap="round"
+              variants={{ off: { pathLength: 0 }, on: { pathLength: 1 } }}
+              transition={reduce ? { duration: 0 } : { duration: 1.1, ease: EASE, delay: 0.2 }}
+            />
+          </mask>
+          <path
             d="M48 128 C 90 20, 230 20, 272 128"
             fill="none"
             stroke="url(#ref-grad)"
             strokeWidth="3"
             strokeLinecap="round"
             strokeDasharray="2 9"
-            variants={{ off: { pathLength: 0 }, on: { pathLength: 1 } }}
-            transition={reduce ? { duration: 0 } : { duration: 1.1, ease: EASE, delay: 0.2 }}
+            mask="url(#ref-reveal)"
           />
         </svg>
         <div className="ref-node you">
