@@ -1,12 +1,13 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useState, type Dispatch, type MouseEvent, type SetStateAction } from "react";
+import { useEffect, useState, type Dispatch, type MouseEvent, type SetStateAction } from "react";
 import { Odometer } from "@/components/ui/Odometer";
 import {
   ADDONS,
   BUILD_PAY,
   EXTRA_SITE,
+  MAX_BUILD_FEE,
   MAX_SITES,
   ONCE,
   PREPAY_MONTHS,
@@ -16,6 +17,7 @@ import {
   quote,
   quoteSummary,
   usd,
+  usdc,
   type AddonId,
   type BuildPayId,
   type OnceId,
@@ -92,6 +94,17 @@ const COPY = {
     more: (v: string) => `For just ${v} more,`,
     moreBody: (n: number) => `Growth includes all ${n} extras: Spanish, booking, Google profile and more.`,
     switchTo: "Switch to Growth",
+    feeInput: "Already have your build-fee quote?",
+    feeInputHint: "Type it in to see exactly what you pay each month. No quote yet? Leave it empty.",
+    feePh: "e.g. 1,200",
+    feeAria: "Your quoted build fee in US dollars",
+    schedTitle: (v: string) => `With your ${v} build fee`,
+    start: "Due when you start",
+    months: (a: number, b: number) => (a === b ? `Month ${a}` : `Months ${a}–${b}`),
+    after: "After that",
+    firstYear: "First 12 months, all in",
+    savedFull: (v: string) => `You save ${v} by paying the build fee in full.`,
+    perYr: "/yr",
     onceTitle: "One-time extras",
     onceHint: "Paid once, with your build fee. Real photos and a sharp logo make the whole site look premium.",
     once: "once",
@@ -143,8 +156,20 @@ const COPY = {
     more: (v: string) => `Por solo ${v} más,`,
     moreBody: (n: number) => `Crecimiento incluye los ${n} extras: español, citas, perfil de Google y más.`,
     switchTo: "Cambiar a Crecimiento",
+    feeInput: "¿Ya tiene la cotización de su creación?",
+    feeInputHint: "Escríbala para ver exactamente cuánto paga cada mes. ¿Aún no la tiene? Déjelo vacío.",
+    feePh: "ej. 1,200",
+    feeAria: "Su pago de creación cotizado, en dólares",
+    schedTitle: (v: string) => `Con su pago de creación de ${v}`,
+    start: "Al empezar",
+    months: (a: number, b: number) => (a === b ? `Mes ${a}` : `Meses ${a}–${b}`),
+    after: "Después",
+    firstYear: "Primeros 12 meses, todo incluido",
+    savedFull: (v: string) => `Ahorra ${v} pagando la creación completa.`,
+    perYr: "/año",
     onceTitle: "Extras de un solo pago",
-    onceHint: "Se pagan una vez, junto con la creación. Fotos reales y un logo nítido hacen que todo el sitio se vea premium.",
+    onceHint:
+      "Se pagan una vez, junto con la creación. Fotos reales y un logo nítido hacen que todo el sitio se vea premium.",
     once: "una vez",
     onceLine: "Extras de un solo pago",
     send: "Quiero este plan: vista previa gratis",
@@ -169,7 +194,14 @@ type Props = {
 function Tick() {
   return (
     <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
-      <path d="m3.5 8.4 2.9 2.9 6.1-6.6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d="m3.5 8.4 2.9 2.9 6.1-6.6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
@@ -224,7 +256,17 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
   const once = shared.once ?? ownOnce;
   const setOnce = shared.onOnce ?? setOwnOnce;
 
-  const choice: PlanChoice = { plan, addons, extraSites, term, prepay, buildPay, once };
+  // The build fee the client was quoted, as typed. Also prefilled from a link: ?fee=1500#build
+  const [feeText, setFeeText] = useState("");
+  useEffect(() => {
+    const raw = new URLSearchParams(window.location.search).get("fee");
+    const n = raw ? Number(raw.replace(/[^0-9.]/g, "")) : NaN;
+    if (Number.isFinite(n) && n > 0 && n <= MAX_BUILD_FEE) setFeeText(String(Math.round(n)));
+  }, []);
+  const feeNum = Number(feeText.replace(/[^0-9.]/g, ""));
+  const buildFee = Number.isFinite(feeNum) && feeNum > 0 ? Math.min(feeNum, MAX_BUILD_FEE) : undefined;
+
+  const choice: PlanChoice = { plan, addons, extraSites, term, prepay, buildPay, once, buildFee };
   const q = quote(choice, locale);
   const growthPrice = tierOf("growth").price.amount;
   const flip = (i: number) => (reduce ? { duration: 0 } : { duration: 0.35, ease: EASE, delay: i * 0.04 });
@@ -420,9 +462,7 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
                 >
                   −
                 </button>
-                <output aria-live="polite">
-                  {T.sites(1 + extraSites.length)}
-                </output>
+                <output aria-live="polite">{T.sites(1 + extraSites.length)}</output>
                 <button
                   type="button"
                   aria-label={T.addSite}
@@ -483,7 +523,12 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
               options={TERMS.map((t) => ({
                 id: t.id,
                 label: t.label[locale],
-                sub: t.perSite > 0 ? `+${usd(t.perSite)}${T.mo}` : t.perSite < 0 ? T.save(usd(-t.perSite)) : t.note[locale],
+                sub:
+                  t.perSite > 0
+                    ? `+${usd(t.perSite)}${T.mo}`
+                    : t.perSite < 0
+                      ? T.save(usd(-t.perSite))
+                      : t.note[locale],
               }))}
             />
             <button
@@ -495,7 +540,11 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
               onClick={() => setPrepay((v) => !v)}
             >
               <span className="b-switch-track" aria-hidden="true">
-                <motion.span className="b-switch-knob" layout={!reduce} transition={{ type: "spring", ...MOTION.snappy }} />
+                <motion.span
+                  className="b-switch-knob"
+                  layout={!reduce}
+                  transition={{ type: "spring", ...MOTION.snappy }}
+                />
               </span>
               <span>
                 <strong>{T.prepay(12 - PREPAY_MONTHS)}</strong>
@@ -511,8 +560,32 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
               label={T.feeGroup}
               value={buildPay}
               onChange={setBuildPay}
-              options={BUILD_PAY.filter((b) => buildPayAllowed(b.id, term)).map((b) => ({ id: b.id, label: b.label[locale], sub: b.note[locale] }))}
+              options={BUILD_PAY.filter((b) => buildPayAllowed(b.id, term)).map((b) => ({
+                id: b.id,
+                label: b.label[locale],
+                sub: b.note[locale],
+              }))}
             />
+            <label className="b-label" htmlFor="b-fee-input">
+              {T.feeInput}
+            </label>
+            <div className={`b-fee-field${buildFee ? " on" : ""}`}>
+              <span aria-hidden="true">$</span>
+              <input
+                id="b-fee-input"
+                type="text"
+                inputMode="decimal"
+                autoComplete="off"
+                aria-label={T.feeAria}
+                placeholder={T.feePh}
+                value={feeText}
+                maxLength={9}
+                onChange={(e) => setFeeText(e.target.value.replace(/[^0-9.,]/g, ""))}
+              />
+            </div>
+            <p className="b-hint" style={{ marginTop: 8 }}>
+              {T.feeInputHint}
+            </p>
           </div>
         </div>
 
@@ -542,7 +615,9 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
                 >
                   <span>{l.label}</span>
                   <span className="tabular">
-                    {l.included ? T.included : `${l.key === "plan" ? "" : l.amount < 0 ? "−" : "+"}${usd(Math.abs(l.amount))}`}
+                    {l.included
+                      ? T.included
+                      : `${l.key === "plan" ? "" : l.amount < 0 ? "−" : "+"}${usd(Math.abs(l.amount))}`}
                   </span>
                 </motion.li>
               ))}
@@ -571,9 +646,60 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
               </motion.p>
             ) : null}
           </AnimatePresence>
-          <p className="b-fee">
-            {T.feeLine} <strong>{BUILD_PAY.find((b) => b.id === buildPay)!.label[locale]}</strong>
-          </p>
+          {q.schedule ? null : (
+            <p className="b-fee">
+              {T.feeLine} <strong>{BUILD_PAY.find((b) => b.id === buildPay)!.label[locale]}</strong>
+            </p>
+          )}
+          <AnimatePresence initial={false}>
+            {q.schedule ? (
+              <motion.div
+                key="sched"
+                className="b-sched"
+                initial={reduce ? false : { opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={reduce ? undefined : { opacity: 0, height: 0 }}
+                transition={reduce ? { duration: 0 } : { duration: 0.35, ease: EASE }}
+                aria-live="polite"
+              >
+                <p className="b-sched-title">
+                  {T.schedTitle(usd(q.fee))} · {BUILD_PAY.find((b) => b.id === buildPay)!.label[locale]}
+                </p>
+                <ul>
+                  <li className="start">
+                    <span>{T.start}</span>
+                    <strong className="tabular">{usdc(q.schedule.dueAtStart)}</strong>
+                  </li>
+                  {q.schedule.segments.map((g) => (
+                    <li key={g.from}>
+                      <span>{T.months(g.from, g.to)}</span>
+                      <strong className="tabular">
+                        {usdc(g.amount)}
+                        <small>{T.mo}</small>
+                      </strong>
+                    </li>
+                  ))}
+                  {/* "After that" only when it differs from the last line (the fee is still being paid in it). */}
+                  {q.prepay ||
+                  !q.schedule.segments.length ||
+                  q.schedule.segments[q.schedule.segments.length - 1].amount !== q.monthly ? (
+                    <li>
+                      <span>{T.after}</span>
+                      <strong className="tabular">
+                        {q.prepay ? usd(q.yearly) : usd(q.monthly)}
+                        <small>{q.prepay ? T.perYr : T.mo}</small>
+                      </strong>
+                    </li>
+                  ) : null}
+                  <li className="total">
+                    <span>{T.firstYear}</span>
+                    <strong className="tabular">{usdc(q.schedule.firstYear)}</strong>
+                  </li>
+                </ul>
+                {q.schedule.saved > 0 ? <p className="b-sched-save">{T.savedFull(usdc(q.schedule.saved))}</p> : null}
+              </motion.div>
+            ) : null}
+          </AnimatePresence>
           <AnimatePresence initial={false}>
             {q.oneTime.length ? (
               <motion.div
@@ -612,11 +738,13 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
                     <p>
                       {nudge.kind === "save" ? (
                         <>
-                          <strong>{T.saveTitle(q.growthExtras, usd(growthPrice))}</strong> {T.saveBody(usd(nudge.amount))}
+                          <strong>{T.saveTitle(q.growthExtras, usd(growthPrice))}</strong>{" "}
+                          {T.saveBody(usd(nudge.amount))}
                         </>
                       ) : (
                         <>
-                          <strong>{nudge.amount === 0 ? T.same : T.more(usd(nudge.amount))}</strong> {T.moreBody(growthExtraCount)}
+                          <strong>{nudge.amount === 0 ? T.same : T.more(usd(nudge.amount))}</strong>{" "}
+                          {T.moreBody(growthExtraCount)}
                         </>
                       )}
                     </p>
@@ -629,7 +757,11 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
             ) : null}
           </AnimatePresence>
 
-          <a href={href} className="pill glow b-send" onClick={(e) => onSend(tierOf(plan), quoteSummary(choice, locale), e)}>
+          <a
+            href={href}
+            className="pill glow b-send"
+            onClick={(e) => onSend(tierOf(plan), quoteSummary(choice, locale), e)}
+          >
             {T.send}
           </a>
           <p className="b-safe">{T.safe}</p>

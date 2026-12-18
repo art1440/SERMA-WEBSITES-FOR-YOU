@@ -828,6 +828,22 @@
 .gx .b-yearly { overflow: hidden; margin: 8px 0 0; font-size: 14px; font-weight: 600; color: var(--glow-sand); text-align: right; }
 .gx .b-fee { margin: 10px 0 0; font-size: 13px; line-height: 1.45; color: var(--muted-dark); text-align: right; }
 .gx .b-fee strong { color: var(--on-dark); font-weight: 600; }
+/* Build-fee calculator: the quoted fee in, the real month-by-month schedule out. */
+.gx .b-fee-field { display: flex; align-items: center; gap: 8px; max-width: 260px; height: 48px; padding: 0 16px; border-radius: 14px; background: rgba(244, 236, 221, 0.06); box-shadow: inset 0 0 0 1px rgba(244, 236, 221, 0.18); transition: box-shadow 0.2s; }
+.gx .b-fee-field:focus-within { box-shadow: inset 0 0 0 1.5px var(--glow-sand), 0 0 22px -8px rgba(240, 201, 135, 0.6); }
+.gx .b-fee-field.on { box-shadow: inset 0 0 0 1.5px rgba(240, 201, 135, 0.7); }
+.gx .b-fee-field span { font-size: 18px; font-weight: 700; color: var(--glow-sand); }
+.gx .b-fee-field input { flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: transparent; color: var(--on-dark); font: inherit; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.gx .b-fee-field input::placeholder { color: rgba(244, 236, 221, 0.35); font-weight: 500; }
+.gx .b-sched { overflow: hidden; margin-top: 12px; padding: 14px; border-radius: 16px; background: linear-gradient(140deg, rgba(240, 201, 135, 0.12), rgba(79, 125, 255, 0.1)); box-shadow: inset 0 0 0 1px rgba(240, 201, 135, 0.35); }
+.gx .b-sched-title { margin: 0 0 8px; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--glow-sand); }
+.gx .b-sched ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.gx .b-sched li { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--muted-dark); }
+.gx .b-sched li strong { color: var(--on-dark); font-weight: 700; }
+.gx .b-sched li small { font-size: 11px; font-weight: 500; color: var(--muted-dark); }
+.gx .b-sched li.start strong { font-size: 16px; }
+.gx .b-sched li.total { margin-top: 4px; padding-top: 8px; border-top: 1px solid rgba(244, 236, 221, 0.12); color: var(--on-dark); font-weight: 600; }
+.gx .b-sched-save { margin: 10px 0 0; font-size: 13px; font-weight: 600; color: #3ddc84; }
 .gx .b-nudge { display: grid; gap: 12px; margin-top: 18px; padding: 16px; border-radius: 18px; font-size: 14px; line-height: 1.45; color: var(--on-dark); background: linear-gradient(110deg, rgba(240, 201, 135, 0.2), rgba(79, 125, 255, 0.18)); box-shadow: inset 0 0 0 1px rgba(240, 201, 135, 0.45); position: relative; overflow: hidden; }
 .gx .b-nudge p { margin: 0; }
 .gx .b-nudge strong { color: var(--glow-sand); }
