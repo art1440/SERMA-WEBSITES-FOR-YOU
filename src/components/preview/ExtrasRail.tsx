@@ -38,7 +38,7 @@ const COPY = {
     included: "Included",
     isNew: "New",
     needs: "Business or Growth",
-    count: (n: number) => (n === 0 ? "Pick what you want, then see your price" : `${n} ${n === 1 ? "extra" : "extras"} added`),
+    count: (n: number) => (n === 0 ? "Pick extras, see your price" : `${n} ${n === 1 ? "extra" : "extras"} added`),
     see: "See my plan and price",
     growthNote: (n: number, v: string) => `Growth includes ${n} of these, worth ${v}/mo.`,
   },
@@ -52,7 +52,7 @@ const COPY = {
     included: "Incluido",
     isNew: "Nuevo",
     needs: "Negocio o Crecimiento",
-    count: (n: number) => (n === 0 ? "Elija lo que quiere y vea su precio" : `${n} ${n === 1 ? "extra agregado" : "extras agregados"}`),
+    count: (n: number) => (n === 0 ? "Elija extras y vea su precio" : `${n} ${n === 1 ? "extra agregado" : "extras agregados"}`),
     see: "Ver mi plan y precio",
     growthNote: (n: number, v: string) => `Crecimiento incluye ${n} de estos, que valen ${v}/mes.`,
   },
@@ -75,7 +75,12 @@ export function ExtrasRail({ locale = "en", plan, addons, onAddons, once, onOnce
   const growthAddons = ADDONS.filter((a) => a.growth);
   const growthValue = growthAddons.reduce((s, a) => s + a.monthly, 0);
   const growthName = TIERS.find((t) => t.id === "growth")!.name[locale];
-  const picked = addons.filter((id) => !(plan === "growth" && ADDONS.find((a) => a.id === id)?.growth)).length + once.length;
+  // Counts only what the current plan really adds: not extras Growth includes, not ones the plan can't take.
+  const picked =
+    addons.filter((id) => {
+      const a = ADDONS.find((x) => x.id === id);
+      return !!a && !(plan === "growth" && a.growth) && !a.notOn?.includes(plan);
+    }).length + once.length;
 
   const chip = (id: AddonId | OnceId) => {
     const addon = ADDONS.find((a) => a.id === id);

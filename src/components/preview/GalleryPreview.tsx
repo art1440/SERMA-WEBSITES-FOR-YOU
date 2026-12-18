@@ -1106,8 +1106,8 @@ function Footer() {
     <footer className="foot">
       <div className="wrap">
         <p className="foot-note">
-          Demo sites shown are examples of our work; the businesses in them are fictional. Prices in US dollars. The
-          12-month minimum starts on the date of your first payment, then the plan is month to month.
+          Demo sites shown are examples of our work; the businesses in them are fictional. Prices in US dollars. Plans run 12
+          months, 24 months or month to month, counted from the date of your first payment. See the terms.
         </p>
         <div className="foot-cols">
           <div>

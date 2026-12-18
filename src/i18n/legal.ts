@@ -390,6 +390,7 @@ const termsEn: LegalDoc = {
         "You get a license to use the website for your business only while you are paying for the service. If you stop paying, or if you cancel, that license ends, the site goes offline, and nothing transfers to you, except a logo refresh or photo shoot as section 10 describes.",
         "A buyout or transfer of the website, design, code, or domain happens only under a separate written agreement and price. These Terms do not give you any right to own or take over those things.",
       ],
+      draft: true,
     },
     {
       id: "domains",
@@ -397,6 +398,7 @@ const termsEn: LegalDoc = {
       paragraphs: [
         "If Serma registers a domain for you, that domain remains Serma’s property. It is not transferred to you when your plan length ends or when the account is paid in full. Any transfer would require a separate written agreement and price, as described in section 13.",
       ],
+      draft: true,
     },
     {
       id: "results",
@@ -462,11 +464,13 @@ const termsEn: LegalDoc = {
         "If you cancel hosting, or if a hosting payment is unpaid, Serma may take the website offline. The minimum plan length and the early-cancellation charge in section 6 apply to monthly plans only. They do not apply to the one-time build fee. That fee is paid once and is not refunded as unused months.",
         "The website, its design and code, and any domain Serma registers for you stay Serma’s property, the same as in section 13. Paying once does not transfer them to you. You have a license to use the site for your business only while the included hosting lasts, or while you are paying the monthly hosting fee.",
       ],
+      draft: true,
     },
     {
       id: "contact",
       heading: "22. Contact",
       paragraphs: ["Questions about these Terms: {email}."],
+      draft: true,
     },
   ],
 };
@@ -490,7 +494,7 @@ const termsEs: LegalDoc = {
       id: "plans",
       heading: "2. Planes y lo que incluyen",
       paragraphs: [
-        "Cada plan (Básico, Negocio o Crecimiento) incluye las páginas, funciones y cambios mensuales que se indicaban cuando se inscribió. Los cambios son modificaciones de textos y fotos en sus páginas existentes. Los cambios mensuales incluidos no se acumulan al mes siguiente.",
+        "Cada plan (Inicial, Negocio o Crecimiento) incluye las páginas, funciones y cambios mensuales que se indicaban cuando se inscribió. Los cambios son modificaciones de textos y fotos en sus páginas existentes. Los cambios mensuales incluidos no se acumulan al mes siguiente.",
         "Los cambios más grandes, como páginas nuevas, funciones nuevas o un rediseño, no cuentan como cambios. Le decimos el precio antes de hacerlos, nunca después.",
       ],
       draft: true,
@@ -615,6 +619,7 @@ const termsEs: LegalDoc = {
         "Usted recibe una licencia para usar el sitio web en su negocio solo mientras esté pagando el servicio. Si deja de pagar, o si cancela, esa licencia termina, el sitio queda fuera de línea y nada se le transfiere, salvo un logo renovado o una sesión de fotos según la sección 10.",
         "Una compra o transferencia del sitio web, del diseño, del código o del dominio ocurre únicamente mediante un acuerdo escrito y un precio por separado. Estos Términos no le dan ningún derecho a ser propietario de esas cosas ni a tomarlas.",
       ],
+      draft: true,
     },
     {
       id: "domains",
@@ -622,6 +627,7 @@ const termsEs: LegalDoc = {
       paragraphs: [
         "Si Serma registra un dominio para usted, ese dominio sigue siendo propiedad de Serma. No se le transfiere cuando termina la duración de su plan ni cuando la cuenta se paga por completo. Cualquier transferencia requeriría un acuerdo escrito y un precio por separado, como se describe en la sección 13.",
       ],
+      draft: true,
     },
     {
       id: "results",
@@ -687,11 +693,13 @@ const termsEs: LegalDoc = {
         "Si cancela el hospedaje, o si un pago de hospedaje no se realiza, Serma puede dejar el sitio web fuera de línea. La duración mínima del plan y el cargo por cancelación anticipada de la sección 6 aplican solo a los planes mensuales. No aplican al pago único de la creación. Ese pago se hace una vez y no se devuelve como meses no usados.",
         "El sitio web, su diseño y su código, y cualquier dominio que Serma registre para usted, siguen siendo propiedad de Serma, igual que en la sección 13. Pagar una vez no se los transfiere. Usted tiene una licencia para usar el sitio en su negocio solo mientras dure el hospedaje incluido, o mientras esté pagando la cuota mensual de hospedaje.",
       ],
+      draft: true,
     },
     {
       id: "contact",
       heading: "22. Contacto",
       paragraphs: ["Preguntas sobre estos Términos: {email}."],
+      draft: true,
     },
   ],
 };

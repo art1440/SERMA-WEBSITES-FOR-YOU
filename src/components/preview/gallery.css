@@ -640,7 +640,7 @@
 .gx .x-growth { color: var(--glow-sand); font-weight: 600; }
 .gx .x-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(244, 236, 221, 0.1); }
 .gx .x-note { margin: 0; font-size: 14px; font-weight: 600; color: var(--glow-sand); }
-.gx .x-see { display: inline-flex; align-items: center; gap: 10px; overflow: hidden; }
+.gx .pill.sm.x-see { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; height: auto; white-space: normal; text-align: center; }
 .gx .x-see > span:first-child { display: inline-block; }
 .gx .x-arrow { display: inline-block; animation: gx-bob 1.6s ease-in-out infinite; }
 @keyframes gx-bob { 50% { transform: translateY(3px); } }
