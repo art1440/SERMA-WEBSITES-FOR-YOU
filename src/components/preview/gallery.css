@@ -172,13 +172,45 @@
 @media (max-width: 760px) { .gx .nav-links { display: none; } }
 html:has(.gx) {
   scroll-behavior: smooth;
-  /* Clears the sticky 52px bar for both hash jumps and keyboard focus. */
-  scroll-padding-top: 68px;
+  /* Clears the sticky 52px bar for both hash jumps and keyboard focus, with extra room so
+     section eyebrows land fully below the bar instead of kissing its lower edge. */
+  scroll-padding-top: 84px;
 }
 html:has(.gx) [id] { scroll-margin-top: 0; }
+/* Conversion sections and the rest of the home anchors: keep the kicker clear of the sticky header. */
+html:has(.gx) #why,
+html:has(.gx) #why-serma,
+html:has(.gx) #services,
+html:has(.gx) #how-we-bring-clients,
+html:has(.gx) #how,
+html:has(.gx) #work,
+html:has(.gx) #compare,
+html:has(.gx) #pricing,
+html:has(.gx) #build,
+html:has(.gx) #enquire {
+  scroll-margin-top: 16px;
+}
+.gx .anchor-alias {
+  display: block;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
 @media (max-width: 760px) {
-  html:has(.gx) { scroll-padding-top: calc(68px + env(safe-area-inset-top)); }
+  html:has(.gx) { scroll-padding-top: calc(88px + env(safe-area-inset-top)); }
   html:has(.gx) [id] { scroll-margin-top: 0; }
+  html:has(.gx) #why,
+  html:has(.gx) #why-serma,
+  html:has(.gx) #services,
+  html:has(.gx) #how-we-bring-clients,
+  html:has(.gx) #how,
+  html:has(.gx) #work,
+  html:has(.gx) #compare,
+  html:has(.gx) #pricing,
+  html:has(.gx) #build,
+  html:has(.gx) #enquire {
+    scroll-margin-top: 20px;
+  }
   .gx .nav-why {
     display: inline-flex;
     align-items: center;

@@ -764,6 +764,7 @@ function Why() {
   const { c } = useCopy();
   return (
     <section id="why" className="tile why" aria-labelledby="why-title">
+      <span id="why-serma" className="anchor-alias" aria-hidden="true" />
       <div className="wrap">
         <Rise className="center">
           <p className="eyebrow">{c.whyEyebrow}</p>
@@ -800,6 +801,7 @@ function Services() {
   const active = c.services.find((s) => s.id === tab) ?? c.services[0];
   return (
     <section id="services" className="tile parchment services" aria-labelledby="services-title">
+      <span id="how-we-bring-clients" className="anchor-alias" aria-hidden="true" />
       <div className="wrap">
         <Rise className="center">
           <p className="eyebrow">{c.servicesEyebrow}</p>
