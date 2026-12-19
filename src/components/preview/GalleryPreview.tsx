@@ -113,7 +113,7 @@ function demoHref(href: string, locale: Locale) {
 /* ------------------------------------------------------------------ Nav */
 
 function Nav() {
-  const { locale, switchLocale } = useLanguage();
+  const { locale } = useLanguage();
   const { c } = useCopy();
   const [scrolled, setScrolled] = useState(false);
   // True from the first paint: the page opens on the navy hero, so the bar must not flash light
@@ -162,15 +162,15 @@ function Nav() {
           <a href="#pricing">{c.pricing}</a>
         </nav>
         <div className="nav-actions">
-          <button
-            type="button"
+          <a
+            href={locale === "en" ? "/es/" : "/"}
             className="nav-util"
             lang={next}
+            hrefLang={next}
             aria-label={c.switchTo}
-            onClick={() => switchLocale(next)}
           >
             {c.switchCode}
-          </button>
+          </a>
           <button type="button" className="nav-util login" onClick={() => setLoginOpen(true)} aria-label={c.login}>
             <Lock size={15} strokeWidth={1.8} aria-hidden="true" />
           </button>
@@ -639,7 +639,7 @@ function Steps({ reduce }: { reduce: boolean }) {
   // Watch for the end of the first pass, then release once the section is off screen,
   // so the collapse never happens under the reader's eyes.
   useEffect(() => {
-    if (free || reduce) return;
+    if (free || reduce || phone) return;
     const unsub = p.on("change", (v) => {
       if (v >= 0.97) seen.current = true;
     });
@@ -661,7 +661,7 @@ function Steps({ reduce }: { reduce: boolean }) {
       unsub();
       window.removeEventListener("scroll", onScroll);
     };
-  }, [free, reduce, p]);
+  }, [free, reduce, phone, p]);
 
   // The section shrinks on release. If it sits above the viewport, pull the page up by the same
   // amount before the frame paints, so nothing under the reader's finger moves.
@@ -712,9 +712,9 @@ function Steps({ reduce }: { reduce: boolean }) {
           ref={trackRef}
           className="track"
           style={{ x: pinned ? x : 0 }}
-          tabIndex={free || phone ? 0 : undefined}
-          role={free || phone ? "region" : undefined}
-          aria-label={free || phone ? c.stepsRegion : undefined}
+          tabIndex={free && !phone ? 0 : undefined}
+          role={free && !phone ? "region" : undefined}
+          aria-label={free && !phone ? c.stepsRegion : undefined}
         >
           {items.map((item, i) => {
             const feature = i === 2;
@@ -742,7 +742,7 @@ function Steps({ reduce }: { reduce: boolean }) {
           <div className="progress" aria-hidden="true">
             <motion.span style={{ scaleX: reduce ? 1 : free ? scrollXProgress : bar }} />
           </div>
-          {free || phone ? (
+          {free && !phone ? (
             <p className="swipe-hint fine" aria-hidden="true">
               {c.swipe} <Chevron />
             </p>
@@ -1022,7 +1022,9 @@ type Pick = { tier: Tier; summary?: string };
 
 function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
   const { locale, c } = useCopy();
+  const phone = usePhone();
   const light = useCardLight();
+  const tiers = phone ? [...TIERS].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))) : TIERS;
   // Growth by default: most visitors keep the default, and it is the best value.
   const [builderPlan, setBuilderPlan] = useState<Tier["id"]>("growth");
   // Shared with the extras strip under the cards, so a tap there lands in the builder.
@@ -1049,7 +1051,7 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
 
         <div data-pricing-board>
           <div className="plans" onPointerMove={light.onPointerMove} onPointerLeave={light.onPointerLeave}>
-            {TIERS.map((tier, i) => (
+            {tiers.map((tier, i) => (
               <Rise key={tier.id} delay={i * 0.1} className="plan-cell">
                 <div className={`plan${tier.featured ? " featured" : ""}`}>
                   {tier.featured ? <span className="plan-ring" aria-hidden="true" /> : null}

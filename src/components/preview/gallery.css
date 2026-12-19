@@ -1036,21 +1036,25 @@
   .gx .nav-sheet .pill { justify-content: center; margin-top: 8px; color: #fbf8f2; }
   .gx .nav.on-dark .nav-sheet .pill { background: #f0c987; color: #0f1c30; }
 
-  /* Unpin the cinematic scenes. Copy stays on screen; the laptop sits under the buttons. */
-  .gx .hero, .gx .statement { height: auto; margin-top: calc(-52px - env(safe-area-inset-top)); }
-  .gx .hero-pin, .gx .statement-pin {
+  /* Unpin the cinematic scenes. Copy stays on screen; the laptop sits under the buttons.
+     These selectors beat the later `.static` rules, which otherwise restore desktop reduced-motion padding. */
+  .gx .hero { height: auto; margin-top: calc(-52px - env(safe-area-inset-top)); }
+  .gx .statement { height: auto; margin-top: 0; }
+  .gx .hero-pin, .gx .statement-pin,
+  .gx .static .hero-pin, .gx .static .statement-pin {
     position: relative; height: auto; overflow: visible;
   }
-  .gx .hero-pin { padding: calc(52px + env(safe-area-inset-top) + 20px) 0 36px; }
-  .gx .hero-copy, .gx .hero-stage, .gx .hero-caption { position: relative; inset: auto; }
-  .gx .hero-copy { padding-top: 8px; }
-  .gx .hero-stage { margin-top: 28px; }
-  .gx .hero-caption { margin-top: 16px; bottom: auto; padding-inline: 16px; }
+  .gx .hero-pin, .gx .static .hero-pin { padding: calc(52px + env(safe-area-inset-top) + 20px) 0 36px; }
+  .gx .hero-copy, .gx .hero-stage, .gx .hero-caption,
+  .gx .static .hero-copy, .gx .static .hero-stage, .gx .static .hero-caption { position: relative; inset: auto; }
+  .gx .hero-copy, .gx .static .hero-copy { padding-top: 8px; }
+  .gx .hero-stage, .gx .static .hero-stage { margin-top: 28px; }
+  .gx .hero-caption, .gx .static .hero-caption { margin-top: 16px; bottom: auto; padding-inline: 16px; }
   .gx .hero { overflow: hidden; }
   .gx .hero .laptop { width: min(360px, 86vw); }
   .gx .laptop-base { margin: 0 -4%; }
   .gx .hero .laptop::before { display: none; }
-  .gx .statement-pin { padding: 72px 0 56px; }
+  .gx .statement-pin, .gx .static .statement-pin { padding: 72px 0 56px; }
   .gx .st-win, .gx .st-sub { opacity: 1 !important; transform: none !important; }
   .gx .hero-copy, .gx .laptop, .gx .hero-stage img, .gx .hero-caption {
     transform: none !important;
@@ -1109,7 +1113,7 @@
   .gx .swipe-hint, .gx .progress { display: none; }
 
   .gx .work-tile { min-height: 420px; }
-  .gx .work-copy { padding: 28px 20px 32px; }
+  .gx .work-copy { padding: 28px 20px 96px; }
   .gx .work-copy .h2 { font-size: 32px; }
 
   .gx .compare { display: none; }
@@ -1127,7 +1131,6 @@
   .gx .compare-card li.us { font-weight: 700; color: var(--accent); }
 
   .gx .plans { display: flex; flex-direction: column; }
-  .gx .plan-cell:has(.plan.featured) { order: -1; }
   .gx .plan { padding: 28px 20px 24px; }
   .gx .plan-ring { display: none; }
 
@@ -1151,6 +1154,11 @@
   }
 }
 
+@media (max-width: 760px) {
+  html:has(.gx) {
+    scroll-padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+}
 @media (max-width: 760px) and (prefers-reduced-motion: reduce) {
   .gx .hero-aurora .hb, .gx .pricing-x .blob { opacity: 0.2; }
 }
