@@ -3,7 +3,6 @@
 import { AnimatePresence, motion, type Variants } from "framer-motion";
 import { ArrowUpRight, Mail, MapPin, Phone, ShieldCheck, Timer } from "lucide-react";
 import { useState, type MouseEvent } from "react";
-import { ExtrasRail } from "@/components/preview/ExtrasRail";
 import { PlanBuilder } from "@/components/preview/PlanBuilder";
 import { ReferralBand } from "@/components/preview/ReferralBand";
 import { AmbientField } from "@/components/ui/AmbientField";
@@ -16,7 +15,7 @@ import { siteConfig } from "@/config/site";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMotionPause } from "@/context/MotionPauseContext";
 import { useScene } from "@/context/SceneContext";
-import { BUILD_FEE, PROMISES, STRIPE_PAY, TIERS, priceTokens, spokenPrice, type AddonId, type OnceId, type Tier } from "@/data/pricing";
+import { BUILD_FEE, PROMISES, STRIPE_PAY, TIERS, priceTokens, spokenPrice, type AddonId, type OnceId, type RetentionId, type Tier } from "@/data/pricing";
 import { PriceAnchor } from "./PriceAnchor";
 import { fill } from "@/i18n/types";
 import { EASE_EDITORIAL, SPRING_SNAPPY } from "@/lib/motion";
@@ -32,7 +31,7 @@ import { PricingFaq } from "./PricingFaq";
  */
 const PROMISE_ICON = { shield: ShieldCheck, clock: Timer, map: MapPin } as const;
 
-const CARD_DELAY: Record<Tier["id"], number> = { starter: 0, business: 0.06, growth: 0.12 };
+const CARD_DELAY: Record<Tier["id"], number> = { foundation: 0, local: 0.06, partner: 0.12 };
 
 const listVariants: Variants = {
   hidden: {},
@@ -176,9 +175,9 @@ function PriceCard({ tier, onPick }: { tier: Tier; onPick: (tier: Tier) => void 
               className="btn-line-dark w-full justify-center !whitespace-normal px-4 text-center text-base leading-snug"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${p.payNow}: ${name}`}
+              aria-label={`${locale === "es" ? "¿Ya aprobó su vista previa? Pagar ahora →" : "Already approved your preview? Pay Now →"} ${name}`}
             >
-              {p.payNow}
+              {locale === "es" ? "¿Ya aprobó su vista previa? Pagar ahora →" : "Already approved your preview? Pay Now →"}
             </a>
           </div>
 
@@ -229,10 +228,10 @@ export function PricingSection() {
    * one-liner. Kept with its language, so a language switch falls back to the one-liner.
    */
   const [built, setBuilt] = useState<{ text: string; locale: typeof locale } | undefined>();
-  const [builderPlan, setBuilderPlan] = useState<Tier["id"]>("growth");
-  // Shared by the extras strip under the cards and the builder below it.
+  const [builderPlan, setBuilderPlan] = useState<Tier["id"]>("local");
   const [addons, setAddons] = useState<AddonId[]>([]);
   const [once, setOnce] = useState<OnceId[]>([]);
+  const [retention, setRetention] = useState<RetentionId>("rebooking");
   const mailto = `mailto:${siteConfig.contactEmail}?subject=${encodeURIComponent(p.emailSubject)}&body=${encodeURIComponent(p.emailBody)}`;
   const phone = siteConfig.contactPhone;
 
@@ -296,13 +295,6 @@ export function PricingSection() {
         </ol>
         </div>
 
-        {/* Every extra, right under the prices: tap one and it lands in the builder below. */}
-        <div className="gx b-host mt-8">
-          <div className="pricing-x dark b-panel x-panel">
-            <ExtrasRail locale={locale} plan={builderPlan} addons={addons} onAddons={setAddons} once={once} onOnce={setOnce} href="#build" />
-          </div>
-        </div>
-
         {/* Build your plan: the same builder as the English page, in a navy panel of its own. */}
         <div className="gx b-host mt-16 lg:mt-24">
           <div className="pricing-x dark b-panel">
@@ -314,6 +306,8 @@ export function PricingSection() {
               onAddons={setAddons}
               once={once}
               onOnce={setOnce}
+              retention={retention}
+              onRetention={setRetention}
               href="#enquiry-form"
               onSend={(tier, summary, e) => {
                 e.preventDefault();

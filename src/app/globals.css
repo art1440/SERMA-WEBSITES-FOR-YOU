@@ -23,39 +23,39 @@
  * ------------------------------------------------------------------ */
 :root {
   color-scheme: light;
-  --ink: 247 250 254;
+  --ink: 250 248 244;
   --ink-900: 255 255 255;
-  --ink-850: 251 253 255;
-  --ink-800: 247 250 254;
-  --ink-700: 238 245 253;
-  --ink-600: 226 237 250;
-  --ink-500: 207 224 245;
-  --bone: 21 49 90;
-  --bone-50: 13 36 71;
-  --bone-100: 17 43 82;
-  --bone-200: 21 49 90;
-  --bone-300: 46 76 120;
-  --muted: 60 80 112;
-  --ash: 66 86 118;
-  --hairline: 214 228 244;
-  --signal: 156 203 246;
-  --signal-deep: 30 99 216;
-  --aqua: 30 99 216;
-  --aqua-deep: 20 78 184;
-  --aqua-glow: 79 144 238;
-  --aqua-hi: 58 126 232;
-  /* Blue for text on a pale card (e.g. the Serma column in dark mode): 5.1:1 on #F4F7FC. Same in both schemes. */
-  --aqua-on-pale: 30 99 216;
-  --sand: 220 235 251;
-  --amber: 188 217 245;
-  --ember: 230 240 251;
-  --live: 31 122 80;
-  /* Shadow tint (blue on light, black on dark), selection, primary-button sky gradient. */
-  --shadow: 30 64 120;
-  --sel-bg: 207 229 252;
-  --btn-top: 234 244 255;
-  --btn-mid: 211 232 253;
-  --btn-bot: 190 219 250;
+  --ink-850: 252 250 246;
+  --ink-800: 250 248 244;
+  --ink-700: 243 239 230;
+  --ink-600: 232 226 214;
+  --ink-500: 214 206 190;
+  --bone: 11 21 38;
+  --bone-50: 8 16 30;
+  --bone-100: 11 21 38;
+  --bone-200: 18 32 51;
+  --bone-300: 61 74 94;
+  --muted: 77 90 110;
+  --ash: 77 90 110;
+  --hairline: 226 220 208;
+  --signal: 232 197 122;
+  --signal-deep: 31 138 101;
+  --aqua: 31 138 101;
+  --aqua-deep: 22 110 80;
+  --aqua-glow: 212 164 76;
+  --aqua-hi: 45 158 118;
+  /* Emerald for text on a pale card: accessible on ivory. Same in both schemes. */
+  --aqua-on-pale: 31 138 101;
+  --sand: 243 239 230;
+  --amber: 232 197 122;
+  --ember: 243 239 230;
+  --live: 31 138 101;
+  /* Shadow tint, selection, primary-button gradient. */
+  --shadow: 11 21 38;
+  --sel-bg: 232 197 122;
+  --btn-top: 232 197 122;
+  --btn-mid: 212 164 76;
+  --btn-bot: 184 138 54;
   /* Warm moon / stars (only drawn in dark mode). */
   --star: 246 214 139;
 }
@@ -64,37 +64,37 @@
 html.dark,
 .hero-night {
   color-scheme: dark;
-  --ink: 10 18 32;
-  --ink-900: 19 31 53;
-  --ink-850: 14 24 42;
-  --ink-800: 10 18 32;
-  --ink-700: 24 39 64;
-  --ink-600: 31 48 80;
-  --ink-500: 44 65 102;
-  --bone: 230 237 247;
-  --bone-50: 244 247 252;
-  --bone-100: 238 243 250;
-  --bone-200: 230 237 247;
-  --bone-300: 195 208 227;
-  --muted: 169 184 206;
-  --ash: 156 173 198;
-  --hairline: 42 60 90;
-  --signal: 127 178 238;
-  --signal-deep: 127 178 238;
-  --aqua: 91 157 235;
-  --aqua-deep: 66 128 214;
-  --aqua-glow: 141 187 245;
-  --aqua-hi: 111 172 240;
-  --aqua-on-pale: 30 99 216;
-  --sand: 22 37 61;
-  --amber: 28 51 85;
-  --ember: 19 33 58;
-  --live: 76 195 138;
+  --ink: 11 21 38;
+  --ink-900: 18 32 51;
+  --ink-850: 14 26 44;
+  --ink-800: 11 21 38;
+  --ink-700: 24 40 64;
+  --ink-600: 32 50 76;
+  --ink-500: 48 68 96;
+  --bone: 250 248 244;
+  --bone-50: 255 253 249;
+  --bone-100: 250 248 244;
+  --bone-200: 243 239 230;
+  --bone-300: 196 204 214;
+  --muted: 183 192 204;
+  --ash: 183 192 204;
+  --hairline: 42 58 82;
+  --signal: 232 197 122;
+  --signal-deep: 212 164 76;
+  --aqua: 212 164 76;
+  --aqua-deep: 184 138 54;
+  --aqua-glow: 232 197 122;
+  --aqua-hi: 224 180 94;
+  --aqua-on-pale: 31 138 101;
+  --sand: 24 40 64;
+  --amber: 32 50 76;
+  --ember: 18 32 51;
+  --live: 61 168 128;
   --shadow: 0 0 0;
-  --sel-bg: 44 78 128;
-  --btn-top: 44 74 120;
-  --btn-mid: 35 62 104;
-  --btn-bot: 27 50 88;
+  --sel-bg: 48 68 96;
+  --btn-top: 232 197 122;
+  --btn-mid: 212 164 76;
+  --btn-bot: 184 138 54;
 }
 
 /* ------------------------------------------------------------------ *

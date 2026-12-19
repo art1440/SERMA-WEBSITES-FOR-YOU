@@ -10,11 +10,13 @@ import {
   MAX_BUILD_FEE,
   MAX_SITES,
   ONCE,
+  RETENTION_IDS,
   parseFee,
   PREPAY_MONTHS,
   TERMS,
   STRIPE_PAY,
   TIERS,
+  addonIncluded,
   buildPayAllowed,
   quote,
   quoteSummary,
@@ -25,6 +27,7 @@ import {
   type BuildPayId,
   type OnceId,
   type PlanChoice,
+  type RetentionId,
   type TermId,
   type Tier,
 } from "@/data/pricing";
@@ -48,7 +51,7 @@ import "./gallery.css";
  */
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-const PLAN_ORDER: Tier["id"][] = ["starter", "business", "growth"];
+const PLAN_ORDER: Tier["id"][] = ["foundation", "local", "partner"];
 const tierOf = (id: Tier["id"]) => TIERS.find((t) => t.id === id)!;
 
 /** Every word the builder shows, in both languages. Prices and plan names come from data/pricing. */
@@ -62,10 +65,12 @@ const COPY = {
     s3: "More than one location?",
     s4: "How you want to pay",
     mo: "/mo",
-    hintGrowth: (n: number, v: string) => `Growth already includes ${n} extras worth ${v} a month.`,
-    hintBusiness: "Up to 5 pages, a contact form, photo gallery and 3 edits a month.",
-    hintStarter: "One simple page so customers can find and call you.",
-    needsBigger: "Needs Business or Growth",
+    hintPartner: (price: string) => `All included in your ${price}/mo. No extra add-on fees.`,
+    hintLocal: "English and Spanish site, Google review texts, one way to bring customers back, and a monthly results report.",
+    hintFoundation: "A site built for phones, a form for new jobs, tap-to-call, Google profile, hosting and monthly updates.",
+    needsBigger: "Included on a higher plan",
+    retentionTitle: "One way to bring customers back",
+    retentionHint: "Local Growth includes one. Pick the one that matches how your customers return.",
     included: "Included",
     sitesHint: "Every extra site costs less, and each one can be on any package.",
     sitesGroup: "Number of sites",
@@ -88,15 +93,17 @@ const COPY = {
     perMonth: "Per month",
     aMonth: (v: string) => `${v} a month`,
     yearly: (y: string, s: string) => `Billed ${y} a year. You save ${s}.`,
-    feeLine: "+ one-time build fee, quoted for your business ·",
-    haveTitle: (v: string) => `${v}/mo of extras, included.`,
-    haveBody: "Spanish, booking, Google profile, reviews, specials and unlimited edits all come with Growth.",
-    saveTitle: (n: number, v: string) => `Growth includes ${n === 1 ? "this" : `all ${n} of these`} for ${v}.`,
+    feeLine: "+ build fee, quoted for your business",
+    haveTitle: (price: string) => `All included for just ${price}/mo`,
+    haveBody: (price: string, value: string) =>
+      `You get everything—Google reviews, automatic repeat-customer texts, missed-call text-back, slow-day promos, Maps updates, and call tracking—all inside your ${price}/mo price (over ${value}/mo in value if bought separately).`,
+    saveTitle: (n: number, v: string, name: string) => `${name} includes ${n === 1 ? "this" : `all ${n} of these`} for ${v}.`,
     saveBody: (v: string) => `Switch and save ${v} a month.`,
     same: "For the same price,",
     more: (v: string) => `For just ${v} more,`,
-    moreBody: (n: number) => `Growth includes all ${n} extras: Spanish, booking, Google profile and more.`,
-    switchTo: "Switch to Growth",
+    moreBody: (n: number, name: string) =>
+      n === 1 ? `${name} includes that extra.` : `${name} includes all ${n} of those extras.`,
+    switchTo: (name: string) => `Switch to ${name}`,
     feeInput: "Already have your build-fee quote?",
     feeInputHint: "Type it in to see exactly what you pay each month. No quote yet? Leave it empty.",
     feePh: "e.g. 1,200",
@@ -113,10 +120,11 @@ const COPY = {
     onceHint: "Paid once, with your build fee. Real photos and a sharp logo make the whole site look premium.",
     once: "once",
     onceLine: "One-time extras",
-    send: "Get this plan: free preview first",
+    send: "Request Free Preview",
     payNow: "Pay Now",
+    payHint: "Already approved your preview? Pay Now →",
     payNote: "Pay Now starts the base monthly plan via Stripe. Custom build fees and add-ons are invoiced separately.",
-    safe: "You see your finished site before you pay anything. No card needed.",
+    safe: "Preview it first, pay only when you love it. No card needed.",
   },
   es: {
     eyebrow: "Arme su plan",
@@ -127,10 +135,12 @@ const COPY = {
     s3: "¿Tiene más de un local?",
     s4: "Cómo quiere pagar",
     mo: "/mes",
-    hintGrowth: (n: number, v: string) => `Crecimiento ya incluye ${n} extras que valen ${v} al mes.`,
-    hintBusiness: "Hasta 5 páginas, formulario de contacto, galería de fotos y 3 cambios al mes.",
-    hintStarter: "Una página sencilla para que sus clientes lo encuentren y le llamen.",
-    needsBigger: "Requiere Negocio o Crecimiento",
+    hintPartner: (price: string) => `Todo incluido en sus ${price}/mes. Sin cargos extra por adicionales.`,
+    hintLocal: "Sitio en inglés y español, mensajes de reseña en Google, una forma de hacer volver a sus clientes e informe mensual de resultados.",
+    hintFoundation: "Sitio pensado para el teléfono, formulario para trabajos nuevos, llamada con un toque, perfil de Google, hospedaje y cambios mensuales.",
+    needsBigger: "Incluido en un plan superior",
+    retentionTitle: "Una forma de hacer volver a sus clientes",
+    retentionHint: "Crecimiento Local incluye una. Elija la que coincida con cómo vuelven sus clientes.",
     included: "Incluido",
     sitesHint: "Cada sitio extra cuesta menos, y cada uno puede tener cualquier paquete.",
     sitesGroup: "Número de sitios",
@@ -153,15 +163,17 @@ const COPY = {
     perMonth: "Al mes",
     aMonth: (v: string) => `${v} al mes`,
     yearly: (y: string, s: string) => `Se cobra ${y} al año. Ahorra ${s}.`,
-    feeLine: "+ pago único de creación, cotizado para su negocio ·",
-    haveTitle: (v: string) => `${v}/mes en extras, incluidos.`,
-    haveBody: "Español, citas, perfil de Google, reseñas, promociones y cambios ilimitados vienen con Crecimiento.",
-    saveTitle: (n: number, v: string) => `Crecimiento incluye ${n === 1 ? "esto" : `estos ${n} extras`} por ${v}.`,
+    feeLine: "+ pago de creación, cotizado para su negocio",
+    haveTitle: (price: string) => `Todo incluido por solo ${price}/mes`,
+    haveBody: (price: string, value: string) =>
+      `Recibe todo: reseñas de Google, mensajes automáticos para que vuelvan sus clientes, respuesta si pierde una llamada, promociones para días flojos, fotos en Maps y conteo de llamadas. Todo va dentro de su precio de ${price}/mes (más de ${value}/mes de valor si se compran por separado).`,
+    saveTitle: (n: number, v: string, name: string) => `${name} incluye ${n === 1 ? "esto" : `estos ${n} extras`} por ${v}.`,
     saveBody: (v: string) => `Cámbiese y ahorre ${v} al mes.`,
     same: "Por el mismo precio,",
     more: (v: string) => `Por solo ${v} más,`,
-    moreBody: (n: number) => `Crecimiento incluye los ${n} extras: español, citas, perfil de Google y más.`,
-    switchTo: "Cambiar a Crecimiento",
+    moreBody: (n: number, name: string) =>
+      n === 1 ? `${name} incluye ese extra.` : `${name} incluye esos ${n} extras.`,
+    switchTo: (name: string) => `Cambiar a ${name}`,
     feeInput: "¿Ya tiene la cotización de su creación?",
     feeInputHint: "Escríbala para ver exactamente cuánto paga cada mes. ¿Aún no la tiene? Déjelo vacío.",
     feePh: "ej. 1,200",
@@ -179,10 +191,11 @@ const COPY = {
       "Se pagan una vez, junto con la creación. Fotos reales y un logo nítido hacen que todo el sitio se vea premium.",
     once: "una vez",
     onceLine: "Extras de un solo pago",
-    send: "Quiero este plan: vista previa gratis",
+    send: "Pedir vista previa gratis",
     payNow: "Pagar ahora",
+    payHint: "¿Ya aprobó su vista previa? Pagar ahora →",
     payNote: "Pagar ahora inicia el plan mensual base en Stripe. El pago de creación y los extras se facturan por separado.",
-    safe: "Ve su sitio terminado antes de pagar nada. Sin tarjeta.",
+    safe: "Véalo primero, pague solo si le encanta. Sin tarjeta.",
   },
 } as const;
 
@@ -198,6 +211,8 @@ type Props = {
   onAddons?: Dispatch<SetStateAction<AddonId[]>>;
   once?: OnceId[];
   onOnce?: Dispatch<SetStateAction<OnceId[]>>;
+  retention?: RetentionId;
+  onRetention?: (id: RetentionId) => void;
 };
 
 function Tick() {
@@ -222,6 +237,7 @@ function Seg<T extends string>({
   onChange,
   id,
   small,
+  pay,
 }: {
   label: string;
   value: T;
@@ -229,10 +245,11 @@ function Seg<T extends string>({
   onChange: (v: T) => void;
   id: string;
   small?: boolean;
+  pay?: boolean;
 }) {
   const reduce = useReducedMotionSafe();
   return (
-    <div className={`b-seg${small ? " sm" : ""}`} role="group" aria-label={label}>
+    <div className={`b-seg${small ? " sm" : ""}${pay ? " pay" : ""}`} role="group" aria-label={label}>
       {options.map((o) => (
         <button key={o.id} type="button" aria-pressed={value === o.id} onClick={() => onChange(o.id)}>
           {value === o.id ? (
@@ -264,6 +281,9 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
   const [ownOnce, setOwnOnce] = useState<OnceId[]>([]);
   const once = shared.once ?? ownOnce;
   const setOnce = shared.onOnce ?? setOwnOnce;
+  const [ownRetention, setOwnRetention] = useState<RetentionId>("rebooking");
+  const retention = shared.retention ?? ownRetention;
+  const setRetention = shared.onRetention ?? setOwnRetention;
 
   // The build fee the client was quoted, as typed. Also prefilled from a link: ?fee=1500#build
   const [feeText, setFeeText] = useState("");
@@ -276,9 +296,10 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
   const feeTooBig = Number.isFinite(feeNum) && feeNum > MAX_BUILD_FEE;
   const buildFee = Number.isFinite(feeNum) && feeNum > 0 && !feeTooBig ? feeNum : undefined;
 
-  const choice: PlanChoice = { plan, addons, extraSites, term, prepay, buildPay, once, buildFee };
+  const choice: PlanChoice = { plan, addons, extraSites, term, prepay, buildPay, once, buildFee, retention };
   const q = quote(choice, locale);
-  const growthPrice = tierOf("growth").price.amount;
+  const upgradeName = q.upgradeTo ? name(q.upgradeTo) : "";
+  const upgradePrice = q.upgradeTo ? tierOf(q.upgradeTo).price.amount : 0;
   const flip = (i: number) => (reduce ? { duration: 0 } : { duration: 0.35, ease: EASE, delay: i * 0.04 });
 
   const toggle = (id: AddonId) =>
@@ -286,7 +307,7 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
 
   const nudge =
     q.switchGap === null
-      ? plan === "growth"
+      ? plan === "partner"
         ? { kind: "have" as const }
         : null
       : q.switchGap > 0
@@ -294,8 +315,6 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
         : q.switchGap >= -50
           ? { kind: "more" as const, amount: -q.switchGap }
           : null;
-
-  const growthExtraCount = ADDONS.filter((a) => a.growth).length;
 
   return (
     <section className="builder" id="build" aria-labelledby="build-title">
@@ -322,11 +341,11 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
               options={PLAN_ORDER.map((id) => ({ id, label: name(id), sub: `${usd(tierOf(id).price.amount)}${T.mo}` }))}
             />
             <p className="b-hint">
-              {plan === "growth"
-                ? T.hintGrowth(growthExtraCount, usd(q.includedValue))
-                : plan === "business"
-                  ? T.hintBusiness
-                  : T.hintStarter}
+              {plan === "partner"
+                ? T.hintPartner(usd(tierOf("partner").price.amount))
+                : plan === "local"
+                  ? T.hintLocal
+                  : T.hintFoundation}
             </p>
           </div>
 
@@ -335,10 +354,31 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
             <p className="b-step-title">
               <span className="b-num">2</span> {T.s2}
             </p>
+            {plan === "local" ? (
+              <div className="b-retention">
+                <p className="b-label">{T.retentionTitle}</p>
+                <p className="b-hint" style={{ marginTop: 0 }}>
+                  {T.retentionHint}
+                </p>
+                <Seg
+                  id="retention"
+                  label={T.retentionTitle}
+                  value={retention}
+                  onChange={setRetention}
+                  options={RETENTION_IDS.map((id) => ({
+                    id,
+                    label:
+                      locale === "es"
+                        ? { rebooking: "Mensajes para que vuelvan", loyalty: "Recompensas QR", textback: "Llamadas perdidas" }[id]
+                        : { rebooking: "Repeat-customer texts", loyalty: "QR loyalty stands", textback: "Missed-call texts" }[id],
+                  }))}
+                />
+              </div>
+            ) : null}
             <div className="b-addons">
               {ADDONS.map((a, i) => {
                 const blocked = a.notOn?.includes(plan);
-                const included = plan === "growth" && !!a.growth;
+                const included = addonIncluded(plan, a, retention);
                 const on = !blocked && (included || addons.includes(a.id));
                 return (
                   <button
@@ -477,7 +517,7 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
                   type="button"
                   aria-label={T.addSite}
                   disabled={extraSites.length >= MAX_SITES - 1}
-                  onClick={() => setExtraSites((s) => [...s, "starter"])}
+                  onClick={() => setExtraSites((s) => [...s, "foundation"])}
                 >
                   +
                 </button>
@@ -567,6 +607,7 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
             </p>
             <Seg
               id="build"
+              pay
               label={T.feeGroup}
               value={buildPay}
               onChange={setBuildPay}
@@ -662,7 +703,8 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
           </AnimatePresence>
           {q.schedule ? null : (
             <p className="b-fee">
-              {T.feeLine} <strong>{BUILD_PAY.find((b) => b.id === buildPay)!.label[locale]}</strong>
+              <span>{T.feeLine}</span>
+              <strong className="b-fee-pay">{BUILD_PAY.find((b) => b.id === buildPay)!.label[locale]}</strong>
             </p>
           )}
           <AnimatePresence initial={false}>
@@ -745,25 +787,26 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
               >
                 {nudge.kind === "have" ? (
                   <p>
-                    <strong>{T.haveTitle(usd(q.includedValue))}</strong> {T.haveBody}
+                    <strong>{T.haveTitle(usd(tierOf(plan).price.amount))}</strong>{" "}
+                    {T.haveBody(usd(tierOf(plan).price.amount), usd(q.includedValue))}
                   </p>
                 ) : (
                   <>
                     <p>
                       {nudge.kind === "save" ? (
                         <>
-                          <strong>{T.saveTitle(q.growthExtras, usd(growthPrice))}</strong>{" "}
+                          <strong>{T.saveTitle(q.growthExtras, usd(upgradePrice), upgradeName)}</strong>{" "}
                           {T.saveBody(usd(nudge.amount))}
                         </>
                       ) : (
                         <>
                           <strong>{nudge.amount === 0 ? T.same : T.more(usd(nudge.amount))}</strong>{" "}
-                          {T.moreBody(growthExtraCount)}
+                          {T.moreBody(q.growthExtras, upgradeName)}
                         </>
                       )}
                     </p>
-                    <button type="button" className="pill sm glow" onClick={() => onPlan("growth")}>
-                      {T.switchTo}
+                    <button type="button" className="pill sm glow" onClick={() => q.upgradeTo && onPlan(q.upgradeTo)}>
+                      {T.switchTo(upgradeName)}
                     </button>
                   </>
                 )}
@@ -781,12 +824,12 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
           <p className="b-safe">{T.safe}</p>
           <a
             href={STRIPE_PAY[plan]}
-            className="pill b-pay"
+            className="b-pay"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${T.payNow}: ${name(plan)}`}
+            aria-label={`${T.payHint} ${name(plan)}`}
           >
-            {T.payNow}
+            {T.payHint}
           </a>
           {stripePayNeedsNote(choice) ? <p className="b-pay-note">{T.payNote}</p> : null}
         </aside>

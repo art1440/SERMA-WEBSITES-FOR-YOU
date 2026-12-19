@@ -11,7 +11,7 @@ import type { L10n } from "@/i18n/types";
  * cost are stated plainly here on purpose: no one should learn about them at signing.
  *
  * PRICES: never type a price here. Use the tokens from `priceTokens()` in pricing.ts
- * ({starter}, {business}, {growth}, {care}, {term}); PricingFaq fills them, so the FAQ always matches the cards.
+ * ({foundation}, {local}, {partner}, {care}, {term}); PricingFaq fills them, so the FAQ always matches the cards.
  */
 export type FaqGroupId = "start" | "money" | "after" | "why";
 
@@ -130,8 +130,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿El precio mensual es todo lo que pago?",
     },
     a: {
-      en: "Almost. Starter is {starter} a month, Business is {business} a month and Growth is {growth} a month. On top of that there is a one-time build fee for designing and building your site. That fee is different for every business, because it depends on how big your business is and how much you want on your site. We quote it before you commit to anything. The monthly price never goes up based on pages.",
-      es: "Casi. Inicial cuesta {starter} al mes, Negocio {business} al mes y Crecimiento {growth} al mes. Además hay un pago único de creación por diseñar y construir su sitio. Ese pago es diferente para cada negocio, porque depende del tamaño de su negocio y de lo que quiera en su sitio. Se lo cotizamos antes de que se comprometa a nada. El precio mensual nunca sube según las páginas.",
+      en: "Almost. Foundation is {foundation} a month, Local Growth is {local} a month and Revenue Partner is {partner} a month. On top of that there is a one-time build fee for designing and building your site. That fee is different for every business, because it depends on how big your business is and how much you want on your site. We quote it before you commit to anything. One contractor job, six repeat haircuts, or 15 repeat food orders pays for the month.",
+      es: "Casi. Fundación cuesta {foundation} al mes, Crecimiento Local {local} al mes y Socio de Ingresos {partner} al mes. Además hay un pago único de creación por diseñar y construir su sitio. Ese pago es diferente para cada negocio, porque depende del tamaño de su negocio y de lo que quiera en su sitio. Se lo cotizamos antes de que se comprometa a nada. Un trabajo de contratista, seis cortes repetidos o 15 pedidos de comida repetidos pagan el mes.",
     },
   },
   {
@@ -178,20 +178,20 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Puedo agregar o quitar extras después?",
     },
     a: {
-      en: "Yes. Start with what you need today and add extras like online booking, a Spanish version or AI search visibility whenever you’re ready. Each one is a flat monthly price. If your extras add up to more than Growth, we’ll tell you and switch you to Growth, so you never pay more than you have to.",
-      es: "Sí. Empiece con lo que necesita hoy y agregue extras como citas en línea, una versión en español o visibilidad en búsquedas con IA cuando quiera. Cada uno tiene un precio mensual fijo. Si sus extras suman más que Crecimiento, se lo decimos y lo pasamos a Crecimiento, para que nunca pague de más.",
+      en: "Yes. Start with what you need today and add extras like texts to bring past customers back, automatic Google review texts, QR loyalty rewards, a text when you miss a call, slow-day promos, or English and Spanish customer inquiries whenever you’re ready. Each one is a flat monthly price. If your extras add up to more than the next plan, we’ll tell you and switch you, so you never pay more than you have to.",
+      es: "Sí. Empiece con lo que necesita hoy y agregue extras como mensajes para que vuelvan sus clientes, mensajes automáticos de reseña en Google, recompensas QR, un mensaje cuando pierde una llamada, promociones para días flojos o consultas de clientes en inglés y español cuando quiera. Cada uno tiene un precio mensual fijo. Si sus extras suman más que el siguiente plan, se lo decimos y lo cambiamos, para que nunca pague de más.",
     },
   },
   {
-    id: "ai-search",
+    id: "review-engine",
     group: "money",
     q: {
-      en: "What does “Get recommended by AI” do?",
-      es: "¿Qué hace “Que la IA lo recomiende”?",
+      en: "What do the automatic Google review texts do?",
+      es: "¿Qué hacen los mensajes automáticos de reseña en Google?",
     },
     a: {
-      en: "More and more people skip the list of links and just ask ChatGPT, Gemini or Google’s AI answer: “Who’s the best barber near me?” Those tools only recommend businesses they can read and trust. Every month we keep your business details, services, hours and reviews clear and consistent across your site and the places AI tools read, and we check what they say about you. Nobody can promise a spot in an AI answer, but businesses that skip this are easy to leave out. It’s $40 a month and works on any plan.",
-      es: "Cada vez más gente no mira la lista de enlaces y le pregunta directamente a ChatGPT, Gemini o la IA de Google: “¿Cuál es la mejor barbería cerca de mí?” Esas herramientas solo recomiendan negocios que pueden leer y en los que confían. Cada mes mantenemos los datos, servicios, horario y reseñas de su negocio claros y consistentes en su sitio y en los lugares que leen las herramientas de IA, y revisamos lo que dicen de usted. Nadie puede prometer un lugar en una respuesta de IA, pero los negocios que no lo hacen quedan fuera fácilmente. Son $40 al mes y funciona con cualquier plan.",
+      en: "After a visit, happy customers get an automatic text or link to leave a Google review. Steady 5-star reviews help new people pick you and help more customers find you on Google Maps. Local Growth and Revenue Partner include it. On Foundation you can add it for $75 a month. Nobody can promise a ranking, but a steady flow of real reviews is one of the strongest ways to win the next call.",
+      es: "Después de una visita, sus clientes contentos reciben un mensaje o enlace automático para dejar una reseña en Google. Un flujo constante de reseñas de 5 estrellas ayuda a que la gente nueva lo elija y a que más clientes lo encuentren en Google Maps. Crecimiento Local y Socio de Ingresos lo incluyen. En Fundación puede agregarlo por $75 al mes. Nadie puede prometer una posición, pero un flujo constante de reseñas reales es una de las formas más fuertes de ganar la siguiente llamada.",
     },
   },
   {
@@ -232,8 +232,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Qué paquete me conviene?",
     },
     a: {
-      en: "Starter ({starter}/mo) is one simple page so customers can find and call you. It has no extra pages, no contact form, no booking or social links, and no Spanish. Business ({business}/mo) is a full website: up to 5 pages, a contact form, links to your booking tool, Instagram, and Facebook, a photo gallery, and 3 edits a month. Growth ({growth}/mo) is the one to pick if you want more customers: everything in Business, in English and Spanish, plus your Google Business Profile set up and optimized every month to help you rank higher on Google Maps, online booking or ordering built into your site, your Google reviews on the site, a specials banner we update whenever you send us a deal, and unlimited text and photo edits with same-day support. One extra customer a month pays for the difference. Each also has a one-time build fee sized to your business. Not sure? Get the free preview first and we’ll tell you honestly which one fits.",
-      es: "Inicial ({starter}/mes) es una página sencilla para que sus clientes lo encuentren y le llamen. No tiene páginas extra, ni formulario, ni enlaces de citas o redes, ni español. Negocio ({business}/mes) es un sitio completo: hasta 5 páginas, formulario de contacto, enlaces a su herramienta de citas, Instagram y Facebook, galería de fotos y 3 cambios al mes. Crecimiento ({growth}/mes) es el que conviene si quiere más clientes: todo lo de Negocio, en inglés y en español, más su Perfil de Empresa en Google configurado y optimizado cada mes para ayudarle a subir en Google Maps, citas o pedidos en línea dentro de su sitio, sus reseñas de Google en el sitio, un banner de promociones que actualizamos cada vez que nos manda una oferta y cambios ilimitados de textos y fotos con soporte el mismo día. Un cliente extra al mes paga la diferencia. Cada uno lleva además un pago único de creación según su negocio. ¿No está seguro? Pida primero la vista previa gratis y le diremos con honestidad cuál le conviene.",
+      en: "Foundation ({foundation}/mo) is a custom website built for phones, with a form for new jobs and quotes, tap-to-call, Google Business Profile setup, and hosting with monthly updates. Local Growth ({local}/mo) is the one most owners pick: everything in Foundation, plus a site in English and Spanish, automatic Google review texts, one way to bring customers back that fits your business, and a monthly results report. Revenue Partner ({partner}/mo) turns on every follow-up together, and adds slow-day promos, help showing up higher on Google and Apple Maps, weekly photo updates, a phone line that shows the calls coming in, and priority edits. One contractor job, six repeat haircuts, or 15 repeat food orders pays for the month. Each plan also has a one-time build fee sized to your business. Not sure? Request the free preview first and we’ll tell you honestly which one fits.",
+      es: "Fundación ({foundation}/mes) es un sitio a medida, pensado para el teléfono, con un formulario para trabajos y cotizaciones, llamada con un toque, configuración de su Perfil de Google, hospedaje y cambios mensuales. Crecimiento Local ({local}/mes) es el que elige la mayoría: todo lo de Fundación, más un sitio en inglés y español, mensajes automáticos de reseña en Google, una forma de hacer volver a sus clientes según su negocio y un informe mensual de resultados. Socio de Ingresos ({partner}/mes) activa todo el seguimiento a la vez, y suma promociones para días flojos, ayuda para aparecer más arriba en Google Maps y Apple Maps, fotos semanales, una línea que muestra las llamadas que llegan y cambios prioritarios. Un trabajo de contratista, seis cortes repetidos o 15 pedidos de comida repetidos pagan el mes. Cada plan lleva además un pago único de creación según su negocio. ¿No está seguro? Pida primero la vista previa gratis y le diremos con honestidad cuál le conviene.",
     },
   },
   {
@@ -256,8 +256,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Cómo funcionan los cambios?",
     },
     a: {
-      en: "Text or email us what to change. You never log in. Starter includes 1 small edit a month, Business includes 3 edits a month, and Growth includes unlimited edits with same-day support. Most owners only need small tweaks, because we start from your call and your photos, not from a template.",
-      es: "Mándenos por mensaje o correo lo que hay que cambiar. Usted nunca entra a ningún lado. Inicial incluye 1 cambio pequeño al mes, Negocio incluye 3 cambios al mes y Crecimiento incluye cambios ilimitados con soporte el mismo día. La mayoría solo pide ajustes pequeños, porque partimos de su llamada y sus fotos, no de una plantilla.",
+      en: "Text or email us what to change. You never log in. Foundation and Local Growth include monthly updates. Revenue Partner includes priority edits. Most owners only need small tweaks, because we start from your call and your photos, not from a template.",
+      es: "Mándenos por mensaje o correo lo que hay que cambiar. Usted nunca entra a ningún lado. Fundación y Crecimiento Local incluyen actualizaciones mensuales. Socio de Ingresos incluye cambios prioritarios. La mayoría solo pide ajustes pequeños, porque partimos de su llamada y sus fotos, no de una plantilla.",
     },
   },
   {
@@ -282,8 +282,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Los clientes me van a encontrar en Google?",
     },
     a: {
-      en: "We give you a clear site with your phone number one tap away, and with every package we set up or polish your Google Business Profile, the box people see in Maps. Growth also shows your Google reviews on your site. We won’t promise you the #1 spot, because nobody honest can. We will make sure you look like the best choice when people find you.",
-      es: "Le damos un sitio claro, con su teléfono a un toque, y con cada paquete creamos o arreglamos su Perfil de Google Business, el recuadro que la gente ve en Maps. Crecimiento además muestra sus reseñas de Google en su sitio. No le prometemos el primer lugar, porque nadie honesto puede. Sí nos aseguramos de que usted se vea como la mejor opción cuando lo encuentren.",
+      en: "We give you a clear site with your phone number one tap away, and with every package we set up or polish your Google Business Profile, the box people see in Maps. Local Growth and Revenue Partner add automatic Google review texts, and Revenue Partner keeps helping you show up higher on Maps. We won’t promise you the #1 spot, because nobody honest can. We will make sure you look like the best choice when people find you.",
+      es: "Le damos un sitio claro, con su teléfono a un toque, y con cada paquete creamos o arreglamos su Perfil de Google Business, el recuadro que la gente ve en Maps. Crecimiento Local y Socio de Ingresos suman mensajes automáticos de reseña en Google, y Socio de Ingresos sigue ayudándole a aparecer más arriba en Maps. No le prometemos el primer lugar, porque nadie honesto puede. Sí nos aseguramos de que usted se vea como la mejor opción cuando lo encuentren.",
     },
   },
   {
@@ -318,8 +318,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Y si después necesito cambiar algo, como precios u horario?",
     },
     a: {
-      en: "Just text or email us the change. You never have to log in or learn anything. Starter includes 1 small edit a month. Business includes 3 edits a month. Growth includes unlimited edits, same-day support, and a monthly specials banner we update for you. If something falls outside your plan, we’ll tell you the price before we do it, never after.",
-      es: "Solo mándenos el cambio por mensaje o correo. Nunca tiene que entrar a ningún lado ni aprender nada. Inicial incluye 1 cambio pequeño al mes. Negocio incluye 3 cambios al mes. Crecimiento incluye cambios ilimitados, soporte el mismo día y un banner de promociones del mes que nosotros actualizamos. Si algo queda fuera de su plan, le decimos el precio antes de hacerlo, nunca después.",
+      en: "Just text or email us the change. You never have to log in or learn anything. Foundation and Local Growth include monthly updates. Revenue Partner includes priority edits. If something falls outside your plan, we’ll tell you the price before we do it, never after.",
+      es: "Solo mándenos el cambio por mensaje o correo. Nunca tiene que entrar a ningún lado ni aprender nada. Fundación y Crecimiento Local incluyen actualizaciones mensuales. Socio de Ingresos incluye cambios prioritarios. Si algo queda fuera de su plan, le decimos el precio antes de hacerlo, nunca después.",
     },
   },
   {
@@ -342,8 +342,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Mi sitio puede estar en inglés y en español?",
     },
     a: {
-      en: "Yes, on Growth. That package includes your whole site in English and Spanish, so Spanish-speaking customers feel just as welcome. Starter and Business are in English.",
-      es: "Sí, en Crecimiento. Ese paquete incluye su sitio completo en inglés y en español, para que sus clientes que hablan español se sientan igual de bienvenidos. Inicial y Negocio están en inglés.",
+      en: "Yes. Local Growth and Revenue Partner include your whole site in English and Spanish, so Spanish-speaking customers feel just as welcome. Foundation is in English, and you can add English and Spanish customer inquiries.",
+      es: "Sí. Crecimiento Local y Socio de Ingresos incluyen su sitio completo en inglés y en español, para que sus clientes que hablan español se sientan igual de bienvenidos. Fundación está en inglés, y puede agregar consultas de clientes en inglés y español.",
     },
   },
   {

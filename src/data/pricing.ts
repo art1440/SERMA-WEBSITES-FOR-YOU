@@ -2,8 +2,8 @@ import type { L10n, Locale } from "@/i18n/types";
 
 /**
  * The three packages on the Pricing tab, and the single source of truth for every price on the
- * site: the cards, the "Why Serma" table, the hero chip, the enquiry form and the FAQ all read
- * their numbers from here (the FAQ through `priceTokens`).
+ * site: the cards, the "Why Serma" table, the enquiry form and the FAQ all read their numbers
+ * from here (the FAQ through `priceTokens`).
  *
  * The site shows monthly prices only. Every new site also has a one-time build fee, and that fee
  * is never printed as a number: it depends on the business and how much goes on the site, so it
@@ -12,7 +12,7 @@ import type { L10n, Locale } from "@/i18n/types";
  * first payment (see /terms), then month to month.
  *
  * Monthly prices are flat: `from` is false, so no card says "from".
- * Every feature is a two-language string. `excluded: true` is a limit (Starter), shown without a check.
+ * Every feature is a two-language string.
  */
 export type Feature = L10n & { soon?: boolean; excluded?: boolean };
 
@@ -24,22 +24,22 @@ export type Price = {
 };
 
 export type Tier = {
-  id: "starter" | "business" | "growth";
+  id: "foundation" | "local" | "partner";
   name: L10n;
   tagline: L10n;
   /** The monthly price. */
   price: Price;
   /** The highlighted card: lifted and marked "Most popular". */
   featured?: boolean;
-  /** "Everything in X, plus:" line above the list (Business and Growth). */
+  /** "Everything in X, plus:" line above the list (Local Growth and Revenue Partner). */
   inherits?: L10n;
-  /** Short line under Growth's monthly price. */
+  /** Short line under the monthly price. */
   closer?: L10n;
   /** One line under the name: who this package is for. */
   bestFor: L10n;
-  /** Small label beside the name (Growth: "More customers"). */
+  /** Small label beside the name (Local Growth: "Most popular"). */
   kicker?: L10n;
-  /** Button label, when it differs from "Choose {name}". */
+  /** Button label, when it differs from "Request Free Preview". */
   cta?: L10n;
   features: Feature[];
 };
@@ -75,89 +75,100 @@ export const BUILD_FEE = {
  * that plan only: custom build fees and add-ons are invoiced separately.
  */
 export const STRIPE_PAY: Record<Tier["id"], string> = {
-  starter: "https://buy.stripe.com/9B63cu64raMv0VY0r7eAg01",
-  business: "https://buy.stripe.com/7sY5kCeAX6wf48ac9PeAg02",
-  growth: "https://buy.stripe.com/3cI8wO2Sf8En0VYehXeAg03",
+  foundation: "https://buy.stripe.com/9B6fZgakH4o7gUWddTeAg04",
+  local: "https://buy.stripe.com/6oU7sKfF12fZawy0r7eAg05",
+  partner: "https://buy.stripe.com/bJedR8csPbQzfQS6PveAg06",
 };
 
 export const TIERS: Tier[] = [
   {
-    id: "starter",
-    name: { en: "Starter", es: "Inicial" },
+    id: "foundation",
+    name: { en: "Foundation", es: "Fundación" },
     tagline: {
-      en: "One simple page so customers can find and call you.",
-      es: "Una página sencilla para que sus clientes lo encuentren y le llamen.",
-    },
-    bestFor: { en: "Best for getting found and called, fast.", es: "Ideal para que lo encuentren y le llamen, rápido." },
-    price: { amount: 99, from: false },
-    features: [
-      { en: "One-page site with your services, hours, and location", es: "Sitio de una página con sus servicios, horario y ubicación" },
-      { en: "Tap-to-call button and map", es: "Botón para llamar y mapa" },
-      { en: "Hosting, domain, and security included", es: "Hospedaje, dominio y seguridad incluidos" },
-      { en: "1 small edit a month", es: "1 cambio pequeño al mes" },
-      {
-        en: "No extra pages, contact form, booking or social links, or Spanish",
-        es: "Sin páginas extra, formulario, enlaces de citas o redes, ni español",
-        excluded: true,
-      },
-    ],
-  },
-  {
-    id: "business",
-    name: { en: "Business", es: "Negocio" },
-    tagline: {
-      en: "A full website that makes your business look professional.",
-      es: "Un sitio web completo que hace que su negocio se vea profesional.",
+      en: "A custom site built for phones that turns searches into calls and quote requests.",
+      es: "Un sitio a medida, pensado para el teléfono, que convierte búsquedas en llamadas y cotizaciones.",
     },
     bestFor: {
-      en: "Best for businesses that already stay busy through word of mouth.",
-      es: "Ideal para negocios que ya se mantienen ocupados de boca en boca.",
+      en: "Best for getting found, called, and booked with a professional presence.",
+      es: "Ideal para que lo encuentren, le llamen y le pidan trabajo, con una presencia profesional.",
     },
     price: { amount: 149, from: false },
-    inherits: { en: "Everything in Starter, plus:", es: "Todo lo de Inicial, y además:" },
+    closer: {
+      en: "One extra booked job, or a handful of repeat visits, pays for the month.",
+      es: "Un trabajo extra, o unas cuantas visitas repetidas, paga el mes.",
+    },
     features: [
-      { en: "Up to 5 pages", es: "Hasta 5 páginas" },
-      { en: "Contact form that sends to your email", es: "Formulario de contacto que llega a su correo" },
-      { en: "Links to your booking tool, Instagram, and Facebook", es: "Enlaces a su herramienta de citas, Instagram y Facebook" },
-      { en: "Photo gallery", es: "Galería de fotos" },
-      { en: "3 edits a month", es: "3 cambios al mes" },
+      { en: "Custom website built for phones", es: "Sitio web a medida, pensado para el teléfono" },
+      {
+        en: "A form that sends new job and quote requests straight to your phone and email",
+        es: "Un formulario que manda los trabajos y cotizaciones nuevos directo a su teléfono y correo",
+      },
+      { en: "Click-to-call and social / map links", es: "Llamada con un toque y enlaces a redes y mapa" },
+      { en: "Google Business Profile setup", es: "Configuración de su Perfil de Empresa en Google" },
+      { en: "Hosting, security, and monthly updates", es: "Hospedaje, seguridad y actualizaciones mensuales" },
     ],
   },
   {
-    id: "growth",
-    name: { en: "Growth", es: "Crecimiento" },
+    id: "local",
+    name: { en: "Local Growth", es: "Crecimiento Local" },
     tagline: {
-      en: "Your website in English and Spanish, plus tools that bring you more customers.",
-      es: "Su sitio en inglés y en español, más herramientas que le traen más clientes.",
+      en: "The site plus the follow-up that brings customers back and fills the calendar.",
+      es: "El sitio, más el seguimiento que hace volver a sus clientes y llena la agenda.",
     },
-    bestFor: { en: "Best for getting more customers every month.", es: "Ideal para conseguir más clientes cada mes." },
-    kicker: { en: "More customers", es: "Más clientes" },
-    cta: { en: "Get more customers", es: "Quiero más clientes" },
-    price: { amount: 199, from: false },
+    bestFor: {
+      en: "Best for more clients, repeat visits, and a fuller week.",
+      es: "Ideal para más clientes, visitas repetidas y una semana más llena.",
+    },
+    kicker: { en: "Recommended", es: "Recomendado" },
+    cta: { en: "Request Free Preview", es: "Pedir vista previa gratis" },
+    price: { amount: 249, from: false },
     featured: true,
-    inherits: { en: "Everything in Business, plus:", es: "Todo lo de Negocio, y además:" },
+    inherits: { en: "Everything in Foundation, plus:", es: "Todo lo de Fundación, y además:" },
     closer: {
-      en: "One extra customer a month pays for the difference.",
-      es: "Un cliente extra al mes paga la diferencia.",
+      en: "Six repeat haircuts, or 15 repeat food orders, pays for the month.",
+      es: "Seis cortes repetidos, o 15 pedidos de comida repetidos, pagan el mes.",
     },
     features: [
-      { en: "Full site in English and Spanish", es: "Sitio completo en inglés y en español" },
+      { en: "Website in English and Spanish", es: "Sitio en inglés y en español" },
+      { en: "Automatic texts that ask happy customers for a Google review", es: "Mensajes automáticos que piden a clientes contentos una reseña en Google" },
       {
-        en: "Google Business Profile set up and optimized every month, to help you rank higher on Google Maps and get found faster",
-        es: "Configuramos su Perfil de Empresa en Google y lo optimizamos cada mes, para ayudarle a subir en Google Maps y que lo encuentren más rápido",
+        en: "Choice of 1: texts to bring past customers back, QR loyalty rewards and counter stands, or a text when you miss a call",
+        es: "Elija 1: mensajes para que vuelvan sus clientes, recompensas QR y soportes de mostrador, o un mensaje cuando pierde una llamada",
+      },
+      { en: "Monthly report of calls and results", es: "Informe mensual de llamadas y resultados" },
+    ],
+  },
+  {
+    id: "partner",
+    name: { en: "Revenue Partner", es: "Socio de Ingresos" },
+    tagline: {
+      en: "Every follow-up working together, so past customers come back and new ones book faster.",
+      es: "Todo el seguimiento junto, para que vuelvan los clientes de antes y los nuevos reserven más rápido.",
+    },
+    bestFor: {
+      en: "Best for owners who want Serma handling the full follow-up that brings clients in.",
+      es: "Ideal para dueños que quieren que Serma se encargue de todo el seguimiento que trae clientes.",
+    },
+    kicker: { en: "Full partnership", es: "Alianza completa" },
+    price: { amount: 399, from: false },
+    inherits: { en: "Everything in Local Growth, plus:", es: "Todo lo de Crecimiento Local, y además:" },
+    closer: {
+      en: "One contractor job pays for the month, with room to spare.",
+      es: "Un trabajo de contratista paga el mes, y todavía sobra.",
+    },
+    features: [
+      {
+        en: "Google review texts, missed-call text-back, and repeat-customer texts or QR loyalty rewards, all running together",
+        es: "Mensajes de reseña en Google, respuesta a llamadas perdidas y mensajes para que vuelvan sus clientes o recompensas QR, todo a la vez",
+      },
+      { en: "Slow-day texts that fill empty chairs and weekday tables", es: "Mensajes para días flojos que llenan sillas vacías y mesas entre semana" },
+      {
+        en: "Help showing up higher on Google and Apple Maps, plus weekly photo updates",
+        es: "Ayuda para aparecer más arriba en Google Maps y Apple Maps, más fotos semanales",
       },
       {
-        en: "Online booking or ordering built into your site",
-        es: "Citas o pedidos en línea dentro de su propio sitio",
-      },
-      { en: "Your Google reviews shown on your site", es: "Sus reseñas de Google, mostradas en su sitio" },
-      {
-        en: "A specials banner on your site: send us your deals or promos and we post them, so customers see them first",
-        es: "Un banner de promociones en su sitio: nos manda sus ofertas y nosotros las publicamos, para que sus clientes las vean primero",
-      },
-      {
-        en: "Unlimited text and photo edits, with same-day support",
-        es: "Cambios ilimitados de textos y fotos, con soporte el mismo día",
+        en: "Priority edits and a phone line that shows the calls your site and Maps bring in",
+        es: "Cambios prioritarios y una línea que muestra las llamadas que traen su sitio y Maps",
       },
     ],
   },
@@ -179,27 +190,27 @@ export function usdc(amount: number): string {
   }).format(amount);
 }
 
-/** The lowest monthly price on the site ("Websites from $99/mo"). */
+/** The lowest monthly price on the site. */
 export const FROM_MONTHLY = Math.min(...TIERS.map((t) => t.price.amount));
 
 const tier = (id: Tier["id"]) => TIERS.find((t) => t.id === id)!;
 
 /**
  * Price tokens for copy kept outside this file (FAQ answers, dictionary lines), so a price is
- * only ever typed once. Use them with `fill()`: "Starter is {starter}/mo".
+ * only ever typed once. Use them with `fill()`: "Foundation is {foundation}/mo".
  */
 export function priceTokens(): Record<string, string> {
   return {
-    starter: usd(tier("starter").price.amount),
-    business: usd(tier("business").price.amount),
-    growth: usd(tier("growth").price.amount),
+    foundation: usd(tier("foundation").price.amount),
+    local: usd(tier("local").price.amount),
+    partner: usd(tier("partner").price.amount),
     fromMonthly: usd(FROM_MONTHLY),
     care: usd(PLAN.careMonthly),
     term: String(PLAN.termMonths),
   };
 }
 
-/** One package's price as words, for screen readers: "Business: $149 a month, plus a one-time build fee". */
+/** One package's price as words, for screen readers: "Local Growth: $249 a month, plus a one-time build fee". */
 export function spokenPrice(t: Tier, locale: Locale): string {
   const w = {
     en: { from: "from ", month: " a month, plus a one-time build fee" },
@@ -224,7 +235,7 @@ export type Promise = {
 export const PROMISES: Promise[] = [
   {
     icon: "shield",
-    title: { en: "Love it or don't pay", es: "Si no le encanta, no paga" },
+    title: { en: "Preview it first, pay only when you love it", es: "Véalo primero, pague solo si le encanta" },
     detail: {
       en: "See your finished site before you pay a cent. Don't love it? Walk away and owe nothing.",
       es: "Vea su sitio terminado antes de pagar un centavo. ¿No le encanta? Se va sin deber nada.",
@@ -240,7 +251,7 @@ export const PROMISES: Promise[] = [
   },
   {
     icon: "map",
-    title: { en: "Free Google profile makeover", es: "Perfil de Google renovado, gratis" },
+    title: { en: "Google profile set up with every plan", es: "Perfil de Google listo con cada plan" },
     detail: {
       en: "With every package we set up or polish your Google Business Profile so you stand out in Maps.",
       es: "Con cada paquete creamos o mejoramos su Perfil de Google Business para que destaque en Maps.",
@@ -251,69 +262,150 @@ export const PROMISES: Promise[] = [
 /* ------------------------------------------------------------------ Plan builder */
 
 /**
- * Add-ons for the "Build your plan" panel under the packages. Growth's own extras are priced so
- * that Business plus all of them costs far more than Growth: the builder shows the gap as a saving
- * ("Switch to Growth and save $X a month"). `growth: true` means Growth already includes it.
- * Prices are whole US dollars a month.
+ * Add-ons for the "Build your plan" panel under the packages. Local Growth and Revenue Partner
+ * already include some of these; the builder shows them as Included. Local Growth includes one
+ * retention system of the owner's choice. Prices are whole US dollars a month.
  */
-export type AddonId = "spanish" | "booking" | "gbp" | "reviews" | "specials" | "edits" | "ai" | "textback" | "pages" | "social" | "ads";
+export type AddonId =
+  | "rebooking"
+  | "reviews"
+  | "loyalty"
+  | "textback"
+  | "blast"
+  | "photos"
+  | "maps"
+  | "tracking"
+  | "spanish";
+
+export type RetentionId = "rebooking" | "loyalty" | "textback";
+
+export const RETENTION_IDS: RetentionId[] = ["rebooking", "loyalty", "textback"];
+
 export type Addon = {
   id: AddonId;
   name: L10n;
   note: L10n;
   monthly: number;
-  growth?: boolean;
-  /** Plans that can't take it (Starter is one page, so no extra pages). */
+  /** Plans that already include this add-on. Local Growth's one retention pick is handled separately. */
+  includedOn?: Tier["id"][];
+  /** Plans that can't take it. */
   notOn?: Tier["id"][];
-  /** A short ribbon on the tile ("New", "More customers"). */
+  /** A short ribbon on the tile. */
   badge?: L10n;
   /** Gets a full-width, highlighted tile in the builder. */
   featured?: boolean;
+  /** True for the three retention systems Local Growth lets the owner choose from. */
+  retention?: boolean;
 };
 
 export const ADDONS: Addon[] = [
-  { id: "spanish", monthly: 25, growth: true, name: { en: "Spanish version", es: "Versión en español" }, note: { en: "Your whole site in English and Spanish", es: "Todo su sitio en inglés y en español" } },
-  { id: "booking", monthly: 30, growth: true, name: { en: "Online booking or ordering", es: "Citas o pedidos en línea" }, note: { en: "Customers book or order right on your site", es: "Sus clientes reservan o piden en su sitio" } },
-  { id: "gbp", monthly: 49, growth: true, name: { en: "Google profile, optimized monthly", es: "Perfil de Google, optimizado cada mes" }, note: { en: "Rank higher on Google Maps, get found faster", es: "Suba en Google Maps y lo encuentran más rápido" } },
-  { id: "reviews", monthly: 10, growth: true, name: { en: "Google reviews on your site", es: "Reseñas de Google en su sitio" }, note: { en: "Your best reviews, updated automatically", es: "Sus mejores reseñas, al día" } },
-  { id: "specials", monthly: 10, growth: true, name: { en: "Specials banner", es: "Banner de promociones" }, note: { en: "Send us a deal, we post it the same day", es: "Mándenos una oferta y la publicamos el mismo día" } },
-  { id: "edits", monthly: 25, growth: true, name: { en: "Unlimited edits", es: "Cambios ilimitados" }, note: { en: "Text and photo changes, same-day support", es: "Textos y fotos, soporte el mismo día" } },
   {
-    id: "ai",
-    monthly: 40,
-    featured: true,
-    badge: { en: "New", es: "Nuevo" },
-    name: { en: "Get recommended by AI", es: "Que la IA lo recomiende" },
+    id: "rebooking",
+    monthly: 75,
+    retention: true,
+    includedOn: ["partner"],
+    badge: { en: "Repeat visits", es: "Visitas repetidas" },
+    name: { en: "Automatic repeat-customer texts", es: "Mensajes automáticos para que vuelvan sus clientes" },
     note: {
-      en: "People now ask ChatGPT, Gemini and Google’s AI who to call. We set up your business so the answer is you",
-      es: "Hoy la gente le pregunta a ChatGPT, Gemini y la IA de Google a quién llamar. Preparamos su negocio para que la respuesta sea usted",
+      en: "Every two weeks, a text reminds barbershop and service clients to book again.",
+      es: "Cada dos semanas, un mensaje les recuerda a sus clientes de barbería y servicios que vuelvan a reservar.",
+    },
+  },
+  {
+    id: "reviews",
+    monthly: 75,
+    includedOn: ["local", "partner"],
+    badge: { en: "More 5-star reviews", es: "Más reseñas de 5 estrellas" },
+    name: { en: "Automatic Google review texts", es: "Mensajes automáticos de reseña en Google" },
+    note: {
+      en: "After a visit, happy customers get a text or link to leave a Google review, which helps more people find you on Maps.",
+      es: "Después de una visita, los clientes contentos reciben un mensaje o enlace para dejar una reseña en Google, y más gente lo encuentra en Maps.",
+    },
+  },
+  {
+    id: "loyalty",
+    monthly: 85,
+    retention: true,
+    includedOn: ["partner"],
+    badge: { en: "Repeat customers", es: "Clientes que vuelven" },
+    name: { en: "QR Loyalty Rewards & Physical Stands", es: "Recompensas QR y soportes físicos" },
+    note: {
+      en: "Branded countertop/mirror QR stands and repeat-customer rewards card for restaurants, food trucks, and barbershops.",
+      es: "Soportes QR de marca para mostrador o espejo y tarjeta de recompensas para restaurantes, food trucks y barberías.",
     },
   },
   {
     id: "textback",
-    monthly: 29,
-    featured: true,
+    monthly: 75,
+    retention: true,
+    includedOn: ["partner"],
     badge: { en: "Stop losing calls", es: "No pierda más llamadas" },
-    name: { en: "Missed-call text back", es: "Respuesta a llamadas perdidas" },
+    name: { en: "Missed-Call Text-Back", es: "Respuesta a llamadas perdidas" },
     note: {
-      en: "Miss a call and they get a text from you in seconds, before they call someone else",
-      es: "Si pierde una llamada, le llega un texto suyo en segundos, antes de que llame a otro",
+      en: "Replies within seconds when a contractor or shop misses a call on the job so the customer doesn't call the next listing.",
+      es: "Responde en segundos cuando un contratista o local pierde una llamada en el trabajo, para que el cliente no llame al siguiente.",
     },
   },
-  { id: "pages", monthly: 15, notOn: ["starter"], name: { en: "5 more pages", es: "5 páginas más" }, note: { en: "For a bigger menu, more services, or a blog", es: "Para un menú más grande, más servicios o un blog" } },
-  { id: "social", monthly: 99, name: { en: "Social media posts", es: "Publicaciones en redes" }, note: { en: "8 posts a month, written and designed for you", es: "8 publicaciones al mes, escritas y diseñadas" } },
   {
-    id: "ads",
-    monthly: 149,
-    featured: true,
-    badge: { en: "Fastest way to more customers", es: "La vía más rápida a más clientes" },
-    name: { en: "Google Ads that bring in customers", es: "Google Ads que le traen clientes" },
+    id: "blast",
+    monthly: 60,
+    includedOn: ["partner"],
+    badge: { en: "Fill slow days", es: "Llene los días flojos" },
+    name: { en: "Slow-day promo texts", es: "Mensajes para días flojos" },
     note: {
-      en: "Be the first business people see when they search, starting this week. More visibility, more calls. We run it all; ad budget is separate",
-      es: "Sea el primer negocio que ven al buscar, desde esta semana. Más visibilidad, más llamadas. Nosotros lo manejamos; el presupuesto de anuncios va aparte",
+      en: "Same-day text offers to past customers to fill empty chairs or slow weekday tables.",
+      es: "Ofertas por mensaje a clientes anteriores para llenar sillas vacías o mesas flojas entre semana, el mismo día.",
+    },
+  },
+  {
+    id: "photos",
+    monthly: 60,
+    includedOn: ["partner"],
+    name: { en: "Weekly job photos on Google Maps", es: "Fotos por mensaje para Google Maps" },
+    note: {
+      en: "You text 2 job photos and we publish them each week on Google Maps and your website gallery.",
+      es: "El dueño manda 2 fotos del trabajo y Serma las publica cada semana en Google Maps y en la galería del sitio para seguir subiendo.",
+    },
+  },
+  {
+    id: "maps",
+    monthly: 95,
+    includedOn: ["partner"],
+    badge: { en: "Get found first", es: "Que lo encuentren primero" },
+    name: { en: "Show up higher on Google & Apple Maps", es: "Aparecer más arriba en Google Maps y Apple Maps" },
+    note: {
+      en: "We list your business on Google Maps, Apple Maps, Bing, Yelp and 40+ other sites so nearby customers find you first.",
+      es: "Listamos su negocio en Google Maps, Apple Maps, Bing, Yelp y más de 40 sitios para que los vecinos lo encuentren primero.",
+    },
+  },
+  {
+    id: "tracking",
+    monthly: 50,
+    includedOn: ["partner"],
+    name: { en: "See which calls came from your site", es: "Vea qué llamadas vinieron de su sitio" },
+    note: {
+      en: "A separate phone number that counts every call the site and Google Maps bring in each month.",
+      es: "Un número aparte que cuenta cada llamada que el sitio y Google Maps le traen cada mes.",
+    },
+  },
+  {
+    id: "spanish",
+    monthly: 50,
+    includedOn: ["local", "partner"],
+    name: { en: "English & Spanish customer inquiries", es: "Consultas de clientes en inglés y español" },
+    note: {
+      en: "Takes messages in English and Spanish and texts a clear summary to your phone.",
+      es: "Recibe mensajes en inglés y en español y le manda un resumen claro a su teléfono.",
     },
   },
 ];
+
+/** True when this add-on is already covered by the chosen plan (and Local Growth's retention pick). */
+export function addonIncluded(plan: Tier["id"], addon: Addon, retention: RetentionId = "rebooking"): boolean {
+  if (addon.notOn?.includes(plan)) return false;
+  if (addon.includedOn?.includes(plan)) return true;
+  return plan === "local" && !!addon.retention && addon.id === retention;
+}
 
 /** Referral rewards: the referrer gets a free month, the business they send gets money off its build fee. */
 export const REFERRAL = { month: { en: "a month", es: "un mes" } as L10n, offBuild: 100 };
@@ -343,9 +435,9 @@ export const ONCE: { id: OnceId; price: number; name: L10n; note: L10n }[] = [
 
 /** Every extra site costs less: the 2nd, then the 3rd and beyond. Each site can be on any plan. */
 export const EXTRA_SITE: Record<Tier["id"], { second: number; more: number }> = {
-  starter: { second: 89, more: 79 },
-  business: { second: 129, more: 109 },
-  growth: { second: 169, more: 149 },
+  foundation: { second: 129, more: 109 },
+  local: { second: 209, more: 179 },
+  partner: { second: 339, more: 299 },
 };
 export const MAX_SITES = 6;
 
@@ -382,7 +474,11 @@ export type PlanChoice = {
   once?: OnceId[];
   /** The build fee Serma quoted, typed in by the client to see the full schedule. Optional. */
   buildFee?: number;
+  /** Local Growth includes one retention system. Ignored on other plans. */
+  retention?: RetentionId;
 };
+
+const retentionOf = (c: PlanChoice): RetentionId => c.retention ?? "rebooking";
 
 /**
  * Stripe Payment Links charge only the selected base monthly plan. Show a note
@@ -390,10 +486,11 @@ export type PlanChoice = {
  * yearly prepay, one-time extras, or a build-fee option.
  */
 export function stripePayNeedsNote(c: PlanChoice): boolean {
+  const retention = retentionOf(c);
   const paidAddons = c.addons.some((id) => {
     const addon = ADDONS.find((a) => a.id === id);
     if (!addon || addon.notOn?.includes(c.plan)) return false;
-    return !(c.plan === "growth" && addon.growth);
+    return !addonIncluded(c.plan, addon, retention);
   });
   return (
     paidAddons ||
@@ -463,17 +560,20 @@ export function paySchedule(o: {
 
 export type QuoteLine = { key: string; label: string; amount: number; included?: boolean };
 
+const nextPlan = (id: Tier["id"]): Tier["id"] | null => (id === "foundation" ? "local" : id === "local" ? "partner" : null);
+
 /** Prices a plan choice. Pure, so the panel and the enquiry summary always agree. */
 export function quote(c: PlanChoice, locale: Locale = "en") {
   const main = tier(c.plan);
+  const retention = retentionOf(c);
   const planLabel = locale === "es" ? `Plan ${main.name.es}` : `${main.name.en} plan`;
   const lines: QuoteLine[] = [{ key: "plan", label: planLabel, amount: main.price.amount }];
-  // On Growth, every extra it includes is listed (as "Included"), picked or not: that is the value.
+  // Included extras are listed even if the visitor did not tap them, so the plan's value is visible.
   const usable = ADDONS.filter(
-    (a) => (c.addons.includes(a.id) || (c.plan === "growth" && a.growth)) && !a.notOn?.includes(c.plan),
+    (a) => (c.addons.includes(a.id) || addonIncluded(c.plan, a, retention)) && !a.notOn?.includes(c.plan),
   );
   for (const a of usable) {
-    const included = c.plan === "growth" && !!a.growth;
+    const included = addonIncluded(c.plan, a, retention);
     lines.push({ key: a.id, label: a.name[locale], amount: included ? 0 : a.monthly, included });
   }
   c.extraSites.forEach((id, i) => {
@@ -487,12 +587,14 @@ export function quote(c: PlanChoice, locale: Locale = "en") {
   }
   const monthly = lines.reduce((s, l) => s + l.amount, 0);
   const prepay = c.prepay && c.term !== "flex";
-  // What Growth's extras would cost on top of this plan, and whether Growth would be cheaper.
-  const growthExtras = usable.filter((a) => a.growth);
-  const extrasCost = growthExtras.reduce((s, a) => s + a.monthly, 0);
-  const growth = tier("growth").price.amount;
-  const switchGap = c.plan === "growth" || growthExtras.length === 0 ? null : main.price.amount + extrasCost - growth;
-  const includedValue = ADDONS.filter((a) => a.growth).reduce((s, a) => s + a.monthly, 0);
+  const upgrade = nextPlan(c.plan);
+  const upgradeExtras = upgrade
+    ? usable.filter((a) => addonIncluded(upgrade, a, retention) && !addonIncluded(c.plan, a, retention))
+    : [];
+  const extrasCost = upgradeExtras.reduce((s, a) => s + a.monthly, 0);
+  const upgradePrice = upgrade ? tier(upgrade).price.amount : 0;
+  const switchGap = !upgrade || upgradeExtras.length === 0 ? null : main.price.amount + extrasCost - upgradePrice;
+  const includedValue = ADDONS.filter((a) => addonIncluded(c.plan, a, retention)).reduce((s, a) => s + a.monthly, 0);
   const oneTime = ONCE.filter((o) => c.once?.includes(o.id)).map((o) => ({ key: o.id, label: o.name[locale], amount: o.price }));
   const oneTimeTotal = oneTime.reduce((s, o) => s + o.amount, 0);
   const fee = c.buildFee && c.buildFee > 0 && c.buildFee <= MAX_BUILD_FEE ? Math.round(c.buildFee) : 0;
@@ -505,8 +607,9 @@ export function quote(c: PlanChoice, locale: Locale = "en") {
     prepay,
     yearly: monthly * PREPAY_MONTHS,
     switchGap,
-    growthExtras: growthExtras.length,
+    growthExtras: upgradeExtras.length,
     includedValue,
+    upgradeTo: upgrade,
     oneTime,
     oneTimeTotal,
     fee,
