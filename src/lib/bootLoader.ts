@@ -27,8 +27,10 @@ export const BOOT_SCRIPT = `(function(){
   var reduce = false;
   try { reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
   var started = performance.now();
-  var MIN = reduce ? 0 : 1100;
-  var FADE = reduce ? 160 : 480;
+  var phone = false;
+  try { phone = matchMedia("(max-width: 760px)").matches; } catch (e) {}
+  var MIN = reduce || phone ? 0 : 700;
+  var FADE = reduce || phone ? 120 : 320;
   var settled = false;
   var ticking = true;
 

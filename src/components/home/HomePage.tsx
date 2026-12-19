@@ -1,6 +1,6 @@
 import { GalleryPreview } from "@/components/preview/GalleryPreview";
 
-/** Home page: the gallery redesign (English). The previous design lives on at /es until it is translated. */
+/** Home page: the gallery redesign. Spanish uses the same page at /es. */
 export default function HomePage() {
   return <GalleryPreview />;
 }

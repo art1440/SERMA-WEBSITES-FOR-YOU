@@ -19,15 +19,18 @@ import { ExtrasRail } from "@/components/preview/ExtrasRail";
 import { PlanBuilder } from "@/components/preview/PlanBuilder";
 import { ReferralBand } from "@/components/preview/ReferralBand";
 import { Wordmark } from "@/components/ui/Wordmark";
+import { GALLERY } from "@/components/preview/galleryCopy";
 import { siteConfig } from "@/config/site";
 import { useLanguage } from "@/context/LanguageContext";
 import { NicheProvider } from "@/context/NicheContext";
 import { DEMOS, type DemoId } from "@/data/demos";
 import { NICHES } from "@/data/niches";
 import { BUILD_FEE, PLAN, TIERS, usd, type AddonId, type OnceId, type Tier } from "@/data/pricing";
-import { fill } from "@/i18n/types";
+import { fill, type Locale } from "@/i18n/types";
 import { asset } from "@/lib/asset";
+import { localeHref } from "@/lib/localeHref";
 import { MOTION } from "@/lib/motion";
+import { usePhone } from "@/lib/usePhone";
 import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 import "./gallery.css";
 
@@ -80,8 +83,11 @@ function Dash({ size = 16 }: { size?: number }) {
   );
 }
 
-/** Slow fade + short rise when the element first enters the viewport. */
+/** Slow fade + short rise when the element first enters the viewport. Phones skip the hide so copy is never washed out. */
 function Rise({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
+  const phone = usePhone();
+  const reduce = useReducedMotionSafe();
+  if (phone || reduce) return <div className={className}>{children}</div>;
   return (
     <motion.div
       className={className}
@@ -95,14 +101,26 @@ function Rise({ children, delay = 0, className }: { children: ReactNode; delay?:
   );
 }
 
+function useCopy() {
+  const { locale } = useLanguage();
+  return { locale, c: GALLERY[locale] };
+}
+
+function demoHref(href: string, locale: Locale) {
+  return locale === "es" ? `${href}?lang=es` : href;
+}
+
 /* ------------------------------------------------------------------ Nav */
 
 function Nav() {
+  const { locale, switchLocale } = useLanguage();
+  const { c } = useCopy();
   const [scrolled, setScrolled] = useState(false);
   // True from the first paint: the page opens on the navy hero, so the bar must not flash light
   // before hydration. The scroll check below corrects it at once anywhere else.
   const [onDark, setOnDark] = useState(true);
   const [loginOpen, setLoginOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => {
     // The bar takes on the tone of whatever is passing beneath it (checked at its mid-line).
     const on = () => {
@@ -117,30 +135,79 @@ function Nav() {
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    const onScroll = () => setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [menuOpen]);
+  const next = locale === "en" ? "es" : "en";
   return (
-    <header className={`nav${scrolled ? " scrolled" : ""}${onDark ? " on-dark" : ""}`}>
+    <header className={`nav${scrolled ? " scrolled" : ""}${onDark ? " on-dark" : ""}${menuOpen ? " menu-open" : ""}`}>
       <div className="wrap nav-in">
-        <a href="#top" className="nav-brand" aria-label="SermaWebDesign, back to top">
+        <a href="#top" className="nav-brand" aria-label={c.home}>
           <Wordmark className="" markClassName="h-[19px]" />
         </a>
-        <nav className="nav-links" aria-label="Sections">
-          <a href="#how">How it works</a>
-          <a href="#work">Our work</a>
-          <a href="#compare">Compare</a>
-          <a href="#pricing">Pricing</a>
+        <nav className="nav-links" aria-label={c.navLabel}>
+          <a href="#how">{c.how}</a>
+          <a href="#work">{c.work}</a>
+          <a href="#compare">{c.compare}</a>
+          <a href="#pricing">{c.pricing}</a>
         </nav>
         <div className="nav-actions">
-          <a href="/es/" className="nav-util" lang="es" hrefLang="es" aria-label="Ver en español">
-            ES
-          </a>
-          <button type="button" className="nav-util login" onClick={() => setLoginOpen(true)} aria-label="Client login">
+          <button
+            type="button"
+            className="nav-util"
+            lang={next}
+            aria-label={c.switchTo}
+            onClick={() => switchLocale(next)}
+          >
+            {c.switchCode}
+          </button>
+          <button type="button" className="nav-util login" onClick={() => setLoginOpen(true)} aria-label={c.login}>
             <Lock size={15} strokeWidth={1.8} aria-hidden="true" />
           </button>
           <a href={PREVIEW_CTA} className="pill sm">
-            Free preview
+            {c.preview}
           </a>
+          <button
+            type="button"
+            className="nav-util nav-menu-btn"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? c.closeMenu : c.menu}
+            onClick={() => setMenuOpen((v) => !v)}
+          >
+            <span className="nav-menu-icon" aria-hidden="true" />
+          </button>
         </div>
       </div>
+      {menuOpen ? (
+        <nav id="mobile-menu" className="nav-sheet" aria-label={c.navLabel}>
+          <a href="#how" onClick={() => setMenuOpen(false)}>
+            {c.how}
+          </a>
+          <a href="#work" onClick={() => setMenuOpen(false)}>
+            {c.work}
+          </a>
+          <a href="#compare" onClick={() => setMenuOpen(false)}>
+            {c.compare}
+          </a>
+          <a href="#pricing" onClick={() => setMenuOpen(false)}>
+            {c.pricing}
+          </a>
+          <a href={PREVIEW_CTA} className="pill" onClick={() => setMenuOpen(false)}>
+            {c.cta}
+          </a>
+        </nav>
+      ) : null}
       <ClientLoginModal open={loginOpen} onClose={() => setLoginOpen(false)} />
     </header>
   );
@@ -153,25 +220,12 @@ const PHONE_DEMO = DEMOS.find((d) => d.id === "barbershop")!;
 
 const START_SCALE = 0.74;
 
-/** The headline, word by word; "stand out." is set apart as the accent. */
-const HERO_WORDS = ["Premium", "websites", "that", "really", "make", "your", "business"];
-/** The marquee under the buttons: proof, at a glance, that it is for any business. */
-const HERO_BUSINESSES = [
-  "Barbershops",
-  "Food trucks",
-  "Beauty salons",
-  "Restaurants",
-  "Contractors",
-  "Auto shops",
-  "Bakeries",
-  "Gyms",
-  "Cleaning services",
-  "Nail studios",
-  "Landscapers",
-  "Coffee shops",
-];
-
 function Hero({ reduce }: { reduce: boolean }) {
+  const { locale, c } = useCopy();
+  const phone = usePhone();
+  const still = reduce || phone;
+  const shots = HERO_DEMO.shots[locale];
+  const phoneShots = PHONE_DEMO.shots[locale];
   const ref = useRef<HTMLElement>(null);
   const p = useScene(ref);
 
@@ -212,10 +266,10 @@ function Hero({ reduce }: { reduce: boolean }) {
   const phoneScreenY = useTransform(p, [0.42, 1], ["0%", "-36%"]);
   const captionOpacity = useTransform(p, [0.45, 0.6], [0, 1]);
 
-  const s = <T,>(v: MotionValue<T>) => (reduce ? undefined : v);
+  const s = <T,>(v: MotionValue<T>) => (still ? undefined : v);
 
   return (
-    <section ref={ref} className={`hero dark${reduce ? " static" : ""}`} aria-labelledby="hero-title" data-nav-dark>
+    <section ref={ref} className={`hero dark${still ? " static" : ""}`} aria-labelledby="hero-title" data-nav-dark>
       <div className="hero-pin">
         {/* Slow drifting light: royal blue, warm sand and a peach, behind everything. */}
         <div className="hero-aurora" aria-hidden="true">
@@ -234,22 +288,22 @@ function Hero({ reduce }: { reduce: boolean }) {
           <div className="wrap">
             <motion.p
               className="hero-chip"
-              initial={reduce ? false : { opacity: 0, y: 12, scale: 0.96 }}
+              initial={still ? false : { opacity: 0, y: 12, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.8, ease: EASE, delay: 0.1 }}
             >
               <span className="hero-chip-dot" aria-hidden="true" />
-              <strong>For all types of businesses.</strong> <span>If your business runs on customers, we can build your website.</span>
+              <strong>{c.chipStrong}</strong> <span>{c.chipRest}</span>
             </motion.p>
             <h1 id="hero-title" className="display hero-title">
               {/* Each word rises out of its own line mask, 50ms apart; the accent lands last and its
-                  underline draws itself, so the eye ends on "stand out." */}
-              {HERO_WORDS.map((w, i) => (
-                <Fragment key={i}>
+                  underline draws itself, so the eye ends on the accent. */}
+              {c.words.map((w, i) => (
+                <Fragment key={`${locale}-${i}`}>
                   <span className="wmask">
                     <motion.span
                       className="wword"
-                      initial={reduce ? false : { y: "105%" }}
+                      initial={still ? false : { y: "105%" }}
                       animate={{ y: "0%" }}
                       transition={{ duration: 0.9, ease: EASE, delay: 0.2 + i * 0.05 }}
                     >
@@ -261,11 +315,11 @@ function Hero({ reduce }: { reduce: boolean }) {
               <span className="wmask accent-mask">
                 <motion.span
                   className="accent"
-                  initial={reduce ? false : { y: "45%", opacity: 0 }}
+                  initial={still ? false : { y: "45%", opacity: 0 }}
                   animate={{ y: "0%", opacity: 1 }}
-                  transition={{ duration: 1, ease: EASE, delay: 0.2 + HERO_WORDS.length * 0.05 + 0.05 }}
+                  transition={{ duration: 1, ease: EASE, delay: 0.2 + c.words.length * 0.05 + 0.05 }}
                 >
-                  stand out.
+                  {c.accent}
                   <svg className="swoosh" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
                     <defs>
                       <linearGradient id="swoosh-g" x1="0" x2="1" y1="0" y2="0">
@@ -280,7 +334,7 @@ function Hero({ reduce }: { reduce: boolean }) {
                       stroke="url(#swoosh-g)"
                       strokeWidth="5"
                       strokeLinecap="round"
-                      initial={reduce ? false : { pathLength: 0 }}
+                      initial={still ? false : { pathLength: 0 }}
                       animate={{ pathLength: 1 }}
                       transition={{ duration: 0.9, ease: EASE, delay: 0.95 }}
                     />
@@ -290,37 +344,39 @@ function Hero({ reduce }: { reduce: boolean }) {
             </h1>
             <motion.p
               className="lead"
-              initial={reduce ? false : { opacity: 0, y: 16 }}
+              initial={still ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, ease: EASE, delay: 0.7 }}
             >
-              We write it, design it and build it for you. <em>You see it finished before you pay anything.</em>
+              {c.leadBefore}
+              <em>{c.leadEm}</em>
             </motion.p>
             <motion.div
               className="ctas"
-              initial={reduce ? false : { opacity: 0, y: 12 }}
+              initial={still ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: EASE, delay: 0.82 }}
             >
               <a href={PREVIEW_CTA} className="pill hero-cta">
-                Get your free preview <span aria-hidden="true">→</span>
+                {c.cta} <span aria-hidden="true">→</span>
               </a>
               <a href="#pricing" className="hero-price">
-                From <strong>{usd(TIERS[0].price.amount)}</strong>/mo <Chevron />
+                {c.from} <strong>{usd(TIERS[0].price.amount)}</strong>
+                {c.perMo} <Chevron />
               </a>
             </motion.div>
             <motion.div
               className="hero-marquee"
-              aria-label={`We build for ${HERO_BUSINESSES.join(", ")} and more.`}
+              aria-label={c.marquee(c.businesses.join(", "))}
               role="img"
-              initial={reduce ? false : { opacity: 0 }}
+              initial={still ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1.2, ease: EASE, delay: 1.05 }}
             >
               <div className="hero-marquee-track" aria-hidden="true">
                 {[0, 1].map((k) => (
                   <span key={k} className="hero-marquee-set">
-                    {HERO_BUSINESSES.map((b) => (
+                    {c.businesses.map((b) => (
                       <span key={b} className="hero-biz">
                         {b}
                       </span>
@@ -345,10 +401,12 @@ function Hero({ reduce }: { reduce: boolean }) {
             <div className="laptop-lid">
               <div className="laptop-screen">
                 <motion.img
-                  src={HERO_DEMO.shots.en.full}
-                  width={HERO_DEMO.shots.en.width}
-                  height={HERO_DEMO.shots.en.height}
-                  alt={`The ${HERO_DEMO.business} demo website: a wood-fired restaurant homepage.`}
+                  src={phone ? shots.small : shots.full}
+                  srcSet={`${shots.small} 640w, ${shots.full} 1280w`}
+                  sizes="(max-width: 760px) 88vw, 980px"
+                  width={shots.width}
+                  height={shots.height}
+                  alt={c.heroAlt(HERO_DEMO.business)}
                   style={{ y: s(screenY) }}
                   fetchPriority="high"
                 />
@@ -362,9 +420,9 @@ function Hero({ reduce }: { reduce: boolean }) {
             <div className="phone-screen">
               <span className="phone-island" />
               <motion.img
-                src={PHONE_DEMO.shots.en.mobile.src}
-                width={PHONE_DEMO.shots.en.mobile.width}
-                height={PHONE_DEMO.shots.en.mobile.height}
+                src={phoneShots.mobile.src}
+                width={phoneShots.mobile.width}
+                height={phoneShots.mobile.height}
                 alt=""
                 loading="lazy"
                 style={{ y: s(phoneScreenY) }}
@@ -374,7 +432,7 @@ function Hero({ reduce }: { reduce: boolean }) {
         </div>
 
         <motion.p className="hero-caption fine" style={{ opacity: s(captionOpacity) }}>
-          Shown: {HERO_DEMO.business} and {PHONE_DEMO.business}, demo sites we built. The businesses are fictional.
+          {c.shown(HERO_DEMO.business, PHONE_DEMO.business)}
         </motion.p>
       </div>
     </section>
@@ -389,20 +447,19 @@ function Hero({ reduce }: { reduce: boolean }) {
  * competition to #1, lights up, and a call comes in. The copy beside it says the same thing
  * in words. Reduced motion shows the finished state, unpinned.
  */
-const SEARCH_QUERY = "barbershop near me";
-const RESULTS = [
-  { id: "a", name: "The shop down the street", stars: "3.8", meta: "No website", you: false },
-  { id: "b", name: "Another place in town", stars: "4.1", meta: "Site from 2014, not mobile", you: false },
-  { id: "you", name: "Your business", stars: "4.9", meta: "Fast new site · Open now", you: true },
-];
 /** Row pitch in the results list, in px (row height + gap). Mirrors .sr-row in gallery.css. */
 const ROW = 82;
 
 function Statement({ reduce }: { reduce: boolean }) {
+  const { c } = useCopy();
+  const phone = usePhone();
+  const rest = reduce || phone;
   const ref = useRef<HTMLElement>(null);
   const scene = useScene(ref);
   const still = useMotionValue(1);
-  const p = reduce ? still : scene;
+  const p = rest ? still : scene;
+  const SEARCH_QUERY = c.query;
+  const RESULTS = c.results;
 
   const typed = useTransform(p, [0.02, 0.24], [0, 1]);
   const query = useTransform(typed, (v) => SEARCH_QUERY.slice(0, Math.round(v * SEARCH_QUERY.length)));
@@ -421,7 +478,7 @@ function Statement({ reduce }: { reduce: boolean }) {
   const ys = [aY, bY, youY];
 
   return (
-    <section ref={ref} className={`statement dark${reduce ? " static" : ""}`} aria-labelledby="statement-title" data-nav-dark>
+    <section ref={ref} className={`statement dark${rest ? " static" : ""}`} aria-labelledby="statement-title" data-nav-dark>
       <div className="statement-pin">
         <div className="hero-aurora st-aurora" aria-hidden="true">
           <span className="hb hb1" />
@@ -431,17 +488,18 @@ function Statement({ reduce }: { reduce: boolean }) {
           <div className="st-copy">
             <p className="eyebrow st-eyebrow">
               <span className="hero-chip-dot" aria-hidden="true" />
-              Right now, near you
+              {c.searchEyebrow}
             </p>
             <h2 id="statement-title" className="display st-title">
-              Someone is searching for exactly what you sell.{" "}
-              <motion.span className="st-win" style={{ opacity: line2, y: line2Y }}>
-                Make sure they find you.
+              {c.searchTitle}{" "}
+              <motion.span className="st-win" style={{ opacity: rest ? 1 : line2, y: rest ? 0 : line2Y }}>
+                {c.searchWin}
               </motion.span>
             </h2>
-            <motion.p className="st-sub" style={{ opacity: sub }}>
-              We build the website that wins that search, so they call <em>you</em>, not the shop down the street. And
-              you don&rsquo;t pay a cent until you&rsquo;ve seen it and said yes.
+            <motion.p className="st-sub" style={{ opacity: rest ? 1 : sub }}>
+              {c.searchSubBefore}
+              <em>{c.searchSubEm}</em>
+              {c.searchSubAfter}
             </motion.p>
           </div>
 
@@ -461,16 +519,16 @@ function Statement({ reduce }: { reduce: boolean }) {
             </div>
             <div className="st-results" style={{ height: ROW * 3 - 10 }}>
               {RESULTS.map((r, i) => (
-                <Result key={r.id} r={r} i={i} p={p} y={ys[i]} dim={rivals} glow={youGlow} rank={rank} />
+                <Result key={r.id} r={r} i={i} p={p} y={ys[i]} dim={rivals} glow={youGlow} rank={rank} youLabel={c.thatsYou} callLabel={c.call} />
               ))}
             </div>
-            <motion.div className="st-toast" style={{ y: toastY, opacity: toastO }}>
+            <motion.div className="st-toast" style={{ y: rest ? 0 : toastY, opacity: rest ? 1 : toastO }}>
               <span className="st-toast-icon">
                 <Phone size={16} strokeWidth={2.4} />
               </span>
               <span>
-                <strong>Incoming call</strong>
-                <small>A new customer found you · just now</small>
+                <strong>{c.incoming}</strong>
+                <small>{c.incomingSub}</small>
               </span>
             </motion.div>
           </div>
@@ -488,14 +546,18 @@ function Result({
   dim,
   glow,
   rank,
+  youLabel,
+  callLabel,
 }: {
-  r: (typeof RESULTS)[number];
+  r: { id: string; name: string; stars: string; meta: string; you: boolean };
   i: number;
   p: MotionValue<number>;
   y: MotionValue<number>;
   dim: MotionValue<number>;
   glow: MotionValue<number>;
   rank: MotionValue<string>;
+  youLabel: string;
+  callLabel: string;
 }) {
   const inO = useTransform(p, [0.22 + i * 0.05, 0.3 + i * 0.05], [0, 1]);
   const inX = useTransform(p, [0.22 + i * 0.05, 0.3 + i * 0.05], [24, 0]);
@@ -510,13 +572,17 @@ function Result({
       <span className="sr-text">
         <strong>
           {r.name}
-          {r.you ? <em>That&rsquo;s you</em> : null}
+          {r.you ? <em>{youLabel}</em> : null}
         </strong>
         <small>
           <b>★ {r.stars}</b> · {r.meta}
         </small>
       </span>
-      {r.you ? <motion.span className="sr-call" style={{ opacity: glow, scale: callScale }}>Call</motion.span> : null}
+      {r.you ? (
+        <motion.span className="sr-call" style={{ opacity: glow, scale: callScale }}>
+          {callLabel}
+        </motion.span>
+      ) : null}
     </motion.div>
   );
 }
@@ -528,6 +594,8 @@ const STEPS_SEEN_KEY = "serma:steps-seen";
 
 function Steps({ reduce }: { reduce: boolean }) {
   const { t } = useLanguage();
+  const { c } = useCopy();
+  const phone = usePhone();
   const ref = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [distance, setDistance] = useState(0);
@@ -615,28 +683,28 @@ function Steps({ reduce }: { reduce: boolean }) {
     }
   }, [free]);
 
-  const pinned = !reduce && !free;
+  const pinned = !reduce && !free && !phone;
   const items = t.included.items;
   return (
     <section
       id="how"
       ref={ref}
-      className={`steps${reduce ? " static" : ""}${free ? " free" : ""}`}
+      className={`steps${reduce || phone ? " static" : ""}${free || phone ? " free" : ""}`}
       style={{ height: pinned ? `calc(100vh + ${distance * 1.15}px)` : undefined }}
       aria-labelledby="how-title"
     >
       <div className="steps-pin">
         <div className="wrap steps-head">
           <Rise>
-            <p className="eyebrow">How it works</p>
+            <p className="eyebrow">{c.howEyebrow}</p>
             <h2 id="how-title" className="h2 steps-title" style={{ marginTop: 10 }}>
-              Four steps.
+              {c.howTitle}
               <br />
-              Your part takes fifteen minutes.
+              {c.howTitle2}
             </h2>
           </Rise>
           <Rise delay={0.1}>
-            <p className="lead">We do everything else, and you only pay once you love it.</p>
+            <p className="lead">{c.howLead}</p>
           </Rise>
         </div>
 
@@ -644,9 +712,9 @@ function Steps({ reduce }: { reduce: boolean }) {
           ref={trackRef}
           className="track"
           style={{ x: pinned ? x : 0 }}
-          tabIndex={free ? 0 : undefined}
-          role={free ? "region" : undefined}
-          aria-label={free ? "The four steps. Swipe or scroll sideways." : undefined}
+          tabIndex={free || phone ? 0 : undefined}
+          role={free || phone ? "region" : undefined}
+          aria-label={free || phone ? c.stepsRegion : undefined}
         >
           {items.map((item, i) => {
             const feature = i === 2;
@@ -674,9 +742,9 @@ function Steps({ reduce }: { reduce: boolean }) {
           <div className="progress" aria-hidden="true">
             <motion.span style={{ scaleX: reduce ? 1 : free ? scrollXProgress : bar }} />
           </div>
-          {free ? (
+          {free || phone ? (
             <p className="swipe-hint fine" aria-hidden="true">
-              Swipe to see all four <Chevron />
+              {c.swipe} <Chevron />
             </p>
           ) : null}
         </div>
@@ -691,6 +759,8 @@ function Steps({ reduce }: { reduce: boolean }) {
 const FOCUS: Partial<Record<DemoId, string>> = { restaurant: "50% 78%", barbershop: "50% 40%" };
 
 function WorkTile({ id, wide }: { id: DemoId; wide?: boolean }) {
+  const { locale, c } = useCopy();
+  const phone = usePhone();
   const demo = DEMOS.find((d) => d.id === id)!;
   const niche = NICHES.find((n) => n.id === id);
   const ref = useRef<HTMLElement>(null);
@@ -698,28 +768,31 @@ function WorkTile({ id, wide }: { id: DemoId; wide?: boolean }) {
   // The photo drifts slower than the page: the tile is a window, the photo is behind it.
   const y = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
   const scale = useTransform(scrollYProgress, [0, 0.5], [1.12, 1.02]);
+  const photo = (
+    <img
+      src={asset(`/media/work/${id}/hero-wide-v1-640.webp`)}
+      srcSet={`${asset(`/media/work/${id}/hero-wide-v1-640.webp`)} 640w, ${asset(`/media/work/${id}/hero-wide-v1.webp`)} 1600w, ${asset(`/media/work/${id}/hero-wide-v1-2560.webp`)} 2560w`}
+      sizes={wide ? "100vw" : "(max-width: 760px) 100vw, 50vw"}
+      alt=""
+      loading="lazy"
+      style={{ objectPosition: FOCUS[id] }}
+    />
+  );
   return (
     <article ref={ref} className={`work-tile${wide ? " wide" : ""}`} data-nav-dark>
-      <motion.div className="photo" style={{ y, scale }}>
-        <img
-          src={asset(`/media/work/${id}/hero-wide-v1.webp`)}
-          srcSet={`${asset(`/media/work/${id}/hero-wide-v1-640.webp`)} 640w, ${asset(`/media/work/${id}/hero-wide-v1.webp`)} 1600w, ${asset(`/media/work/${id}/hero-wide-v1-2560.webp`)} 2560w`}
-          sizes={wide ? "100vw" : "(max-width: 760px) 100vw, 50vw"}
-          alt=""
-          loading="lazy"
-          style={{ objectPosition: FOCUS[id] }}
-        />
-      </motion.div>
+      {phone ? <div className="photo">{photo}</div> : <motion.div className="photo" style={{ y, scale }}>{photo}</motion.div>}
       <Rise className="work-copy">
-        <p className="kicker">Demo · {demo.tag.en}</p>
+        <p className="kicker">
+          {c.demo} · {demo.tag[locale]}
+        </p>
         <h3 className="h2">{demo.business}</h3>
-        {niche ? <p className="sub">{niche.tagline.en}</p> : null}
+        {niche ? <p className="sub">{niche.tagline[locale]}</p> : null}
         <div className="ctas">
-          <a href={demo.href} className="pill sm" style={{ minHeight: 40, fontSize: 15 }}>
-            Visit the demo
+          <a href={demoHref(demo.href, locale)} className="pill sm" style={{ minHeight: 44, fontSize: 15 }}>
+            {c.visit}
           </a>
           <a href={PREVIEW_CTA} className="link">
-            Want one like this <Chevron />
+            {c.wantOne} <Chevron />
           </a>
         </div>
       </Rise>
@@ -728,16 +801,17 @@ function WorkTile({ id, wide }: { id: DemoId; wide?: boolean }) {
 }
 
 function Work() {
+  const { c } = useCopy();
   return (
     <section id="work" aria-labelledby="work-title">
       <div className="tile center" style={{ paddingBottom: 56 }}>
         <Rise className="wrap">
-          <p className="eyebrow">Our work</p>
+          <p className="eyebrow">{c.workEyebrow}</p>
           <h2 id="work-title" className="h2" style={{ marginTop: 10 }}>
-            Sites we&rsquo;d build for you.
+            {c.workTitle}
           </h2>
           <p className="lead" style={{ marginTop: 18 }}>
-            Six demo sites, one per trade. Open any of them on your phone.
+            {c.workLead}
           </p>
         </Rise>
       </div>
@@ -757,15 +831,16 @@ function Work() {
 
 function Compare() {
   const { t } = useLanguage();
+  const { c: g } = useCopy();
   const c = t.compare;
   const rows = c.rows;
   const mark = (yes: boolean) =>
     yes ? (
-      <span className="yes" aria-label="Yes">
+      <span className="yes" aria-label={g.yes}>
         <Check size={20} />
       </span>
     ) : (
-      <span className="no" aria-label="No">
+      <span className="no" aria-label={g.no}>
         —
       </span>
     );
@@ -773,15 +848,49 @@ function Compare() {
     <section id="compare" className="tile" aria-labelledby="compare-title">
       <div className="wrap" style={{ maxWidth: 1000 }}>
         <Rise className="center">
-          <p className="eyebrow">Why Serma</p>
+          <p className="eyebrow">{g.compareEyebrow}</p>
           <h2 id="compare-title" className="h2" style={{ marginTop: 10 }}>
-            Don&rsquo;t settle for cheap or good.
+            {g.compareTitle}
             <br />
-            Get both.
+            {g.compareTitle2}
           </h2>
         </Rise>
         <Rise delay={0.1}>
-          <div className="compare" role="table" aria-label="Serma compared with a big agency and a DIY website builder">
+          <div className="compare-cards">
+            {rows.map((r) => (
+              <article key={r.feature} className="compare-card">
+                <h3>{r.feature}</h3>
+                <ul>
+                  {c.others.map((o, i) => (
+                    <li key={o.name}>
+                      <span>{o.name}</span>
+                      {mark(r.others[i])}
+                    </li>
+                  ))}
+                  <li className="us">
+                    <span>{c.us.name}</span>
+                    {mark(true)}
+                  </li>
+                </ul>
+              </article>
+            ))}
+            <article className="compare-card price">
+              <h3>{c.priceLabel}</h3>
+              <ul>
+                {c.others.map((o, i) => (
+                  <li key={o.name}>
+                    <span>{o.name}</span>
+                    <span>{c.prices[i]}</span>
+                  </li>
+                ))}
+                <li className="us">
+                  <span>{c.us.name}</span>
+                  <strong>{g.fromPrice(usd(TIERS[0].price.amount))}</strong>
+                </li>
+              </ul>
+            </article>
+          </div>
+          <div className="compare" role="table" aria-label={g.compareTable}>
             <div className="feat head" role="columnheader" />
             {c.others.map((o) => (
               <div key={o.name} className="head" role="columnheader">
@@ -817,7 +926,7 @@ function Compare() {
               </div>
             ))}
             <div className="us last" role="cell" style={{ flexDirection: "column", gap: 2 }}>
-              <strong style={{ fontWeight: 600 }}>From {usd(TIERS[0].price.amount)}/mo</strong>
+              <strong style={{ fontWeight: 600 }}>{g.fromPrice(usd(TIERS[0].price.amount))}</strong>
             </div>
           </div>
         </Rise>
@@ -834,25 +943,22 @@ function Compare() {
  * along it, so "it depends" reads as a scale, not a dodge. Each label owns a third of the meter,
  * so they can wrap but never overlap, however narrow the screen.
  */
-const FEE_STOPS = [
-  { at: 1 / 6, label: "Food truck", note: "one menu" },
-  { at: 0.5, label: "Barbershop", note: "a few services" },
-  { at: 5 / 6, label: "Salon", note: "10 services + booking" },
-] as const;
-
 function BuildFee() {
+  const { locale, c } = useCopy();
   const reduce = useReducedMotionSafe();
+  const phone = usePhone();
+  const still = reduce || phone;
   return (
     <Rise className="fee-card">
       <div className="fee-copy">
-        <p className="fee-eyebrow">One-time build fee</p>
-        <h3 className="h3">Sized to your business, not a fixed price.</h3>
-        <p className="fee-body">{BUILD_FEE.body.en}</p>
+        <p className="fee-eyebrow">{c.feeEyebrow}</p>
+        <h3 className="h3">{c.feeTitle}</h3>
+        <p className="fee-body">{BUILD_FEE.body[locale]}</p>
       </div>
       <motion.div
         className="fee-scale"
         aria-hidden="true"
-        initial={reduce ? false : "off"}
+        initial={still ? false : "off"}
         whileInView="on"
         viewport={{ once: true, amount: 0.7 }}
       >
@@ -860,16 +966,16 @@ function BuildFee() {
           <motion.span
             className="fee-fill"
             variants={{ off: { scaleX: 0 }, on: { scaleX: 1 } }}
-            transition={{ duration: 1.6, ease: EASE }}
+            transition={{ duration: still ? 0 : 1.6, ease: EASE }}
           />
         </div>
-        {FEE_STOPS.map((stop) => (
+        {c.feeStops.map((stop) => (
           <motion.span
             key={stop.label}
             className="fee-stop"
             style={{ left: `${stop.at * 100}%` }}
             variants={{ off: { opacity: 0.25, y: 6 }, on: { opacity: 1, y: 0 } }}
-            transition={{ duration: 0.5, ease: EASE, delay: stop.at * 1.6 }}
+            transition={{ duration: still ? 0 : 0.5, ease: EASE, delay: still ? 0 : stop.at * 1.6 }}
           >
             <span className="fee-dot" />
             <strong>{stop.label}</strong>
@@ -877,8 +983,8 @@ function BuildFee() {
           </motion.span>
         ))}
         <div className="fee-ends">
-          <span>Smaller build</span>
-          <span>Bigger build</span>
+          <span>{c.smaller}</span>
+          <span>{c.bigger}</span>
         </div>
       </motion.div>
     </Rise>
@@ -915,6 +1021,7 @@ function useCardLight() {
 type Pick = { tier: Tier; summary?: string };
 
 function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
+  const { locale, c } = useCopy();
   const light = useCardLight();
   // Growth by default: most visitors keep the default, and it is the best value.
   const [builderPlan, setBuilderPlan] = useState<Tier["id"]>("growth");
@@ -931,15 +1038,13 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
       </div>
       <div className="wrap">
         <Rise className="center">
-          <p className="eyebrow">Pricing</p>
+          <p className="eyebrow">{c.pricingEyebrow}</p>
           <h2 id="pricing-title" className="h2" style={{ marginTop: 10 }}>
-            Pick your package.
+            {c.pricingTitle}
             <br />
-            <span className="glow-text">Pay only when you love it.</span>
+            <span className="glow-text">{c.pricingTitle2}</span>
           </h2>
-          <p className="bridge">
-            Simple monthly plans. Every site also has a one-time build fee, and that depends on your business.
-          </p>
+          <p className="bridge">{c.pricingLead}</p>
         </Rise>
 
         <div data-pricing-board>
@@ -949,40 +1054,40 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
                 <div className={`plan${tier.featured ? " featured" : ""}`}>
                   {tier.featured ? <span className="plan-ring" aria-hidden="true" /> : null}
                   <span className="plan-light" aria-hidden="true" />
-                  {tier.featured ? <span className="flag">Most popular</span> : null}
+                  {tier.featured ? <span className="flag">{c.popular}</span> : null}
                   <h3 className="h3 plan-name">
-                    {tier.name.en}
-                    {tier.kicker ? <span className="kicker">{tier.kicker.en}</span> : null}
+                    {tier.name[locale]}
+                    {tier.kicker ? <span className="kicker">{tier.kicker[locale]}</span> : null}
                   </h3>
-                  <p className="tagline">{tier.tagline.en}</p>
-                  <p className="best-for">{tier.bestFor.en}</p>
+                  <p className="tagline">{tier.tagline[locale]}</p>
+                  <p className="best-for">{tier.bestFor[locale]}</p>
                   <div className="price">
-                    {tier.price.from ? <span className="from">from</span> : null}
+                    {tier.price.from ? <span className="from">{c.from.toLowerCase()}</span> : null}
                     <span className="amt tabular">{usd(tier.price.amount)}</span>
-                    <span className="per">/mo</span>
+                    <span className="per">{c.perMo}</span>
                   </div>
                   <p className="terms">
-                    <span className="block fee-line">{BUILD_FEE.line.en}</span>
-                    <span className="block">{PLAN.termMonths}-month plan. Month to month available.</span>
+                    <span className="block fee-line">{BUILD_FEE.line[locale]}</span>
+                    <span className="block">{c.term(PLAN.termMonths)}</span>
                   </p>
-                  <p className="closer">{tier.closer ? tier.closer.en : ""}</p>
+                  <p className="closer">{tier.closer ? tier.closer[locale] : ""}</p>
                   <a href={PREVIEW_CTA} className={`pill${tier.featured ? " glow" : " ghost"}`} onClick={() => {
                       setBuilderPlan(tier.id);
                       onChoose({ tier });
                     }}>
-                    {tier.cta?.en ?? `Choose ${tier.name.en}`}
+                    {tier.cta?.[locale] ?? c.choose(tier.name[locale])}
                   </a>
                   <ul>
                     {tier.inherits ? (
                       <li className="inherits">
-                        <span>{tier.inherits.en}</span>
+                        <span>{tier.inherits[locale]}</span>
                       </li>
                     ) : null}
                     {tier.features.map((f) => (
                       <li key={f.en} className={f.excluded ? "excluded" : undefined}>
                         {f.excluded ? <Dash /> : <Check />}
-                        <span>{f.en}</span>
-                        {f.soon ? <span className="soon">When it launches</span> : null}
+                        <span>{f[locale]}</span>
+                        {f.soon ? <span className="soon">{c.soon}</span> : null}
                       </li>
                     ))}
                   </ul>
@@ -993,9 +1098,10 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
         </div>
 
         {/* Every extra, right under the prices: tap one and it lands in the builder below. */}
-        <ExtrasRail plan={builderPlan} addons={addons} onAddons={setAddons} once={once} onOnce={setOnce} href="#build" />
+        <ExtrasRail locale={locale} plan={builderPlan} addons={addons} onAddons={setAddons} once={once} onOnce={setOnce} href="#build" />
 
         <PlanBuilder
+          locale={locale}
           plan={builderPlan}
           onPlan={setBuilderPlan}
           addons={addons}
@@ -1007,7 +1113,7 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
         />
 
         <BuildFee />
-        <ReferralBand />
+        <ReferralBand locale={locale} />
       </div>
     </section>
   );
@@ -1016,29 +1122,38 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
 /* ------------------------------------------------------------------ Finale */
 
 function Finale() {
+  const { c } = useCopy();
+  const phone = usePhone();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
   const scale = useTransform(scrollYProgress, [0, 1], [1.18, 1]);
+  const photo = (
+    <img
+      src={asset("/media/work/barbershop/hero-wide-v1-640.webp")}
+      srcSet={`${asset("/media/work/barbershop/hero-wide-v1-640.webp")} 640w, ${asset("/media/work/barbershop/hero-wide-v1.webp")} 1600w`}
+      sizes="100vw"
+      alt=""
+      loading="lazy"
+    />
+  );
   return (
     <section ref={ref} className="finale" aria-labelledby="finale-title" data-nav-dark>
-      <motion.div className="photo" style={{ scale }}>
-        <img src={asset("/media/work/barbershop/hero-wide-v1.webp")} alt="" loading="lazy" />
-      </motion.div>
+      {phone ? <div className="photo">{photo}</div> : <motion.div className="photo" style={{ scale }}>{photo}</motion.div>}
       <Rise className="narrow">
         <h2 id="finale-title" className="display" style={{ fontSize: "clamp(40px, 6.4vw, 80px)" }}>
-          See it finished.
+          {c.finaleTitle}
           <br />
-          Then decide.
+          {c.finaleTitle2}
         </h2>
         <p className="lead" style={{ color: "rgba(244,236,221,0.88)", marginTop: 20 }}>
-          No risk: you see your whole site before you pay a cent.
+          {c.finaleLead}
         </p>
         <div className="ctas" style={{ marginTop: 30 }}>
           <a href={PREVIEW_CTA} className="pill" style={{ background: "var(--canvas)", color: "var(--ink)" }}>
-            Get your free preview
+            {c.cta}
           </a>
         </div>
-        <p style={{ marginTop: 14, fontSize: 13, color: "rgba(244,236,221,0.8)" }}>Free · No card needed · Takes 1 minute</p>
+        <p style={{ marginTop: 14, fontSize: 13, color: "rgba(244,236,221,0.8)" }}>{c.finaleNote}</p>
       </Rise>
     </section>
   );
@@ -1048,20 +1163,20 @@ function Finale() {
 
 function Enquire({ pick }: { pick: Pick | null }) {
   const plan = pick?.tier ?? null;
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
+  const { c } = useCopy();
   const p = t.pricing;
   const phone = siteConfig.contactPhone;
   return (
     <section id="enquire" className="tile dark enquire" aria-labelledby="enquire-title" data-nav-dark>
       <div className="wrap enquire-grid">
         <Rise className="enquire-copy">
-          <p className="eyebrow">Your free preview</p>
+          <p className="eyebrow">{c.enquireEyebrow}</p>
           <h2 id="enquire-title" className="h2" style={{ marginTop: 10 }}>
-            Tell us about your business.
+            {c.enquireTitle}
           </h2>
           <p className="lead" style={{ marginTop: 18 }}>
-            It takes a minute. We reply within one business day, and you pay nothing until you have seen your finished
-            site and said yes.
+            {c.enquireLead}
           </p>
           <div className="enquire-contact">
             {siteConfig.contactEmail ? (
@@ -1089,12 +1204,12 @@ function Enquire({ pick }: { pick: Pick | null }) {
                   exit={{ opacity: 0, y: 8, scale: 0.92 }}
                   transition={{ type: "spring", ...MOTION.snappy }}
                 >
-                  {fill(p.selected, { plan: plan.name.en })}
+                  {fill(p.selected, { plan: plan.name[locale] })}
                 </motion.span>
               ) : null}
             </AnimatePresence>
           </div>
-          <EnquiryForm prefill={pick ? (pick.summary ?? fill(p.prefill, { plan: pick.tier.name.en })) : undefined} />
+          <EnquiryForm prefill={pick ? (pick.summary ?? fill(p.prefill, { plan: pick.tier.name[locale] })) : undefined} />
         </Rise>
       </div>
     </section>
@@ -1102,24 +1217,22 @@ function Enquire({ pick }: { pick: Pick | null }) {
 }
 
 function Footer() {
+  const { locale, c } = useCopy();
   return (
     <footer className="foot">
       <div className="wrap">
-        <p className="foot-note">
-          Demo sites shown are examples of our work; the businesses in them are fictional. Prices in US dollars. Plans run 12
-          months, 24 months or month to month, counted from the date of your first payment. See the terms.
-        </p>
+        <p className="foot-note">{c.footNote}</p>
         <div className="foot-cols">
           <div>
-            <h4>Websites</h4>
-            <a href="#how">How it works</a>
-            <a href="#pricing">Pricing</a>
-            <a href="#compare">Compare</a>
+            <h4>{c.websites}</h4>
+            <a href="#how">{c.how}</a>
+            <a href="#pricing">{c.pricing}</a>
+            <a href="#compare">{c.compare}</a>
           </div>
           <div>
-            <h4>Our work</h4>
+            <h4>{c.work}</h4>
             {DEMOS.slice(0, 3).map((d) => (
-              <a key={d.id} href={d.href}>
+              <a key={d.id} href={demoHref(d.href, locale)}>
                 {d.business}
               </a>
             ))}
@@ -1127,23 +1240,69 @@ function Footer() {
           <div>
             <h4>&nbsp;</h4>
             {DEMOS.slice(3).map((d) => (
-              <a key={d.id} href={d.href}>
+              <a key={d.id} href={demoHref(d.href, locale)}>
                 {d.business}
               </a>
             ))}
           </div>
           <div>
-            <h4>Legal</h4>
-            <a href="/privacy/">Privacy</a>
-            <a href="/terms/">Terms</a>
-            <a href="/disclaimer/">Disclaimer</a>
+            <h4>{c.legal}</h4>
+            <a href={localeHref("/privacy/", locale)}>{c.privacy}</a>
+            <a href={localeHref("/terms/", locale)}>{c.terms}</a>
+            <a href={localeHref("/disclaimer/", locale)}>{c.disclaimer}</a>
           </div>
         </div>
         <div className="foot-legal">
-          <span>© {new Date().getFullYear()} SermaWebDesign. All rights reserved.</span>
+          <span>
+            © {new Date().getFullYear()} SermaWebDesign. {c.rights}
+          </span>
         </div>
       </div>
     </footer>
+  );
+}
+
+function Dock() {
+  const { c } = useCopy();
+  const phone = siteConfig.contactPhone;
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const hero = document.querySelector(".hero");
+    const enquire = document.getElementById("enquire");
+    const pricing = document.getElementById("pricing");
+    const foot = document.querySelector(".foot");
+    const seen = new Set<Element>();
+    let heroVisible = true;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.target === hero) heroVisible = e.isIntersecting;
+          else if (e.isIntersecting) seen.add(e.target);
+          else seen.delete(e.target);
+        }
+        setShow(!heroVisible && seen.size === 0);
+      },
+      { rootMargin: "0px 0px -12% 0px" },
+    );
+    if (hero) io.observe(hero);
+    if (enquire) io.observe(enquire);
+    if (pricing) io.observe(pricing);
+    if (foot) io.observe(foot);
+    return () => io.disconnect();
+  }, []);
+  if (!show) return null;
+  return (
+    <div className="dock">
+      <a href={PREVIEW_CTA} className="pill">
+        {c.dockPreview}
+      </a>
+      {phone ? (
+        <a href={`tel:${phone.e164}`} className="dock-call">
+          <Phone size={18} strokeWidth={2.2} aria-hidden="true" />
+          {c.dockCall}
+        </a>
+      ) : null}
+    </div>
   );
 }
 
@@ -1169,6 +1328,7 @@ export function GalleryPreview() {
           <Enquire pick={pick} />
         </main>
         <Footer />
+        <Dock />
       </div>
     </NicheProvider>
   );
