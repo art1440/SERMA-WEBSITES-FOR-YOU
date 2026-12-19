@@ -172,12 +172,13 @@
 @media (max-width: 760px) { .gx .nav-links { display: none; } }
 html:has(.gx) {
   scroll-behavior: smooth;
-  /* One offset only: the sticky 52px bar plus a little air. */
-  scroll-padding-top: 0;
+  /* Clears the sticky 52px bar for both hash jumps and keyboard focus. */
+  scroll-padding-top: 68px;
 }
-html:has(.gx) [id] { scroll-margin-top: 68px; }
+html:has(.gx) [id] { scroll-margin-top: 0; }
 @media (max-width: 760px) {
-  html:has(.gx) [id] { scroll-margin-top: calc(68px + env(safe-area-inset-top)); }
+  html:has(.gx) { scroll-padding-top: calc(68px + env(safe-area-inset-top)); }
+  html:has(.gx) [id] { scroll-margin-top: 0; }
   .gx .nav-why {
     display: inline-flex;
     align-items: center;
