@@ -25,7 +25,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { NicheProvider } from "@/context/NicheContext";
 import { DEMOS, type DemoId } from "@/data/demos";
 import { NICHES } from "@/data/niches";
-import { BUILD_FEE, PLAN, TIERS, usd, type AddonId, type OnceId, type Tier } from "@/data/pricing";
+import { BUILD_FEE, PLAN, STRIPE_PAY, TIERS, usd, type AddonId, type OnceId, type Tier } from "@/data/pricing";
 import { fill, type Locale } from "@/i18n/types";
 import { asset } from "@/lib/asset";
 import { localeHref } from "@/lib/localeHref";
@@ -1073,12 +1073,23 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
                     <span className="block">{c.term(PLAN.termMonths)}</span>
                   </p>
                   <p className="closer">{tier.closer ? tier.closer[locale] : ""}</p>
-                  <a href={PREVIEW_CTA} className={`pill${tier.featured ? " glow" : " ghost"}`} onClick={() => {
-                      setBuilderPlan(tier.id);
-                      onChoose({ tier });
-                    }}>
-                    {tier.cta?.[locale] ?? c.choose(tier.name[locale])}
-                  </a>
+                  <div className="plan-actions">
+                    <a href={PREVIEW_CTA} className={`pill${tier.featured ? " glow" : " ghost"}`} onClick={() => {
+                        setBuilderPlan(tier.id);
+                        onChoose({ tier });
+                      }}>
+                      {tier.cta?.[locale] ?? c.choose(tier.name[locale])}
+                    </a>
+                    <a
+                      href={STRIPE_PAY[tier.id]}
+                      className="pill glow"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${c.payNow}: ${tier.name[locale]}`}
+                    >
+                      {c.payNow}
+                    </a>
+                  </div>
                   <ul>
                     {tier.inherits ? (
                       <li className="inherits">

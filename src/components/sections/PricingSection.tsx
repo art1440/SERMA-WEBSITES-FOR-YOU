@@ -16,7 +16,7 @@ import { siteConfig } from "@/config/site";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMotionPause } from "@/context/MotionPauseContext";
 import { useScene } from "@/context/SceneContext";
-import { BUILD_FEE, PROMISES, TIERS, priceTokens, spokenPrice, type AddonId, type OnceId, type Tier } from "@/data/pricing";
+import { BUILD_FEE, PROMISES, STRIPE_PAY, TIERS, priceTokens, spokenPrice, type AddonId, type OnceId, type Tier } from "@/data/pricing";
 import { PriceAnchor } from "./PriceAnchor";
 import { fill } from "@/i18n/types";
 import { EASE_EDITORIAL, SPRING_SNAPPY } from "@/lib/motion";
@@ -159,17 +159,28 @@ function PriceCard({ tier, onPick }: { tier: Tier; onPick: (tier: Tier) => void 
             </p>
           </div>
 
-          <MagneticButton
-            href="#enquiry-form"
-            onClick={(e: MouseEvent<HTMLElement>) => {
-              e.preventDefault();
-              onPick(tier);
-            }}
-            className="btn-aqua mt-6 w-full justify-center !whitespace-normal px-4 text-center text-base leading-snug"
-          >
-            {tier.cta ? tier.cta[locale] : fill(p.choose, { plan: name })}
-            <ArrowUpRight aria-hidden="true" size={15} strokeWidth={1.75} />
-          </MagneticButton>
+          <div className="mt-6 grid gap-2.5">
+            <MagneticButton
+              href="#enquiry-form"
+              onClick={(e: MouseEvent<HTMLElement>) => {
+                e.preventDefault();
+                onPick(tier);
+              }}
+              className="btn-aqua w-full justify-center !whitespace-normal px-4 text-center text-base leading-snug"
+            >
+              {tier.cta ? tier.cta[locale] : fill(p.choose, { plan: name })}
+              <ArrowUpRight aria-hidden="true" size={15} strokeWidth={1.75} />
+            </MagneticButton>
+            <a
+              href={STRIPE_PAY[tier.id]}
+              className="btn-line-dark w-full justify-center !whitespace-normal px-4 text-center text-base leading-snug"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${p.payNow}: ${name}`}
+            >
+              {p.payNow}
+            </a>
+          </div>
 
           <p className="mt-7 text-[0.75rem] font-bold uppercase tracking-[0.12em] text-aqua">{tier.inherits ? tier.inherits[locale] : p.includes}</p>
 
