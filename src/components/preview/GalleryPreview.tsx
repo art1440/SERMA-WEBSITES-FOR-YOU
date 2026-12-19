@@ -15,7 +15,6 @@ import { Lock, Mail, Phone } from "lucide-react";
 import { BootLoaderReady } from "@/components/layout/BootLoaderReady";
 import { ClientLoginModal } from "@/components/layout/ClientLoginModal";
 import { EnquiryForm } from "@/components/sections/EnquiryForm";
-import { ExtrasRail } from "@/components/preview/ExtrasRail";
 import { PlanBuilder } from "@/components/preview/PlanBuilder";
 import { ReferralBand } from "@/components/preview/ReferralBand";
 import { Wordmark } from "@/components/ui/Wordmark";
@@ -25,7 +24,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { NicheProvider } from "@/context/NicheContext";
 import { DEMOS, type DemoId } from "@/data/demos";
 import { NICHES } from "@/data/niches";
-import { BUILD_FEE, PLAN, STRIPE_PAY, TIERS, usd, type AddonId, type OnceId, type Tier } from "@/data/pricing";
+import { BUILD_FEE, PLAN, STRIPE_PAY, TIERS, usd, type AddonId, type OnceId, type RetentionId, type Tier } from "@/data/pricing";
 import { fill, type Locale } from "@/i18n/types";
 import { asset } from "@/lib/asset";
 import { localeHref } from "@/lib/localeHref";
@@ -323,9 +322,9 @@ function Hero({ reduce }: { reduce: boolean }) {
                   <svg className="swoosh" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
                     <defs>
                       <linearGradient id="swoosh-g" x1="0" x2="1" y1="0" y2="0">
-                        <stop offset="0" stopColor="#f0c987" />
-                        <stop offset="0.55" stopColor="#ffb38a" />
-                        <stop offset="1" stopColor="#7fa2ff" />
+                        <stop offset="0" stopColor="#D4A44C" />
+                        <stop offset="0.55" stopColor="#E8C57A" />
+                        <stop offset="1" stopColor="#1F8A65" />
                       </linearGradient>
                     </defs>
                     <motion.path
@@ -361,8 +360,7 @@ function Hero({ reduce }: { reduce: boolean }) {
                 {c.cta} <span aria-hidden="true">→</span>
               </a>
               <a href="#pricing" className="hero-price">
-                {c.from} <strong>{usd(TIERS[0].price.amount)}</strong>
-                {c.perMo} <Chevron />
+                {c.heroSecondary} <Chevron />
               </a>
             </motion.div>
             <motion.div
@@ -506,8 +504,8 @@ function Statement({ reduce }: { reduce: boolean }) {
           <div className="st-card" aria-hidden="true">
             <div className="st-tabs">
               <span className="on">Google</span>
-              <span>Maps</span>
-              <span className="ai">✦ AI answers</span>
+              <span>{c.mapsTab}</span>
+              <span>{c.reviewsTab}</span>
             </div>
             <div className="st-search">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
@@ -753,6 +751,87 @@ function Steps({ reduce }: { reduce: boolean }) {
   );
 }
 
+/* ------------------------------------------------------------------ Why */
+
+function Why() {
+  const { c } = useCopy();
+  return (
+    <section id="why" className="tile why" aria-labelledby="why-title">
+      <div className="wrap">
+        <Rise className="center">
+          <p className="eyebrow">{c.whyEyebrow}</p>
+          <h2 id="why-title" className="h2" style={{ marginTop: 10 }}>
+            {c.whyTitle}
+          </h2>
+          <p className="lead" style={{ marginTop: 16 }}>
+            {c.whyLead}
+          </p>
+        </Rise>
+        <div className="why-grid">
+          {c.whyRows.map((row) => (
+            <Rise key={row.leak}>
+              <article className="why-card">
+                <p className="why-kicker">{c.whyLeak}</p>
+                <h3>{row.leak}</h3>
+                <p className="why-kicker fix">{c.whyFix}</p>
+                <p>{row.fix}</p>
+              </article>
+            </Rise>
+          ))}
+        </div>
+        <p className="why-roi">{c.whyRoi}</p>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ Services */
+
+function Services() {
+  const { c } = useCopy();
+  const [tab, setTab] = useState<string>(c.services[0].id);
+  const active = c.services.find((s) => s.id === tab) ?? c.services[0];
+  return (
+    <section id="services" className="tile parchment services" aria-labelledby="services-title">
+      <div className="wrap">
+        <Rise className="center">
+          <p className="eyebrow">{c.servicesEyebrow}</p>
+          <h2 id="services-title" className="h2" style={{ marginTop: 10 }}>
+            {c.servicesTitle}
+          </h2>
+          <p className="lead" style={{ marginTop: 16 }}>
+            {c.servicesLead}
+          </p>
+        </Rise>
+        <div className="svc-tabs" role="tablist" aria-label={c.servicesTabsLabel}>
+          {c.services.map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              role="tab"
+              id={`svc-tab-${s.id}`}
+              aria-selected={tab === s.id}
+              aria-controls={`svc-panel-${s.id}`}
+              className={tab === s.id ? "on" : undefined}
+              onClick={() => setTab(s.id)}
+            >
+              {s.label}
+            </button>
+          ))}
+        </div>
+        <div className="svc-panel" role="tabpanel" id={`svc-panel-${active.id}`} aria-labelledby={`svc-tab-${active.id}`}>
+          {active.items.map((item) => (
+            <article key={item.name} className="svc-card">
+              <h3>{item.name}</h3>
+              <p>{item.detail}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ------------------------------------------------------------------ Work */
 
 /** Where each photo's subject sits, so the crop keeps it (the copy sits over the top third). */
@@ -885,7 +964,7 @@ function Compare() {
                 ))}
                 <li className="us">
                   <span>{c.us.name}</span>
-                  <strong>{g.fromPrice(usd(TIERS[0].price.amount))}</strong>
+                  <strong>{g.fromPrice}</strong>
                 </li>
               </ul>
             </article>
@@ -926,7 +1005,7 @@ function Compare() {
               </div>
             ))}
             <div className="us last" role="cell" style={{ flexDirection: "column", gap: 2 }}>
-              <strong style={{ fontWeight: 600 }}>{g.fromPrice(usd(TIERS[0].price.amount))}</strong>
+              <strong style={{ fontWeight: 600 }}>{g.fromPrice}</strong>
             </div>
           </div>
         </Rise>
@@ -1025,11 +1104,11 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
   const phone = usePhone();
   const light = useCardLight();
   const tiers = phone ? [...TIERS].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))) : TIERS;
-  // Growth by default: most visitors keep the default, and it is the best value.
-  const [builderPlan, setBuilderPlan] = useState<Tier["id"]>("growth");
-  // Shared with the extras strip under the cards, so a tap there lands in the builder.
+  // Local Growth by default: most visitors keep the default, and it is the recommended plan.
+  const [builderPlan, setBuilderPlan] = useState<Tier["id"]>("local");
   const [addons, setAddons] = useState<AddonId[]>([]);
   const [once, setOnce] = useState<OnceId[]>([]);
+  const [retention, setRetention] = useState<RetentionId>("rebooking");
   return (
     <section id="pricing" className="tile dark pricing-x" aria-labelledby="pricing-title" data-nav-dark>
       {/* Slow drifting light behind the cards: navy, royal blue and a warm sand. */}
@@ -1074,20 +1153,20 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
                   </p>
                   <p className="closer">{tier.closer ? tier.closer[locale] : ""}</p>
                   <div className="plan-actions">
-                    <a href={PREVIEW_CTA} className={`pill${tier.featured ? " glow" : " ghost"}`} onClick={() => {
+                    <a href={PREVIEW_CTA} className="pill glow" onClick={() => {
                         setBuilderPlan(tier.id);
                         onChoose({ tier });
                       }}>
-                      {tier.cta?.[locale] ?? c.choose(tier.name[locale])}
+                      {c.choose}
                     </a>
                     <a
                       href={STRIPE_PAY[tier.id]}
-                      className="pill glow"
+                      className="plan-pay"
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${c.payNow}: ${tier.name[locale]}`}
                     >
-                      {c.payNow}
+                      {c.payHint}
                     </a>
                   </div>
                   <ul>
@@ -1110,9 +1189,6 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
           </div>
         </div>
 
-        {/* Every extra, right under the prices: tap one and it lands in the builder below. */}
-        <ExtrasRail locale={locale} plan={builderPlan} addons={addons} onAddons={setAddons} once={once} onOnce={setOnce} href="#build" />
-
         <PlanBuilder
           locale={locale}
           plan={builderPlan}
@@ -1121,6 +1197,8 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
           onAddons={setAddons}
           once={once}
           onOnce={setOnce}
+          retention={retention}
+          onRetention={setRetention}
           href={PREVIEW_CTA}
           onSend={(tier, summary) => onChoose({ tier, summary })}
         />
@@ -1334,6 +1412,8 @@ export function GalleryPreview() {
           <Hero reduce={reduce} />
           <Statement reduce={reduce} />
           <Steps reduce={reduce} />
+          <Why />
+          <Services />
           <Work />
           <Compare />
           <Pricing onChoose={setPick} />

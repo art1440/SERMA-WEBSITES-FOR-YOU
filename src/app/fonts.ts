@@ -20,7 +20,9 @@ export const displaySerif = localFont({
     { path: "./fonts/SourceSerif4-Italic-latin.woff2", weight: "200 900", style: "italic" },
   ],
   variable: "--font-display",
-  display: "swap",
+  display: "block",
+  preload: true,
+  adjustFontFallback: "Times New Roman",
   fallback: ["Georgia", "Times New Roman", "serif"],
 });
 
@@ -48,7 +50,9 @@ export const geistMono = localFont({
 export const cinzel = localFont({
   src: [{ path: "./fonts/Cinzel-latin.woff2", weight: "400 900", style: "normal" }],
   variable: "--font-brand",
-  display: "swap",
+  display: "block",
+  preload: true,
+  adjustFontFallback: "Times New Roman",
   fallback: ["Georgia", "Times New Roman", "serif"],
 });
 
@@ -57,6 +61,7 @@ export const geist = localFont({
   src: "./fonts/Geist-Variable.woff2",
   weight: "100 900",
   variable: "--font-geist",
-  display: "swap",
+  display: "block",
+  preload: true,
   fallback: ["system-ui", "-apple-system", "Helvetica Neue", "Arial", "sans-serif"],
 });

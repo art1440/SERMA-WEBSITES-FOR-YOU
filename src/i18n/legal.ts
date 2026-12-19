@@ -250,7 +250,7 @@ const privacyEs: LegalDoc = {
 
 const termsEn: LegalDoc = {
   title: "Website Service Terms",
-  updated: "2026-12-18",
+  updated: "2026-12-19",
   intro:
     "These Website Service Terms (“Terms”) are an agreement between Serma Web Design doing business as Serma (“Serma,” “we,” or “us”) and the business that buys Serma’s website service (“you” or “the Client”). By approving your preview and paying, including through a Stripe checkout or payment link, you agree to these Terms. Sending the contact form, building a plan on our website or asking for a preview does not start the service and does not by itself mean you agree to these Terms.",
   sections: [
@@ -267,7 +267,7 @@ const termsEn: LegalDoc = {
       id: "plans",
       heading: "2. Plans and what they include",
       paragraphs: [
-        "Each plan (Starter, Business or Growth) comes with the pages, features and monthly edits listed for it when you signed up. Edits are text and photo changes to your existing pages. Monthly edit allowances do not roll over to the next month.",
+        "Each plan (Foundation, Local Growth or Revenue Partner) comes with the pages, features and monthly updates listed for it when you signed up. Edits are text and photo changes to your existing pages. Monthly edit allowances do not roll over to the next month.",
         "Bigger changes, such as new pages, new features or a redesign, are not edits. We tell you the price before we do them, never after.",
       ],
       draft: true,
@@ -335,13 +335,11 @@ const termsEn: LegalDoc = {
       id: "addons",
       heading: "8. Add-ons",
       paragraphs: [
-        "Add-ons are optional extras with their own monthly price. You can add one at any time, and it starts with your next bill. You can remove one with 30 days’ notice; it ends at the close of that billing month. Growth includes some add-ons at no extra cost, as shown when you signed up. They stay included only while you are on Growth.",
+        "Add-ons are optional extras with their own monthly price. You can add one at any time, and it starts with your next bill. You can remove one with 30 days’ notice; it ends at the close of that billing month. Local Growth and Revenue Partner include some add-ons at no extra cost, as shown when you signed up. They stay included only while you are on that plan.",
       ],
       list: [
-        "Google Ads: the monthly fee pays for us to set up and manage your ads. Your ad budget is separate and is paid by you directly to Google. We agree on the budget with you first, and we never spend it without your approval.",
-        "Social media posts: the number of posts in your add-on is per month and does not roll over.",
-        "Missed-call text back: texts are sent on your behalf only to people who called your business. You agree to use it only for replying to those callers and to follow the texting laws that apply to you. Business texting needs carrier registration (A2P 10DLC); carriers decide on approval and timing, and their fees, if any, are passed on at cost. Anyone who replies STOP is not texted again.",
-        "Google profile and “Get recommended by AI”: we do the monthly work described for these add-ons, but Google and the companies behind AI assistants decide what they show. No one can guarantee a ranking, a placement or a mention.",
+        "Missed-call text-back, biweekly rebooking texts, QR loyalty rewards, Slow-Day Cash Blasts and bilingual lead-capture texts: texts are sent on your behalf only to people who contacted your business or agreed to hear from you. You agree to use them only for those customers and to follow the texting laws that apply to you. Business texting needs carrier registration (A2P 10DLC); carriers decide on approval and timing, and their fees, if any, are passed on at cost. Anyone who replies STOP is not texted again.",
+        "Google review engine, photo updates, directory listings and Maps visibility work: we do the monthly work described for these add-ons, but Google, Apple, Bing, Yelp and other directories decide what they show. No one can guarantee a ranking, a placement or a review.",
       ],
       draft: true,
     },
@@ -477,7 +475,7 @@ const termsEn: LegalDoc = {
 
 const termsEs: LegalDoc = {
   title: "Términos del servicio de sitios web",
-  updated: "2026-12-18",
+  updated: "2026-12-19",
   intro:
     "Estos Términos del servicio de sitios web (“Términos”) son un acuerdo entre Serma Web Design, que opera como Serma (“Serma” o “nosotros”), y el negocio que compra el servicio de sitios web de Serma (“usted” o “el Cliente”). Al aprobar su vista previa y pagar, incluso mediante un pago o enlace de pago de Stripe, usted acepta estos Términos. Enviar el formulario de contacto, armar un plan en nuestro sitio o pedir una vista previa no inicia el servicio y no significa por sí solo que acepta estos Términos.",
   sections: [
@@ -494,7 +492,7 @@ const termsEs: LegalDoc = {
       id: "plans",
       heading: "2. Planes y lo que incluyen",
       paragraphs: [
-        "Cada plan (Inicial, Negocio o Crecimiento) incluye las páginas, funciones y cambios mensuales que se indicaban cuando se inscribió. Los cambios son modificaciones de textos y fotos en sus páginas existentes. Los cambios mensuales incluidos no se acumulan al mes siguiente.",
+        "Cada plan (Fundación, Crecimiento Local o Socio de Ingresos) incluye las páginas, funciones y actualizaciones mensuales que se indicaban cuando se inscribió. Los cambios son modificaciones de textos y fotos en sus páginas existentes. Los cambios mensuales incluidos no se acumulan al mes siguiente.",
         "Los cambios más grandes, como páginas nuevas, funciones nuevas o un rediseño, no cuentan como cambios. Le decimos el precio antes de hacerlos, nunca después.",
       ],
       draft: true,
@@ -562,13 +560,11 @@ const termsEs: LegalDoc = {
       id: "addons",
       heading: "8. Servicios adicionales",
       paragraphs: [
-        "Los servicios adicionales son extras opcionales con su propio precio mensual. Puede agregar uno en cualquier momento y empieza con su siguiente factura. Puede quitar uno con un aviso de 30 días; termina al cierre de ese mes de facturación. Crecimiento incluye algunos servicios adicionales sin costo extra, como se mostraba cuando se inscribió. Siguen incluidos solo mientras esté en Crecimiento.",
+        "Los servicios adicionales son extras opcionales con su propio precio mensual. Puede agregar uno en cualquier momento y empieza con su siguiente factura. Puede quitar uno con un aviso de 30 días; termina al cierre de ese mes de facturación. Crecimiento Local y Socio de Ingresos incluyen algunos servicios adicionales sin costo extra, como se mostraba cuando se inscribió. Siguen incluidos solo mientras esté en ese plan.",
       ],
       list: [
-        "Google Ads: la cuota mensual paga para que configuremos y manejemos sus anuncios. Su presupuesto de anuncios va aparte y lo paga usted directamente a Google. Acordamos el presupuesto con usted primero y nunca lo gastamos sin su aprobación.",
-        "Publicaciones en redes: el número de publicaciones de su servicio es por mes y no se acumula.",
-        "Respuesta a llamadas perdidas: los textos se envían en su nombre solo a personas que llamaron a su negocio. Usted acepta usarlo solo para responder a esas llamadas y cumplir las leyes de mensajes de texto que le apliquen. Los mensajes de texto de negocios requieren registro con los operadores (A2P 10DLC); los operadores deciden la aprobación y los plazos, y sus cargos, si los hay, se le trasladan al costo. Quien responda STOP no vuelve a recibir textos.",
-        "Perfil de Google y “Que la IA lo recomiende”: hacemos el trabajo mensual descrito para estos servicios, pero Google y las empresas detrás de los asistentes de IA deciden lo que muestran. Nadie puede garantizar una posición, un lugar ni una mención.",
+        "Respuesta a llamadas perdidas, mensajes de reagenda, recompensas QR, mensajes para días flojos y textos de captura bilingüe: los textos se envían en su nombre solo a personas que contactaron su negocio o aceptaron recibirlos. Usted acepta usarlos solo con esos clientes y cumplir las leyes de mensajes de texto que le apliquen. Los mensajes de texto de negocios requieren registro con los operadores (A2P 10DLC); los operadores deciden la aprobación y los plazos, y sus cargos, si los hay, se le trasladan al costo. Quien responda STOP no vuelve a recibir textos.",
+        "Motor de reseñas de Google, fotos, directorios y visibilidad en Maps: hacemos el trabajo mensual descrito para estos servicios, pero Google, Apple, Bing, Yelp y otros directorios deciden lo que muestran. Nadie puede garantizar una posición, un lugar ni una reseña.",
       ],
       draft: true,
     },
@@ -713,7 +709,7 @@ const disclaimerEn: LegalDoc = {
       heading: "1. Demo websites",
       paragraphs: [
         "Actual lead volume, bookings, and revenue depend on market, industry, and business operations.",
-        "The demo websites under /work (Ironside Barber Co., Maison Lumière, Velvet Room, Ember & Oak, Trueframe Builders and Brightline Home) are examples of our design work for fictional businesses. Their names, addresses, phone numbers, prices and reviews are invented, and their photos are AI-generated.",
+        "The demo websites under /work (Ironside Barber Co., Maison Lumière, Velvet Room, Ember & Oak, Trueframe Builders and Brightline Home) are industry examples of our design work. Their names, addresses, phone numbers, prices and reviews are invented for illustration, and their photos are created for those examples.",
       ],
     },
     {
@@ -746,7 +742,7 @@ const disclaimerEn: LegalDoc = {
       id: "media",
       heading: "6. Motion media",
       paragraphs: [
-        "Ambient videos and industry visuals on this website are AI-generated artistic renderings created for illustration. They do not depict real client businesses or locations.",
+        "Ambient videos and industry visuals on this website are artistic renderings created for illustration. They do not depict real client businesses or locations.",
       ],
     },
     {
@@ -766,7 +762,7 @@ const disclaimerEs: LegalDoc = {
       heading: "1. Sitios web de demostración",
       paragraphs: [
         "El volumen real de prospectos, citas e ingresos depende del mercado, la industria y la operación del negocio.",
-        "Los sitios web de demostración bajo /work (Ironside Barber Co., Maison Lumière, Velvet Room, Ember & Oak, Trueframe Builders y Brightline Home) son ejemplos de nuestro trabajo de diseño para negocios ficticios. Sus nombres, direcciones, números de teléfono, precios y reseñas son inventados, y sus fotografías fueron generadas con IA.",
+        "Los sitios web de demostración bajo /work (Ironside Barber Co., Maison Lumière, Velvet Room, Ember & Oak, Trueframe Builders y Brightline Home) son ejemplos de industria de nuestro trabajo de diseño. Sus nombres, direcciones, números de teléfono, precios y reseñas se inventaron con fines ilustrativos, y sus fotografías se crearon para esos ejemplos.",
       ],
     },
     {
@@ -801,7 +797,7 @@ const disclaimerEs: LegalDoc = {
       id: "media",
       heading: "6. Medios en movimiento",
       paragraphs: [
-        "Los videos ambientales y las imágenes de industrias de este sitio son representaciones artísticas generadas con IA con fines ilustrativos. No muestran negocios ni ubicaciones reales de clientes.",
+        "Los videos ambientales y las imágenes de industrias de este sitio son representaciones artísticas creadas con fines ilustrativos. No muestran negocios ni ubicaciones reales de clientes.",
       ],
     },
     {
