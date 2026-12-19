@@ -7,8 +7,6 @@ import { MagneticButton } from "@/components/ui/MagneticButton";
 import { SoffitGradient } from "@/components/ui/SoffitGradient";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMockup } from "@/context/MockupContext";
-import { FROM_MONTHLY, usd } from "@/data/pricing";
-import { fill } from "@/i18n/types";
 import { EASE_EDITORIAL } from "@/lib/motion";
 import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 import { goToPricing } from "@/lib/scroll";
@@ -59,7 +57,7 @@ export function HeroChapter() {
             onClick={onPricingClick}
             className="group inline-flex items-center gap-2 rounded-full bg-aqua px-4 py-2 text-sm font-bold text-ink shadow-[0_0_0_4px_rgb(var(--aqua-glow)/0.25),0_10px_22px_-10px_rgb(var(--aqua)/0.9)] transition-transform duration-200 ease-editorial hover:-translate-y-px motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
-            {fill(t.common.fromPrice, { price: usd(FROM_MONTHLY) })}
+            {t.hero.secondaryCta}
             <ArrowDown aria-hidden="true" size={15} strokeWidth={2.5} className="transition-transform duration-200 group-hover:translate-y-0.5 motion-reduce:transition-none" />
           </a>
           <p className="inline-flex items-center gap-2 rounded-full bg-ink-900 px-4 py-2 text-sm font-semibold shadow-[0_0_0_1px_rgb(var(--hairline)),0_10px_22px_-12px_rgb(var(--bone)/0.35)] text-bone">

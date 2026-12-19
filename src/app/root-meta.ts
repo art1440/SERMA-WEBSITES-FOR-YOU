@@ -4,12 +4,12 @@ import { BASE_PATH } from "@/lib/asset";
 const siteUrl = process.env.SITE_URL ?? "https://sermawebdesign.com";
 
 const SITE_DESCRIPTION =
-  "Websites for food trucks, barbershops, beauty salons and any local business that runs on customers, built to turn searches into calls. We write and build it for you, and you only pay once you’ve seen it and said yes. Get your free preview.";
+  "Websites and follow-up for barbershops, restaurants, food trucks, contractors and other local service businesses that want more clients, repeat visits and revenue. Preview it first, and pay only when you love it.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "SermaWebDesign — Websites That Bring In More Customers",
+    default: "SermaWebDesign — More Clients, Repeat Visits, Real Revenue",
     template: "%s — SermaWebDesign",
   },
   description: SITE_DESCRIPTION,
@@ -25,19 +25,19 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "SermaWebDesign",
-    title: "Premium websites that really make your business stand out",
+    title: "More clients, repeat visits, and real revenue",
     description:
-      "Your next customer is searching for you right now. We build the website that makes them call you, and you don’t pay until you’ve seen it and said yes.",
+      "Your next customer is searching for you right now. We build the website and follow-up that make them call you, and you don’t pay until you’ve seen it and said yes.",
     // Stable URL. The generator lives in src/app/og-image.tsx; the static build also
     // copies its output to /opengraph-image (see scripts/stabilize-og.mjs).
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SERMA — Premium websites that really make your business stand out." }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SERMA — More clients, repeat visits, and real revenue." }],
     locale: "en_US",
     alternateLocale: ["es_US"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Premium websites that really make your business stand out",
-    description: "Your next customer is searching for you. We build the website that makes them call you. Pay only when you love it.",
+    title: "More clients, repeat visits, and real revenue",
+    description: "Your next customer is searching for you. We build the website and follow-up that make them call you. Pay only when you love it.",
     images: ["/opengraph-image"],
   },
   robots: { index: true, follow: true },
@@ -46,8 +46,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F7FAFE" },
-    { media: "(prefers-color-scheme: dark)", color: "#0A1220" },
+    { media: "(prefers-color-scheme: light)", color: "#FAF8F4" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B1526" },
   ],
   colorScheme: "light dark",
 };
