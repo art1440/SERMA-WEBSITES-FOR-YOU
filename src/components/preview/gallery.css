@@ -967,3 +967,198 @@
 /* Spanish page: the extras strip has its own navy panel, so the strip itself drops its card frame. */
 .gx .b-panel.x-panel { padding: 0; }
 .gx .b-panel.x-panel .x-rail { margin: 0; max-width: none; }
+
+/* Desktop keeps the comparison table; phones get stacked cards. */
+.gx .compare-cards { display: none; }
+
+/* Mobile menu + thumb dock */
+.gx .nav-menu-btn { display: none; }
+.gx .nav-menu-icon,
+.gx .nav-menu-icon::before,
+.gx .nav-menu-icon::after {
+  display: block; width: 16px; height: 1.75px; background: currentColor; border-radius: 2px; position: relative;
+}
+.gx .nav-menu-icon::before,
+.gx .nav-menu-icon::after { content: ""; position: absolute; left: 0; }
+.gx .nav-menu-icon::before { top: -5px; }
+.gx .nav-menu-icon::after { top: 5px; }
+.gx .nav.menu-open .nav-menu-icon { background: transparent; }
+.gx .nav.menu-open .nav-menu-icon::before { top: 0; transform: rotate(45deg); }
+.gx .nav.menu-open .nav-menu-icon::after { top: 0; transform: rotate(-45deg); }
+.gx .nav-sheet {
+  display: none;
+}
+.gx .dock { display: none; }
+
+.gx .enquire .field,
+.gx .enquire input.field,
+.gx .enquire select.field,
+.gx .enquire textarea.field {
+  font-size: 16px;
+  min-height: 48px;
+}
+
+/* ------------------------------------------------------------------ *
+ * Phones: native scroll, solid chrome, no pinned scenes, no blur stacks.
+ * ------------------------------------------------------------------ */
+@media (max-width: 760px) {
+  .gx {
+    overflow-x: clip;
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+  .gx .wrap, .gx .narrow { width: min(1180px, 100% - 32px); }
+  .gx .tile { padding-block: 64px; }
+
+  .gx .nav {
+    background: #fbf8f2;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    padding-top: env(safe-area-inset-top);
+    height: calc(52px + env(safe-area-inset-top));
+  }
+  .gx .nav.on-dark { background: #0f1c30; }
+  .gx .nav-menu-btn { display: inline-grid; }
+  .gx .nav .pill.sm { display: none; }
+  .gx .nav-sheet {
+    display: grid; gap: 4px; padding: 8px 16px 18px;
+    background: #fbf8f2; color: #12213a;
+    border-bottom: 1px solid var(--hair);
+    box-shadow: 0 18px 40px -24px rgba(18, 33, 58, 0.45);
+  }
+  .gx .nav.on-dark .nav-sheet {
+    background: #0f1c30; color: #f4ecdd;
+    border-bottom-color: var(--hair-dark);
+  }
+  .gx .nav-sheet a {
+    display: flex; align-items: center; min-height: 48px; padding: 0 8px;
+    font-size: 17px; font-weight: 600; color: inherit;
+  }
+  .gx .nav-sheet .pill { justify-content: center; margin-top: 8px; color: #fbf8f2; }
+  .gx .nav.on-dark .nav-sheet .pill { background: #f0c987; color: #0f1c30; }
+
+  /* Unpin the cinematic scenes. Copy stays on screen; the laptop sits under the buttons.
+     These selectors beat the later `.static` rules, which otherwise restore desktop reduced-motion padding. */
+  .gx .hero { height: auto; margin-top: calc(-52px - env(safe-area-inset-top)); }
+  .gx .statement { height: auto; margin-top: 0; }
+  .gx .hero-pin, .gx .statement-pin,
+  .gx .static .hero-pin, .gx .static .statement-pin {
+    position: relative; height: auto; overflow: visible;
+  }
+  .gx .hero-pin, .gx .static .hero-pin { padding: calc(52px + env(safe-area-inset-top) + 20px) 0 36px; }
+  .gx .hero-copy, .gx .hero-stage, .gx .hero-caption,
+  .gx .static .hero-copy, .gx .static .hero-stage, .gx .static .hero-caption { position: relative; inset: auto; }
+  .gx .hero-copy, .gx .static .hero-copy { padding-top: 8px; }
+  .gx .hero-stage, .gx .static .hero-stage { margin-top: 28px; }
+  .gx .hero-caption, .gx .static .hero-caption { margin-top: 16px; bottom: auto; padding-inline: 16px; }
+  .gx .hero { overflow: hidden; }
+  .gx .hero .laptop { width: min(360px, 86vw); }
+  .gx .laptop-base { margin: 0 -4%; }
+  .gx .hero .laptop::before { display: none; }
+  .gx .statement-pin, .gx .static .statement-pin { padding: 72px 0 56px; }
+  .gx .st-win, .gx .st-sub { opacity: 1 !important; transform: none !important; }
+  .gx .hero-copy, .gx .laptop, .gx .hero-stage img, .gx .hero-caption {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .gx .hero-aurora,
+  .gx .pricing-x .aurora { display: none; }
+  .gx .hero-chip,
+  .gx .hero-price,
+  .gx .st-card,
+  .gx .plan,
+  .gx .fee-card,
+  .gx .b-step,
+  .gx .b-summary,
+  .gx .b-bar {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .gx .hero-chip { background: rgba(15, 28, 48, 0.72); }
+  .gx .hero-price { background: rgba(244, 236, 221, 0.1); }
+  .gx .st-card { background: #16263f; }
+  .gx .plan { background: #16263f; }
+  .gx .hero-title .accent,
+  .gx .hero .hero-cta,
+  .gx .hero-chip-dot::after,
+  .gx .hero-marquee-track,
+  .gx .glow-text,
+  .gx .plan-ring,
+  .gx .plan-ring::after,
+  .gx .flag,
+  .gx .st-caret,
+  .gx .st-toast-icon,
+  .gx .swipe-hint,
+  .gx .x-arrow,
+  .gx .b-addon.featured::after,
+  .gx .b-nudge.save::after {
+    animation: none !important;
+  }
+  .gx .hero-title .accent { color: #f0c987; background: none; -webkit-background-clip: unset; background-clip: unset; filter: none; }
+  .gx .hero-title .wword { will-change: auto; }
+  .gx .laptop, .gx .laptop-screen img, .gx .phone, .gx .sr-row, .gx .track { will-change: auto; }
+  .gx .hero .hero-cta { animation: none; box-shadow: 0 10px 28px -12px rgba(240, 201, 135, 0.7); }
+  .gx .hero-marquee { display: none; }
+
+  .gx .steps, .gx .steps.free { height: auto !important; }
+  .gx .steps-pin, .gx .steps.free .steps-pin {
+    position: relative; height: auto; overflow: visible; padding-block: 64px 40px; gap: 24px;
+  }
+  .gx .steps .track, .gx .steps.free .track {
+    display: grid; width: auto; gap: 14px; padding-inline: 16px;
+    overflow: visible; transform: none !important;
+  }
+  .gx .card { width: 100%; min-height: 0; padding: 24px 20px; }
+  .gx .card-num { font-size: 48px; }
+  .gx .swipe-hint, .gx .progress { display: none; }
+
+  .gx .work-tile { min-height: 420px; }
+  .gx .work-copy { padding: 28px 20px 96px; }
+  .gx .work-copy .h2 { font-size: 32px; }
+
+  .gx .compare { display: none; }
+  .gx .compare-cards { display: grid; gap: 12px; margin-top: 28px; }
+  .gx .compare-card {
+    padding: 16px 16px 8px; border-radius: 20px; background: #fff;
+    box-shadow: inset 0 0 0 1px var(--hair);
+  }
+  .gx .compare-card h3 { margin: 0 0 8px; font-size: 17px; line-height: 1.3; }
+  .gx .compare-card ul { list-style: none; margin: 0; padding: 0; }
+  .gx .compare-card li {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    min-height: 44px; border-top: 1px solid var(--hair); font-size: 15px;
+  }
+  .gx .compare-card li.us { font-weight: 700; color: var(--accent); }
+
+  .gx .plans { display: flex; flex-direction: column; }
+  .gx .plan { padding: 28px 20px 24px; }
+  .gx .plan-ring { display: none; }
+
+  .gx .b-bar { bottom: calc(12px + env(safe-area-inset-bottom)); }
+
+  .gx .finale { min-height: 72vh; padding: 72px 16px; }
+  .gx .enquire-panel { padding: 20px 16px; }
+  .gx .foot { padding-bottom: 28px; }
+
+  .gx .dock {
+    display: flex; position: fixed; z-index: 45; left: 12px; right: 12px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    gap: 8px; padding: 8px; border-radius: 999px;
+    background: #0f1c30; box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+  }
+  .gx .dock .pill { flex: 1; min-height: 48px; background: #f0c987; color: #0f1c30; }
+  .gx .dock-call {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-width: 96px; min-height: 48px; padding: 0 16px; border-radius: 999px;
+    background: rgba(244, 236, 221, 0.12); color: #f4ecdd; font-weight: 650;
+  }
+}
+
+@media (max-width: 760px) {
+  html:has(.gx) {
+    scroll-padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .gx .hero-aurora .hb, .gx .pricing-x .blob { opacity: 0.2; }
+}

@@ -108,7 +108,7 @@ html.dark,
   }
 
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     /* Keep focused controls and anchor targets clear of the sticky header (64–68px), WCAG 2.4.11. */
     scroll-padding-top: 5.5rem;
   }

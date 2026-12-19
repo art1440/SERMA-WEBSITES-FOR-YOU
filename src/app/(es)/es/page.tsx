@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { LegacyHome } from "@/components/legacy/LegacyHome";
+import { GalleryPreview } from "@/components/preview/GalleryPreview";
 import { BASE_PATH } from "@/lib/asset";
 import { dictionaries } from "@/i18n/dictionary";
 
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   },
 };
 
-/** The previous home page, rendered in Spanish. The gallery redesign at / is English-only for now. */
+/** Spanish home: the same gallery as `/`, with Spanish copy from the first HTML. */
 export default function SpanishHomePage() {
-  return <LegacyHome />;
+  return <GalleryPreview />;
 }
