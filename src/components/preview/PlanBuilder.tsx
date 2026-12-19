@@ -778,6 +778,7 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
           >
             {T.send}
           </a>
+          <p className="b-safe">{T.safe}</p>
           <a
             href={STRIPE_PAY[plan]}
             className="pill b-pay"
@@ -788,7 +789,6 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
             {T.payNow}
           </a>
           {stripePayNeedsNote(choice) ? <p className="b-pay-note">{T.payNote}</p> : null}
-          <p className="b-safe">{T.safe}</p>
         </aside>
       </div>
     </section>
