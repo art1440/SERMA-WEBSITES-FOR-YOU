@@ -70,6 +70,16 @@ export const BUILD_FEE = {
   },
 } as const;
 
+/**
+ * Live Stripe Payment Links for the three base monthly plans. Checkout starts
+ * that plan only: custom build fees and add-ons are invoiced separately.
+ */
+export const STRIPE_PAY: Record<Tier["id"], string> = {
+  starter: "https://buy.stripe.com/9B63cu64raMv0VY0r7eAg01",
+  business: "https://buy.stripe.com/7sY5kCeAX6wf48ac9PeAg02",
+  growth: "https://buy.stripe.com/3cI8wO2Sf8En0VYehXeAg03",
+};
+
 export const TIERS: Tier[] = [
   {
     id: "starter",
@@ -373,6 +383,28 @@ export type PlanChoice = {
   /** The build fee Serma quoted, typed in by the client to see the full schedule. Optional. */
   buildFee?: number;
 };
+
+/**
+ * Stripe Payment Links charge only the selected base monthly plan. Show a note
+ * when the visitor has also picked add-ons, extra sites, a non-12-month term,
+ * yearly prepay, one-time extras, or a build-fee option.
+ */
+export function stripePayNeedsNote(c: PlanChoice): boolean {
+  const paidAddons = c.addons.some((id) => {
+    const addon = ADDONS.find((a) => a.id === id);
+    if (!addon || addon.notOn?.includes(c.plan)) return false;
+    return !(c.plan === "growth" && addon.growth);
+  });
+  return (
+    paidAddons ||
+    c.extraSites.length > 0 ||
+    c.term !== "12" ||
+    c.prepay ||
+    (c.once?.length ?? 0) > 0 ||
+    Boolean(c.buildFee && c.buildFee > 0) ||
+    Boolean(c.buildPay)
+  );
+}
 
 /** Largest build fee the calculator accepts (a typo guard, not a price cap). */
 export const MAX_BUILD_FEE = 50000;

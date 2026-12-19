@@ -13,10 +13,12 @@ import {
   parseFee,
   PREPAY_MONTHS,
   TERMS,
+  STRIPE_PAY,
   TIERS,
   buildPayAllowed,
   quote,
   quoteSummary,
+  stripePayNeedsNote,
   usd,
   usdc,
   type AddonId,
@@ -112,6 +114,8 @@ const COPY = {
     once: "once",
     onceLine: "One-time extras",
     send: "Get this plan: free preview first",
+    payNow: "Pay Now",
+    payNote: "Pay Now starts the base monthly plan via Stripe. Custom build fees and add-ons are invoiced separately.",
     safe: "You see your finished site before you pay anything. No card needed.",
   },
   es: {
@@ -176,6 +180,8 @@ const COPY = {
     once: "una vez",
     onceLine: "Extras de un solo pago",
     send: "Quiero este plan: vista previa gratis",
+    payNow: "Pagar ahora",
+    payNote: "Pagar ahora inicia el plan mensual base en Stripe. El pago de creación y los extras se facturan por separado.",
     safe: "Ve su sitio terminado antes de pagar nada. Sin tarjeta.",
   },
 } as const;
@@ -773,6 +779,16 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
             {T.send}
           </a>
           <p className="b-safe">{T.safe}</p>
+          <a
+            href={STRIPE_PAY[plan]}
+            className="pill b-pay"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${T.payNow}: ${name(plan)}`}
+          >
+            {T.payNow}
+          </a>
+          {stripePayNeedsNote(choice) ? <p className="b-pay-note">{T.payNote}</p> : null}
         </aside>
       </div>
     </section>
