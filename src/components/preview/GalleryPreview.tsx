@@ -156,11 +156,15 @@ function Nav() {
         </a>
         <nav className="nav-links" aria-label={c.navLabel}>
           <a href="#how">{c.how}</a>
+          <a href="#why" className="nav-why-link">{c.whyNav}</a>
           <a href="#work">{c.work}</a>
           <a href="#compare">{c.compare}</a>
           <a href="#pricing">{c.pricing}</a>
         </nav>
         <div className="nav-actions">
+          <a href="#why" className="nav-util nav-why">
+            {c.whyNav}
+          </a>
           <a
             href={locale === "en" ? "/es/" : "/"}
             className="nav-util"
@@ -192,6 +196,9 @@ function Nav() {
         <nav id="mobile-menu" className="nav-sheet" aria-label={c.navLabel}>
           <a href="#how" onClick={() => setMenuOpen(false)}>
             {c.how}
+          </a>
+          <a href="#why" onClick={() => setMenuOpen(false)}>
+            {c.whyNav}
           </a>
           <a href="#work" onClick={() => setMenuOpen(false)}>
             {c.work}

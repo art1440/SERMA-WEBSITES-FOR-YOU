@@ -338,8 +338,8 @@ const termsEn: LegalDoc = {
         "Add-ons are optional extras with their own monthly price. You can add one at any time, and it starts with your next bill. You can remove one with 30 days’ notice; it ends at the close of that billing month. Local Growth and Revenue Partner include some add-ons at no extra cost, as shown when you signed up. They stay included only while you are on that plan.",
       ],
       list: [
-        "Missed-call text-back, biweekly rebooking texts, QR loyalty rewards, Slow-Day Cash Blasts and bilingual lead-capture texts: texts are sent on your behalf only to people who contacted your business or agreed to hear from you. You agree to use them only for those customers and to follow the texting laws that apply to you. Business texting needs carrier registration (A2P 10DLC); carriers decide on approval and timing, and their fees, if any, are passed on at cost. Anyone who replies STOP is not texted again.",
-        "Google review engine, photo updates, directory listings and Maps visibility work: we do the monthly work described for these add-ons, but Google, Apple, Bing, Yelp and other directories decide what they show. No one can guarantee a ranking, a placement or a review.",
+        "Missed-call text-back, biweekly rebooking texts, QR loyalty rewards, slow-day promo texts and English and Spanish customer inquiry texts: texts are sent on your behalf only to people who contacted your business or agreed to hear from you. You agree to use them only for those customers and to follow the texting laws that apply to you. Business texting needs carrier registration (A2P 10DLC); carriers decide on approval and timing, and their fees, if any, are passed on at cost. Anyone who replies STOP is not texted again.",
+        "Automatic Google review texts, photo updates, directory listings and Maps visibility work: we do the monthly work described for these add-ons, but Google, Apple, Bing, Yelp and other directories decide what they show. No one can guarantee a ranking, a placement or a review.",
       ],
       draft: true,
     },
@@ -563,8 +563,8 @@ const termsEs: LegalDoc = {
         "Los servicios adicionales son extras opcionales con su propio precio mensual. Puede agregar uno en cualquier momento y empieza con su siguiente factura. Puede quitar uno con un aviso de 30 días; termina al cierre de ese mes de facturación. Crecimiento Local y Socio de Ingresos incluyen algunos servicios adicionales sin costo extra, como se mostraba cuando se inscribió. Siguen incluidos solo mientras esté en ese plan.",
       ],
       list: [
-        "Respuesta a llamadas perdidas, mensajes de reagenda, recompensas QR, mensajes para días flojos y textos de captura bilingüe: los textos se envían en su nombre solo a personas que contactaron su negocio o aceptaron recibirlos. Usted acepta usarlos solo con esos clientes y cumplir las leyes de mensajes de texto que le apliquen. Los mensajes de texto de negocios requieren registro con los operadores (A2P 10DLC); los operadores deciden la aprobación y los plazos, y sus cargos, si los hay, se le trasladan al costo. Quien responda STOP no vuelve a recibir textos.",
-        "Motor de reseñas de Google, fotos, directorios y visibilidad en Maps: hacemos el trabajo mensual descrito para estos servicios, pero Google, Apple, Bing, Yelp y otros directorios deciden lo que muestran. Nadie puede garantizar una posición, un lugar ni una reseña.",
+        "Respuesta a llamadas perdidas, mensajes de reagenda, recompensas QR, mensajes para días flojos y textos de consultas en inglés y español: los textos se envían en su nombre solo a personas que contactaron su negocio o aceptaron recibirlos. Usted acepta usarlos solo con esos clientes y cumplir las leyes de mensajes de texto que le apliquen. Los mensajes de texto de negocios requieren registro con los operadores (A2P 10DLC); los operadores deciden la aprobación y los plazos, y sus cargos, si los hay, se le trasladan al costo. Quien responda STOP no vuelve a recibir textos.",
+        "Mensajes automáticos de reseña en Google, fotos, directorios y visibilidad en Maps: hacemos el trabajo mensual descrito para estos servicios, pero Google, Apple, Bing, Yelp y otros directorios deciden lo que muestran. Nadie puede garantizar una posición, un lugar ni una reseña.",
       ],
       draft: true,
     },

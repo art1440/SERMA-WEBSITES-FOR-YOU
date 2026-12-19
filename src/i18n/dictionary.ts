@@ -108,8 +108,8 @@ const en = {
   },
   compare: {
     eyebrow: "Why Serma",
-    title: ["Agency-level results.", "Local-business ROI."],
-    titleMark: "Local-business ROI.",
+    title: ["Agency-level results.", "Pays for itself."],
+    titleMark: "Pays for itself.",
     bodyBefore: "Big agencies",
     bodyStrong: "charge a fortune,",
     bodyAfter: "and website builders leave all the work to you. Here’s how we compare.",
@@ -140,7 +140,7 @@ const en = {
     index: "(03)",
     eyebrow: "Pricing",
     title: "Pick the partnership. Pay only when you love it.",
-    body: "Economical monthly plans built for return on investment. One contractor job, six repeat haircuts, or 15 repeat food orders pays for the month. Every site also has a one-time build fee, quoted for your business. Preview it first, and pay only when you love it.",
+    body: "Clear monthly plans built to pay for themselves. One contractor job, six repeat haircuts, or 15 repeat food orders pays for the month. Every site also has a one-time build fee, quoted for your business. Preview it first, and pay only when you love it.",
     popular: "Most popular",
     includes: "What's included:",
     price: {
@@ -364,8 +364,8 @@ const es: Dictionary = {
   },
   compare: {
     eyebrow: "Por qué Serma",
-    title: ["Resultados de agencia.", "Retorno para su negocio."],
-    titleMark: "Retorno para su negocio.",
+    title: ["Resultados de agencia.", "Se paga solo."],
+    titleMark: "Se paga solo.",
     bodyBefore: "Las agencias grandes",
     bodyStrong: "cobran una fortuna,",
     bodyAfter: "y los creadores de sitios le dejan todo el trabajo a usted. Así nos comparamos.",
@@ -396,7 +396,7 @@ const es: Dictionary = {
     index: "(03)",
     eyebrow: "Precios",
     title: "Elija la alianza. Pague solo si le encanta.",
-    body: "Planes mensuales económicos, pensados para el retorno. Un trabajo de contratista, seis cortes repetidos o 15 pedidos de comida repetidos pagan el mes. Cada sitio también lleva un pago único de creación, cotizado para su negocio. Véalo primero, y pague solo si le encanta.",
+    body: "Planes mensuales claros, pensados para pagarse solos. Un trabajo de contratista, seis cortes repetidos o 15 pedidos de comida repetidos pagan el mes. Cada sitio también lleva un pago único de creación, cotizado para su negocio. Véalo primero, y pague solo si le encanta.",
     popular: "El más popular",
     includes: "Incluye:",
     price: {

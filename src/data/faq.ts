@@ -178,20 +178,20 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Puedo agregar o quitar extras después?",
     },
     a: {
-      en: "Yes. Start with what you need today and add extras like Biweekly Rebooking Texts, the 5-Star Google Maps Review Engine, QR Loyalty Rewards, Missed-Call Text-Back, Slow-Day Cash Blasts, or Bilingual EN/ES Lead Capture whenever you’re ready. Each one is a flat monthly price. If your extras add up to more than the next plan, we’ll tell you and switch you, so you never pay more than you have to.",
-      es: "Sí. Empiece con lo que necesita hoy y agregue extras como mensajes de reagenda cada dos semanas, el motor de reseñas de 5 estrellas en Google Maps, recompensas QR, respuesta a llamadas perdidas, mensajes para días flojos o captura de prospectos bilingüe cuando quiera. Cada uno tiene un precio mensual fijo. Si sus extras suman más que el siguiente plan, se lo decimos y lo cambiamos, para que nunca pague de más.",
+      en: "Yes. Start with what you need today and add extras like texts to bring past customers back, automatic Google review texts, QR loyalty rewards, a text when you miss a call, slow-day promos, or English and Spanish customer inquiries whenever you’re ready. Each one is a flat monthly price. If your extras add up to more than the next plan, we’ll tell you and switch you, so you never pay more than you have to.",
+      es: "Sí. Empiece con lo que necesita hoy y agregue extras como mensajes para que vuelvan sus clientes, mensajes automáticos de reseña en Google, recompensas QR, un mensaje cuando pierde una llamada, promociones para días flojos o consultas de clientes en inglés y español cuando quiera. Cada uno tiene un precio mensual fijo. Si sus extras suman más que el siguiente plan, se lo decimos y lo cambiamos, para que nunca pague de más.",
     },
   },
   {
     id: "review-engine",
     group: "money",
     q: {
-      en: "What does the 5-Star Google Maps Review Engine do?",
-      es: "¿Qué hace el motor de reseñas de 5 estrellas en Google Maps?",
+      en: "What do the automatic Google review texts do?",
+      es: "¿Qué hacen los mensajes automáticos de reseña en Google?",
     },
     a: {
-      en: "After a visit, happy customers get an automatic text or link to leave a Google review. Steady 5-star reviews help new people pick you and push the business up Google Maps. Local Growth and Revenue Partner include it. On Foundation you can add it for $75 a month. Nobody can promise a ranking, but a steady flow of real reviews is one of the strongest ways to win the next call.",
-      es: "Después de una visita, sus clientes contentos reciben un mensaje o enlace automático para dejar una reseña en Google. Un flujo constante de reseñas de 5 estrellas ayuda a que la gente nueva lo elija y a subir en Google Maps. Crecimiento Local y Socio de Ingresos lo incluyen. En Fundación puede agregarlo por $75 al mes. Nadie puede prometer una posición, pero un flujo constante de reseñas reales es una de las formas más fuertes de ganar la siguiente llamada.",
+      en: "After a visit, happy customers get an automatic text or link to leave a Google review. Steady 5-star reviews help new people pick you and help more customers find you on Google Maps. Local Growth and Revenue Partner include it. On Foundation you can add it for $75 a month. Nobody can promise a ranking, but a steady flow of real reviews is one of the strongest ways to win the next call.",
+      es: "Después de una visita, sus clientes contentos reciben un mensaje o enlace automático para dejar una reseña en Google. Un flujo constante de reseñas de 5 estrellas ayuda a que la gente nueva lo elija y a que más clientes lo encuentren en Google Maps. Crecimiento Local y Socio de Ingresos lo incluyen. En Fundación puede agregarlo por $75 al mes. Nadie puede prometer una posición, pero un flujo constante de reseñas reales es una de las formas más fuertes de ganar la siguiente llamada.",
     },
   },
   {
@@ -232,8 +232,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Qué paquete me conviene?",
     },
     a: {
-      en: "Foundation ({foundation}/mo) is a custom mobile-first website with lead and quote capture, click-to-call, Google Business Profile setup, and managed hosting with monthly updates. Local Growth ({local}/mo) is the one most owners pick: everything in Foundation, plus a bilingual English and Spanish site, the 5-star Google review engine, one customer-retention system matched to your business, and a monthly results report. Revenue Partner ({partner}/mo) turns on every growth system together, adds Slow-Day Cash Blasts, the Top-Search & Maps Visibility Pack, weekly photo updates, a Call-Tracking Proof Line, and priority edits. One contractor job, six repeat haircuts, or 15 repeat food orders pays for the month. Each plan also has a one-time build fee sized to your business. Not sure? Request the free preview first and we’ll tell you honestly which one fits.",
-      es: "Fundación ({foundation}/mes) es un sitio a medida, pensado primero para el teléfono, con captura de prospectos y cotizaciones, llamada con un toque, configuración de su Perfil de Google, hospedaje administrado y cambios mensuales. Crecimiento Local ({local}/mes) es el que elige la mayoría: todo lo de Fundación, más un sitio bilingüe en inglés y español, el motor de reseñas de 5 estrellas en Google, un sistema de retención según su negocio y un informe mensual de resultados. Socio de Ingresos ({partner}/mes) activa todos los sistemas de crecimiento a la vez, suma mensajes para días flojos, el paquete de visibilidad en búsquedas y Maps, fotos semanales, una línea de conteo de llamadas y cambios prioritarios. Un trabajo de contratista, seis cortes repetidos o 15 pedidos de comida repetidos pagan el mes. Cada plan lleva además un pago único de creación según su negocio. ¿No está seguro? Pida primero la vista previa gratis y le diremos con honestidad cuál le conviene.",
+      en: "Foundation ({foundation}/mo) is a custom website built for phones, with a form for new jobs and quotes, tap-to-call, Google Business Profile setup, and hosting with monthly updates. Local Growth ({local}/mo) is the one most owners pick: everything in Foundation, plus a site in English and Spanish, automatic Google review texts, one way to bring customers back that fits your business, and a monthly results report. Revenue Partner ({partner}/mo) turns on every follow-up together, and adds slow-day promos, help showing up higher on Google and Apple Maps, weekly photo updates, a phone line that shows the calls coming in, and priority edits. One contractor job, six repeat haircuts, or 15 repeat food orders pays for the month. Each plan also has a one-time build fee sized to your business. Not sure? Request the free preview first and we’ll tell you honestly which one fits.",
+      es: "Fundación ({foundation}/mes) es un sitio a medida, pensado para el teléfono, con un formulario para trabajos y cotizaciones, llamada con un toque, configuración de su Perfil de Google, hospedaje y cambios mensuales. Crecimiento Local ({local}/mes) es el que elige la mayoría: todo lo de Fundación, más un sitio en inglés y español, mensajes automáticos de reseña en Google, una forma de hacer volver a sus clientes según su negocio y un informe mensual de resultados. Socio de Ingresos ({partner}/mes) activa todo el seguimiento a la vez, y suma promociones para días flojos, ayuda para aparecer más arriba en Google Maps y Apple Maps, fotos semanales, una línea que muestra las llamadas que llegan y cambios prioritarios. Un trabajo de contratista, seis cortes repetidos o 15 pedidos de comida repetidos pagan el mes. Cada plan lleva además un pago único de creación según su negocio. ¿No está seguro? Pida primero la vista previa gratis y le diremos con honestidad cuál le conviene.",
     },
   },
   {
@@ -282,8 +282,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Los clientes me van a encontrar en Google?",
     },
     a: {
-      en: "We give you a clear site with your phone number one tap away, and with every package we set up or polish your Google Business Profile, the box people see in Maps. Local Growth and Revenue Partner add the 5-star review engine, and Revenue Partner keeps working your Maps ranking. We won’t promise you the #1 spot, because nobody honest can. We will make sure you look like the best choice when people find you.",
-      es: "Le damos un sitio claro, con su teléfono a un toque, y con cada paquete creamos o arreglamos su Perfil de Google Business, el recuadro que la gente ve en Maps. Crecimiento Local y Socio de Ingresos suman el motor de reseñas de 5 estrellas, y Socio de Ingresos sigue trabajando su posición en Maps. No le prometemos el primer lugar, porque nadie honesto puede. Sí nos aseguramos de que usted se vea como la mejor opción cuando lo encuentren.",
+      en: "We give you a clear site with your phone number one tap away, and with every package we set up or polish your Google Business Profile, the box people see in Maps. Local Growth and Revenue Partner add automatic Google review texts, and Revenue Partner keeps helping you show up higher on Maps. We won’t promise you the #1 spot, because nobody honest can. We will make sure you look like the best choice when people find you.",
+      es: "Le damos un sitio claro, con su teléfono a un toque, y con cada paquete creamos o arreglamos su Perfil de Google Business, el recuadro que la gente ve en Maps. Crecimiento Local y Socio de Ingresos suman mensajes automáticos de reseña en Google, y Socio de Ingresos sigue ayudándole a aparecer más arriba en Maps. No le prometemos el primer lugar, porque nadie honesto puede. Sí nos aseguramos de que usted se vea como la mejor opción cuando lo encuentren.",
     },
   },
   {
@@ -342,8 +342,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Mi sitio puede estar en inglés y en español?",
     },
     a: {
-      en: "Yes. Local Growth and Revenue Partner include your whole site in English and Spanish, so Spanish-speaking customers feel just as welcome. Foundation is in English, and you can add the bilingual upgrade.",
-      es: "Sí. Crecimiento Local y Socio de Ingresos incluyen su sitio completo en inglés y en español, para que sus clientes que hablan español se sientan igual de bienvenidos. Fundación está en inglés, y puede agregar la mejora bilingüe.",
+      en: "Yes. Local Growth and Revenue Partner include your whole site in English and Spanish, so Spanish-speaking customers feel just as welcome. Foundation is in English, and you can add English and Spanish customer inquiries.",
+      es: "Sí. Crecimiento Local y Socio de Ingresos incluyen su sitio completo en inglés y en español, para que sus clientes que hablan español se sientan igual de bienvenidos. Fundación está en inglés, y puede agregar consultas de clientes en inglés y español.",
     },
   },
   {
