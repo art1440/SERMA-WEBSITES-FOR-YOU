@@ -1164,7 +1164,7 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
                       className="plan-pay"
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`${c.payNow}: ${tier.name[locale]}`}
+                      aria-label={`${c.payHint} ${tier.name[locale]}`}
                     >
                       {c.payHint}
                     </a>

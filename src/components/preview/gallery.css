@@ -361,9 +361,9 @@
 .gx .sr-text strong em { font-style: normal; font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: #1f8a65; color: #faf8f4; }
 .gx .sr-text small { font-size: 13px; color: rgba(244, 236, 221, 0.62); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gx .sr-text small b { color: #ffcf6e; font-weight: 700; }
-.gx .sr-call { flex: none; padding: 9px 16px; border-radius: 999px; background: #1f8a65; color: #06281a; font-size: 14px; font-weight: 800; box-shadow: 0 0 22px -4px rgba(31, 138, 101, 0.8); }
+.gx .sr-call { flex: none; padding: 9px 16px; border-radius: 999px; background: #176b4e; color: #faf8f4; font-size: 14px; font-weight: 800; box-shadow: 0 0 22px -4px rgba(31, 138, 101, 0.8); }
 .gx .st-toast { position: absolute; right: -18px; bottom: -30px; display: flex; align-items: center; gap: 12px; padding: 12px 18px 12px 12px; border-radius: 18px; background: #fbf7ef; color: #1b2433; box-shadow: 0 24px 50px -16px rgba(0, 0, 0, 0.6); }
-.gx .st-toast-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #1f8a65; color: #06281a; animation: gx-ring 1.4s ease-in-out infinite; }
+.gx .st-toast-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #176b4e; color: #faf8f4; animation: gx-ring 1.4s ease-in-out infinite; }
 @keyframes gx-ring { 0%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(-12deg); } 20%, 40% { transform: rotate(12deg); } 50% { transform: rotate(0); } }
 .gx .st-toast strong { display: block; font-size: 14.5px; }
 .gx .st-toast small { font-size: 12.5px; color: #5b6476; }
@@ -889,7 +889,7 @@
 .gx .b-sched li.start strong { font-size: 16px; }
 .gx .b-sched li.total { margin-top: 4px; padding-top: 8px; border-top: 1px solid rgba(244, 236, 221, 0.12); color: var(--on-dark); font-weight: 600; }
 .gx .b-hint.b-warn { color: #e8c57a; font-weight: 600; }
-.gx .b-sched-save { margin: 10px 0 0; font-size: 13px; font-weight: 600; color: #1f8a65; }
+.gx .b-sched-save { margin: 10px 0 0; font-size: 13px; font-weight: 600; color: #7dcea8; }
 .gx .b-nudge { display: grid; gap: 12px; margin-top: 18px; padding: 16px; border-radius: 18px; font-size: 14px; line-height: 1.45; color: var(--on-dark); background: linear-gradient(110deg, rgba(212, 164, 76, 0.2), rgba(79, 125, 255, 0.18)); box-shadow: inset 0 0 0 1px rgba(212, 164, 76, 0.45); position: relative; overflow: hidden; }
 .gx .b-nudge p { margin: 0; }
 .gx .b-nudge strong { color: var(--glow-sand); }

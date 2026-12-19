@@ -175,7 +175,7 @@ function PriceCard({ tier, onPick }: { tier: Tier; onPick: (tier: Tier) => void 
               className="btn-line-dark w-full justify-center !whitespace-normal px-4 text-center text-base leading-snug"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${p.payNow}: ${name}`}
+              aria-label={`${locale === "es" ? "¿Ya aprobó su vista previa? Pagar ahora →" : "Already approved your preview? Pay Now →"} ${name}`}
             >
               {locale === "es" ? "¿Ya aprobó su vista previa? Pagar ahora →" : "Already approved your preview? Pay Now →"}
             </a>

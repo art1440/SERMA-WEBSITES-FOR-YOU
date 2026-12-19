@@ -100,7 +100,8 @@ const COPY = {
     saveBody: (v: string) => `Switch and save ${v} a month.`,
     same: "For the same price,",
     more: (v: string) => `For just ${v} more,`,
-    moreBody: (n: number, name: string) => `${name} includes all ${n} extras already in your plan.`,
+    moreBody: (n: number, name: string) =>
+      n === 1 ? `${name} includes that extra.` : `${name} includes all ${n} of those extras.`,
     switchTo: (name: string) => `Switch to ${name}`,
     feeInput: "Already have your build-fee quote?",
     feeInputHint: "Type it in to see exactly what you pay each month. No quote yet? Leave it empty.",
@@ -168,7 +169,8 @@ const COPY = {
     saveBody: (v: string) => `Cámbiese y ahorre ${v} al mes.`,
     same: "Por el mismo precio,",
     more: (v: string) => `Por solo ${v} más,`,
-    moreBody: (n: number, name: string) => `${name} incluye los ${n} extras que ya tiene en su plan.`,
+    moreBody: (n: number, name: string) =>
+      n === 1 ? `${name} incluye ese extra.` : `${name} incluye esos ${n} extras.`,
     switchTo: (name: string) => `Cambiar a ${name}`,
     feeInput: "¿Ya tiene la cotización de su creación?",
     feeInputHint: "Escríbala para ver exactamente cuánto paga cada mes. ¿Aún no la tiene? Déjelo vacío.",
@@ -817,7 +819,7 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
             className="b-pay"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${T.payNow}: ${name(plan)}`}
+            aria-label={`${T.payHint} ${name(plan)}`}
           >
             {T.payHint}
           </a>
