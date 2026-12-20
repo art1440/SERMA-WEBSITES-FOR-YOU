@@ -65,8 +65,8 @@ export const BUILD_FEE = {
     es: "Sobre el pago único de creación",
   },
   body: {
-    en: "Every business is different, so every build is too. Your one-time build fee depends on the size of your business and how much you want on your site: how many pages, services or menu items, photos, and features like booking or ordering. A food truck with one menu costs less to build than a salon with ten services and online booking. We quote you the exact amount when we get back to you, before you commit to anything, and nothing is due until you’ve seen your finished site and said yes.",
-    es: "Cada negocio es diferente, y cada sitio también. Su pago único de creación depende del tamaño de su negocio y de lo que quiera en su sitio: cuántas páginas, servicios o platillos, fotos y funciones como citas o pedidos. Un food truck con un solo menú cuesta menos que un salón con diez servicios y citas en línea. Le damos el monto exacto cuando le contactemos, antes de que se comprometa a nada, y no paga nada hasta ver su sitio terminado y decir que sí.",
+    en: "Your build fee depends on pages, services, photos, and extras like booking. We quote it before you commit. You pay only after you see the finished site and say yes.",
+    es: "Su pago de creación depende de páginas, servicios, fotos y extras como citas. Se lo cotizamos antes de que se comprometa. Paga solo después de ver el sitio terminado y decir que sí.",
   },
 } as const;
 
@@ -146,8 +146,8 @@ export const TIERS: Tier[] = [
       es: "Todo el seguimiento junto, para que vuelvan los clientes de antes y los nuevos reserven más rápido.",
     },
     bestFor: {
-      en: "Best for owners who want Serma handling the full follow-up that brings clients in.",
-      es: "Ideal para dueños que quieren que Serma se encargue de todo el seguimiento que trae clientes.",
+      en: "Best for owners who want Serma handling the full follow-up.",
+      es: "Ideal si quiere que Serma se encargue de todo el seguimiento.",
     },
     kicker: { en: "Full partnership", es: "Alianza completa" },
     price: { amount: 399, from: false },
@@ -158,8 +158,8 @@ export const TIERS: Tier[] = [
     },
     features: [
       {
-        en: "Google review texts, missed-call text-back, and repeat-customer texts or QR loyalty rewards, all running together",
-        es: "Mensajes de reseña en Google, respuesta a llamadas perdidas y mensajes para que vuelvan sus clientes o recompensas QR, todo a la vez",
+        en: "Review texts, missed-call text-back, and repeat-customer texts or QR rewards, all running together",
+        es: "Mensajes de reseña, respuesta a llamadas perdidas y mensajes para que vuelvan, o recompensas QR, todo a la vez",
       },
       { en: "Slow-day texts that fill empty chairs and weekday tables", es: "Mensajes para días flojos que llenan sillas vacías y mesas entre semana" },
       {
@@ -237,8 +237,8 @@ export const PROMISES: Promise[] = [
     icon: "shield",
     title: { en: "Preview it first, pay only when you love it", es: "Véalo primero, pague solo si le encanta" },
     detail: {
-      en: "See your finished site before you pay a cent. Don't love it? Walk away and owe nothing.",
-      es: "Vea su sitio terminado antes de pagar un centavo. ¿No le encanta? Se va sin deber nada.",
+      en: "See your finished site first. Don't love it? Walk away and owe nothing.",
+      es: "Vea su sitio terminado primero. ¿No le encanta? Se va sin deber nada.",
     },
   },
   {
@@ -253,8 +253,8 @@ export const PROMISES: Promise[] = [
     icon: "map",
     title: { en: "Google profile set up with every plan", es: "Perfil de Google listo con cada plan" },
     detail: {
-      en: "With every package we set up or polish your Google Business Profile so you stand out in Maps.",
-      es: "Con cada paquete creamos o mejoramos su Perfil de Google Business para que destaque en Maps.",
+      en: "We set up or polish your Google Business Profile so you stand out in Maps.",
+      es: "Creamos o mejoramos su Perfil de Google Business para que destaque en Maps.",
     },
   },
 ];
@@ -318,8 +318,8 @@ export const ADDONS: Addon[] = [
     badge: { en: "More 5-star reviews", es: "Más reseñas de 5 estrellas" },
     name: { en: "Automatic Google review texts", es: "Mensajes automáticos de reseña en Google" },
     note: {
-      en: "After a visit, happy customers get a text or link to leave a Google review, which helps more people find you on Maps.",
-      es: "Después de una visita, los clientes contentos reciben un mensaje o enlace para dejar una reseña en Google, y más gente lo encuentra en Maps.",
+      en: "Happy customers get an automatic text to leave a Google review after a visit.",
+      es: "Después de una visita, el cliente contento recibe un mensaje automático para dejar una reseña en Google.",
     },
   },
   {
@@ -342,8 +342,8 @@ export const ADDONS: Addon[] = [
     badge: { en: "Stop losing calls", es: "No pierda más llamadas" },
     name: { en: "Missed-Call Text-Back", es: "Respuesta a llamadas perdidas" },
     note: {
-      en: "Replies within seconds when a contractor or shop misses a call on the job so the customer doesn't call the next listing.",
-      es: "Responde en segundos cuando un contratista o local pierde una llamada en el trabajo, para que el cliente no llame al siguiente.",
+      en: "Replies in seconds when you miss a call, so the customer doesn't call the next shop.",
+      es: "Responde en segundos si pierde una llamada, para que el cliente no llame al siguiente.",
     },
   },
   {
@@ -364,7 +364,7 @@ export const ADDONS: Addon[] = [
     name: { en: "Weekly job photos on Google Maps", es: "Fotos por mensaje para Google Maps" },
     note: {
       en: "You text 2 job photos and we publish them each week on Google Maps and your website gallery.",
-      es: "El dueño manda 2 fotos del trabajo y Serma las publica cada semana en Google Maps y en la galería del sitio para seguir subiendo.",
+      es: "Usted manda 2 fotos del trabajo y las publicamos cada semana en Google Maps y en su galería.",
     },
   },
   {
@@ -427,8 +427,8 @@ export const ONCE: { id: OnceId; price: number; name: L10n; note: L10n }[] = [
     price: 399,
     name: { en: "Pro photo shoot", es: "Sesión de fotos profesional" },
     note: {
-      en: "A photographer at your business. Real photos of your work win more customers than stock ever will",
-      es: "Un fotógrafo en su negocio. Fotos reales de su trabajo atraen más clientes que cualquier foto genérica",
+      en: "A photographer at your business. Real photos of your work win more customers.",
+      es: "Un fotógrafo en su negocio. Fotos reales de su trabajo atraen más clientes.",
     },
   },
 ];

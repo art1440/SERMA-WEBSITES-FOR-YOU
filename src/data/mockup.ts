@@ -54,8 +54,8 @@ export const MOCKUP = {
   /** `{name}` becomes ", Maria" (or nothing). */
   doneTitle: { en: "You’re in{name}!", es: "¡Listo{name}!" },
   doneBody: {
-    en: "We’ll call or text you within one business day to set up your free 15-minute call. Nothing to pay, nothing to prepare.",
-    es: "Le llamaremos o escribiremos en un día hábil para agendar su llamada gratis de 15 minutos. Nada que pagar, nada que preparar.",
+    en: "We’ll call or text within one business day to set up your free 15-minute call. Nothing to pay or prepare.",
+    es: "Le llamamos o escribimos en un día hábil para agendar su llamada gratis de 15 minutos. Nada que pagar ni preparar.",
   },
   doneBack: { en: "Back to the site", es: "Volver al sitio" },
 
