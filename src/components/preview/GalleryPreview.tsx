@@ -245,6 +245,8 @@ function Hero({ reduce }: { reduce: boolean }) {
         <span className="hb hb1" />
         <span className="hb hb2" />
         <span className="hb hb3" />
+        <span className="hb hb4" />
+        <span className="hb hb5" />
       </div>
       <div className="hero-grid" aria-hidden="true" />
       <div className="wrap hero-layout">
@@ -646,7 +648,7 @@ function Services() {
   const [tab, setTab] = useState<string>(c.services[0].id);
   const active = c.services.find((s) => s.id === tab) ?? c.services[0];
   return (
-    <section id="services" className="tile services" aria-labelledby="services-title">
+    <section id="services" className={`tile services svc-${active.id}`} aria-labelledby="services-title">
       <span id="how-we-bring-clients" className="anchor-alias" aria-hidden="true" />
       <div className="wrap">
         <Rise className="center">
@@ -668,6 +670,7 @@ function Services() {
               aria-selected={tab === s.id}
               aria-controls={`svc-panel-${s.id}`}
               className={tab === s.id ? "on" : undefined}
+              data-industry={s.id}
               onClick={() => setTab(s.id)}
             >
               {s.label}
@@ -1097,7 +1100,7 @@ function Finale() {
           <br />
           {c.finaleTitle2}
         </h2>
-        <p className="lead" style={{ color: "rgba(244,236,221,0.88)", marginTop: 20 }}>
+        <p className="lead" style={{ color: "rgba(255,255,255,0.92)", marginTop: 20 }}>
           {c.finaleLead}
         </p>
         <div className="ctas" style={{ marginTop: 30 }}>
@@ -1105,7 +1108,7 @@ function Finale() {
             {c.cta}
           </a>
         </div>
-        <p style={{ marginTop: 14, fontSize: 13, color: "rgba(244,236,221,0.8)" }}>{c.finaleNote}</p>
+        <p style={{ marginTop: 14, fontSize: 13, color: "rgba(226,232,240,0.92)" }}>{c.finaleNote}</p>
       </Rise>
     </section>
   );
