@@ -31,9 +31,11 @@ type Props = {
   trackClassName?: string;
   /** Horizontal padding of the track, e.g. "px-4 sm:px-8 lg:px-12". */
   gutterClassName?: string;
+  /** When this value changes, the phone/tablet scroller jumps back to the first card. */
+  scrollResetKey?: string;
 };
 
-export function HorizontalGallery({ children, lead, label, top, className = "", trackClassName = "gap-6", gutterClassName = "px-4 sm:px-8 lg:px-12" }: Props) {
+export function HorizontalGallery({ children, lead, label, top, className = "", trackClassName = "gap-6", gutterClassName = "px-4 sm:px-8 lg:px-12", scrollResetKey }: Props) {
   const still = useDemoStill();
   const desktop = useIsDesktop();
   const pinned = desktop && !still;
@@ -55,6 +57,12 @@ export function HorizontalGallery({ children, lead, label, top, className = "", 
       window.removeEventListener("resize", measure);
     };
   }, [pinned]);
+
+  useEffect(() => {
+    if (pinned || scrollResetKey == null) return;
+    const scroller = sectionRef.current?.querySelector<HTMLElement>('[role="region"]');
+    if (scroller) scroller.scrollLeft = 0;
+  }, [pinned, scrollResetKey]);
 
   useEffect(() => {
     const el = sectionRef.current;

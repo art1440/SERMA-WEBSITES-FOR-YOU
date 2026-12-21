@@ -145,7 +145,7 @@ export function ProjectsGallery({
       {/* Unpinned (phones, tablets, still), the heading sits above the scroller so the first card is in view. */}
       {!pinned && <div className="mx-auto mb-10 w-full max-w-[1360px] px-4 sm:px-6 lg:px-10">{lead}</div>}
       {toolbar ? (
-        <div className="sticky z-30 border-y border-[#9BB8E0]/20 bg-[#0F2440]/95 px-4 py-3 sm:px-6 lg:px-10" style={{ top: UNDER_HEADER }}>
+        <div className="border-y border-[#9BB8E0]/20 bg-[#0F2440] px-4 py-3 sm:px-6 lg:px-10">
           <div className="mx-auto w-full max-w-[1360px]">{toolbar}</div>
         </div>
       ) : null}
@@ -153,6 +153,7 @@ export function ProjectsGallery({
         label={L(projects.label)}
         top={UNDER_HEADER}
         lead={pinned ? lead : undefined}
+        scrollResetKey={projects.items.map((p) => p.id).join("-")}
         trackClassName="gap-6 sm:gap-8 lg:gap-14"
         gutterClassName="px-4 sm:px-6 lg:px-10"
       >
