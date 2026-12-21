@@ -10,7 +10,7 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
-import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { CalendarClock, Globe, Lock, Mail, Phone, PhoneMissed, Star } from "lucide-react";
 import { BootLoaderReady } from "@/components/layout/BootLoaderReady";
 import { ClientLoginModal } from "@/components/layout/ClientLoginModal";
@@ -18,7 +18,7 @@ import { EnquiryForm } from "@/components/sections/EnquiryForm";
 import { PlanBuilder } from "@/components/preview/PlanBuilder";
 import { ReferralBand } from "@/components/preview/ReferralBand";
 import { Wordmark } from "@/components/ui/Wordmark";
-import { GALLERY } from "@/components/preview/galleryCopy";
+import { GALLERY, type GalleryCopy } from "@/components/preview/galleryCopy";
 import { siteConfig } from "@/config/site";
 import { useLanguage } from "@/context/LanguageContext";
 import { NicheProvider } from "@/context/NicheContext";
@@ -48,8 +48,6 @@ import "./gallery.css";
 const EASE = [0.22, 1, 0.36, 1] as const;
 /** Every "get started" action lands on the enquiry form near the end of the page. */
 const PREVIEW_CTA = "#enquire";
-
-const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /** Scroll progress through a tall section, smoothed by the cinematic spring. */
 function useScene(ref: React.RefObject<HTMLElement | null>) {
@@ -229,77 +227,26 @@ function Nav() {
 
 /* ------------------------------------------------------------------ Hero */
 
-const HERO_DEMO = DEMOS.find((d) => d.id === "restaurant")!;
-const PHONE_DEMO = DEMOS.find((d) => d.id === "barbershop")!;
-
-const START_SCALE = 0.74;
+const LIVE_ICONS = [PhoneMissed, CalendarClock, Star] as const;
 
 function Hero({ reduce }: { reduce: boolean }) {
   const { locale, c } = useCopy();
-  const phone = usePhone();
-  const still = reduce || phone;
-  const shots = HERO_DEMO.shots[locale];
-  const phoneShots = PHONE_DEMO.shots[locale];
-  const ref = useRef<HTMLElement>(null);
-  const p = useScene(ref);
-
-  // Act 1 (0 → .3): the headline steps back as the laptop rises to centre and grows to full size.
-  const copyY = useTransform(p, [0, 0.28], ["0vh", "-14vh"]);
-  const copyOpacity = useTransform(p, [0, 0.2], [1, 0]);
-  // Where the laptop starts: its top edge sits just under the buttons, whatever the headline's length
-  // or the screen's size (measured, so a three-line headline never collides with the device).
-  const copyRef = useRef<HTMLDivElement>(null);
-  const laptopRef = useRef<HTMLDivElement>(null);
-  const [startY, setStartY] = useState(320);
-  useIsoLayoutEffect(() => {
-    const measure = () => {
-      const copy = copyRef.current;
-      const laptop = laptopRef.current;
-      if (!copy || !laptop) return;
-      const copyBottom = copy.offsetTop + copy.offsetHeight; // untransformed layout box
-      const h = laptop.offsetHeight * START_SCALE;
-      const centredTop = window.innerHeight / 2 - h / 2;
-      setStartY(Math.max(0, copyBottom + 36 - centredTop));
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    if (copyRef.current) ro.observe(copyRef.current);
-    window.addEventListener("resize", measure);
-    return () => {
-      ro.disconnect();
-      window.removeEventListener("resize", measure);
-    };
-  }, []);
-  const deviceY = useTransform(p, [0, 0.32], [startY, 0]);
-  const deviceScale = useTransform(p, [0, 0.32], [START_SCALE, 1]);
-  // Act 2 (.36 → 1): the site scrolls itself inside the screen, as a visitor would.
-  const screenY = useTransform(p, [0.36, 1], ["0%", "-58%"]);
-  // The phone slides in late and scrolls a little faster: two devices, one site system.
-  const phoneY = useTransform(p, [0.22, 0.48], ["60vh", "0vh"]);
-  const phoneOpacity = useTransform(p, [0.22, 0.4], [0, 1]);
-  const phoneScreenY = useTransform(p, [0.42, 1], ["0%", "-36%"]);
-  const captionOpacity = useTransform(p, [0.45, 0.6], [0, 1]);
-
-  const s = <T,>(v: MotionValue<T>) => (still ? undefined : v);
+  const still = reduce;
 
   return (
-    <section ref={ref} className={`hero dark${still ? " static" : ""}`} aria-labelledby="hero-title" data-nav-dark>
-      <div className="hero-pin">
-        {/* Slow drifting light: royal blue, warm sand and a peach, behind everything. */}
-        <div className="hero-aurora" aria-hidden="true">
-          <span className="hb hb1" />
-          <span className="hb hb2" />
-          <span className="hb hb3" />
-        </div>
-        <motion.div ref={copyRef} className="hero-copy" style={{ y: s(copyY), opacity: s(copyOpacity) }}>
-          {/* `reduce` arrives after hydration; MotionConfig checks the OS setting before the first
-              frame, so reduced-motion visitors never see the words rise (fades still play). */}
-          <MotionConfig reducedMotion="user">
-          {/* The reveal starts hidden in the server HTML; without JavaScript it would never play. */}
+    <section className={`hero dark${still ? " static" : ""}`} aria-labelledby="hero-title" data-nav-dark>
+      <div className="hero-aurora" aria-hidden="true">
+        <span className="hb hb1" />
+        <span className="hb hb2" />
+        <span className="hb hb3" />
+      </div>
+      <div className="hero-grid" aria-hidden="true" />
+      <div className="wrap hero-layout">
+        <MotionConfig reducedMotion="user">
           <noscript>
             <style>{`.gx .hero-title .wword, .gx .hero-title .accent { transform: none !important; opacity: 1 !important; }`}</style>
           </noscript>
-          <div className="wrap">
+          <div className="hero-copy">
             <motion.p
               className="hero-chip"
               initial={still ? false : { opacity: 0, y: 12, scale: 0.96 }}
@@ -307,11 +254,11 @@ function Hero({ reduce }: { reduce: boolean }) {
               transition={{ duration: 0.8, ease: EASE, delay: 0.1 }}
             >
               <span className="hero-chip-dot" aria-hidden="true" />
-              <strong>{c.chipStrong}</strong> <span>{c.chipRest}</span>
+              <strong>{c.chipStrong}</strong>
+              <span aria-hidden="true">·</span>
+              <span>{c.chipRest}</span>
             </motion.p>
             <h1 id="hero-title" className="display hero-title">
-              {/* Each word rises out of its own line mask, 50ms apart; the accent lands last and its
-                  underline draws itself, so the eye ends on the accent. */}
               {c.words.map((w, i) => (
                 <Fragment key={`${locale}-${i}`}>
                   <span className="wmask">
@@ -334,25 +281,6 @@ function Hero({ reduce }: { reduce: boolean }) {
                   transition={{ duration: 1, ease: EASE, delay: 0.2 + c.words.length * 0.05 + 0.05 }}
                 >
                   {c.accent}
-                  <svg className="swoosh" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
-                    <defs>
-                      <linearGradient id="swoosh-g" x1="0" x2="1" y1="0" y2="0">
-                        <stop offset="0" stopColor="#D4A44C" />
-                        <stop offset="0.55" stopColor="#E8C57A" />
-                        <stop offset="1" stopColor="#1F8A65" />
-                      </linearGradient>
-                    </defs>
-                    <motion.path
-                      d="M4 17 C 70 6, 150 4, 296 12"
-                      fill="none"
-                      stroke="url(#swoosh-g)"
-                      strokeWidth="5"
-                      strokeLinecap="round"
-                      initial={still ? false : { pathLength: 0 }}
-                      animate={{ pathLength: 1 }}
-                      transition={{ duration: 0.9, ease: EASE, delay: 0.95 }}
-                    />
-                  </svg>
                 </motion.span>
               </span>
             </h1>
@@ -360,93 +288,61 @@ function Hero({ reduce }: { reduce: boolean }) {
               className="lead"
               initial={still ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, ease: EASE, delay: 0.7 }}
+              transition={{ duration: 1, ease: EASE, delay: 0.55 }}
             >
               {c.leadBefore}
-              <em>{c.leadEm}</em>
             </motion.p>
             <motion.div
               className="ctas"
               initial={still ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, ease: EASE, delay: 0.82 }}
+              transition={{ duration: 0.9, ease: EASE, delay: 0.68 }}
             >
               <a href={PREVIEW_CTA} className="pill hero-cta">
                 {c.cta} <span aria-hidden="true">→</span>
               </a>
-              <a href="#pricing" className="hero-price">
+              <a href={c.heroDemoHref} className="hero-price" target="_blank" rel="noopener noreferrer">
                 {c.heroSecondary} <Chevron />
               </a>
             </motion.div>
-            <motion.div
-              className="hero-marquee"
-              aria-label={c.marquee(c.businesses.join(", "))}
-              role="img"
-              initial={still ? false : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 1.2, ease: EASE, delay: 1.05 }}
-            >
-              <div className="hero-marquee-track" aria-hidden="true">
-                {[0, 1].map((k) => (
-                  <span key={k} className="hero-marquee-set">
-                    {c.businesses.map((b) => (
-                      <span key={b} className="hero-biz">
-                        {b}
-                      </span>
-                    ))}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
           </div>
-          </MotionConfig>
-        </motion.div>
+        </MotionConfig>
 
-        <div className="hero-stage">
-          <motion.div
-            ref={laptopRef}
-            className="laptop"
-            style={{ y: s(deviceY), scale: s(deviceScale) }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1.4, ease: EASE, delay: 0.5 }}
-          >
-            <div className="laptop-lid">
-              <div className="laptop-screen">
-                <motion.img
-                  src={phone ? shots.small : shots.full}
-                  srcSet={`${shots.small} 640w, ${shots.full} 1280w`}
-                  sizes="(max-width: 760px) 88vw, 980px"
-                  width={shots.width}
-                  height={shots.height}
-                  alt={c.heroAlt(HERO_DEMO.business)}
-                  style={{ y: s(screenY) }}
-                  fetchPriority="high"
-                />
-              </div>
-            </div>
-            <div className="laptop-base" aria-hidden="true" />
-            <div className="laptop-shadow" aria-hidden="true" />
-          </motion.div>
-
-          <motion.div className="phone" style={{ y: s(phoneY), opacity: s(phoneOpacity) }} aria-hidden="true">
-            <div className="phone-screen">
-              <span className="phone-island" />
-              <motion.img
-                src={phoneShots.mobile.src}
-                width={phoneShots.mobile.width}
-                height={phoneShots.mobile.height}
-                alt=""
-                loading="lazy"
-                style={{ y: s(phoneScreenY) }}
-              />
-            </div>
-          </motion.div>
+        <motion.ul
+          className="hero-live"
+          aria-label={c.heroLiveLabel}
+          initial={still ? false : { opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: EASE, delay: 0.45 }}
+        >
+          {c.heroLive.map((item, i) => {
+            const Icon = LIVE_ICONS[i] ?? Star;
+            return (
+              <li key={item.kicker} className={`hero-live-card live-${i + 1}`}>
+                <span className="hero-live-icon" aria-hidden="true">
+                  <Icon size={18} strokeWidth={2} />
+                </span>
+                <div>
+                  <strong>{item.kicker}</strong>
+                  <span>{item.text}</span>
+                </div>
+              </li>
+            );
+          })}
+        </motion.ul>
+      </div>
+      <div className="hero-marquee" aria-label={c.marquee(c.businesses.join(", "))} role="img">
+        <div className="hero-marquee-track" aria-hidden="true">
+          {[0, 1].map((k) => (
+            <span key={k} className="hero-marquee-set">
+              {c.businesses.map((b) => (
+                <span key={b} className="hero-biz">
+                  {b}
+                </span>
+              ))}
+            </span>
+          ))}
         </div>
-
-        <motion.p className="hero-caption fine" style={{ opacity: s(captionOpacity) }}>
-          {c.shown(HERO_DEMO.business, PHONE_DEMO.business)}
-        </motion.p>
       </div>
     </section>
   );
@@ -699,12 +595,44 @@ function Why() {
 
 /* ------------------------------------------------------------------ Services */
 
+function ServicePreview({ item }: { item: GalleryCopy["services"][number]["items"][number] }) {
+  if (item.preview === "review") {
+    return (
+      <p className="svc-preview review">
+        <span aria-hidden="true">★★★★★</span> “{item.previewText}”
+      </p>
+    );
+  }
+  if (item.preview === "punch") {
+    const filled = Number(item.previewAction) || 4;
+    return (
+      <p className="svc-preview punch">
+        <span className="svc-dots" aria-hidden="true">
+          {Array.from({ length: 5 }, (_, i) => (
+            <i key={i} className={i < filled ? "on" : undefined} />
+          ))}
+        </span>
+        {item.previewText}
+      </p>
+    );
+  }
+  if (item.preview === "alert") {
+    return <p className="svc-preview alert">{item.previewText}</p>;
+  }
+  return (
+    <p className="svc-preview sms">
+      <span>{item.previewText}</span>
+      {"previewAction" in item && item.previewAction ? <b>{item.previewAction}</b> : null}
+    </p>
+  );
+}
+
 function Services() {
   const { c } = useCopy();
   const [tab, setTab] = useState<string>(c.services[0].id);
   const active = c.services.find((s) => s.id === tab) ?? c.services[0];
   return (
-    <section id="services" className="tile parchment services" aria-labelledby="services-title">
+    <section id="services" className="tile services" aria-labelledby="services-title">
       <span id="how-we-bring-clients" className="anchor-alias" aria-hidden="true" />
       <div className="wrap">
         <Rise className="center">
@@ -737,8 +665,20 @@ function Services() {
             <article key={item.name} className="svc-card">
               <h3>{item.name}</h3>
               <p>{item.detail}</p>
+              <ServicePreview item={item} />
             </article>
           ))}
+        </div>
+        <div className="svc-payback">
+          <p>{active.payback}</p>
+          <div className="svc-actions">
+            <a href="#pricing" className="pill">
+              {c.servicesPricing}
+            </a>
+            <a href={c.servicesDemoHref} className="pill ghost" target="_blank" rel="noopener noreferrer">
+              {c.servicesDemo}
+            </a>
+          </div>
         </div>
       </div>
     </section>
