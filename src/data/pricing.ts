@@ -459,9 +459,6 @@ export function addonIncluded(plan: Tier["id"], addon: Addon, retention: Retenti
   return plan === "local" && !!addon.retention && addon.id === retention;
 }
 
-/** Referral rewards: the referrer gets a free month, the business they send gets money off its build fee. */
-export const REFERRAL = { month: { en: "a month", es: "un mes" } as L10n, offBuild: 100 };
-
 /** One-time extras: paid once, on top of the build fee. */
 export type OnceId = "logo" | "photos";
 export const ONCE: { id: OnceId; price: number; name: L10n; note: L10n }[] = [

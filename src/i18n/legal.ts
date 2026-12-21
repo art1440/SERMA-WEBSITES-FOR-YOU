@@ -366,7 +366,7 @@ const termsEn: LegalDoc = {
       id: "referrals",
       heading: "11. Referral rewards",
       paragraphs: [
-        "If you are a Serma client whose account is paid up and you refer a business that becomes a Serma client, that business gets $100 off its build fee, and you get one month of your monthly plan fee free. The free month is credited to your next bill after the referred business makes its first monthly payment.",
+        "If you are a Serma client whose account is paid up and you refer a business that becomes a Serma client, you get 1 month free and that business gets 1 month free. Each free month is credited to the next bill after the referred business makes its first monthly payment.",
         "Each new business counts once, and only for the first client who referred it. You cannot refer yourself or another location of your own business. Rewards have no cash value and cannot be exchanged for money. There is no limit on how many businesses you can refer. Serma may change or end the program for future referrals by updating these Terms; rewards already earned are kept.",
       ],
       draft: true,
@@ -593,7 +593,7 @@ const termsEs: LegalDoc = {
       id: "referrals",
       heading: "11. Recompensas por recomendar",
       paragraphs: [
-        "Si es cliente de Serma con su cuenta al día y recomienda un negocio que se hace cliente de Serma, ese negocio recibe $100 de descuento en su pago de creación y usted recibe gratis un mes de la cuota de su plan mensual. El mes gratis se acredita en su siguiente factura después de que el negocio recomendado haga su primer pago mensual.",
+        "Si es cliente de Serma con su cuenta al día y recomienda un negocio que se hace cliente de Serma, usted recibe 1 mes gratis y ese negocio también recibe 1 mes gratis. Cada mes gratis se acredita en la siguiente factura después de que el negocio recomendado haga su primer pago mensual.",
         "Cada negocio nuevo cuenta una sola vez, y solo para el primer cliente que lo recomendó. No puede recomendarse a sí mismo ni a otro local de su propio negocio. Las recompensas no tienen valor en efectivo ni se cambian por dinero. No hay límite de negocios que puede recomendar. Serma puede cambiar o terminar el programa para recomendaciones futuras actualizando estos Términos; las recompensas ya ganadas se mantienen.",
       ],
       draft: true,

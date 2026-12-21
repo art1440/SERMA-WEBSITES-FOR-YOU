@@ -1018,6 +1018,8 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
           </div>
         </div>
 
+        <ReferralBand locale={locale} />
+
         <ul className="trust-strip">
           <li>{c.trustDown}</li>
           <li>{c.trustPreview}</li>
@@ -1053,7 +1055,6 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
         </div>
 
         <BuildFee />
-        <ReferralBand locale={locale} />
       </div>
     </section>
   );
