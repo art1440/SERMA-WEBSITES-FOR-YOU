@@ -887,14 +887,13 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
   };
 
   useEffect(() => {
-    const openFromLink = () => {
-      const fee = new URLSearchParams(window.location.search).get("fee");
-      if (window.location.hash !== "#build" && !fee) return;
-      setBuilderOpen(true);
+    const fee = new URLSearchParams(window.location.search).get("fee");
+    if (window.location.hash === "#build" || fee) setBuilderOpen(true);
+    const openFromHash = () => {
+      if (window.location.hash === "#build") setBuilderOpen(true);
     };
-    openFromLink();
-    window.addEventListener("hashchange", openFromLink);
-    return () => window.removeEventListener("hashchange", openFromLink);
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
   }, []);
 
   useEffect(() => {
@@ -902,7 +901,11 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
     const fee = new URLSearchParams(window.location.search).get("fee");
     if (window.location.hash !== "#build" && !fee) return;
     // Next.js resets scroll to the top after load, so jump again once that settles.
-    const go = () => document.getElementById("build")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    // Later in-page hash changes must not reuse a leftover fee query to pull the page back.
+    const go = () => {
+      if (window.location.hash && window.location.hash !== "#build") return;
+      document.getElementById("build")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    };
     const frame = window.requestAnimationFrame(go);
     const timer = window.setTimeout(go, 350);
     return () => {
