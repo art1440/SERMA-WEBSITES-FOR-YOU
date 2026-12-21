@@ -15,6 +15,7 @@ import { CalendarClock, Globe, Lock, Mail, Phone, PhoneMissed, Star } from "luci
 import { BootLoaderReady } from "@/components/layout/BootLoaderReady";
 import { ClientLoginModal } from "@/components/layout/ClientLoginModal";
 import { EnquiryForm } from "@/components/sections/EnquiryForm";
+import { GalleryFaq } from "@/components/preview/GalleryFaq";
 import { PlanBuilder } from "@/components/preview/PlanBuilder";
 import { ReferralBand } from "@/components/preview/ReferralBand";
 import { Wordmark } from "@/components/ui/Wordmark";
@@ -23,6 +24,12 @@ import { siteConfig } from "@/config/site";
 import { useLanguage } from "@/context/LanguageContext";
 import { NicheProvider } from "@/context/NicheContext";
 import { DEMOS, type DemoId } from "@/data/demos";
+import { barbershop } from "@/data/demos/barbershop";
+import { beauty } from "@/data/demos/beauty";
+import { contractor } from "@/data/demos/contractor";
+import { restaurant } from "@/data/demos/restaurant";
+import { salon } from "@/data/demos/salon";
+import { service } from "@/data/demos/service";
 import { BUILD_FEE, STRIPE_PAY, TIERS, usd, type AddonId, type OnceId, type RetentionId, type Tier } from "@/data/pricing";
 import { fill, type Locale } from "@/i18n/types";
 import { asset } from "@/lib/asset";
@@ -290,6 +297,14 @@ function Hero({ reduce }: { reduce: boolean }) {
               transition={{ duration: 1, ease: EASE, delay: 0.55 }}
             >
               {c.leadBefore}
+            </motion.p>
+            <motion.p
+              className="hero-what"
+              initial={still ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, ease: EASE, delay: 0.62 }}
+            >
+              {c.whatWeBuild}
             </motion.p>
             <motion.div
               className="ctas"
@@ -689,10 +704,19 @@ function Services() {
 /** Where each photo's subject sits, so the crop keeps it. */
 const FOCUS: Partial<Record<DemoId, string>> = { restaurant: "50% 78%", barbershop: "50% 40%" };
 const WORK_IDS: DemoId[] = ["restaurant", "barbershop", "contractor", "salon", "service", "beauty"];
+const WORK_HERO = {
+  restaurant: restaurant.hero.image,
+  barbershop: barbershop.hero.image,
+  contractor: contractor.hero.image,
+  salon: salon.hero.image,
+  service: service.hero.image,
+  beauty: beauty.hero.image,
+} as const;
 
 function WorkTile({ id }: { id: DemoId }) {
   const { locale, c } = useCopy();
   const demo = DEMOS.find((d) => d.id === id)!;
+  const photo = WORK_HERO[id];
   return (
     <article className="work-tile">
       <a href={demoHref(demo.href, locale)} className="work-photo" aria-label={`${c.visit}: ${demo.business}`}>
@@ -700,7 +724,7 @@ function WorkTile({ id }: { id: DemoId }) {
           src={asset(`/media/work/${id}/hero-wide-v1-640.webp`)}
           srcSet={`${asset(`/media/work/${id}/hero-wide-v1-640.webp`)} 640w, ${asset(`/media/work/${id}/hero-wide-v1.webp`)} 1600w`}
           sizes="(max-width: 760px) 84vw, 33vw"
-          alt=""
+          alt={photo.alt[locale]}
           loading="lazy"
           style={{ objectPosition: FOCUS[id] }}
         />
@@ -1050,7 +1074,7 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
 /* ------------------------------------------------------------------ Finale */
 
 function Finale() {
-  const { c } = useCopy();
+  const { locale, c } = useCopy();
   const phone = usePhone();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
@@ -1060,7 +1084,7 @@ function Finale() {
       src={asset("/media/work/barbershop/hero-wide-v1-640.webp")}
       srcSet={`${asset("/media/work/barbershop/hero-wide-v1-640.webp")} 640w, ${asset("/media/work/barbershop/hero-wide-v1.webp")} 1600w`}
       sizes="100vw"
-      alt=""
+      alt={barbershop.hero.image.alt[locale]}
       loading="lazy"
     />
   );
@@ -1253,6 +1277,7 @@ export function GalleryPreview() {
           <Work />
           <Pricing onChoose={setPick} />
           <Finale />
+          <GalleryFaq />
           <Enquire pick={pick} />
         </main>
         <Footer />

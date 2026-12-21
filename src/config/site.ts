@@ -17,5 +17,5 @@ export const siteConfig = {
     es: "el Estado de Texas, Estados Unidos",
   },
   /** Bump this whenever the legal pages change. */
-  legalLastUpdated: "2026-12-01",
+  legalLastUpdated: "2026-12-21",
 } as const;

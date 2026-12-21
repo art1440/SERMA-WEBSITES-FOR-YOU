@@ -106,7 +106,10 @@ export function EnquiryForm({ prefill }: { prefill?: string } = {}) {
   function check(name: Field, raw: FormDataEntryValue | null): string {
     if (name === "consent") return raw === "yes" ? "" : E.errConsent[locale];
     const v = clean(raw, MAX[name], name === "need");
-    if (!v) return { name: E.errName, business: E.errBusiness, phone: E.errPhone, need: E.errNeed }[name][locale];
+    if (!v) {
+      if (name === "need") return "";
+      return { name: E.errName, business: E.errBusiness, phone: E.errPhone, need: E.errNeed }[name][locale];
+    }
     if (name === "phone" && !phoneValid(v)) return E.errPhone[locale];
     return "";
   }
@@ -129,7 +132,7 @@ export function EnquiryForm({ prefill }: { prefill?: string } = {}) {
   const a11y = (name: Field, hint?: string) => ({
     "aria-invalid": errors[name] ? (true as const) : undefined,
     "aria-describedby": [errors[name] ? `enquiry-${name}-err` : "", hint ?? ""].filter(Boolean).join(" ") || undefined,
-    "aria-required": true as const,
+    "aria-required": name === "need" ? undefined : (true as const),
   });
 
   const err = (name: Field): ReactNode =>
@@ -306,7 +309,9 @@ export function EnquiryForm({ prefill }: { prefill?: string } = {}) {
         </label>
 
         <label className="block">
-          <span className="eyebrow text-ash">{t.pricing.fieldNeed}</span>
+          <span className="eyebrow text-ash">
+            {t.pricing.fieldNeed} <span className="normal-case opacity-80">({E.optional[locale]})</span>
+          </span>
           <textarea
             ref={needRef}
             name="need"
@@ -376,7 +381,7 @@ export function EnquiryForm({ prefill }: { prefill?: string } = {}) {
               </motion.div>
             ) : (
               <motion.div key="send" {...swap}>
-                <button type="submit" disabled={sending} className="btn-aqua">
+                <button type="submit" disabled={sending} className="btn-aqua enquire-submit">
                   {sending ? t.pricing.sending : t.pricing.submit}
                   {sending ? (
                     <Loader2 aria-hidden="true" size={16} strokeWidth={1.75} className="animate-spin" />

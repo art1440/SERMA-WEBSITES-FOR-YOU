@@ -66,7 +66,7 @@ export const BUILD_FEE = {
   },
   body: {
     en: "Your build fee depends on pages, services, photos, and extras like booking. We quote it before you commit. You pay only after you see the finished site and say yes.",
-    es: "Su pago de creación depende de páginas, servicios, fotos y extras como citas. Se lo cotizamos antes de que se comprometa. Paga solo después de ver el sitio terminado y decir que sí.",
+    es: "Su pago de creación depende de páginas, servicios, fotos y extras como citas. Se lo cotizamos antes de que se comprometa. Pague solo después de ver el sitio terminado y decir que sí.",
   },
 } as const;
 
@@ -90,7 +90,7 @@ export const TIERS: Tier[] = [
     },
     bestFor: {
       en: "Best for: a pro website that gets you found.",
-      es: "Ideal para: un sitio profesional que lo haga encontrar.",
+      es: "Ideal para: un sitio profesional para que sus clientes lo encuentren.",
     },
     price: { amount: 149, from: false },
     closer: {
@@ -157,7 +157,7 @@ export const TIERS: Tier[] = [
         es: "Los clientes contentos reciben un pedido de reseña después de la visita.",
       },
       {
-        lead: { en: "One return system", es: "Un sistema para que vuelvan" },
+        lead: { en: "Automatic come-back & rebooking texts", es: "Mensajes automáticos para que sus clientes regresen" },
         en: "Pick repeat-customer texts, QR rewards, or missed-call texts.",
         es: "Elija mensajes para que vuelvan, recompensas QR o mensajes por llamadas perdidas.",
       },
@@ -165,11 +165,6 @@ export const TIERS: Tier[] = [
         lead: { en: "Monthly report", es: "Informe mensual" },
         en: "Calls and results, in plain numbers.",
         es: "Llamadas y resultados, en números claros.",
-      },
-      {
-        lead: { en: "Foundation included", es: "Fundación incluida" },
-        en: "The phone-ready site, hosting, and monthly updates.",
-        es: "El sitio para el teléfono, hospedaje y cambios mensuales.",
       },
     ],
   },
