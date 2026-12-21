@@ -199,7 +199,7 @@ export function SalonDemo() {
           imgClassName="lg:[object-position:0%_20%]"
           scrims={HERO_SCRIMS}
         />
-        <div className="flex flex-1 flex-col px-4 pb-7 pt-5 sm:px-8 sm:pb-12 sm:pt-8 lg:px-14 lg:pb-16 lg:pt-10">
+        <div className="flex flex-1 flex-col px-4 pb-32 pt-5 sm:px-8 sm:pb-12 sm:pt-8 lg:px-14 lg:pb-16 lg:pt-10">
           <HeroRise delay={0.05}>
             <p className={`${KICKER} text-[#3B1F2B]`}>
               {L(c.hero.kicker)}
@@ -286,7 +286,7 @@ export function SalonDemo() {
               { id: "bridal", label: locale === "es" ? "Novias" : "Bridal" },
             ]}
             tabClassName="rounded-full border border-[#3B1F2B]/20 px-4 py-2 text-[0.8125rem] font-medium uppercase tracking-[0.14em] text-[#3B1F2B] transition-colors hover:border-[#9B4A6B]"
-            activeClassName="border-[#9B4A6B] bg-[#9B4A6B] text-[#F6E9EA]"
+            activeClassName="rounded-full border border-[#9B4A6B] bg-[#9B4A6B] px-4 py-2 text-[0.8125rem] font-medium uppercase tracking-[0.14em] text-[#F6E9EA]"
           />
           <HoverPreview images={menuItems.map((s) => s.image)} frameClassName="w-[230px] aspect-[3/4] rounded-t-[999px]" className="min-w-0">
             {(bind) => (

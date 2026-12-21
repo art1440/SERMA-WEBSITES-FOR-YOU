@@ -93,7 +93,7 @@ export function BarbershopDemo() {
       */}
       <RazorCutHero
         lines={[L(c.hero.lines[0]), L(c.hero.lines[1])]}
-        className="relative isolate flex flex-col overflow-hidden px-4 pb-8 pt-5 sm:px-8 sm:pb-12 sm:pt-8 lg:px-[max(3rem,calc((100%_-_1384px)/2))] lg:pb-14"
+        className="relative isolate flex flex-col overflow-hidden px-4 pb-32 pt-5 sm:px-8 sm:pb-12 sm:pt-8 lg:px-[max(3rem,calc((100%_-_1384px)/2))] lg:pb-14"
         style={{ minHeight: `min(960px, max(560px, calc(100svh - var(--demo-ribbon) - ${NAV_H}px)))` }}
         headlineClassName={`${DISPLAY} text-[clamp(48px,10vw,176px)] leading-[0.9] tracking-[-0.02em] text-[#EFE6D6]`}
         before={
@@ -164,7 +164,7 @@ export function BarbershopDemo() {
               { id: "combos", label: locale === "es" ? "Combos" : "Combos" },
             ]}
             tabClassName="rounded-full border border-[#EFE6D6]/25 px-4 py-2 text-[0.8125rem] font-semibold uppercase tracking-[0.12em] text-[#EFE6D6] transition-colors hover:border-[#C9A45C]"
-            activeClassName="border-[#C9A45C] bg-[#C9A45C] text-[#0E0E0E]"
+            activeClassName="rounded-full border border-[#C9A45C] bg-[#C9A45C] px-4 py-2 text-[0.8125rem] font-semibold uppercase tracking-[0.12em] text-[#0E0E0E]"
           />
           <PriceList items={menuItems} note={c.services.note} minutes={c.services.minutes} L={L} />
         </div>

@@ -366,12 +366,12 @@ function QuoteFlow({
 }
 
 const STICKY: Record<DemoId, string> = {
-  barbershop: "border-[#EFE6D6]/10 bg-[#0E0E0E]/95 text-[#EFE6D6]",
-  salon: "border-[#3B1F2B]/10 bg-[#F6E9EA]/95 text-[#3B1F2B]",
-  beauty: "border-[#E8EFE9]/10 bg-[#1E2A24]/95 text-[#E8EFE9]",
-  restaurant: "border-[#F7E4CF]/10 bg-[#2A0F0C]/95 text-[#F7E4CF]",
-  contractor: "border-[#9BB8E0]/25 bg-[#0F2440]/95 text-[#E9F0FA]",
-  service: "border-[#0C3A36]/10 bg-[#EAF6F4]/95 text-[#0C3A36]",
+  barbershop: "border-[#EFE6D6]/10 bg-[#0E0E0E] text-[#EFE6D6]",
+  salon: "border-[#3B1F2B]/10 bg-[#F6E9EA] text-[#3B1F2B]",
+  beauty: "border-[#E8EFE9]/10 bg-[#1E2A24] text-[#E8EFE9]",
+  restaurant: "border-[#F7E4CF]/10 bg-[#2A0F0C] text-[#F7E4CF]",
+  contractor: "border-[#9BB8E0]/25 bg-[#0F2440] text-[#E9F0FA]",
+  service: "border-[#0C3A36]/10 bg-[#EAF6F4] text-[#0C3A36]",
 };
 
 const STICKY_PRIMARY: Record<DemoId, string> = {
@@ -395,7 +395,7 @@ export function DemoFlows({ id }: { id: DemoId }) {
       ? locale === "es"
         ? "Pedir"
         : "Order"
-      : id === "contractor" || id === "service"
+      : id === "contractor"
         ? locale === "es"
           ? "Cotizar"
           : "Quote"
@@ -409,12 +409,12 @@ export function DemoFlows({ id }: { id: DemoId }) {
         href={mapsHref(address)}
         target="_blank"
         rel="noreferrer"
-        className="inline-flex h-12 flex-1 items-center justify-center rounded-full border border-current/30 text-[0.9375rem] font-semibold"
+        className="inline-flex h-12 flex-1 items-center justify-center rounded-full border-2 border-current text-[0.9375rem] font-semibold"
       >
         {demoFlowCopy.directions[locale]}
       </a>
     ) : (
-      <a href={telHref(phone)} className="inline-flex h-12 flex-1 items-center justify-center rounded-full border border-current/30 text-[0.9375rem] font-semibold">
+      <a href={telHref(phone)} className="inline-flex h-12 flex-1 items-center justify-center rounded-full border-2 border-current text-[0.9375rem] font-semibold">
         {demoFlowCopy.call[locale]}
       </a>
     );

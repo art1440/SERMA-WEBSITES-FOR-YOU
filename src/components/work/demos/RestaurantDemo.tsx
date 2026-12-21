@@ -142,7 +142,7 @@ export function RestaurantDemo() {
             onChange={setMenuTab}
             tabs={c.menu.courses.map((course) => ({ id: course.id, label: L(course.title) }))}
             tabClassName="rounded-full border border-[#F7E4CF]/25 px-4 py-2 text-[0.875rem] font-semibold text-[#F7E4CF] transition-colors hover:border-[#E0902F]"
-            activeClassName="border-[#E0902F] bg-[#E0902F] text-[#2A0F0C]"
+            activeClassName="rounded-full border border-[#E0902F] bg-[#E0902F] px-4 py-2 text-[0.875rem] font-semibold text-[#2A0F0C]"
           />
           <ul className="mt-6 divide-y divide-[#F7E4CF]/12 rounded-2xl border border-[#F7E4CF]/12 bg-[#1E0907] px-5">
             {tabCourse.items.map((item) => (

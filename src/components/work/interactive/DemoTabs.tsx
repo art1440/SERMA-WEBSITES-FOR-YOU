@@ -30,7 +30,7 @@ export function DemoTabs({
             role="tab"
             aria-selected={selected}
             onClick={() => onChange(tab.id)}
-            className={`${tabClassName} ${selected ? activeClassName : ""}`}
+            className={selected ? activeClassName : tabClassName}
           >
             {tab.label}
           </button>

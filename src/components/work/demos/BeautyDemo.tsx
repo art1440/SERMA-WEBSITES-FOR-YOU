@@ -237,7 +237,7 @@ export function BeautyDemo() {
             "max-sm:hidden bg-gradient-to-t from-[#1E2A24]/70 via-[#1E2A24]/15 via-30% to-transparent to-55%",
           ]}
         />
-        <div className={`${WRAP} flex w-full flex-1 flex-col justify-end pb-10 pt-8 sm:pb-16 sm:pt-14 lg:pb-14`}>
+        <div className={`${WRAP} flex w-full flex-1 flex-col justify-end pb-32 pt-8 sm:pb-16 sm:pt-14 lg:pb-14`}>
           <HeroHeadline lines={c.hero.headline.map(L)} />
           <div className="mt-7 grid gap-x-16 sm:mt-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
             <div>
@@ -295,7 +295,7 @@ export function BeautyDemo() {
               { id: "facial", label: locale === "es" ? "Piel" : "Skin" },
             ]}
             tabClassName="rounded-full border border-[#E8EFE9]/25 px-4 py-2 text-[0.875rem] font-semibold text-[#E8EFE9] transition-colors hover:border-[#9CC5A6]"
-            activeClassName="border-[#9CC5A6] bg-[#9CC5A6] text-[#1E2A24]"
+            activeClassName="rounded-full border border-[#9CC5A6] bg-[#9CC5A6] px-4 py-2 text-[0.875rem] font-semibold text-[#1E2A24]"
           />
           <ul className="mt-8 divide-y divide-[#E8EFE9]/12 rounded-[28px] bg-[#26352D] px-5">
             {priced.map((t) => (

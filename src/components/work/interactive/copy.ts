@@ -19,4 +19,5 @@ export const demoFlowCopy = {
   openNow: { en: "Open now", es: "Abierto ahora" } satisfies L10n,
   closedNow: { en: "Closed now", es: "Cerrado ahora" } satisfies L10n,
   todayHours: { en: "Today", es: "Hoy" } satisfies L10n,
+  closedToday: { en: "Closed today", es: "Cerrado hoy" } satisfies L10n,
 };

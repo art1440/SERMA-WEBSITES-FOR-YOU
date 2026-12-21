@@ -36,8 +36,9 @@ export function HoursPill({
         {open ? demoFlowCopy.openNow[locale] : demoFlowCopy.closedNow[locale]}
       </span>
       <span>
-        {demoFlowCopy.todayHours[locale]}
-        {status.todayLabel ? ` · ${status.todayLabel}` : ""}
+        {status.todayLabel
+          ? `${demoFlowCopy.todayHours[locale]} · ${status.todayLabel}`
+          : demoFlowCopy.closedToday[locale]}
         {` · ${location}`}
       </span>
     </p>

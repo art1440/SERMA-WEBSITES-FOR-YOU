@@ -129,7 +129,7 @@ export function DemoShell({ id, className, children }: { id: DemoId; className?:
             className="focus:outline-none"
             style={{
               paddingTop: showRibbon ? 40 : undefined,
-              paddingBottom: capture ? undefined : 88,
+              paddingBottom: capture ? undefined : 120,
             }}
           >
             {children}
