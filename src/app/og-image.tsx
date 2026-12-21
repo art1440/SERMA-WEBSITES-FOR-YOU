@@ -93,7 +93,7 @@ export default function Image() {
             }}
           >
             <span>More clients.</span>
-            <span style={{ color: "#C9A227" }}>More money.</span>
+            <span>More money.</span>
           </div>
           <div style={{ marginTop: 28, fontSize: 30, color: BRAND.textSoft }}>
             Preview it free. Pay only when you love it.
