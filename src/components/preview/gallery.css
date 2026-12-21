@@ -1919,6 +1919,12 @@ html:has(.gx) #enquire {
   background: #05070b;
   color: #ffffff;
 }
+.gx .pricing-builder {
+  --glow-sand: #93c5fd;
+  --glow-blue: #60a5fa;
+  --accent-dark: #93c5fd;
+}
+.gx .pricing-builder[hidden] { display: none; }
 .gx .pricing-builder .builder { margin-top: 0; }
 .gx .pricing-x .pricing-builder .h2,
 .gx .pricing-x .pricing-builder .h3,

@@ -880,10 +880,36 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
   const pickGoal = (id: Tier["id"]) => {
     setGoal(id);
     setBuilderPlan(id);
-    if (!phone) return;
+    // Cards stack below 900px, including tablets, so bring the chosen card into view.
+    if (!window.matchMedia("(max-width: 900px)").matches) return;
     const card = document.getElementById(`plan-${id}`);
     card?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
   };
+
+  useEffect(() => {
+    const openFromLink = () => {
+      const fee = new URLSearchParams(window.location.search).get("fee");
+      if (window.location.hash !== "#build" && !fee) return;
+      setBuilderOpen(true);
+    };
+    openFromLink();
+    window.addEventListener("hashchange", openFromLink);
+    return () => window.removeEventListener("hashchange", openFromLink);
+  }, []);
+
+  useEffect(() => {
+    if (!builderOpen) return;
+    const fee = new URLSearchParams(window.location.search).get("fee");
+    if (window.location.hash !== "#build" && !fee) return;
+    // Next.js resets scroll to the top after load, so jump again once that settles.
+    const go = () => document.getElementById("build")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    const frame = window.requestAnimationFrame(go);
+    const timer = window.setTimeout(go, 350);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+    };
+  }, [builderOpen, reduce]);
 
   return (
     <section id="pricing" className="tile pricing-x" aria-labelledby="pricing-title">
@@ -994,23 +1020,21 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
           >
             {builderOpen ? c.builderClose : c.builderToggle}
           </button>
-          {builderOpen ? (
-            <div className="pricing-builder dark" data-nav-dark>
-              <PlanBuilder
-                locale={locale}
-                plan={builderPlan}
-                onPlan={setBuilderPlan}
-                addons={addons}
-                onAddons={setAddons}
-                once={once}
-                onOnce={setOnce}
-                retention={retention}
-                onRetention={setRetention}
-                href={PREVIEW_CTA}
-                onSend={(tier, summary) => onChoose({ tier, summary })}
-              />
-            </div>
-          ) : null}
+          <div className="pricing-builder dark" data-nav-dark hidden={!builderOpen}>
+            <PlanBuilder
+              locale={locale}
+              plan={builderPlan}
+              onPlan={setBuilderPlan}
+              addons={addons}
+              onAddons={setAddons}
+              once={once}
+              onOnce={setOnce}
+              retention={retention}
+              onRetention={setRetention}
+              href={PREVIEW_CTA}
+              onSend={(tier, summary) => onChoose({ tier, summary })}
+            />
+          </div>
         </div>
 
         <BuildFee />
