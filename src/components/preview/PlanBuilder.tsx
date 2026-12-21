@@ -96,7 +96,7 @@ const COPY = {
     feeLine: "+ build fee, quoted for your business",
     haveTitle: (price: string) => `All included for just ${price}/mo`,
     haveBody: (price: string, value: string) =>
-      `You get everything—Google reviews, automatic repeat-customer texts, missed-call text-back, slow-day promos, Maps updates, and call tracking—all inside your ${price}/mo price (over ${value}/mo in value if bought separately).`,
+      `Reviews, repeat-customer texts, missed-call text-back, slow-day promos, Maps updates, and call tracking, all in your ${price}/mo (over ${value}/mo if bought separately).`,
     saveTitle: (n: number, v: string, name: string) => `${name} includes ${n === 1 ? "this" : `all ${n} of these`} for ${v}.`,
     saveBody: (v: string) => `Switch and save ${v} a month.`,
     same: "For the same price,",
@@ -117,7 +117,7 @@ const COPY = {
     savedFull: (v: string) => `You save ${v} by paying the build fee in full.`,
     perYr: "/yr",
     onceTitle: "One-time extras",
-    onceHint: "Paid once, with your build fee. Real photos and a sharp logo make the whole site look premium.",
+    onceHint: "Paid once, with your build fee. Real photos and a sharp logo help more visitors call.",
     once: "once",
     onceLine: "One-time extras",
     send: "Request Free Preview",
@@ -166,7 +166,7 @@ const COPY = {
     feeLine: "+ pago de creación, cotizado para su negocio",
     haveTitle: (price: string) => `Todo incluido por solo ${price}/mes`,
     haveBody: (price: string, value: string) =>
-      `Recibe todo: reseñas de Google, mensajes automáticos para que vuelvan sus clientes, respuesta si pierde una llamada, promociones para días flojos, fotos en Maps y conteo de llamadas. Todo va dentro de su precio de ${price}/mes (más de ${value}/mes de valor si se compran por separado).`,
+      `Reseñas, mensajes para que vuelvan, respuesta a llamadas perdidas, días flojos, fotos en Maps y conteo de llamadas, todo en sus ${price}/mes (más de ${value}/mes si se compran por separado).`,
     saveTitle: (n: number, v: string, name: string) => `${name} incluye ${n === 1 ? "esto" : `estos ${n} extras`} por ${v}.`,
     saveBody: (v: string) => `Cámbiese y ahorre ${v} al mes.`,
     same: "Por el mismo precio,",
@@ -187,8 +187,7 @@ const COPY = {
     savedFull: (v: string) => `Ahorra ${v} pagando la creación completa.`,
     perYr: "/año",
     onceTitle: "Extras de un solo pago",
-    onceHint:
-      "Se pagan una vez, junto con la creación. Fotos reales y un logo nítido hacen que todo el sitio se vea premium.",
+    onceHint: "Se pagan una vez, junto con la creación. Fotos reales y un logo nítido ayudan a que más gente llame.",
     once: "una vez",
     onceLine: "Extras de un solo pago",
     send: "Pedir vista previa gratis",

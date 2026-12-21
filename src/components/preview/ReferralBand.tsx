@@ -23,7 +23,7 @@ const COPY = {
     eyebrow: "Referral rewards",
     title: (m: string) => `Send us a business. Get ${m} free.`,
     body: (off: string) =>
-      `Know an owner whose website is holding them back? Send them our way. They get ${off} off their build fee, and when their site goes live, your next month is on us. No limit: refer three, get three free months.`,
+      `Send us a business. They get ${off} off their build fee, and your next month is free when their site goes live. No limit.`,
     you: "You",
     them: "A business you know",
     gift: (m: string) => `${m} free`,
@@ -41,7 +41,7 @@ const COPY = {
     eyebrow: "Recompensas por recomendar",
     title: (m: string) => `Recomiéndenos un negocio. Reciba ${m} gratis.`,
     body: (off: string) =>
-      `¿Conoce a un dueño cuyo sitio web lo está frenando? Mándenoslo. Recibe ${off} de descuento en su creación y, cuando su sitio esté en línea, su próximo mes corre por nuestra cuenta. Sin límite: recomiende tres y reciba tres meses gratis.`,
+      `Recomiéndenos un negocio. Recibe ${off} de descuento en su creación, y su próximo mes es gratis cuando su sitio salga en línea. Sin límite.`,
     you: "Usted",
     them: "Un negocio que conoce",
     gift: (m: string) => `${m} gratis`,
@@ -101,8 +101,8 @@ export function ReferralBand({ locale = "en" }: { locale?: Locale }) {
         <svg viewBox="0 0 320 170" className="ref-arc">
           <defs>
             <linearGradient id="ref-grad" x1="0" x2="1">
-              <stop offset="0" stopColor="#f0c987" />
-              <stop offset="1" stopColor="#9fb8ff" />
+              <stop offset="0" stopColor="#2563eb" />
+              <stop offset="1" stopColor="#60a5fa" />
             </linearGradient>
           </defs>
           {/* The dots stay dots: a solid stroke draws inside a mask and reveals the dotted line. */}
