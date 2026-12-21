@@ -268,7 +268,7 @@ export type Dictionary = Widen<typeof en>;
  */
 const es: Dictionary = {
   meta: {
-    title: "SermaWebDesign — Sitios web que le traen más clientes y más visitas",
+    title: "SermaWebDesign — Más clientes. Más dinero.",
   },
   common: {
     skipToContent: "Saltar al contenido principal",

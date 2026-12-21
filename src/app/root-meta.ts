@@ -9,7 +9,7 @@ const SITE_DESCRIPTION =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "SermaWebDesign — More Clients, Repeat Visits, Real Revenue",
+    default: "SermaWebDesign — More Clients. More Money.",
     template: "%s — SermaWebDesign",
   },
   description: SITE_DESCRIPTION,
@@ -25,18 +25,18 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "SermaWebDesign",
-    title: "More clients, repeat visits, and real revenue",
+    title: "More clients. More money.",
     description:
       "Your next customer is searching for you right now. We build the website and follow-up that make them call you, and you don’t pay until you’ve seen it and said yes.",
     // Stable URL. The generator lives in src/app/og-image.tsx; the static build also
     // copies its output to /opengraph-image (see scripts/stabilize-og.mjs).
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SERMA — More clients, repeat visits, and real revenue." }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SERMA — More clients. More money." }],
     locale: "en_US",
     alternateLocale: ["es_US"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "More clients, repeat visits, and real revenue",
+    title: "More clients. More money.",
     description: "Your next customer is searching for you. We build the website and follow-up that make them call you. Pay only when you love it.",
     images: ["/opengraph-image"],
   },

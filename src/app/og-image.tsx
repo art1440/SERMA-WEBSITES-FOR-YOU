@@ -10,7 +10,7 @@ import {
 
 /** Rendered once at build time; works with `output: "export"`. */
 export const dynamic = "force-static";
-export const alt = "SERMA — More clients, repeat visits, and real revenue.";
+export const alt = "SERMA — More clients. More money.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -82,18 +82,21 @@ export default function Image() {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div
             style={{
-              fontSize: 76,
+              display: "flex",
+              flexDirection: "column",
+              fontSize: 84,
               fontWeight: 800,
-              lineHeight: 1.04,
+              lineHeight: 0.98,
               letterSpacing: -3,
               color: BRAND.text,
               maxWidth: 900,
             }}
           >
-            More clients. Repeat visits. Real revenue.
+            <span>More clients.</span>
+            <span style={{ color: "#C9A227" }}>More money.</span>
           </div>
           <div style={{ marginTop: 28, fontSize: 30, color: BRAND.textSoft }}>
-            Built for you. See it finished before you pay.
+            Preview it free. Pay only when you love it.
           </div>
         </div>
       </div>

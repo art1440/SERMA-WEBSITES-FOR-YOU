@@ -271,7 +271,7 @@ function Hero({ reduce }: { reduce: boolean }) {
                     >
                       {w}
                     </motion.span>
-                  </span>{" "}
+                  </span>
                 </Fragment>
               ))}
               <span className="wmask accent-mask">
@@ -286,7 +286,7 @@ function Hero({ reduce }: { reduce: boolean }) {
               </span>
             </h1>
             <motion.p
-              className="lead"
+              className="lead hero-promise"
               initial={still ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, ease: EASE, delay: 0.55 }}
