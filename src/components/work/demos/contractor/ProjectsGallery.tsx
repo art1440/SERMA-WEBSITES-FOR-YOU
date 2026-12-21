@@ -131,7 +131,6 @@ export function ProjectsGallery({
         className="demo-display mt-5 text-balance text-[clamp(2.5rem,9vw,3.25rem)] font-extrabold leading-[0.95] tracking-[-0.005em] text-[#E9F0FA] lg:text-[clamp(3.25rem,4.6vw,4.75rem)]"
       />
       <p className="mt-6 max-w-[40ch] text-[1.0625rem] leading-relaxed text-[#C4D5EC]">{L(projects.intro)}</p>
-      {toolbar ? <div className="mt-6">{toolbar}</div> : null}
     </div>
   );
 
@@ -145,8 +144,12 @@ export function ProjectsGallery({
     >
       {/* Unpinned (phones, tablets, still), the heading sits above the scroller so the first card is in view. */}
       {!pinned && <div className="mx-auto mb-10 w-full max-w-[1360px] px-4 sm:px-6 lg:px-10">{lead}</div>}
+      {toolbar ? (
+        <div className="sticky z-30 border-y border-[#9BB8E0]/20 bg-[#0F2440]/95 px-4 py-3 sm:px-6 lg:px-10" style={{ top: UNDER_HEADER }}>
+          <div className="mx-auto w-full max-w-[1360px]">{toolbar}</div>
+        </div>
+      ) : null}
       <HorizontalGallery
-        key={projects.items.map((p) => p.id).join("-")}
         label={L(projects.label)}
         top={UNDER_HEADER}
         lead={pinned ? lead : undefined}
