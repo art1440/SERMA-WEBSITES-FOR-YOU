@@ -47,9 +47,14 @@ const DAY_INDEX: Record<string, number> = {
 
 function daysCovered(label: string): number[] {
   const lower = label.toLowerCase().replace(/\./g, "");
-  const found = Object.entries(DAY_INDEX)
-    .filter(([name]) => lower.includes(name))
-    .map(([, n]) => n);
+  const hits = Object.entries(DAY_INDEX)
+    .map(([name, n]) => ({ n, at: lower.indexOf(name) }))
+    .filter((hit) => hit.at >= 0)
+    .sort((a, b) => a.at - b.at);
+  const found: number[] = [];
+  for (const hit of hits) {
+    if (!found.includes(hit.n)) found.push(hit.n);
+  }
   if (found.length >= 2 && /to|–|-|a /.test(lower)) {
     const start = found[0];
     const end = found[found.length - 1];
@@ -62,7 +67,7 @@ function daysCovered(label: string): number[] {
     }
     return out;
   }
-  return [...new Set(found)];
+  return found;
 }
 
 export function hoursForToday(
@@ -71,14 +76,16 @@ export function hoursForToday(
 ): { open: boolean; todayLabel: string | null } {
   const today = now.getDay();
   const minutes = now.getHours() * 60 + now.getMinutes();
+  let fallback: { open: boolean; todayLabel: string | null } = { open: false, todayLabel: null };
   for (const row of hours) {
     if (!daysCovered(row.days).includes(today)) continue;
     const range = parseRange(row.time);
     if (!range) return { open: false, todayLabel: row.time };
     const open = range.end > range.start ? minutes >= range.start && minutes < range.end : minutes >= range.start || minutes < range.end;
-    return { open, todayLabel: row.time };
+    if (open) return { open, todayLabel: row.time };
+    fallback = { open, todayLabel: row.time };
   }
-  return { open: false, todayLabel: null };
+  return fallback;
 }
 
 export function upcomingDays(count = 6, now = new Date()): Date[] {
