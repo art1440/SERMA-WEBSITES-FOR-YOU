@@ -13,6 +13,28 @@ function CheckMark() {
   );
 }
 
+/** Document Y that ignores temporary transforms such as the plan cards' entrance rise. */
+function layoutTop(el: HTMLElement) {
+  let y = 0;
+  let node: HTMLElement | null = el;
+  while (node) {
+    y += node.offsetTop;
+    node = node.offsetParent as HTMLElement | null;
+  }
+  return y;
+}
+
+function alignPartner(behavior: ScrollBehavior) {
+  const plan = document.getElementById("plan-partner");
+  if (!plan) return;
+  const nav = document.querySelector(".nav");
+  const navH = nav?.getBoundingClientRect().height ?? 52;
+  const flag = plan.querySelector(".flag");
+  const flagLift = flag ? Math.max(0, plan.getBoundingClientRect().top - flag.getBoundingClientRect().top) : 16;
+  const top = layoutTop(plan) - navH - flagLift - 16;
+  window.scrollTo({ top: Math.max(0, top), behavior });
+}
+
 /** Side-by-side 2026 market costs vs. Serma, sitting directly above the three pricing cards. */
 export function CostCompare() {
   const { locale } = useLanguage();
@@ -21,10 +43,9 @@ export function CostCompare() {
 
   const goToPartner = (e: MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    const plan = document.getElementById("plan-partner");
-    if (!plan) return;
-    const top = plan.getBoundingClientRect().top + window.scrollY - 72;
-    window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+    alignPartner(reduce ? "auto" : "smooth");
+    // Rise finishes after the cards enter view, so land once more on the resting position.
+    if (!reduce) window.setTimeout(() => alignPartner("auto"), 1000);
   };
 
   return (
