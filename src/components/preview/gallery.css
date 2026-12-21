@@ -1358,6 +1358,7 @@ html:has(.gx) #enquire {
   flex-direction: column;
   align-items: stretch;
   gap: 10px;
+  flex-wrap: wrap;
 }
 .gx .enquire .enquire-text {
   display: inline-flex;
@@ -1371,6 +1372,8 @@ html:has(.gx) #enquire {
   color: #ffffff;
   font-weight: 800;
   text-decoration: none;
+  white-space: nowrap;
+  flex: 0 0 auto;
   box-shadow: inset 0 0 0 2px #34d399;
 }
 .gx .enquire .enquire-text:hover { background: rgba(52, 211, 153, 0.12); }
@@ -1391,6 +1394,7 @@ html:has(.gx) #enquire {
     flex-direction: row;
     align-items: center;
   }
+  .gx .enquire .enquire-submit { flex: 0 0 auto; }
 }
 .gx .enquire .field:focus { border-color: #2563eb; }
 .gx .enquire input[type="checkbox"] { accent-color: #2563eb; }
