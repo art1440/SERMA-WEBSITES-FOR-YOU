@@ -553,7 +553,7 @@ const WHY_MARKS = [
 function Why() {
   const { c } = useCopy();
   return (
-    <section id="why" className="tile why dark" aria-labelledby="why-title" data-nav-dark>
+    <section id="why" className="tile why" aria-labelledby="why-title">
       <span id="why-serma" className="anchor-alias" aria-hidden="true" />
       <div className="wrap">
         <Rise className="center">
@@ -926,7 +926,7 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
   }, [builderOpen, reduce]);
 
   return (
-    <section id="pricing" className="tile pricing-x" aria-labelledby="pricing-title">
+    <section id="pricing" className="tile pricing-x dark" aria-labelledby="pricing-title" data-nav-dark>
       <div className="wrap">
         <Rise className="center">
           <p className="eyebrow">{c.pricingEyebrow}</p>
@@ -1109,7 +1109,7 @@ function Enquire({ pick }: { pick: Pick | null }) {
   const p = t.pricing;
   const phone = siteConfig.contactPhone;
   return (
-    <section id="enquire" className="tile dark enquire" aria-labelledby="enquire-title" data-nav-dark>
+    <section id="enquire" className="tile enquire" aria-labelledby="enquire-title">
       <div className="wrap enquire-grid">
         <Rise className="enquire-copy">
           <p className="eyebrow">{c.enquireEyebrow}</p>
@@ -1132,7 +1132,7 @@ function Enquire({ pick }: { pick: Pick | null }) {
             ) : null}
           </div>
         </Rise>
-        <Rise delay={0.1} className="enquire-panel hero-night">
+        <Rise delay={0.1} className="enquire-panel">
           <div className="enquire-head">
             <p className="enquire-label">{p.formLabel}</p>
             <AnimatePresence mode="popLayout" initial={false}>
@@ -1160,7 +1160,7 @@ function Enquire({ pick }: { pick: Pick | null }) {
 function Footer() {
   const { locale, c } = useCopy();
   return (
-    <footer className="foot">
+    <footer className="foot" data-nav-dark>
       <div className="wrap">
         <p className="foot-note">{c.footNote}</p>
         <div className="foot-cols">
