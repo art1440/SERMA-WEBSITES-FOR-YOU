@@ -23,7 +23,6 @@ import { siteConfig } from "@/config/site";
 import { useLanguage } from "@/context/LanguageContext";
 import { NicheProvider } from "@/context/NicheContext";
 import { DEMOS, type DemoId } from "@/data/demos";
-import { NICHES } from "@/data/niches";
 import { BUILD_FEE, PLAN, STRIPE_PAY, TIERS, usd, type AddonId, type OnceId, type RetentionId, type Tier } from "@/data/pricing";
 import { fill, type Locale } from "@/i18n/types";
 import { asset } from "@/lib/asset";
@@ -387,7 +386,7 @@ function Statement({ reduce }: { reduce: boolean }) {
   const ys = [aY, bY, youY];
 
   return (
-    <section ref={ref} className={`statement dark${rest ? " static" : ""}`} aria-labelledby="statement-title" data-nav-dark>
+    <section ref={ref} className={`statement${rest ? " static" : ""}`} aria-labelledby="statement-title">
       <div className="statement-pin">
         <div className="hero-aurora st-aurora" aria-hidden="true">
           <span className="hb hb1" />
@@ -501,7 +500,7 @@ function Result({
 function Steps() {
   const { c } = useCopy();
   return (
-    <section id="how" className="steps dark" aria-labelledby="how-title" data-nav-dark>
+    <section id="how" className="steps" aria-labelledby="how-title">
       <div className="wrap">
         <Rise className="center">
           <p className="eyebrow">{c.howEyebrow}</p>
@@ -687,74 +686,118 @@ function Services() {
 
 /* ------------------------------------------------------------------ Work */
 
-/** Where each photo's subject sits, so the crop keeps it (the copy sits over the top third). */
+/** Where each photo's subject sits, so the crop keeps it. */
 const FOCUS: Partial<Record<DemoId, string>> = { restaurant: "50% 78%", barbershop: "50% 40%" };
+const WORK_IDS: DemoId[] = ["restaurant", "barbershop", "contractor", "salon", "service", "beauty"];
 
-function WorkTile({ id, wide }: { id: DemoId; wide?: boolean }) {
+function WorkTile({ id }: { id: DemoId }) {
   const { locale, c } = useCopy();
-  const phone = usePhone();
   const demo = DEMOS.find((d) => d.id === id)!;
-  const niche = NICHES.find((n) => n.id === id);
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  // The photo drifts slower than the page: the tile is a window, the photo is behind it.
-  const y = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
-  const scale = useTransform(scrollYProgress, [0, 0.5], [1.12, 1.02]);
-  const photo = (
-    <img
-      src={asset(`/media/work/${id}/hero-wide-v1-640.webp`)}
-      srcSet={`${asset(`/media/work/${id}/hero-wide-v1-640.webp`)} 640w, ${asset(`/media/work/${id}/hero-wide-v1.webp`)} 1600w, ${asset(`/media/work/${id}/hero-wide-v1-2560.webp`)} 2560w`}
-      sizes={wide ? "100vw" : "(max-width: 760px) 100vw, 50vw"}
-      alt=""
-      loading="lazy"
-      style={{ objectPosition: FOCUS[id] }}
-    />
-  );
   return (
-    <article ref={ref} className={`work-tile${wide ? " wide" : ""}`} data-nav-dark>
-      {phone ? <div className="photo">{photo}</div> : <motion.div className="photo" style={{ y, scale }}>{photo}</motion.div>}
-      <Rise className="work-copy">
+    <article className="work-tile">
+      <a href={demoHref(demo.href, locale)} className="work-photo">
+        <img
+          src={asset(`/media/work/${id}/hero-wide-v1-640.webp`)}
+          srcSet={`${asset(`/media/work/${id}/hero-wide-v1-640.webp`)} 640w, ${asset(`/media/work/${id}/hero-wide-v1.webp`)} 1600w`}
+          sizes="(max-width: 760px) 84vw, 33vw"
+          alt=""
+          loading="lazy"
+          style={{ objectPosition: FOCUS[id] }}
+        />
+      </a>
+      <div className="work-copy">
         <p className="kicker">
           {c.demo} · {demo.tag[locale]}
         </p>
-        <h3 className="h2">{demo.business}</h3>
-        {niche ? <p className="sub">{niche.tagline[locale]}</p> : null}
-        <div className="ctas">
-          <a href={demoHref(demo.href, locale)} className="pill sm" style={{ minHeight: 44, fontSize: 15 }}>
+        <h3>{demo.business}</h3>
+        <div className="work-links">
+          <a href={demoHref(demo.href, locale)} className="pill sm">
             {c.visit}
           </a>
           <a href={PREVIEW_CTA} className="link">
             {c.wantOne} <Chevron />
           </a>
         </div>
-      </Rise>
+      </div>
     </article>
   );
 }
 
 function Work() {
   const { c } = useCopy();
+  const phone = usePhone();
+  const [filter, setFilter] = useState("all");
+  const scroller = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+  const ids = WORK_IDS.filter((id) => filter === "all" || id === filter);
+
+  const go = (next: number) => {
+    const node = scroller.current;
+    if (!node) return;
+    const clamped = Math.max(0, Math.min(ids.length - 1, next));
+    const card = node.querySelectorAll<HTMLElement>(".work-tile")[clamped];
+    card?.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+    setIndex(clamped);
+  };
+
   return (
-    <section id="work" aria-labelledby="work-title">
-      <div className="tile work-head center" style={{ paddingBottom: 56 }}>
-        <Rise className="wrap">
+    <section id="work" className="work" aria-labelledby="work-title">
+      <div className="wrap work-head center">
+        <Rise>
           <p className="eyebrow">{c.workEyebrow}</p>
           <h2 id="work-title" className="h2" style={{ marginTop: 10 }}>
             {c.workTitle}
           </h2>
-          <p className="lead" style={{ marginTop: 18 }}>
+          <p className="lead" style={{ marginTop: 14 }}>
             {c.workLead}
           </p>
         </Rise>
+        <div className="work-filters" role="tablist" aria-label={c.workEyebrow}>
+          {c.workFilters.map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              role="tab"
+              aria-selected={filter === f.id}
+              className={filter === f.id ? "on" : undefined}
+              onClick={() => {
+                setFilter(f.id);
+                setIndex(0);
+                scroller.current?.scrollTo({ left: 0 });
+              }}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
       </div>
-      <div className="work-grid">
-        <WorkTile id="restaurant" wide />
-        <WorkTile id="barbershop" />
-        <WorkTile id="salon" />
-        <WorkTile id="contractor" />
-        <WorkTile id="service" />
-        <WorkTile id="beauty" wide />
+      <div
+        ref={scroller}
+        className="work-grid"
+        onScroll={(e) => {
+          if (!phone) return;
+          const node = e.currentTarget;
+          const card = node.querySelector<HTMLElement>(".work-tile");
+          if (!card) return;
+          const step = card.getBoundingClientRect().width + 12;
+          setIndex(Math.max(0, Math.min(ids.length - 1, Math.round(node.scrollLeft / step))));
+        }}
+      >
+        {ids.map((id) => (
+          <WorkTile key={id} id={id} />
+        ))}
       </div>
+      {phone && ids.length > 1 ? (
+        <div className="work-controls">
+          <button type="button" onClick={() => go(index - 1)} aria-label={c.workPrev} disabled={index === 0}>
+            ←
+          </button>
+          <span>{c.workCount(index + 1, ids.length)}</span>
+          <button type="button" onClick={() => go(index + 1)} aria-label={c.workNext} disabled={index === ids.length - 1}>
+            →
+          </button>
+        </div>
+      ) : null}
     </section>
   );
 }
