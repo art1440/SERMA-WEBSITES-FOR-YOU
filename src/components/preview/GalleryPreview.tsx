@@ -124,16 +124,28 @@ function Nav() {
     // The bar takes on the tone of whatever is passing beneath it (checked at its mid-line).
     const on = () => {
       setScrolled(window.scrollY > 8);
-      // Sample just below the bar, so the tone matches the section the reader actually sees.
+      // Sample across the bar, skipping the header and open menu, so a gallery gap or sheet
+      // cannot flip the tone away from the section covering most of the bar.
       const nav = document.querySelector<HTMLElement>(".gx .nav");
       const probeY = (nav?.getBoundingClientRect().bottom ?? 52) + 2;
-      const under = document.elementFromPoint(Math.min(window.innerWidth / 2, window.innerWidth - 8), probeY);
-      setOnDark(Boolean(under?.closest("[data-nav-dark]")));
+      const darkVotes = [0.2, 0.5, 0.8].filter((part) => {
+        const stack = document.elementsFromPoint(window.innerWidth * part, probeY);
+        const under = stack.find((el) => !el.closest(".nav"));
+        return Boolean(under?.closest("[data-nav-dark]"));
+      }).length;
+      setOnDark(darkVotes >= 2);
     };
     on();
     window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
+    window.addEventListener("resize", on);
+    return () => {
+      window.removeEventListener("scroll", on);
+      window.removeEventListener("resize", on);
+    };
   }, []);
+  useEffect(() => {
+    window.dispatchEvent(new Event("scroll"));
+  }, [menuOpen]);
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => {
@@ -158,7 +170,6 @@ function Nav() {
           <a href="#how">{c.how}</a>
           <a href="#why" className="nav-why-link">{c.whyNav}</a>
           <a href="#work">{c.work}</a>
-          <a href="#compare">{c.compare}</a>
           <a href="#pricing">{c.pricing}</a>
         </nav>
         <div className="nav-actions">
@@ -202,9 +213,6 @@ function Nav() {
           </a>
           <a href="#work" onClick={() => setMenuOpen(false)}>
             {c.work}
-          </a>
-          <a href="#compare" onClick={() => setMenuOpen(false)}>
-            {c.compare}
           </a>
           <a href="#pricing" onClick={() => setMenuOpen(false)}>
             {c.pricing}
@@ -594,165 +602,39 @@ function Result({
 
 /* ------------------------------------------------------------------ Steps */
 
-/** Set once the visitor has scrolled through the steps; the carousel stays swipeable after that. */
-const STEPS_SEEN_KEY = "serma:steps-seen";
-
-function Steps({ reduce }: { reduce: boolean }) {
-  const { t } = useLanguage();
+function Steps() {
   const { c } = useCopy();
-  const phone = usePhone();
-  const ref = useRef<HTMLElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [distance, setDistance] = useState(0);
-  /*
-   * Two modes. First pass: the section pins and the reader's vertical scroll drives the cards
-   * sideways, so the four steps are read in order. Once they have reached the end, the scene
-   * hands control to the finger: the pin collapses, and the row becomes a native swipe carousel
-   * with snap points. Scrolling back up the page now passes it in one screen instead of four.
-   */
-  const [free, setFree] = useState(false);
-  const seen = useRef(false);
-  const release = useRef<{ above: boolean; before: number; y: number } | null>(null);
-  const p = useScene(ref);
-  // Hold still for the first and last 8% so each end gets a beat to be read.
-  const x = useTransform(p, [0.08, 0.92], [0, -distance]);
-  const bar = useTransform(p, [0.08, 0.92], [0, 1]);
-  const { scrollXProgress } = useScroll({ container: trackRef });
-
-  useIsoLayoutEffect(() => {
-    try {
-      if (sessionStorage.getItem(STEPS_SEEN_KEY)) setFree(true);
-    } catch {
-      /* storage blocked: start pinned */
-    }
-  }, []);
-
-  useIsoLayoutEffect(() => {
-    const el = trackRef.current;
-    if (!el || free) return;
-    const measure = () => setDistance(Math.max(0, el.scrollWidth - window.innerWidth));
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    window.addEventListener("resize", measure);
-    return () => {
-      ro.disconnect();
-      window.removeEventListener("resize", measure);
-    };
-  }, [free]);
-
-  // Watch for the end of the first pass, then release once the section is off screen,
-  // so the collapse never happens under the reader's eyes.
-  useEffect(() => {
-    if (free || reduce || phone) return;
-    const unsub = p.on("change", (v) => {
-      if (v >= 0.97) seen.current = true;
-    });
-    const onScroll = () => {
-      const sec = ref.current;
-      if (!seen.current || !sec) return;
-      const r = sec.getBoundingClientRect();
-      if (r.bottom > 0 && r.top < window.innerHeight) return;
-      release.current = { above: r.bottom <= 0, before: sec.offsetHeight, y: window.scrollY };
-      try {
-        sessionStorage.setItem(STEPS_SEEN_KEY, "1");
-      } catch {
-        /* ignore */
-      }
-      setFree(true);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      unsub();
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, [free, reduce, phone, p]);
-
-  // The section shrinks on release. If it sits above the viewport, pull the page up by the same
-  // amount before the frame paints, so nothing under the reader's finger moves.
-  useIsoLayoutEffect(() => {
-    const r = release.current;
-    const sec = ref.current;
-    if (!free || !r || !sec) return;
-    release.current = null;
-    if (!r.above) return;
-    const delta = r.before - sec.offsetHeight;
-    const target = r.y - delta;
-    // Chrome's scroll anchoring may already have made this correction; only do what is left.
-    if (delta > 0 && Math.abs(window.scrollY - target) > 1) {
-      const root = document.documentElement;
-      const prev = root.style.scrollBehavior;
-      root.style.scrollBehavior = "auto";
-      window.scrollTo(0, target);
-      root.style.scrollBehavior = prev;
-    }
-  }, [free]);
-
-  const pinned = !reduce && !free && !phone;
-  const items = t.included.items;
   return (
-    <section
-      id="how"
-      ref={ref}
-      className={`steps${reduce || phone ? " static" : ""}${free || phone ? " free" : ""}`}
-      style={{ height: pinned ? `calc(100vh + ${distance * 1.15}px)` : undefined }}
-      aria-labelledby="how-title"
-    >
-      <div className="steps-pin">
-        <div className="wrap steps-head">
-          <Rise>
-            <p className="eyebrow">{c.howEyebrow}</p>
-            <h2 id="how-title" className="h2 steps-title" style={{ marginTop: 10 }}>
-              {c.howTitle}
-              <br />
-              {c.howTitle2}
-            </h2>
-          </Rise>
-          <Rise delay={0.1}>
-            <p className="lead">{c.howLead}</p>
-          </Rise>
-        </div>
-
-        <motion.div
-          ref={trackRef}
-          className="track"
-          style={{ x: pinned ? x : 0 }}
-          tabIndex={free && !phone ? 0 : undefined}
-          role={free && !phone ? "region" : undefined}
-          aria-label={free && !phone ? c.stepsRegion : undefined}
-        >
-          {items.map((item, i) => {
-            const feature = i === 2;
-            return (
-              <article key={item.title} className={`card${feature ? " feature" : ""}`}>
-                {feature ? <span className="badge">{t.included.featuredBadge}</span> : null}
-                <span className="card-num tabular" aria-hidden="true">
-                  0{i + 1}
-                </span>
-                <h3 className="h3">{item.title}</h3>
-                <p>{item.detail}</p>
-                <div className="tags">
-                  {item.tags.map((tag) => (
-                    <span key={tag} className="tag">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            );
-          })}
-        </motion.div>
-
-        <div className="wrap">
-          <div className="progress" aria-hidden="true">
-            <motion.span style={{ scaleX: reduce ? 1 : free ? scrollXProgress : bar }} />
-          </div>
-          {free && !phone ? (
-            <p className="swipe-hint fine" aria-hidden="true">
-              {c.swipe} <Chevron />
-            </p>
-          ) : null}
-        </div>
+    <section id="how" className="steps dark" aria-labelledby="how-title" data-nav-dark>
+      <div className="wrap">
+        <Rise className="center">
+          <p className="eyebrow">{c.howEyebrow}</p>
+          <h2 id="how-title" className="h2 steps-title" style={{ marginTop: 10 }}>
+            {c.howTitle}
+            <br />
+            {c.howTitle2}
+          </h2>
+          <p className="lead" style={{ marginTop: 16 }}>
+            {c.howLead}
+          </p>
+        </Rise>
+        <ol className="steps-strip">
+          {c.howSteps.map((step, i) => (
+            <li key={step.num}>
+              <Rise delay={i * 0.08}>
+                <article className={`step-card${"featured" in step && step.featured ? " featured" : ""}`}>
+                  {"badge" in step && step.badge ? <span className="step-badge">{step.badge}</span> : null}
+                  <span className="step-num tabular" aria-hidden="true">
+                    {step.num}
+                  </span>
+                  <h3>{step.title}</h3>
+                  <p>{step.detail}</p>
+                  <span className="step-chip">{step.chip}</span>
+                </article>
+              </Rise>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
@@ -932,114 +814,6 @@ function Work() {
         <WorkTile id="contractor" />
         <WorkTile id="service" />
         <WorkTile id="beauty" wide />
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------------ Compare */
-
-function Compare() {
-  const { t } = useLanguage();
-  const { c: g } = useCopy();
-  const c = t.compare;
-  const rows = c.rows;
-  const mark = (yes: boolean) =>
-    yes ? (
-      <span className="yes" aria-label={g.yes}>
-        <Check size={20} />
-      </span>
-    ) : (
-      <span className="no" aria-label={g.no}>
-        —
-      </span>
-    );
-  return (
-    <section id="compare" className="tile compare-band" aria-labelledby="compare-title">
-      <div className="wrap" style={{ maxWidth: 1000 }}>
-        <Rise className="center">
-          <p className="eyebrow">{g.compareEyebrow}</p>
-          <h2 id="compare-title" className="h2" style={{ marginTop: 10 }}>
-            {g.compareTitle}
-            <br />
-            {g.compareTitle2}
-          </h2>
-        </Rise>
-        <Rise delay={0.1}>
-          <div className="compare-cards">
-            {rows.map((r) => (
-              <article key={r.feature} className="compare-card">
-                <h3>{r.feature}</h3>
-                <ul>
-                  {c.others.map((o, i) => (
-                    <li key={o.name}>
-                      <span>{o.name}</span>
-                      {mark(r.others[i])}
-                    </li>
-                  ))}
-                  <li className="us">
-                    <span>{c.us.name}</span>
-                    {mark(true)}
-                  </li>
-                </ul>
-              </article>
-            ))}
-            <article className="compare-card price">
-              <h3>{c.priceLabel}</h3>
-              <ul>
-                {c.others.map((o, i) => (
-                  <li key={o.name}>
-                    <span>{o.name}</span>
-                    <span>{c.prices[i]}</span>
-                  </li>
-                ))}
-                <li className="us">
-                  <span>{c.us.name}</span>
-                  <strong>{g.fromPrice}</strong>
-                </li>
-              </ul>
-            </article>
-          </div>
-          <div className="compare" role="table" aria-label={g.compareTable}>
-            <div className="feat head" role="columnheader" />
-            {c.others.map((o) => (
-              <div key={o.name} className="head" role="columnheader">
-                <span className="h3">{o.name}</span>
-                <span className="fine">{o.note}</span>
-              </div>
-            ))}
-            <div className="head us" role="columnheader">
-              <span className="h3">{c.us.name}</span>
-              <span className="fine">{c.us.note}</span>
-            </div>
-            {rows.map((r) => (
-              <Fragment key={r.feature}>
-                <div className="feat" role="rowheader">
-                  {r.feature}
-                </div>
-                {r.others.map((v, i) => (
-                  <div key={i} role="cell">
-                    {mark(v)}
-                  </div>
-                ))}
-                <div className="us" role="cell">
-                  {mark(true)}
-                </div>
-              </Fragment>
-            ))}
-            <div className="feat" role="rowheader">
-              {c.priceLabel}
-            </div>
-            {c.prices.map((pr) => (
-              <div key={pr} role="cell" className="fine" style={{ fontSize: 14 }}>
-                {pr}
-              </div>
-            ))}
-            <div className="us last" role="cell" style={{ flexDirection: "column", gap: 2 }}>
-              <strong style={{ fontWeight: 600 }}>{g.fromPrice}</strong>
-            </div>
-          </div>
-        </Rise>
       </div>
     </section>
   );
@@ -1349,7 +1123,6 @@ function Footer() {
             <h4>{c.websites}</h4>
             <a href="#how">{c.how}</a>
             <a href="#pricing">{c.pricing}</a>
-            <a href="#compare">{c.compare}</a>
           </div>
           <div>
             <h4>{c.work}</h4>
@@ -1442,11 +1215,10 @@ export function GalleryPreview() {
         <main id="main" tabIndex={-1} style={{ outline: "none" }}>
           <Hero reduce={reduce} />
           <Statement reduce={reduce} />
-          <Steps reduce={reduce} />
+          <Steps />
           <Why />
           <Services />
           <Work />
-          <Compare />
           <Pricing onChoose={setPick} />
           <Finale />
           <Enquire pick={pick} />

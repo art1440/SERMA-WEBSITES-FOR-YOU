@@ -78,7 +78,7 @@ export function Navbar({ overHeroAtTop = false }: { overHeroAtTop?: boolean } = 
 
   const links = [
     { href: localeHref("/#work", locale), label: t.nav.links.work },
-    { href: localeHref("/#compare", locale), label: t.nav.links.compare },
+    { href: localeHref("/#pricing", locale), label: t.nav.tabs.pricing },
   ];
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);

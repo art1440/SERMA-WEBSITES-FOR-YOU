@@ -88,7 +88,6 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   const explore = [
-    { href: localeHref("/#compare", locale), label: t.nav.links.compare },
     { href: localeHref("/#pricing", locale), label: t.nav.tabs.pricing },
   ];
   const legal = [
