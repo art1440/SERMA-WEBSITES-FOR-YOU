@@ -2266,17 +2266,20 @@ html:has(.gx) body { background: #f5f9ff; }
 }
 .gx .hero-price { color: #93c5fd; }
 
-.gx .statement { background: #0a1936; }
+.gx .statement { background: #0a1936; color: #ffffff; }
+.gx .statement .st-title { color: #ffffff; }
+.gx .st-sub { color: #dbeafe; }
+.gx .st-sub em { color: #ffffff; }
 .gx .st-eyebrow,
-.gx .st-win,
 .gx .st-tabs .ai { color: #93c5fd; }
+.gx .st-win { color: #facc15; }
 .gx .st-eyebrow .hero-chip-dot,
 .gx .st-caret,
 .gx .sr-row.you .sr-pin,
 .gx .sr-text strong em,
 .gx .sr-call,
 .gx .st-toast-icon { background: #1d4ed8; color: #ffffff; }
-.gx .st-tabs .on { box-shadow: 0 2px 0 #facc15; color: #ffffff; }
+.gx .st-tabs .on { box-shadow: 0 2px 0 #1d4ed8; color: #0a1936; }
 .gx .sr-row.you { background: #eff6ff; }
 .gx .sr-text small b { color: #1d4ed8; }
 
