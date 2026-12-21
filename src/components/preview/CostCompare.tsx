@@ -21,10 +21,10 @@ export function CostCompare() {
 
   const goToPartner = (e: MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    document.getElementById("plan-partner")?.scrollIntoView({
-      behavior: reduce ? "auto" : "smooth",
-      block: "center",
-    });
+    const plan = document.getElementById("plan-partner");
+    if (!plan) return;
+    const top = plan.getBoundingClientRect().top + window.scrollY - 72;
+    window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
   };
 
   return (

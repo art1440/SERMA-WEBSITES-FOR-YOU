@@ -2594,7 +2594,7 @@ html:has(.gx) body { background: #f5f9ff; }
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 18px;
-  align-items: stretch;
+  align-items: start;
 }
 .gx .cost-card {
   display: flex;
@@ -2621,15 +2621,17 @@ html:has(.gx) body { background: #f5f9ff; }
   left: 50%;
   transform: translateX(-50%);
   margin: 0;
+  max-width: calc(100% - 28px);
   padding: 6px 12px;
   border-radius: 999px;
   background: #facc15;
   color: #0a1936;
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
+  line-height: 1.2;
 }
 .gx .cost-card-title {
   margin: 0 0 16px;
@@ -2707,7 +2709,7 @@ html:has(.gx) body { background: #f5f9ff; }
   color: #0a1936;
 }
 .gx .cost-total {
-  margin-top: auto;
+  margin-top: 8px;
   padding-top: 16px;
   border-top: 1px solid #dbeafe;
 }
@@ -2771,7 +2773,7 @@ html:has(.gx) body { background: #f5f9ff; }
   }
   .gx .cost-card { padding: 22px 18px 18px; }
   .gx .cost-card-serma { padding-top: 32px; }
-  .gx .cost-badge { font-size: 10px; letter-spacing: 0.06em; padding: 6px 10px; }
+  .gx .cost-badge { font-size: 10px; letter-spacing: 0.04em; padding: 6px 10px; white-space: nowrap; }
   .gx .cost-list li {
     grid-template-columns: 1fr;
     gap: 6px;
@@ -2784,7 +2786,14 @@ html:has(.gx) body { background: #f5f9ff; }
   .gx .cost-compare { margin-top: 28px; }
   .gx .cost-compare-title { font-size: 24px; }
   .gx .cost-compare-lead { font-size: 15px; }
-  .gx .cost-badge { white-space: normal; text-align: center; max-width: calc(100% - 24px); }
+  .gx .cost-badge {
+    white-space: nowrap;
+    text-align: center;
+    max-width: calc(100% - 16px);
+    font-size: 9px;
+    letter-spacing: 0.03em;
+    padding: 6px 8px;
+  }
 }
 
 @media (max-width: 760px) {

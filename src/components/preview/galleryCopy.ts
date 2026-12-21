@@ -613,7 +613,7 @@ export const GALLERY = {
         {
           name: "Mensajes de regreso, lealtad QR y promociones",
           price: "$60 – $185/mes",
-          note: "programas de SMS y lealtad que usted mismo tendría que manejar",
+          note: "programas de SMS y lealtad que usted manejaría",
         },
       ],
       separateTotal: "$1,150 – $2,650+/mes",
