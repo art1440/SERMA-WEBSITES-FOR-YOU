@@ -16,7 +16,7 @@ export type MenuItem = {
 };
 
 export type MenuCourse = {
-  id: "small" | "fire" | "sweet";
+  id: "small" | "fire" | "sweet" | "drinks" | "catering";
   title: L10n;
   /** Small-caps note set at the end of the course rule, e.g. "to share". */
   note: L10n;
@@ -248,6 +248,56 @@ export const restaurant: RestaurantContent = {
             detail: {
               en: "Dark chocolate set with oak-smoked cream, brown-butter shortbread on the side.",
               es: "Chocolate negro cuajado con nata ahumada en roble y galleta de mantequilla tostada.",
+            },
+          },
+        ],
+      },
+      {
+        id: "drinks",
+        title: { en: "Drinks", es: "Bebidas" },
+        note: { en: "bar", es: "barra" },
+        items: [
+          {
+            id: "negroni",
+            name: { en: "Oak Negroni", es: "Negroni de roble" },
+            price: 14,
+            detail: {
+              en: "Gin, bitter orange and sweet vermouth, stirred over a single cube with an orange peel.",
+              es: "Ginebra, naranja amarga y vermut rojo, mezclado sobre un solo hielo con piel de naranja.",
+            },
+          },
+          {
+            id: "wine",
+            name: { en: "House red, glass", es: "Tinto de la casa, copa" },
+            price: 12,
+            detail: {
+              en: "A rotating red that can stand up to the grill. Ask for tonight's bottle.",
+              es: "Un tinto que cambia y aguanta la parrilla. Pregunte por la botella de esta noche.",
+            },
+          },
+        ],
+      },
+      {
+        id: "catering",
+        title: { en: "Catering", es: "Catering" },
+        note: { en: "for a table at home", es: "para una mesa en casa" },
+        items: [
+          {
+            id: "family",
+            name: { en: "Family fire board", es: "Tabla de fuego familiar" },
+            price: 96,
+            detail: {
+              en: "Feeds four: oak-grilled bread, carrots, half chickens and the olive-oil cake, packed to travel.",
+              es: "Para cuatro: pan a la brasa, zanahorias, medios pollos y el bizcocho de aceite, listo para llevar.",
+            },
+          },
+          {
+            id: "office",
+            name: { en: "Office lunch for eight", es: "Almuerzo de oficina para ocho" },
+            price: 168,
+            detail: {
+              en: "Flatbreads, a carved ribeye and two sweets, boxed with plates. Order by 11am for same-day pickup.",
+              es: "Panes planos, un ribeye trinchado y dos postres, en cajas con platos. Pida antes de las 11:00 para recoger el mismo día.",
             },
           },
         ],

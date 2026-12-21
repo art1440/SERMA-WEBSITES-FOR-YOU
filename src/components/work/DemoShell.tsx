@@ -4,16 +4,21 @@ import { ArrowLeft, X } from "lucide-react";
 import Link from "next/link";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useLanguage } from "@/context/LanguageContext";
-import { useMockup } from "@/context/MockupContext";
 import type { DemoId } from "@/data/demos";
-import { DemoBookingSheet } from "./DemoBookingSheet";
 import { DemoCaptureContext } from "./captureContext";
+import { DemoFlows } from "./interactive/DemoFlows";
+import { DemoSalesPill } from "./interactive/DemoSalesPill";
 import { SmoothScroll } from "./motion/SmoothScroll";
 
-type BookingValue = { openBooking: () => void };
-const DemoBookingContext = createContext<BookingValue>({ openBooking: () => undefined });
+type BookingValue = { bookingOpen: boolean; openBooking: () => void; closeBooking: () => void };
+const DemoBookingContext = createContext<BookingValue>({
+  bookingOpen: false,
+  openBooking: () => undefined,
+  closeBooking: () => undefined,
+});
 
 export const useDemoBooking = () => useContext(DemoBookingContext);
+export const useDemoBookingState = () => useContext(DemoBookingContext);
 
 /** Booking button for demo pages: opens the "this is a demo" sheet. */
 export function BookButton({ className, children }: { className?: string; children: ReactNode }) {
@@ -28,7 +33,6 @@ export function BookButton({ className, children }: { className?: string; childr
 /** Frame around every demo page: Serma ribbon, booking sheet, ?capture=1 support. */
 export function DemoShell({ id, className, children }: { id: DemoId; className?: string; children: ReactNode }) {
   const { locale, t, setLocale } = useLanguage();
-  const { openMockup } = useMockup();
   const d = t.work.demo;
   const [capture, setCapture] = useState(false);
   const [dismissed, setDismissed] = useState(false);
@@ -41,7 +45,7 @@ export function DemoShell({ id, className, children }: { id: DemoId; className?:
 
   const openBooking = useCallback(() => setSheetOpen(true), []);
   const closeSheet = useCallback(() => setSheetOpen(false), []);
-  const ctx = useMemo(() => ({ openBooking }), [openBooking]);
+  const ctx = useMemo(() => ({ bookingOpen: sheetOpen, openBooking, closeBooking: closeSheet }), [sheetOpen, openBooking, closeSheet]);
 
   const showRibbon = !capture && !dismissed;
 
@@ -99,13 +103,12 @@ export function DemoShell({ id, className, children }: { id: DemoId; className?:
                   </button>
                 ))}
               </div>
-              <button
-                type="button"
-                onClick={openMockup}
+              <a
+                href={locale === "es" ? "/es/#pricing" : "/#pricing"}
                 className="shrink-0 rounded-full bg-[#1E63D8] px-3 py-1 text-[0.75rem] font-semibold text-white"
               >
                 {d.cta}
-              </button>
+              </a>
               <button
                 type="button"
                 aria-label={d.dismiss}
@@ -119,10 +122,20 @@ export function DemoShell({ id, className, children }: { id: DemoId; className?:
               </button>
             </div>
           )}
-          <main id="main" ref={mainRef} tabIndex={-1} className="focus:outline-none" style={showRibbon ? { paddingTop: 40 } : undefined}>
+          <main
+            id="main"
+            ref={mainRef}
+            tabIndex={-1}
+            className="focus:outline-none"
+            style={{
+              paddingTop: showRibbon ? 40 : undefined,
+              paddingBottom: capture ? undefined : 88,
+            }}
+          >
             {children}
           </main>
-          <DemoBookingSheet open={sheetOpen} onClose={closeSheet} onMockup={openMockup} />
+          <DemoFlows id={id} />
+          <DemoSalesPill />
           <SmoothScroll />
         </div>
       </DemoCaptureContext.Provider>

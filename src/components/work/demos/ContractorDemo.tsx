@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { DemoCredit } from "@/components/work/DemoCredit";
 import { PhotoCredit } from "@/components/work/PhotoCredit";
@@ -7,6 +8,8 @@ import { HoverPreview, Magnetic, RevealImage, RollText, ScrollMarquee, ScrollPro
 import { contractor as c } from "@/data/demos/contractor";
 import type { L10n } from "@/i18n/types";
 import { BookButton } from "../DemoShell";
+import { DemoReviewStrip } from "../interactive/DemoReviewStrip";
+import { DemoTabs } from "../interactive/DemoTabs";
 import { BlueprintHero } from "../signatures/BlueprintHero";
 import { ProcessSteps } from "./contractor/ProcessSteps";
 import { ProjectsGallery } from "./contractor/ProjectsGallery";
@@ -72,6 +75,11 @@ export function ContractorDemo() {
   const { locale } = useLanguage();
   const L = (v: L10n) => v[locale];
   const es = locale === "es";
+  const [projectTab, setProjectTab] = useState("all");
+  const filteredProjects = useMemo(
+    () => (projectTab === "all" ? c.projects.items : c.projects.items.filter((p) => p.category === projectTab)),
+    [projectTab],
+  );
 
   const navLinks = [
     { href: "#services", sheet: c.services.sheet, label: L(c.nav.services) },
@@ -191,6 +199,21 @@ export function ContractorDemo() {
         </div>
       </section>
 
+      <section aria-label={es ? "Confianza" : "Trust"} className="border-b border-[#9BB8E0]/25 bg-[#0A1B31]">
+        <ul className={`${WRAP} grid gap-3 py-5 sm:grid-cols-3`}>
+          {[
+            es ? "Con licencia y seguro" : "Licensed & insured",
+            es ? "Presupuestos gratis" : "Free estimates",
+            es ? "Reseñas locales" : "Local reviews",
+          ].map((label) => (
+            <li key={label} className="flex items-center gap-2 text-[0.9375rem] font-semibold text-[#E9F0FA]">
+              <span aria-hidden="true" className="h-2 w-2 bg-[#FF7A1A]" />
+              {label}
+            </li>
+          ))}
+        </ul>
+      </section>
+
       {/* --------------------------------------------- services: schedule A-102 */}
       <section id="services" aria-labelledby="services-title" style={{ ...SCROLL_MARGIN, ...GRID_PAPER }} className="bg-[#E9F0FA] text-[#0F2440]">
         <div className={`${WRAP} py-14 sm:py-24 lg:py-28`}>
@@ -259,6 +282,34 @@ export function ContractorDemo() {
       </section>
 
       {/* ------------------------------------- projects: details A-201 (the peak) */}
+      <div className={`${WRAP} pt-10`}>
+        <DemoTabs
+          label={L(c.projects.label)}
+          value={projectTab}
+          onChange={setProjectTab}
+          tabs={[
+            { id: "all", label: es ? "Todo" : "All" },
+            { id: "kitchens", label: es ? "Cocinas" : "Kitchens" },
+            { id: "baths", label: es ? "Baños" : "Baths" },
+            { id: "additions", label: es ? "Ampliaciones" : "Additions" },
+            { id: "outdoor", label: es ? "Exterior" : "Outdoor" },
+            { id: "whole", label: es ? "Casa completa" : "Whole home" },
+          ]}
+          tabClassName="border border-[#9BB8E0]/40 px-3 py-2 text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-[#E9F0FA] transition-colors hover:border-[#FF7A1A]"
+          activeClassName="border-[#FF7A1A] bg-[#FF7A1A] text-[#0F2440]"
+        />
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {filteredProjects.map((p) => (
+            <li key={p.id} className="overflow-hidden border border-[#9BB8E0]/30 bg-[#0A1B31]">
+              <img src={p.image.small} alt={L(p.image.alt)} width={p.image.width} height={p.image.height} className="aspect-[4/3] w-full object-cover" />
+              <div className="p-4">
+                <p className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-[#FF7A1A]">{p.location}</p>
+                <p className="demo-display mt-1 text-[1.25rem] font-extrabold leading-tight">{L(p.title)}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
       <ProjectsGallery projects={c.projects} L={L} />
 
       {/* --------------------------------------------- process: chain dim A-301 */}
@@ -291,6 +342,12 @@ export function ContractorDemo() {
         </div>
         <div className={`${WRAP} pb-14 pt-12 sm:pb-24 sm:pt-16 lg:pb-28 lg:pt-20`}>
           <SectionHead id="reviews-title" paper reveal sheet={c.reviewsBlock.sheet} kicker={L(c.reviewsBlock.kicker)} title={L(c.reviewsBlock.title)} />
+          <DemoReviewStrip
+            className="mt-10"
+            items={c.reviews.map((r) => ({ quote: L(r.quote), name: r.name, meta: L(r.project) }))}
+            cardClassName="border border-[#0F2440]/15 bg-white p-5"
+            starClassName="text-[#A84300]"
+          />
           <ul className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-3 lg:gap-0">
             {c.reviews.map((r, n) => (
               <li key={r.name} className="flex flex-col lg:border-l lg:border-[#0F2440]/25 lg:px-8 lg:first:border-l-0 lg:first:pl-0 lg:last:pr-0">

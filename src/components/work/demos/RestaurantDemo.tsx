@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { DemoCredit } from "@/components/work/DemoCredit";
 import { PhotoCredit } from "@/components/work/PhotoCredit";
@@ -8,6 +8,9 @@ import { ExpandImage, Magnetic, RevealImage, RollText, ScrollProgress, TextRevea
 import { restaurant as c } from "@/data/demos/restaurant";
 import type { L10n } from "@/i18n/types";
 import { BookButton } from "../DemoShell";
+import { DemoReviewStrip } from "../interactive/DemoReviewStrip";
+import { DemoTabs } from "../interactive/DemoTabs";
+import { HoursPill } from "../interactive/HoursPill";
 import { MenuPlating, type PlatingCourse } from "../signatures/MenuPlating";
 import { Dishes } from "./restaurant/Dishes";
 import { Hero } from "./restaurant/Hero";
@@ -44,9 +47,11 @@ export function RestaurantDemo() {
     { href: "#visit", label: L(c.nav.hours) },
   ];
 
+  const [menuTab, setMenuTab] = useState("small");
+  const tabCourse = c.menu.courses.find((course) => course.id === menuTab) ?? c.menu.courses[0];
   const courses: PlatingCourse[] = useMemo(
     () =>
-      c.menu.courses.map((course) => {
+      c.menu.courses.filter((course) => course.id === "small" || course.id === "fire" || course.id === "sweet").map((course) => {
         const items = course.items.map((it) => ({ id: it.id, name: it.name[locale], price: it.price, detail: it.detail[locale] }));
         const priceOf = (id: string) => course.items.find((it) => it.id === id)?.price ?? 0;
         return {
@@ -105,6 +110,15 @@ export function RestaurantDemo() {
 
       {/* --------------------------------------------------------------- hero */}
       <Hero />
+      <div className={`${WRAP} pt-6`}>
+        <HoursPill
+          hours={c.hours}
+          location={c.address}
+          className="text-[0.875rem] text-[#F7E4CF]"
+          openClassName="bg-[#E0902F] text-[#2A0F0C]"
+          closedClassName="bg-[#F7E4CF]/15 text-[#F7E4CF]"
+        />
+      </div>
 
       {/* ------------------------------------------------- menu (signature) */}
       <section id="menu" aria-labelledby="menu-title" style={SCROLL_MARGIN} className="relative isolate pb-28 pt-10 sm:pt-16 md:pb-40 md:pt-24">
@@ -121,6 +135,33 @@ export function RestaurantDemo() {
             </h2>
             <p className="max-w-[46ch] leading-relaxed text-[#D4B49A] md:justify-self-end md:text-[1.0625rem]">{L(c.menu.intro)}</p>
           </Rise>
+          <DemoTabs
+            className="mt-10"
+            label={L(c.menu.title)}
+            value={menuTab}
+            onChange={setMenuTab}
+            tabs={c.menu.courses.map((course) => ({ id: course.id, label: L(course.title) }))}
+            tabClassName="rounded-full border border-[#F7E4CF]/25 px-4 py-2 text-[0.875rem] font-semibold text-[#F7E4CF] transition-colors hover:border-[#E0902F]"
+            activeClassName="border-[#E0902F] bg-[#E0902F] text-[#2A0F0C]"
+          />
+          <ul className="mt-6 divide-y divide-[#F7E4CF]/12 rounded-2xl border border-[#F7E4CF]/12 bg-[#1E0907] px-5">
+            {tabCourse.items.map((item) => (
+              <li key={item.id} className="flex items-start justify-between gap-4 py-4">
+                <div>
+                  <p className="flex flex-wrap items-center gap-2 font-semibold">
+                    {L(item.name)}
+                    {(item.id === "ribeye" || item.id === "flatbread" || item.id === "family") && (
+                      <span className="rounded-full bg-[#E0902F] px-2 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-[#2A0F0C]">
+                        {locale === "es" ? "Popular" : "Popular"}
+                      </span>
+                    )}
+                  </p>
+                  <p className="mt-1 max-w-[52ch] text-[0.9375rem] leading-relaxed text-[#D4B49A]">{L(item.detail)}</p>
+                </div>
+                <p className="demo-display shrink-0 text-[1.375rem] tabular-nums text-[#E0902F]">${item.price}</p>
+              </li>
+            ))}
+          </ul>
           <MenuPlating
             className="-mx-1 mt-14 sm:mx-0 md:mt-16"
             courses={courses}
@@ -186,6 +227,12 @@ export function RestaurantDemo() {
           />
           {/* Three order tickets: a torn (dashed) top edge, the table, the words, what came out of the kitchen.
               They rise as one wave (gaps shrink as it goes). */}
+          <DemoReviewStrip
+            className="mt-10"
+            items={c.reviews.map((r) => ({ quote: L(r.quote), name: r.name, meta: L(r.ordered) }))}
+            cardClassName="rounded-2xl border border-dashed border-[#F7E4CF]/30 p-5"
+            starClassName="text-[#E0902F]"
+          />
           <ul className="mt-14 grid gap-12 md:mt-16 lg:grid-cols-3 lg:gap-0">
             {c.reviews.map((r, i) => (
               <li key={r.name} className={`min-w-0 ${i > 0 ? "lg:border-l lg:border-[#F7E4CF]/12 lg:pl-10" : ""} ${i < 2 ? "lg:pr-10" : ""}`}>

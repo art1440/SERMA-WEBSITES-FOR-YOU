@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties, ReactNode } from "react";
+import { useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { heroMinHeight, scrollMargin, stickyTop } from "@/components/work/kit/chrome";
 import { useLanguage } from "@/context/LanguageContext";
 import { demoChrome } from "@/data/demos/chrome";
@@ -9,6 +9,9 @@ import { PhotoCredit } from "@/components/work/PhotoCredit";
 import { service as c } from "@/data/demos/service";
 import type { L10n } from "@/i18n/types";
 import { BookButton } from "../DemoShell";
+import { DemoReviewStrip } from "../interactive/DemoReviewStrip";
+import { DemoTabs } from "../interactive/DemoTabs";
+import { HoursPill } from "../interactive/HoursPill";
 import { BeforeAfterSlider } from "../signatures/BeforeAfterSlider";
 import {
   HeroBackdrop,
@@ -265,6 +268,11 @@ export function ServiceDemo() {
   const { locale } = useLanguage();
   const L = (v: L10n) => v[locale];
   const es = locale === "es";
+  const [tradeTab, setTradeTab] = useState("all");
+  const trades = useMemo(
+    () => (tradeTab === "all" ? c.services.items : c.services.items.filter((s) => s.id === tradeTab)),
+    [tradeTab],
+  );
 
   const navLinks = [
     { href: "#prices", label: L(c.nav.services) },
@@ -385,6 +393,13 @@ export function ServiceDemo() {
             <p className="text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-[#EAF6F4] sm:text-[0.8125rem] sm:tracking-[0.14em] lg:text-[#A9D3CC]">
               {L(c.hero.kicker)}
             </p>
+            <HoursPill
+              hours={c.hours}
+              location={c.address}
+              className="mt-3 text-[0.8125rem] text-[#EAF6F4]"
+              openClassName="bg-[#FFD23F] text-[#0C3A36]"
+              closedClassName="bg-[#EAF6F4]/15 text-[#EAF6F4]"
+            />
             <TextReveal
               as="h1"
               id="hero-title"
@@ -491,6 +506,21 @@ export function ServiceDemo() {
         </div>
       </section>
 
+      <section aria-label={es ? "Confianza" : "Trust"} className="border-b border-[#0C3A36]/10 bg-white">
+        <ul className={`${WRAP} grid gap-3 py-5 sm:grid-cols-3`}>
+          {[
+            es ? "Con licencia y seguro" : "Licensed & insured",
+            es ? "Presupuesto por escrito" : "Written quotes",
+            es ? "Reseñas locales" : "Local reviews",
+          ].map((label) => (
+            <li key={label} className="flex items-center gap-2 text-[0.9375rem] font-semibold text-[#0C3A36]">
+              <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#FFD23F]" />
+              {label}
+            </li>
+          ))}
+        </ul>
+      </section>
+
       {/* ------------------------------------------------------------- prices */}
       <section id="prices" aria-labelledby="prices-title" style={SCROLL_MARGIN}>
         <div className={`${WRAP} py-20 sm:py-28`}>
@@ -512,8 +542,20 @@ export function ServiceDemo() {
             </p>
           </div>
 
+          <DemoTabs
+            className="mt-8"
+            label={L(c.services.title)}
+            value={tradeTab}
+            onChange={setTradeTab}
+            tabs={[
+              { id: "all", label: es ? "Todo" : "All" },
+              ...c.services.items.map((s) => ({ id: s.id, label: L(s.name) })),
+            ]}
+            tabClassName="rounded-full border-2 border-[#0C3A36]/20 px-4 py-2 text-[0.875rem] font-semibold text-[#0C3A36] transition-colors hover:border-[#0C3A36]"
+            activeClassName="border-[#0C3A36] bg-[#0C3A36] text-[#FFD23F]"
+          />
           <ul className="mt-12 grid gap-x-6 gap-y-14 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
-            {c.services.items.map((s, i, all) => (
+            {trades.map((s, i, all) => (
               <li key={s.id} className="group flex flex-col">
                 <RevealImage
                   image={s.image}
@@ -733,6 +775,12 @@ export function ServiceDemo() {
             {L(c.reviewsBlock.title)}
           </h2>
 
+          <DemoReviewStrip
+            className="mt-8"
+            items={c.reviews.map((r) => ({ quote: L(r.quote), name: r.name, meta: L(r.job) }))}
+            cardClassName="rounded-[20px] bg-white p-5 shadow-sm ring-1 ring-[#0C3A36]/10"
+            starClassName="text-[#0A6B60]"
+          />
           {(() => {
             const [lead, ...rest] = c.reviews;
             return (

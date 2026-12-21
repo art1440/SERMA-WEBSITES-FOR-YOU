@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useMemo, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { DemoCredit } from "@/components/work/DemoCredit";
 import { PhotoCredit } from "@/components/work/PhotoCredit";
@@ -12,6 +12,9 @@ import { createDemoKit } from "@/components/work/kit/createDemoKit";
 import { heroMinHeight } from "@/components/work/kit/chrome";
 import { EASE_EDITORIAL } from "@/lib/motion";
 import { BookButton } from "../DemoShell";
+import { DemoReviewStrip } from "../interactive/DemoReviewStrip";
+import { DemoTabs } from "../interactive/DemoTabs";
+import { HoursPill } from "../interactive/HoursPill";
 import { MaskWindows } from "../signatures/MaskWindows";
 import { useDemoStill } from "../useDemoStill";
 import { RoomStrip } from "./beauty/RoomStrip";
@@ -128,6 +131,8 @@ export function BeautyDemo() {
     { href: "#book", label: L(c.nav.hours) },
   ];
 
+  const [treatTab, setTreatTab] = useState("all");
+  const priced = c.treatments.items.filter((t) => treatTab === "all" || t.name.en.toLowerCase().includes(treatTab));
   const windows = useMemo(
     () =>
       c.treatments.items.map((t) => ({
@@ -257,6 +262,13 @@ export function BeautyDemo() {
                 <span aria-hidden="true" className="h-px w-6 shrink-0 bg-[#9CC5A6] sm:w-8" />
                 {L(c.hero.note)}
               </p>
+              <HoursPill
+                hours={c.hours}
+                location={c.address}
+                className="mt-4 text-[0.8125rem] text-[#E8EFE9]"
+                openClassName="bg-[#9CC5A6] text-[#1E2A24]"
+                closedClassName="bg-[#E8EFE9]/15 text-[#E8EFE9]"
+              />
             </Drift>
           </div>
         </div>
@@ -271,8 +283,35 @@ export function BeautyDemo() {
             </h2>
             <p className="max-w-[46ch] leading-relaxed text-[#B4C4B9] md:justify-self-end md:text-[1.0625rem]">{L(c.treatments.intro)}</p>
           </Drift>
+          <DemoTabs
+            className="mt-10"
+            label={L(c.treatments.label)}
+            value={treatTab}
+            onChange={setTreatTab}
+            tabs={[
+              { id: "all", label: locale === "es" ? "Todo" : "All" },
+              { id: "lash", label: locale === "es" ? "Pestañas" : "Lashes" },
+              { id: "brow", label: locale === "es" ? "Cejas" : "Brows" },
+              { id: "facial", label: locale === "es" ? "Piel" : "Skin" },
+            ]}
+            tabClassName="rounded-full border border-[#E8EFE9]/25 px-4 py-2 text-[0.875rem] font-semibold text-[#E8EFE9] transition-colors hover:border-[#9CC5A6]"
+            activeClassName="border-[#9CC5A6] bg-[#9CC5A6] text-[#1E2A24]"
+          />
+          <ul className="mt-8 divide-y divide-[#E8EFE9]/12 rounded-[28px] bg-[#26352D] px-5">
+            {priced.map((t) => (
+              <li key={t.name.en} className="flex items-baseline justify-between gap-4 py-4">
+                <div>
+                  <p className={`${SOFT} text-[1.25rem]`}>{L(t.name)}</p>
+                  <p className="mt-1 text-[0.875rem] text-[#B4C4B9]">
+                    {t.minutes} {L(c.treatments.minutes)}
+                  </p>
+                </div>
+                <p className={`${SOFT} text-[1.5rem] tabular-nums text-[#9CC5A6]`}>${t.amount}</p>
+              </li>
+            ))}
+          </ul>
           <MaskWindows
-            className="mt-16 md:mt-20"
+            className="mt-10 md:mt-12"
             items={windows}
             label={L(c.treatments.label)}
             aftercareLabel={L(c.treatments.aftercareLabel)}
@@ -332,6 +371,12 @@ export function BeautyDemo() {
             className={`${SOFT} max-w-[18ch] text-[clamp(2.25rem,4.4vw,3.75rem)] font-light leading-[1.08] tracking-[-0.015em]`}
           />
           {/* Plain typography, no boxes: three quotes stepping across the page like the windows above. */}
+          <DemoReviewStrip
+            className="mt-10"
+            items={c.reviews.map((r) => ({ quote: L(r.quote), name: r.name, meta: L(r.treatment) }))}
+            cardClassName="rounded-[28px] bg-[#26352D] p-5"
+            starClassName="text-[#9CC5A6]"
+          />
           <ul className="mt-14 space-y-16 md:mt-20 md:space-y-24">
             {c.reviews.map((r, i) => (
               <Drift as="li" key={r.name} delay={0.1} className={REVIEW_OFFSETS[i]}>

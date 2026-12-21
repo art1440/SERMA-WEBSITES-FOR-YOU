@@ -21,7 +21,7 @@ export type SalonSwatch = {
 };
 
 /** `amount` in USD; `from` prefixes "from"; no amount means priced at the consultation. `image`: the hover / inline preview. */
-export type SalonService = { name: L10n; detail: L10n; time: L10n; amount?: number; from?: boolean; image: DemoImage };
+export type SalonService = { name: L10n; detail: L10n; time: L10n; amount?: number; from?: boolean; image: DemoImage; category: "cut" | "colour" | "bridal" };
 
 /** One lookbook portrait: the shade (set in italic), how it was done, and by whom. */
 export type SalonLook = { image: DemoImage; shade: L10n; technique: L10n; by: string };
@@ -296,6 +296,7 @@ export const salon: SalonContent = {
         time: { en: "60 min", es: "60 min" },
         amount: 85,
         image: IMG.blowdry,
+        category: "cut",
       },
       {
         name: { en: "Balayage", es: "Balayage" },
@@ -307,6 +308,7 @@ export const salon: SalonContent = {
         amount: 220,
         from: true,
         image: IMG.honey,
+        category: "colour",
       },
       {
         name: { en: "Gloss", es: "Baño de brillo" },
@@ -317,6 +319,7 @@ export const salon: SalonContent = {
         time: { en: "45 min", es: "45 min" },
         amount: 65,
         image: IMG.auburn,
+        category: "colour",
       },
       {
         name: { en: "Colour correction", es: "Corrección de color" },
@@ -326,6 +329,7 @@ export const salon: SalonContent = {
         },
         time: { en: "Half or full day", es: "Media jornada o jornada completa" },
         image: IMG.ash,
+        category: "colour",
       },
       {
         name: { en: "Bridal", es: "Novias" },
@@ -337,6 +341,7 @@ export const salon: SalonContent = {
         amount: 180,
         from: true,
         image: IMG.bridal,
+        category: "bridal",
       },
     ],
     from: { en: "from", es: "desde" },
