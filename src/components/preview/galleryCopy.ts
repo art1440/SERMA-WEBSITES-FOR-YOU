@@ -78,18 +78,22 @@ export const GALLERY = {
     whyRows: [
       {
         leak: "Missed calls on the job",
+        tag: "Auto Text-Back",
         fix: "We text missed callers back automatically, so they book you instead of the next shop.",
       },
       {
         leak: "Regulars forget to rebook",
+        tag: "2-Week Rebook",
         fix: "Automatic texts every two weeks bring regulars back without you chasing anyone.",
       },
       {
         leak: "Competitors outrank you on Google Maps with more reviews",
+        tag: "5-Star Reviews",
         fix: "After every visit, happy customers get an automatic text asking for a Google review.",
       },
       {
         leak: "A website that brings in no calls",
+        tag: "24/7 Leads",
         fix: "Your site turns visits into calls and quote requests automatically, while you work.",
       },
     ],
@@ -253,18 +257,22 @@ export const GALLERY = {
     whyRows: [
       {
         leak: "Llamadas perdidas mientras está en un trabajo",
+        tag: "Mensaje automático",
         fix: "Les respondemos por mensaje automáticamente, para que le reserven a usted y no al siguiente.",
       },
       {
         leak: "Los clientes de siempre olvidan reagendar",
+        tag: "Reagenda en 2 semanas",
         fix: "Cada dos semanas sale un mensaje automático, y sus clientes de siempre vuelven solos.",
       },
       {
         leak: "La competencia lo supera en Google Maps con más reseñas",
+        tag: "Reseñas de 5 estrellas",
         fix: "Después de cada visita, el cliente contento recibe un mensaje automático pidiendo reseña en Google.",
       },
       {
         leak: "Un sitio web que no trae llamadas",
+        tag: "Clientes 24/7",
         fix: "Su sitio convierte visitas en llamadas y cotizaciones automáticamente, mientras usted trabaja.",
       },
     ],

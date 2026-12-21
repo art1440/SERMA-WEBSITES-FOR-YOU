@@ -11,7 +11,7 @@ import {
   type MotionValue,
 } from "framer-motion";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { Lock, Mail, Phone } from "lucide-react";
+import { CalendarClock, Globe, Lock, Mail, Phone, PhoneMissed, Star } from "lucide-react";
 import { BootLoaderReady } from "@/components/layout/BootLoaderReady";
 import { ClientLoginModal } from "@/components/layout/ClientLoginModal";
 import { EnquiryForm } from "@/components/sections/EnquiryForm";
@@ -124,11 +124,11 @@ function Nav() {
     // The bar takes on the tone of whatever is passing beneath it (checked at its mid-line).
     const on = () => {
       setScrolled(window.scrollY > 8);
-      const dark = Array.from(document.querySelectorAll<HTMLElement>("[data-nav-dark]")).some((el) => {
-        const r = el.getBoundingClientRect();
-        return r.top <= 26 && r.bottom >= 26;
-      });
-      setOnDark(dark);
+      // Sample just below the bar, so the tone matches the section the reader actually sees.
+      const nav = document.querySelector<HTMLElement>(".gx .nav");
+      const probeY = (nav?.getBoundingClientRect().bottom ?? 52) + 2;
+      const under = document.elementFromPoint(Math.min(window.innerWidth / 2, window.innerWidth - 8), probeY);
+      setOnDark(Boolean(under?.closest("[data-nav-dark]")));
     };
     on();
     window.addEventListener("scroll", on, { passive: true });
@@ -760,11 +760,23 @@ function Steps({ reduce }: { reduce: boolean }) {
 
 /* ------------------------------------------------------------------ Why */
 
+const WHY_MARKS = [
+  { Icon: PhoneMissed, tone: "gold" },
+  { Icon: CalendarClock, tone: "emerald" },
+  { Icon: Star, tone: "gold" },
+  { Icon: Globe, tone: "emerald" },
+] as const;
+
 function Why() {
   const { c } = useCopy();
   return (
-    <section id="why" className="tile why" aria-labelledby="why-title">
+    <section id="why" className="tile why dark" aria-labelledby="why-title" data-nav-dark>
       <span id="why-serma" className="anchor-alias" aria-hidden="true" />
+      <div className="why-aurora" aria-hidden="true">
+        <span className="why-blob b1" />
+        <span className="why-blob b2" />
+        <span className="why-blob b3" />
+      </div>
       <div className="wrap">
         <Rise className="center">
           <p className="eyebrow">{c.whyEyebrow}</p>
@@ -776,16 +788,26 @@ function Why() {
           </p>
         </Rise>
         <div className="why-grid">
-          {c.whyRows.map((row) => (
-            <Rise key={row.leak}>
-              <article className="why-card">
-                <p className="why-kicker">{c.whyLeak}</p>
-                <h3>{row.leak}</h3>
-                <p className="why-kicker fix">{c.whyFix}</p>
-                <p>{row.fix}</p>
-              </article>
-            </Rise>
-          ))}
+          {c.whyRows.map((row, i) => {
+            const mark = WHY_MARKS[i] ?? WHY_MARKS[0];
+            const Icon = mark.Icon;
+            return (
+              <Rise key={row.leak}>
+                <article className={`why-card tone-${mark.tone}`}>
+                  <div className="why-card-top">
+                    <span className="why-icon" aria-hidden="true">
+                      <Icon size={20} strokeWidth={1.9} />
+                    </span>
+                    <span className="why-tag">{row.tag}</span>
+                  </div>
+                  <p className="why-kicker">{c.whyLeak}</p>
+                  <h3>{row.leak}</h3>
+                  <p className="why-kicker fix">{c.whyFix}</p>
+                  <p>{row.fix}</p>
+                </article>
+              </Rise>
+            );
+          })}
         </div>
         <p className="why-roi">{c.whyRoi}</p>
       </div>
@@ -892,7 +914,7 @@ function Work() {
   const { c } = useCopy();
   return (
     <section id="work" aria-labelledby="work-title">
-      <div className="tile center" style={{ paddingBottom: 56 }}>
+      <div className="tile work-head center" style={{ paddingBottom: 56 }}>
         <Rise className="wrap">
           <p className="eyebrow">{c.workEyebrow}</p>
           <h2 id="work-title" className="h2" style={{ marginTop: 10 }}>
@@ -933,7 +955,7 @@ function Compare() {
       </span>
     );
   return (
-    <section id="compare" className="tile" aria-labelledby="compare-title">
+    <section id="compare" className="tile compare-band" aria-labelledby="compare-title">
       <div className="wrap" style={{ maxWidth: 1000 }}>
         <Rise className="center">
           <p className="eyebrow">{g.compareEyebrow}</p>
