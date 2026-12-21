@@ -525,17 +525,17 @@ const termsEs: LegalDoc = {
     },
     {
       id: "build-fee",
-      heading: "5. El pago de creación",
+      heading: "5. El pago por hacer el sitio",
       paragraphs: [
-        "Cada sitio web tiene un pago único de creación por el diseño y la construcción. Depende del tamaño de su negocio y de su sitio, y se lo cotizamos por escrito antes de que pague nada. Usted elige cómo pagarlo:",
+        "Cada sitio web tiene un pago único por el diseño y el trabajo de hacerlo. Depende del tamaño de su negocio y de su sitio, y se lo cotizamos por escrito antes de que pague nada. Usted elige cómo pagarlo:",
       ],
       list: [
-        "$0 de entrada: el pago de creación se reparte en partes iguales en sus primeros 12 pagos mensuales. Disponible solo en planes de 12 y 24 meses.",
-        "3 pagos: el pago de creación se divide en tres pagos iguales, cobrados con sus tres primeros pagos mensuales.",
-        "Pago completo: paga todo el pago de creación con su primer pago y recibe un 10% de descuento.",
+        "$0 de entrada: el pago por hacer el sitio se reparte en partes iguales en sus primeros 12 pagos mensuales. Disponible solo en planes de 12 y 24 meses.",
+        "3 pagos: el pago por hacer el sitio se divide en tres pagos iguales, cobrados con sus tres primeros pagos mensuales.",
+        "Pago completo: paga todo el pago por hacer el sitio con su primer pago y recibe un 10% de descuento.",
       ],
       closing: [
-        "Si su plan termina antes por cualquier motivo y queda una parte del pago de creación sin pagar, esa parte vence de inmediato. El pago de creación cubre trabajo ya hecho, por lo que no se reembolsa una vez que usted aprobó la vista previa y el sitio está en línea.",
+        "Si su plan termina antes por cualquier motivo y queda una parte del pago por hacer el sitio sin pagar, esa parte vence de inmediato. El pago por hacer el sitio cubre trabajo ya hecho, por lo que no se reembolsa una vez que usted aprobó la vista previa y el sitio está en línea.",
       ],
       draft: true,
     },
@@ -543,7 +543,7 @@ const termsEs: LegalDoc = {
       id: "early-cancellation",
       heading: "6. Cancelación anticipada",
       paragraphs: [
-        "Si cancela un plan de 12 o 24 meses antes de que termine, vencen los pagos mensuales restantes de esa duración. Por ejemplo, si cancela un plan de 12 meses después de 4 meses, vencen los 8 pagos mensuales restantes. También vence cualquier parte no pagada del pago de creación, como indica la sección 5.",
+        "Si cancela un plan de 12 o 24 meses antes de que termine, vencen los pagos mensuales restantes de esa duración. Por ejemplo, si cancela un plan de 12 meses después de 4 meses, vencen los 8 pagos mensuales restantes. También vence cualquier parte no pagada del pago por hacer el sitio, como indica la sección 5.",
         "Los planes mes a mes, y los planes de 12 o 24 meses que ya continúan mes a mes, no tienen cargo por cancelación anticipada.",
       ],
       draft: true,
@@ -572,7 +572,7 @@ const termsEs: LegalDoc = {
       id: "extra-sites",
       heading: "9. Más de un local",
       paragraphs: [
-        "Cada sitio web adicional tiene su propio plan y su propio pago de creación. El precio más bajo del segundo sitio y los siguientes aplica mientras el plan de su primer sitio esté activo. Si el plan del primer sitio termina, cada sitio restante pasa al precio mensual normal de su plan a partir de la siguiente factura.",
+        "Cada sitio web adicional tiene su propio plan y su propio pago por hacer el sitio. El precio más bajo del segundo sitio y los siguientes aplica mientras el plan de su primer sitio esté activo. Si el plan del primer sitio termina, cada sitio restante pasa al precio mensual normal de su plan a partir de la siguiente factura.",
       ],
       draft: true,
     },
@@ -580,7 +580,7 @@ const termsEs: LegalDoc = {
       id: "one-time-extras",
       heading: "10. Logo renovado y sesión de fotos",
       paragraphs: [
-        "Estos son extras de un solo pago, que se cobran una vez junto con el pago de creación, salvo que acordemos otra cosa por escrito.",
+        "Estos son extras de un solo pago, que se cobran una vez junto con el pago por hacer el sitio, salvo que acordemos otra cosa por escrito.",
       ],
       list: [
         "Logo renovado: diseñamos un logo nuevo o renovado e incluimos hasta dos rondas de cambios. Una vez pagado, el logo final es suyo y recibe sus archivos, y puede seguir usándolo aunque termine su servicio de sitio web. Serma puede mostrarlo en su portafolio.",
@@ -681,12 +681,12 @@ const termsEs: LegalDoc = {
     },
     {
       id: "pay-once",
-      heading: "21. Creaciones de pago único anteriores",
+      heading: "21. Sitios de pago único anteriores",
       paragraphs: [
-        "Esta sección aplica solo a clientes que compraron una creación de sitio web de pago único antes de diciembre de 2026. Ya no ofrecemos creaciones de pago único.",
-        "Usted puede pagar una vez por el diseño y la creación, en lugar de un plan mensual. Ese pago único es el precio de su pedido. Cubre el diseño y la creación. No lo convierte en dueño del sitio web.",
+        "Esta sección aplica solo a clientes que compraron un sitio web de pago único antes de diciembre de 2026. Ya no ofrecemos sitios de pago único.",
+        "Usted puede pagar una vez por el diseño y el trabajo del sitio, en lugar de un plan mensual. Ese pago único es el precio de su pedido. Cubre el diseño y el trabajo. No lo convierte en dueño del sitio web.",
         "Los primeros 12 meses de hospedaje, seguridad y soporte están incluidos en ese pago. Después de esos 12 meses, el hospedaje y la administración cuestan {care} al mes. Puede cancelar ese hospedaje mensual con un aviso de 30 días, enviado como se describe en la sección 18.",
-        "Si cancela el hospedaje, o si un pago de hospedaje no se realiza, Serma puede dejar el sitio web fuera de línea. La duración mínima del plan y el cargo por cancelación anticipada de la sección 6 aplican solo a los planes mensuales. No aplican al pago único de la creación. Ese pago se hace una vez y no se devuelve como meses no usados.",
+        "Si cancela el hospedaje, o si un pago de hospedaje no se realiza, Serma puede dejar el sitio web fuera de línea. La duración mínima del plan y el cargo por cancelación anticipada de la sección 6 aplican solo a los planes mensuales. No aplican al pago único por hacer el sitio. Ese pago se hace una vez y no se devuelve como meses no usados.",
         "El sitio web, su diseño y su código, y cualquier dominio que Serma registre para usted, siguen siendo propiedad de Serma, igual que en la sección 13. Pagar una vez no se los transfiere. Usted tiene una licencia para usar el sitio en su negocio solo mientras dure el hospedaje incluido, o mientras esté pagando la cuota mensual de hospedaje.",
       ],
       draft: true,
@@ -762,7 +762,7 @@ const disclaimerEs: LegalDoc = {
       heading: "1. Sitios web de demostración",
       paragraphs: [
         "El volumen real de prospectos, citas e ingresos depende del mercado, la industria y la operación del negocio.",
-        "Los sitios web de demostración bajo /work (Ironside Barber Co., Maison Lumière, Velvet Room, Ember & Oak, Trueframe Builders y Brightline Home) son ejemplos de industria de nuestro trabajo de diseño. Sus nombres, direcciones, números de teléfono, precios y reseñas se inventaron con fines ilustrativos, y sus fotografías se crearon para esos ejemplos.",
+        "Los sitios web de demostración bajo /work (Ironside Barber Co., Maison Lumière, Velvet Room, Ember & Oak, Trueframe Builders y Brightline Home) son ejemplos de nuestro trabajo de diseño. Sus nombres, direcciones, números de teléfono, precios y reseñas se inventaron con fines ilustrativos, y sus fotografías se crearon para esos ejemplos.",
       ],
     },
     {

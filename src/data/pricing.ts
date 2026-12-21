@@ -60,15 +60,15 @@ export const PLAN = {
 export const BUILD_FEE = {
   line: {
     en: "+ a one-time build fee, quoted for your business",
-    es: "+ un pago único de creación, cotizado para su negocio",
+    es: "+ pago único por hacer el sitio, según su negocio",
   },
   title: {
     en: "About the one-time build fee",
-    es: "Sobre el pago único de creación",
+    es: "Sobre el pago único por hacer el sitio",
   },
   body: {
     en: "Your build fee depends on pages, services, photos, and extras like booking. We quote it before you commit. You pay only after you see the finished site and say yes.",
-    es: "Su pago de creación depende de páginas, servicios, fotos y extras como citas. Se lo cotizamos antes de que se comprometa. Pague solo después de ver el sitio terminado y decir que sí.",
+    es: "El pago por hacer su sitio depende de las páginas, los servicios, las fotos y extras como citas. Se lo cotizamos antes de que se comprometa. Usted paga solo después de ver el sitio terminado y decir que sí.",
   },
 } as const;
 
@@ -92,7 +92,7 @@ export const TIERS: Tier[] = [
     },
     bestFor: {
       en: "Best for: a pro website that gets you found.",
-      es: "Ideal para: un sitio profesional para que sus clientes lo encuentren.",
+      es: "Ideal para: un sitio profesional para que lo encuentren.",
     },
     price: { amount: 149, from: false },
     closer: {
@@ -118,7 +118,7 @@ export const TIERS: Tier[] = [
       {
         lead: { en: "Google profile", es: "Perfil de Google" },
         en: "Setup so nearby searches can find you.",
-        es: "Configuración para que lo encuentren en búsquedas cercanas.",
+        es: "Lo dejamos listo para que lo encuentren cuando busquen cerca.",
       },
       {
         lead: { en: "Hosting and updates", es: "Hospedaje y cambios" },
@@ -139,13 +139,13 @@ export const TIERS: Tier[] = [
       es: "Ideal para: más llamadas y clientes que vuelven.",
     },
     kicker: { en: "Popular", es: "Popular" },
-    cta: { en: "Request Free Preview", es: "Pedir vista previa gratis" },
+    cta: { en: "Request Free Preview", es: "Pida su vista previa gratis" },
     price: { amount: 249, from: false },
     popular: true,
     inherits: { en: "Everything in Foundation, plus:", es: "Todo lo de Fundación, y además:" },
     closer: {
       en: "Pays for itself with a few repeat visits.",
-      es: "Se paga solo con unas cuantas visitas repetidas.",
+      es: "Se paga solo con unas cuantas visitas que se repiten.",
     },
     features: [
       {
@@ -156,7 +156,7 @@ export const TIERS: Tier[] = [
       {
         lead: { en: "Google review texts", es: "Mensajes de reseña" },
         en: "Happy customers get a review request after a visit.",
-        es: "Los clientes contentos reciben un pedido de reseña después de la visita.",
+        es: "Los clientes contentos reciben un mensaje pidiendo reseña después de la visita.",
       },
       {
         lead: { en: "One repeat-client system", es: "Un sistema para que vuelvan" },
@@ -179,33 +179,33 @@ export const TIERS: Tier[] = [
     },
     bestFor: {
       en: "Best for: automated growth and rebooking.",
-      es: "Ideal para: crecimiento automático y reservas.",
+      es: "Ideal para: crecimiento en automático y más citas.",
     },
     kicker: { en: "Best value", es: "Mejor valor" },
     price: { amount: 399, from: false },
     featured: true,
-    inherits: { en: "Everything in Local Growth, plus:", es: "Todo lo de Local Growth, más:" },
+    inherits: { en: "Everything in Local Growth, plus:", es: "Todo lo de Crecimiento Local, y además:" },
     closer: {
       en: "Just $5/day more than Local Growth — 1 extra job pays for it.",
-      es: "Solo $5 al día más que Local Growth — 1 trabajo extra lo paga.",
+      es: "Solo $5 al día más que Crecimiento Local. Con 1 trabajo extra, ya se pagó.",
     },
     features: [
       {
         en: "Automatic missed-call text-back so leads never call a competitor",
-        es: "Mensaje automático por llamada perdida para que ningún cliente llame a la competencia",
+        es: "Si pierde una llamada, el cliente recibe un mensaje automático para que no le llame a la competencia",
       },
       {
         en: "All return systems running together: rebooking texts, Google reviews & slow-day promos",
-        es: "Todos los sistemas juntos: textos para que vuelvan, reseñas en Google y promos en días lentos",
+        es: "Todo junto: mensajes para que vuelvan, reseñas en Google y promociones para días flojos",
       },
       {
         en: "Same-day priority updates — text us a photo, price, or promo anytime",
-        es: "Cambios prioritarios el mismo día — mándenos una foto, precio o promo cuando quiera",
+        es: "Cambios prioritarios el mismo día: mándenos una foto, un precio o una promo cuando quiera",
       },
       {
         lead: { en: "QR rewards", es: "Recompensas QR" },
         en: "Counter stands and a repeat-customer rewards card.",
-        es: "Soportes de mostrador y una tarjeta de recompensas.",
+        es: "Letreros para el mostrador y una tarjeta de recompensas.",
       },
       {
         lead: { en: "Maps visibility", es: "Visibilidad en Maps" },
@@ -215,12 +215,12 @@ export const TIERS: Tier[] = [
       {
         lead: { en: "Weekly photos", es: "Fotos semanales" },
         en: "Fresh photos keep the listing current.",
-        es: "Fotos nuevas mantienen el perfil al día.",
+        es: "Fotos nuevas para que el perfil se vea al día.",
       },
       {
         lead: { en: "Call tracking", es: "Seguimiento de llamadas" },
         en: "See the calls your site and Maps bring in.",
-        es: "Vea las llamadas que traen su sitio y Maps.",
+        es: "Vea las llamadas que le traen su sitio y Maps.",
       },
     ],
   },
@@ -266,7 +266,7 @@ export function priceTokens(): Record<string, string> {
 export function spokenPrice(t: Tier, locale: Locale): string {
   const w = {
     en: { from: "from ", month: " a month, plus a one-time build fee" },
-    es: { from: "desde ", month: " al mes, más un pago único de creación" },
+    es: { from: "desde ", month: " al mes, más un pago único por hacer el sitio" },
   }[locale];
   return `${t.name[locale]}: ${t.price.from ? w.from : ""}${usd(t.price.amount)}${w.month}`;
 }
@@ -290,7 +290,7 @@ export const PROMISES: Promise[] = [
     title: { en: "Preview it first, pay only when you love it", es: "Véalo primero, pague solo si le encanta" },
     detail: {
       en: "See your finished site first. Don't love it? Walk away and owe nothing.",
-      es: "Vea su sitio terminado primero. ¿No le encanta? Se va sin deber nada.",
+      es: "Primero ve su sitio terminado. ¿No le encanta? Se va sin deber nada.",
     },
   },
   {
@@ -306,7 +306,7 @@ export const PROMISES: Promise[] = [
     title: { en: "Google profile set up with every plan", es: "Perfil de Google listo con cada plan" },
     detail: {
       en: "We set up or polish your Google Business Profile so you stand out in Maps.",
-      es: "Creamos o mejoramos su Perfil de Google Business para que destaque en Maps.",
+      es: "Creamos o mejoramos su perfil de Google para que destaque en Maps.",
     },
   },
 ];
@@ -380,10 +380,10 @@ export const ADDONS: Addon[] = [
     retention: true,
     includedOn: ["partner"],
     badge: { en: "Repeat customers", es: "Clientes que vuelven" },
-    name: { en: "QR Loyalty Rewards & Physical Stands", es: "Recompensas QR y soportes físicos" },
+    name: { en: "QR Loyalty Rewards & Physical Stands", es: "Recompensas QR y letreros para el mostrador" },
     note: {
       en: "Branded countertop/mirror QR stands and repeat-customer rewards card for restaurants, food trucks, and barbershops.",
-      es: "Soportes QR de marca para mostrador o espejo y tarjeta de recompensas para restaurantes, food trucks y barberías.",
+      es: "Letreros QR con su marca para el mostrador o el espejo, y tarjeta de recompensas para restaurantes, food trucks y barberías.",
     },
   },
   {
@@ -395,7 +395,7 @@ export const ADDONS: Addon[] = [
     name: { en: "Missed-Call Text-Back", es: "Respuesta a llamadas perdidas" },
     note: {
       en: "Replies in seconds when you miss a call, so the customer doesn't call the next shop.",
-      es: "Responde en segundos si pierde una llamada, para que el cliente no llame al siguiente.",
+      es: "Si pierde una llamada, el cliente recibe un mensaje en segundos para que no le llame al de al lado.",
     },
   },
   {
@@ -413,7 +413,7 @@ export const ADDONS: Addon[] = [
     id: "photos",
     monthly: 60,
     includedOn: ["partner"],
-    name: { en: "Weekly job photos on Google Maps", es: "Fotos por mensaje para Google Maps" },
+    name: { en: "Weekly job photos on Google Maps", es: "Fotos de su trabajo cada semana en Google Maps" },
     note: {
       en: "You text 2 job photos and we publish them each week on Google Maps and your website gallery.",
       es: "Usted manda 2 fotos del trabajo y las publicamos cada semana en Google Maps y en su galería.",
@@ -508,7 +508,7 @@ export const buildPayAllowed = (id: BuildPayId, term: TermId) => !(id === "sprea
 export const BUILD_PAY: { id: BuildPayId; label: L10n; note: L10n }[] = [
   { id: "spread", label: { en: "$0 down", es: "$0 de entrada" }, note: { en: "Spread over your first 12 months", es: "Repartido en sus primeros 12 meses" } },
   { id: "split", label: { en: "3 payments", es: "3 pagos" }, note: { en: "Split into three monthly payments", es: "Dividido en tres pagos mensuales" } },
-  { id: "full", label: { en: "Pay in full", es: "Pago completo" }, note: { en: "Save 10% on the build fee", es: "Ahorre 10% en la creación" } },
+  { id: "full", label: { en: "Pay in full", es: "Pago completo" }, note: { en: "Save 10% on the build fee", es: "Ahorre 10% en el trabajo del sitio" } },
 ];
 
 export type PlanChoice = {
@@ -690,7 +690,7 @@ export function quoteSummary(c: PlanChoice, locale: Locale = "en"): string {
       : `${g.from === g.to ? `month ${g.from}` : `months ${g.from}–${g.to}`}: ${usdc(g.amount)}`;
   const sched = q.schedule
     ? es
-      ? ` Con un pago de creación de ${usd(q.fee)}: ${usdc(q.schedule.dueAtStart)} al empezar${q.schedule.segments.length ? `, ${q.schedule.segments.map(seg).join(", ")}` : ""}. Total del primer año: ${usdc(q.schedule.firstYear)}.`
+      ? ` Con un pago de ${usd(q.fee)} por hacer el sitio: ${usdc(q.schedule.dueAtStart)} al empezar${q.schedule.segments.length ? `, ${q.schedule.segments.map(seg).join(", ")}` : ""}. Total del primer año: ${usdc(q.schedule.firstYear)}.`
       : ` With a ${usd(q.fee)} build fee: ${usdc(q.schedule.dueAtStart)} at the start${q.schedule.segments.length ? `, ${q.schedule.segments.map(seg).join(", ")}` : ""}. First-year total: ${usdc(q.schedule.firstYear)}.`
     : "";
   const yearly = q.prepay ? (es ? `, pagado por año (${usd(q.yearly)}/año)` : `, paid yearly (${usd(q.yearly)}/yr)`) : "";
@@ -698,7 +698,7 @@ export function quoteSummary(c: PlanChoice, locale: Locale = "en"): string {
     ? [
         `Armé este plan: ${parts.join(", ")}.`,
         `Estimado ${usd(q.monthly)}/mes${yearly}.`,
-        `Pago de creación: ${pay.label.es} (${pay.note.es.toLowerCase()}).`,
+        `Pago por hacer el sitio: ${pay.label.es} (${pay.note.es.toLowerCase()}).`,
       ].join(" ") + once + sched
     : [
         `I built this plan: ${parts.join(", ")}.`,
