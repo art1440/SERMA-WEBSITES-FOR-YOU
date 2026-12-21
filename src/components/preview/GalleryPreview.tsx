@@ -472,7 +472,7 @@ function Result({
   const opacity = useTransform([inO, dim] as MotionValue<number>[], ([a, d]: number[]) => (r.you ? a : a * d));
   const callScale = useTransform(glow, [0, 1], [0.8, 1]);
   const shadow = useTransform(glow, (g) =>
-    r.you ? `0 0 0 ${1 + g * 0.5}px rgba(240,201,135,${0.25 + g * 0.65}), 0 18px 50px -12px rgba(240,201,135,${g * 0.7})` : "none",
+    r.you ? `0 0 0 ${1 + g * 0.5}px rgba(37,99,235,${0.35 + g * 0.55}), 0 18px 50px -12px rgba(37,99,235,${g * 0.45})` : "none",
   );
   return (
     <motion.div className={`sr-row${r.you ? " you" : ""}`} style={{ y, x: inX, opacity, boxShadow: shadow }}>
@@ -695,7 +695,7 @@ function WorkTile({ id }: { id: DemoId }) {
   const demo = DEMOS.find((d) => d.id === id)!;
   return (
     <article className="work-tile">
-      <a href={demoHref(demo.href, locale)} className="work-photo">
+      <a href={demoHref(demo.href, locale)} className="work-photo" aria-label={`${c.visit}: ${demo.business}`}>
         <img
           src={asset(`/media/work/${id}/hero-wide-v1-640.webp`)}
           srcSet={`${asset(`/media/work/${id}/hero-wide-v1-640.webp`)} 640w, ${asset(`/media/work/${id}/hero-wide-v1.webp`)} 1600w`}
@@ -736,7 +736,10 @@ function Work() {
     if (!node) return;
     const clamped = Math.max(0, Math.min(ids.length - 1, next));
     const card = node.querySelectorAll<HTMLElement>(".work-tile")[clamped];
-    card?.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+    if (card) {
+      const left = card.getBoundingClientRect().left - node.getBoundingClientRect().left + node.scrollLeft;
+      node.scrollTo({ left, behavior: "smooth" });
+    }
     setIndex(clamped);
   };
 

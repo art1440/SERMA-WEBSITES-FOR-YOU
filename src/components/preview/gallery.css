@@ -939,9 +939,9 @@ html:has(.gx) #enquire {
 .gx .ref-node.them { right: 0; transform: translateX(12%); }
 .gx .ref-dot { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 18px; font-size: 24px; color: var(--tile); background: linear-gradient(140deg, #2563eb, #60a5fa); box-shadow: 0 14px 30px -10px rgba(37, 99, 235, 0.7); }
 .gx .ref-node.them .ref-dot { background: linear-gradient(140deg, #93c5fd, #2563eb); box-shadow: 0 14px 30px -10px rgba(37, 99, 235, 0.7); }
-.gx .ref-chip { position: absolute; top: 38%; max-width: 46%; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 800; line-height: 1.2; text-align: center; color: var(--tile); }
-.gx .ref-chip.gift { left: 2%; background: var(--glow-sand); box-shadow: 0 10px 30px -8px rgba(37, 99, 235, 0.9); }
-.gx .ref-chip.off { right: 2%; background: #93c5fd; box-shadow: 0 10px 30px -8px rgba(37, 99, 235, 0.9); }
+.gx .ref-chip { position: absolute; top: 38%; max-width: 46%; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 800; line-height: 1.2; text-align: center; color: #ffffff; }
+.gx .ref-chip.gift { left: 2%; background: #2563eb; box-shadow: 0 10px 30px -8px rgba(37, 99, 235, 0.9); }
+.gx .ref-chip.off { right: 2%; background: #1d4ed8; color: #ffffff; box-shadow: 0 10px 30px -8px rgba(37, 99, 235, 0.9); }
 @media (max-width: 960px) {
   .gx .ref-card { grid-template-columns: 1fr; gap: 26px; padding: 26px 20px; }
   .gx .ref-visual { order: -1; max-width: 340px; width: 100%; margin-inline: auto; }
@@ -1301,7 +1301,7 @@ html:has(.gx) #enquire {
     font-size: 17px; font-weight: 600; color: inherit;
   }
   .gx .nav-sheet .pill { justify-content: center; margin-top: 8px; color: #ffffff; }
-  .gx .nav.on-dark .nav-sheet .pill { background: #2563eb; color: #090d16; }
+  .gx .nav.on-dark .nav-sheet .pill { background: #2563eb; color: #ffffff; }
 
   /* Unpin the search scene. The hero is a normal first screen on phones. */
   .gx .hero { height: auto; margin-top: calc(-52px - env(safe-area-inset-top)); overflow: hidden; }
