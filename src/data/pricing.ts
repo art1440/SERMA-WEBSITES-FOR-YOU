@@ -202,6 +202,26 @@ export const TIERS: Tier[] = [
         en: "Same-day priority updates — text us a photo, price, or promo anytime",
         es: "Cambios prioritarios el mismo día — mándenos una foto, precio o promo cuando quiera",
       },
+      {
+        lead: { en: "QR rewards", es: "Recompensas QR" },
+        en: "Counter stands and a repeat-customer rewards card.",
+        es: "Soportes de mostrador y una tarjeta de recompensas.",
+      },
+      {
+        lead: { en: "Maps visibility", es: "Visibilidad en Maps" },
+        en: "Help showing up on Google and Apple Maps.",
+        es: "Ayuda para aparecer en Google Maps y Apple Maps.",
+      },
+      {
+        lead: { en: "Weekly photos", es: "Fotos semanales" },
+        en: "Fresh photos keep the listing current.",
+        es: "Fotos nuevas mantienen el perfil al día.",
+      },
+      {
+        lead: { en: "Call tracking", es: "Seguimiento de llamadas" },
+        en: "See the calls your site and Maps bring in.",
+        es: "Vea las llamadas que traen su sitio y Maps.",
+      },
     ],
   },
 ];

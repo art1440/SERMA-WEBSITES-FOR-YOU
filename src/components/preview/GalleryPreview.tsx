@@ -963,7 +963,7 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
                 <Rise key={tier.id} delay={i * 0.1} className="plan-cell">
                   <div
                     id={`plan-${tier.id}`}
-                    className={`plan${tier.featured ? " featured" : ""}${tier.popular ? " bridge" : ""}${picked ? " picked" : ""}`}
+                    className={`plan${tier.featured ? " featured" : ""}${tier.popular ? " plan-bridge" : ""}${picked ? " picked" : ""}`}
                   >
                     {tier.featured ? <span className="flag">{c.popular}</span> : null}
                     {tier.popular ? <span className="flag popular">{c.popularBridge}</span> : null}
