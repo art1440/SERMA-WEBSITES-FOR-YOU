@@ -306,7 +306,6 @@ function Hero({ reduce }: { reduce: boolean }) {
               </a>
             </motion.div>
           </div>
-        </MotionConfig>
 
         <motion.ul
           className="hero-live"
@@ -330,6 +329,7 @@ function Hero({ reduce }: { reduce: boolean }) {
             );
           })}
         </motion.ul>
+        </MotionConfig>
       </div>
       <div className="hero-marquee" aria-label={c.marquee(c.businesses.join(", "))} role="img">
         <div className="hero-marquee-track" aria-hidden="true">
