@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Check, Loader2 } from "lucide-react";
+import { ArrowUpRight, Check, Loader2, MessageCircle } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useNiche } from "@/context/NicheContext";
 import { siteConfig } from "@/config/site";
@@ -354,45 +354,59 @@ export function EnquiryForm({ prefill }: { prefill?: string } = {}) {
         </div>
       </fieldset>
 
-      <div className="mt-1 flex flex-col gap-3 sm:flex-row sm:items-center">
-        {/* One live region: the button swaps for the thank-you in place and screen readers hear it. */}
-        <div ref={doneRef} tabIndex={-1} role="status" aria-live="polite" className="outline-none">
-          <AnimatePresence mode="popLayout" initial={false}>
-            {done ? (
-              <motion.div
-                key="done"
-                {...swap}
-                className="flex items-center gap-3 rounded-glass-sm border border-aqua/40 bg-aqua/[0.08] py-3 pl-3 pr-5 text-bone"
-              >
-                <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-aqua text-ink">
-                  <motion.span
-                    initial={reduce ? false : { scale: 0.4, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={SPRING_SNAPPY}
-                    className="grid place-items-center"
-                  >
-                    <Check size={17} strokeWidth={2.25} />
-                  </motion.span>
-                </span>
-                <span>
-                  <span className="block font-display text-lg leading-snug">{E.doneTitle[locale]}</span>
-                  <span className="block text-[0.9375rem] leading-snug text-ash">{E.doneBody[locale]}</span>
-                </span>
-              </motion.div>
-            ) : (
-              <motion.div key="send" {...swap}>
-                <button type="submit" disabled={sending} className="btn-aqua enquire-submit">
-                  {sending ? t.pricing.sending : t.pricing.submit}
-                  {sending ? (
-                    <Loader2 aria-hidden="true" size={16} strokeWidth={1.75} className="animate-spin" />
-                  ) : (
-                    <ArrowUpRight aria-hidden="true" size={16} strokeWidth={1.75} />
-                  )}
-                </button>
-              </motion.div>
-            )}
-          </AnimatePresence>
+      <div className="mt-1 flex flex-col gap-3">
+        <div className="enquire-actions">
+          {/* One live region: the button swaps for the thank-you in place and screen readers hear it. */}
+          <div ref={doneRef} tabIndex={-1} role="status" aria-live="polite" className="outline-none">
+            <AnimatePresence mode="popLayout" initial={false}>
+              {done ? (
+                <motion.div
+                  key="done"
+                  {...swap}
+                  className="flex items-center gap-3 rounded-glass-sm border border-aqua/40 bg-aqua/[0.08] py-3 pl-3 pr-5 text-bone"
+                >
+                  <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-aqua text-ink">
+                    <motion.span
+                      initial={reduce ? false : { scale: 0.4, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={SPRING_SNAPPY}
+                      className="grid place-items-center"
+                    >
+                      <Check size={17} strokeWidth={2.25} />
+                    </motion.span>
+                  </span>
+                  <span>
+                    <span className="block font-display text-lg leading-snug">{E.doneTitle[locale]}</span>
+                    <span className="block text-[0.9375rem] leading-snug text-ash">{E.doneBody[locale]}</span>
+                  </span>
+                </motion.div>
+              ) : (
+                <motion.div key="send" {...swap}>
+                  <button type="submit" disabled={sending} className="btn-aqua enquire-submit">
+                    {sending ? t.pricing.sending : t.pricing.submit}
+                    {sending ? (
+                      <Loader2 aria-hidden="true" size={16} strokeWidth={1.75} className="animate-spin" />
+                    ) : (
+                      <ArrowUpRight aria-hidden="true" size={16} strokeWidth={1.75} />
+                    )}
+                  </button>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+          <a
+            className="enquire-text"
+            href={
+              locale === "es"
+                ? "sms:+15127740374?&body=Hola%20Serma%2C%20quiero%20una%20vista%20previa%20gratis%20para%20mi%20negocio."
+                : "sms:+15127740374?&body=Hi%20Serma%2C%20I%27d%20like%20a%20free%20preview%20for%20my%20business."
+            }
+          >
+            <MessageCircle aria-hidden="true" size={18} strokeWidth={2} />
+            {t.pricing.textUs}
+          </a>
         </div>
+        <p className="enquire-text-hint">{t.pricing.textUsHint}</p>
         {!done && status !== "error" ? (
           <span className="text-sm leading-relaxed text-ash">
             {Object.values(errors).some(Boolean) ? E.fixBelow[locale] : t.pricing.formNote}

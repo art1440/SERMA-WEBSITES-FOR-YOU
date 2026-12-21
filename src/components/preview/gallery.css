@@ -1353,6 +1353,45 @@ html:has(.gx) #enquire {
 }
 .gx .enquire .btn-aqua:hover,
 .gx .enquire .enquire-submit:hover { background: #1e40af !important; }
+.gx .enquire .enquire-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+.gx .enquire .enquire-text {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: transparent;
+  color: #ffffff;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: inset 0 0 0 2px #34d399;
+}
+.gx .enquire .enquire-text:hover { background: rgba(52, 211, 153, 0.12); }
+.gx .enquire .enquire-text:focus-visible { outline: 2px solid #34d399; outline-offset: 3px; }
+.gx .enquire .enquire-text-hint {
+  margin: 0;
+  color: #e5e7eb;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+@media (max-width: 639px) {
+  .gx .enquire .enquire-submit,
+  .gx .enquire .enquire-text { width: 100%; }
+}
+@media (min-width: 640px) {
+  .gx .enquire .enquire-actions {
+    flex-direction: row;
+    align-items: center;
+  }
+}
 .gx .enquire .field:focus { border-color: #2563eb; }
 .gx .enquire input[type="checkbox"] { accent-color: #2563eb; }
 .gx .enquire .field,
