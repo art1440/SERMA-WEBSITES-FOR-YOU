@@ -707,8 +707,8 @@ html:has(.gx) #enquire {
   .gx .svc-panel { grid-template-columns: 1fr; }
   .gx .svc-tabs button { font-size: 13px; }
   .gx .svc-payback { align-items: stretch; }
-  .gx .svc-actions { width: 100%; }
-  .gx .svc-actions .pill { flex: 1; }
+  .gx .svc-actions { width: 100%; flex-direction: column; }
+  .gx .svc-actions .pill { flex: none; width: 100%; white-space: nowrap; }
   .gx .why, .gx .services { padding-bottom: 168px; }
 }
 
