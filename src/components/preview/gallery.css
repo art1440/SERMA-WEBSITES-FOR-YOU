@@ -2162,7 +2162,7 @@ html:has(.gx) body { background: #f8f8f6; }
 .gx .sr-row.you .sr-pin,
 .gx .sr-text strong em,
 .gx .sr-call,
-.gx .st-toast-icon { background: #059669; color: #ffffff; }
+.gx .st-toast-icon { background: #15803d; color: #ffffff; }
 .gx .st-tabs .on { box-shadow: 0 2px 0 #1d4ed8; }
 .gx .sr-row.you { background: #ecfdf5; }
 .gx .sr-text small b { color: #15803d; }
@@ -2182,7 +2182,7 @@ html:has(.gx) body { background: #f8f8f6; }
 .gx .step-badge,
 .gx .step-card.featured .step-chip {
   color: #ffffff;
-  background: #059669;
+  background: #15803d;
 }
 .gx .steps-strip li:nth-child(2)::after,
 .gx .step-card.featured::before { background: #059669; }
@@ -2201,7 +2201,7 @@ html:has(.gx) body { background: #f8f8f6; }
 .gx .why-tag,
 .gx .why-card.tone-emerald .why-tag {
   color: #ffffff;
-  background: #059669;
+  background: #15803d;
 }
 .gx .why-card .why-kicker { color: #ef4444 !important; }
 .gx .why-card .why-kicker.fix { color: #34d399 !important; }
