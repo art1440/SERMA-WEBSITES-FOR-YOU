@@ -5,12 +5,12 @@
  */
 
 .boot-loader {
-  --canvas: #fbf8f2;
-  --parchment: #f1e9da;
-  --ink: #12213a;
-  --ink-2: #566175;
-  --swoosh-0: #5aa2ec;
-  --swoosh-1: #a9d3fa;
+  --canvas: #f5f9ff;
+  --parchment: #dbeafe;
+  --ink: #0a1936;
+  --ink-2: #334155;
+  --swoosh-0: #1d4ed8;
+  --swoosh-1: #facc15;
   --ease: cubic-bezier(0.28, 0.11, 0.32, 1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 

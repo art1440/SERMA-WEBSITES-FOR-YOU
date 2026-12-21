@@ -15,6 +15,7 @@ import { CalendarClock, Globe, Lock, Mail, Phone, PhoneMissed, Star } from "luci
 import { BootLoaderReady } from "@/components/layout/BootLoaderReady";
 import { ClientLoginModal } from "@/components/layout/ClientLoginModal";
 import { EnquiryForm } from "@/components/sections/EnquiryForm";
+import { GalleryFaq } from "@/components/preview/GalleryFaq";
 import { PlanBuilder } from "@/components/preview/PlanBuilder";
 import { ReferralBand } from "@/components/preview/ReferralBand";
 import { Wordmark } from "@/components/ui/Wordmark";
@@ -23,6 +24,12 @@ import { siteConfig } from "@/config/site";
 import { useLanguage } from "@/context/LanguageContext";
 import { NicheProvider } from "@/context/NicheContext";
 import { DEMOS, type DemoId } from "@/data/demos";
+import { barbershop } from "@/data/demos/barbershop";
+import { beauty } from "@/data/demos/beauty";
+import { contractor } from "@/data/demos/contractor";
+import { restaurant } from "@/data/demos/restaurant";
+import { salon } from "@/data/demos/salon";
+import { service } from "@/data/demos/service";
 import { BUILD_FEE, STRIPE_PAY, TIERS, usd, type AddonId, type OnceId, type RetentionId, type Tier } from "@/data/pricing";
 import { fill, type Locale } from "@/i18n/types";
 import { asset } from "@/lib/asset";
@@ -234,11 +241,6 @@ function Hero({ reduce }: { reduce: boolean }) {
 
   return (
     <section className={`hero dark${still ? " static" : ""}`} aria-labelledby="hero-title" data-nav-dark>
-      <div className="hero-aurora" aria-hidden="true">
-        <span className="hb hb1" />
-        <span className="hb hb2" />
-        <span className="hb hb3" />
-      </div>
       <div className="hero-grid" aria-hidden="true" />
       <div className="wrap hero-layout">
         <MotionConfig reducedMotion="user">
@@ -290,6 +292,14 @@ function Hero({ reduce }: { reduce: boolean }) {
               transition={{ duration: 1, ease: EASE, delay: 0.55 }}
             >
               {c.leadBefore}
+            </motion.p>
+            <motion.p
+              className="hero-what"
+              initial={still ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, ease: EASE, delay: 0.62 }}
+            >
+              {c.whatWeBuild}
             </motion.p>
             <motion.div
               className="ctas"
@@ -388,10 +398,6 @@ function Statement({ reduce }: { reduce: boolean }) {
   return (
     <section ref={ref} className={`statement${rest ? " static" : ""}`} aria-labelledby="statement-title">
       <div className="statement-pin">
-        <div className="hero-aurora st-aurora" aria-hidden="true">
-          <span className="hb hb1" />
-          <span className="hb hb2" />
-        </div>
         <div className="st-grid wrap">
           <div className="st-copy">
             <p className="eyebrow st-eyebrow">
@@ -547,13 +553,8 @@ const WHY_MARKS = [
 function Why() {
   const { c } = useCopy();
   return (
-    <section id="why" className="tile why dark" aria-labelledby="why-title" data-nav-dark>
+    <section id="why" className="tile why" aria-labelledby="why-title">
       <span id="why-serma" className="anchor-alias" aria-hidden="true" />
-      <div className="why-aurora" aria-hidden="true">
-        <span className="why-blob b1" />
-        <span className="why-blob b2" />
-        <span className="why-blob b3" />
-      </div>
       <div className="wrap">
         <Rise className="center">
           <p className="eyebrow">{c.whyEyebrow}</p>
@@ -631,7 +632,7 @@ function Services() {
   const [tab, setTab] = useState<string>(c.services[0].id);
   const active = c.services.find((s) => s.id === tab) ?? c.services[0];
   return (
-    <section id="services" className="tile services" aria-labelledby="services-title">
+    <section id="services" className={`tile services svc-${active.id}`} aria-labelledby="services-title">
       <span id="how-we-bring-clients" className="anchor-alias" aria-hidden="true" />
       <div className="wrap">
         <Rise className="center">
@@ -653,6 +654,7 @@ function Services() {
               aria-selected={tab === s.id}
               aria-controls={`svc-panel-${s.id}`}
               className={tab === s.id ? "on" : undefined}
+              data-industry={s.id}
               onClick={() => setTab(s.id)}
             >
               {s.label}
@@ -689,10 +691,19 @@ function Services() {
 /** Where each photo's subject sits, so the crop keeps it. */
 const FOCUS: Partial<Record<DemoId, string>> = { restaurant: "50% 78%", barbershop: "50% 40%" };
 const WORK_IDS: DemoId[] = ["restaurant", "barbershop", "contractor", "salon", "service", "beauty"];
+const WORK_HERO = {
+  restaurant: restaurant.hero.image,
+  barbershop: barbershop.hero.image,
+  contractor: contractor.hero.image,
+  salon: salon.hero.image,
+  service: service.hero.image,
+  beauty: beauty.hero.image,
+} as const;
 
 function WorkTile({ id }: { id: DemoId }) {
   const { locale, c } = useCopy();
   const demo = DEMOS.find((d) => d.id === id)!;
+  const photo = WORK_HERO[id];
   return (
     <article className="work-tile">
       <a href={demoHref(demo.href, locale)} className="work-photo" aria-label={`${c.visit}: ${demo.business}`}>
@@ -700,7 +711,7 @@ function WorkTile({ id }: { id: DemoId }) {
           src={asset(`/media/work/${id}/hero-wide-v1-640.webp`)}
           srcSet={`${asset(`/media/work/${id}/hero-wide-v1-640.webp`)} 640w, ${asset(`/media/work/${id}/hero-wide-v1.webp`)} 1600w`}
           sizes="(max-width: 760px) 84vw, 33vw"
-          alt=""
+          alt={photo.alt[locale]}
           loading="lazy"
           style={{ objectPosition: FOCUS[id] }}
         />
@@ -869,9 +880,9 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
   const phone = usePhone();
   const reduce = useReducedMotionSafe();
   const tiers = phone ? [...TIERS].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))) : TIERS;
-  // Local Growth by default: most visitors keep the default, and it is the recommended plan.
-  const [goal, setGoal] = useState<Tier["id"]>("local");
-  const [builderPlan, setBuilderPlan] = useState<Tier["id"]>("local");
+  // Revenue Partner by default: the growth pick, and the plan the pricing cards spotlight.
+  const [goal, setGoal] = useState<Tier["id"]>("partner");
+  const [builderPlan, setBuilderPlan] = useState<Tier["id"]>("partner");
   const [builderOpen, setBuilderOpen] = useState(false);
   const [addons, setAddons] = useState<AddonId[]>([]);
   const [once, setOnce] = useState<OnceId[]>([]);
@@ -915,7 +926,7 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
   }, [builderOpen, reduce]);
 
   return (
-    <section id="pricing" className="tile pricing-x" aria-labelledby="pricing-title">
+    <section id="pricing" className="tile pricing-x dark" aria-labelledby="pricing-title" data-nav-dark>
       <div className="wrap">
         <Rise className="center">
           <p className="eyebrow">{c.pricingEyebrow}</p>
@@ -952,9 +963,10 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
                 <Rise key={tier.id} delay={i * 0.1} className="plan-cell">
                   <div
                     id={`plan-${tier.id}`}
-                    className={`plan${tier.featured ? " featured" : ""}${picked ? " picked" : ""}`}
+                    className={`plan${tier.featured ? " featured" : ""}${tier.popular ? " plan-bridge" : ""}${picked ? " picked" : ""}`}
                   >
                     {tier.featured ? <span className="flag">{c.popular}</span> : null}
+                    {tier.popular ? <span className="flag popular">{c.popularBridge}</span> : null}
                     {picked ? <p className="flag rec">{c.recommendedForYou}</p> : null}
                     <h3 className="h3 plan-name">{tier.name[locale]}</h3>
                     <p className="best-for">{tier.bestFor[locale]}</p>
@@ -963,7 +975,7 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
                       <span className="amt tabular">{usd(tier.price.amount)}</span>
                       <span className="per">{c.perMo}</span>
                     </div>
-                    <p className="closer">{tier.closer ? tier.closer[locale] : ""}</p>
+                    <p className={`closer${tier.featured ? " roi" : ""}`}>{tier.closer ? tier.closer[locale] : ""}</p>
                     <div className="plan-actions">
                       <a
                         href={PREVIEW_CTA}
@@ -1006,6 +1018,8 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
           </div>
         </div>
 
+        <ReferralBand locale={locale} />
+
         <ul className="trust-strip">
           <li>{c.trustDown}</li>
           <li>{c.trustPreview}</li>
@@ -1041,7 +1055,6 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
         </div>
 
         <BuildFee />
-        <ReferralBand locale={locale} />
       </div>
     </section>
   );
@@ -1073,7 +1086,7 @@ function Finale() {
           <br />
           {c.finaleTitle2}
         </h2>
-        <p className="lead" style={{ color: "rgba(244,236,221,0.88)", marginTop: 20 }}>
+        <p className="lead" style={{ color: "rgba(255,255,255,0.92)", marginTop: 20 }}>
           {c.finaleLead}
         </p>
         <div className="ctas" style={{ marginTop: 30 }}>
@@ -1081,7 +1094,7 @@ function Finale() {
             {c.cta}
           </a>
         </div>
-        <p style={{ marginTop: 14, fontSize: 13, color: "rgba(244,236,221,0.8)" }}>{c.finaleNote}</p>
+        <p style={{ marginTop: 14, fontSize: 13, color: "rgba(226,232,240,0.92)" }}>{c.finaleNote}</p>
       </Rise>
     </section>
   );
@@ -1096,7 +1109,7 @@ function Enquire({ pick }: { pick: Pick | null }) {
   const p = t.pricing;
   const phone = siteConfig.contactPhone;
   return (
-    <section id="enquire" className="tile dark enquire" aria-labelledby="enquire-title" data-nav-dark>
+    <section id="enquire" className="tile enquire" aria-labelledby="enquire-title">
       <div className="wrap enquire-grid">
         <Rise className="enquire-copy">
           <p className="eyebrow">{c.enquireEyebrow}</p>
@@ -1119,7 +1132,7 @@ function Enquire({ pick }: { pick: Pick | null }) {
             ) : null}
           </div>
         </Rise>
-        <Rise delay={0.1} className="enquire-panel hero-night">
+        <Rise delay={0.1} className="enquire-panel">
           <div className="enquire-head">
             <p className="enquire-label">{p.formLabel}</p>
             <AnimatePresence mode="popLayout" initial={false}>
@@ -1147,7 +1160,7 @@ function Enquire({ pick }: { pick: Pick | null }) {
 function Footer() {
   const { locale, c } = useCopy();
   return (
-    <footer className="foot">
+    <footer className="foot" data-nav-dark>
       <div className="wrap">
         <p className="foot-note">{c.footNote}</p>
         <div className="foot-cols">
@@ -1253,6 +1266,7 @@ export function GalleryPreview() {
           <Work />
           <Pricing onChoose={setPick} />
           <Finale />
+          <GalleryFaq />
           <Enquire pick={pick} />
         </main>
         <Footer />

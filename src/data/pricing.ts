@@ -31,6 +31,8 @@ export type Tier = {
   price: Price;
   /** The highlighted card: lifted and marked "Most popular". */
   featured?: boolean;
+  /** Quiet badge on the bridge plan. The featured plan uses the Best Value flag instead. */
+  popular?: boolean;
   /** "Everything in X, plus:" line above the list (Local Growth and Revenue Partner). */
   inherits?: L10n;
   /** Short line under the monthly price. */
@@ -66,7 +68,7 @@ export const BUILD_FEE = {
   },
   body: {
     en: "Your build fee depends on pages, services, photos, and extras like booking. We quote it before you commit. You pay only after you see the finished site and say yes.",
-    es: "Su pago de creación depende de páginas, servicios, fotos y extras como citas. Se lo cotizamos antes de que se comprometa. Paga solo después de ver el sitio terminado y decir que sí.",
+    es: "Su pago de creación depende de páginas, servicios, fotos y extras como citas. Se lo cotizamos antes de que se comprometa. Pague solo después de ver el sitio terminado y decir que sí.",
   },
 } as const;
 
@@ -90,7 +92,7 @@ export const TIERS: Tier[] = [
     },
     bestFor: {
       en: "Best for: a pro website that gets you found.",
-      es: "Ideal para: un sitio profesional que lo haga encontrar.",
+      es: "Ideal para: un sitio profesional para que sus clientes lo encuentren.",
     },
     price: { amount: 149, from: false },
     closer: {
@@ -136,10 +138,10 @@ export const TIERS: Tier[] = [
       en: "Best for: more Google calls and repeat visits.",
       es: "Ideal para: más llamadas y clientes que vuelven.",
     },
-    kicker: { en: "Recommended", es: "Recomendado" },
+    kicker: { en: "Popular", es: "Popular" },
     cta: { en: "Request Free Preview", es: "Pedir vista previa gratis" },
     price: { amount: 249, from: false },
-    featured: true,
+    popular: true,
     inherits: { en: "Everything in Foundation, plus:", es: "Todo lo de Fundación, y además:" },
     closer: {
       en: "Pays for itself with a few repeat visits.",
@@ -157,19 +159,14 @@ export const TIERS: Tier[] = [
         es: "Los clientes contentos reciben un pedido de reseña después de la visita.",
       },
       {
-        lead: { en: "One return system", es: "Un sistema para que vuelvan" },
-        en: "Pick repeat-customer texts, QR rewards, or missed-call texts.",
-        es: "Elija mensajes para que vuelvan, recompensas QR o mensajes por llamadas perdidas.",
+        lead: { en: "One repeat-client system", es: "Un sistema para que vuelvan" },
+        en: "Pick rebooking texts, QR rewards, or missed-call text-back.",
+        es: "Elija mensajes para que vuelvan, recompensas QR o respuesta a llamadas perdidas.",
       },
       {
         lead: { en: "Monthly report", es: "Informe mensual" },
         en: "Calls and results, in plain numbers.",
         es: "Llamadas y resultados, en números claros.",
-      },
-      {
-        lead: { en: "Foundation included", es: "Fundación incluida" },
-        en: "The phone-ready site, hosting, and monthly updates.",
-        es: "El sitio para el teléfono, hospedaje y cambios mensuales.",
       },
     ],
   },
@@ -184,23 +181,31 @@ export const TIERS: Tier[] = [
       en: "Best for: automated growth and rebooking.",
       es: "Ideal para: crecimiento automático y reservas.",
     },
-    kicker: { en: "Full partnership", es: "Alianza completa" },
+    kicker: { en: "Best value", es: "Mejor valor" },
     price: { amount: 399, from: false },
-    inherits: { en: "Everything in Local Growth, plus:", es: "Todo lo de Crecimiento Local, y además:" },
+    featured: true,
+    inherits: { en: "Everything in Local Growth, plus:", es: "Todo lo de Local Growth, más:" },
     closer: {
-      en: "One extra job can cover the month.",
-      es: "Un trabajo extra puede cubrir el mes.",
+      en: "Just $5/day more than Local Growth — 1 extra job pays for it.",
+      es: "Solo $5 al día más que Local Growth — 1 trabajo extra lo paga.",
     },
     features: [
       {
-        lead: { en: "All follow-up on", es: "Todo el seguimiento activo" },
-        en: "Reviews, missed calls, and repeat visits run together.",
-        es: "Reseñas, llamadas perdidas y visitas repetidas, todo a la vez.",
+        en: "Automatic missed-call text-back so leads never call a competitor",
+        es: "Mensaje automático por llamada perdida para que ningún cliente llame a la competencia",
       },
       {
-        lead: { en: "Slow-day texts", es: "Mensajes para días flojos" },
-        en: "Fill empty chairs and weekday tables.",
-        es: "Llene sillas vacías y mesas entre semana.",
+        en: "All return systems running together: rebooking texts, Google reviews & slow-day promos",
+        es: "Todos los sistemas juntos: textos para que vuelvan, reseñas en Google y promos en días lentos",
+      },
+      {
+        en: "Same-day priority updates — text us a photo, price, or promo anytime",
+        es: "Cambios prioritarios el mismo día — mándenos una foto, precio o promo cuando quiera",
+      },
+      {
+        lead: { en: "QR rewards", es: "Recompensas QR" },
+        en: "Counter stands and a repeat-customer rewards card.",
+        es: "Soportes de mostrador y una tarjeta de recompensas.",
       },
       {
         lead: { en: "Maps visibility", es: "Visibilidad en Maps" },
@@ -211,11 +216,6 @@ export const TIERS: Tier[] = [
         lead: { en: "Weekly photos", es: "Fotos semanales" },
         en: "Fresh photos keep the listing current.",
         es: "Fotos nuevas mantienen el perfil al día.",
-      },
-      {
-        lead: { en: "Priority edits", es: "Cambios prioritarios" },
-        en: "Faster updates when you need a change.",
-        es: "Actualizaciones más rápidas cuando necesita un cambio.",
       },
       {
         lead: { en: "Call tracking", es: "Seguimiento de llamadas" },
@@ -458,9 +458,6 @@ export function addonIncluded(plan: Tier["id"], addon: Addon, retention: Retenti
   if (addon.includedOn?.includes(plan)) return true;
   return plan === "local" && !!addon.retention && addon.id === retention;
 }
-
-/** Referral rewards: the referrer gets a free month, the business they send gets money off its build fee. */
-export const REFERRAL = { month: { en: "a month", es: "un mes" } as L10n, offBuild: 100 };
 
 /** One-time extras: paid once, on top of the build fee. */
 export type OnceId = "logo" | "photos";

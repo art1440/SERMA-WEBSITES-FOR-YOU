@@ -272,7 +272,7 @@ export const salon: SalonContent = {
         // Ends the page on the brand plum it opened with (4.95:1 on #F6E9EA).
         accent: "#9B4A6B",
         ink: "#9B4A6B",
-        note: { en: "Violet in the light only", es: "Violeta solo a contraluz" },
+        note: { en: "Cool plum in the light only", es: "Ciruela solo a contraluz" },
       },
     ],
   },

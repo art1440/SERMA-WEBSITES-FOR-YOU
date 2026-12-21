@@ -23,39 +23,39 @@
  * ------------------------------------------------------------------ */
 :root {
   color-scheme: light;
-  --ink: 250 248 244;
+  --ink: 245 249 255;
   --ink-900: 255 255 255;
-  --ink-850: 252 250 246;
-  --ink-800: 250 248 244;
-  --ink-700: 243 239 230;
-  --ink-600: 232 226 214;
-  --ink-500: 214 206 190;
-  --bone: 11 21 38;
-  --bone-50: 8 16 30;
-  --bone-100: 11 21 38;
-  --bone-200: 18 32 51;
-  --bone-300: 61 74 94;
-  --muted: 77 90 110;
-  --ash: 77 90 110;
-  --hairline: 226 220 208;
-  --signal: 232 197 122;
-  --signal-deep: 31 138 101;
-  --aqua: 31 138 101;
-  --aqua-deep: 22 110 80;
-  --aqua-glow: 212 164 76;
-  --aqua-hi: 45 158 118;
-  /* Emerald for text on a pale card: accessible on ivory. Same in both schemes. */
-  --aqua-on-pale: 31 138 101;
-  --sand: 243 239 230;
-  --amber: 232 197 122;
-  --ember: 243 239 230;
-  --live: 31 138 101;
+  --ink-850: 245 249 255;
+  --ink-800: 239 246 255;
+  --ink-700: 219 234 254;
+  --ink-600: 191 219 254;
+  --ink-500: 147 197 253;
+  --bone: 10 25 54;
+  --bone-50: 10 25 54;
+  --bone-100: 10 25 54;
+  --bone-200: 15 35 71;
+  --bone-300: 51 65 85;
+  --muted: 51 65 85;
+  --ash: 51 65 85;
+  --hairline: 219 234 254;
+  --signal: 250 204 21;
+  --signal-deep: 29 78 216;
+  --aqua: 29 78 216;
+  --aqua-deep: 30 64 175;
+  --aqua-glow: 59 130 246;
+  --aqua-hi: 37 99 235;
+  /* Royal blue for text on a pale card. Same in both schemes. */
+  --aqua-on-pale: 29 78 216;
+  --sand: 239 246 255;
+  --amber: 219 234 254;
+  --ember: 239 246 255;
+  --live: 21 128 61;
   /* Shadow tint, selection, primary-button gradient. */
-  --shadow: 11 21 38;
-  --sel-bg: 232 197 122;
-  --btn-top: 232 197 122;
-  --btn-mid: 212 164 76;
-  --btn-bot: 184 138 54;
+  --shadow: 10 25 54;
+  --sel-bg: 250 204 21;
+  --btn-top: 250 204 21;
+  --btn-mid: 245 197 66;
+  --btn-bot: 234 179 8;
   /* Warm moon / stars (only drawn in dark mode). */
   --star: 246 214 139;
 }
@@ -64,37 +64,37 @@
 html.dark,
 .hero-night {
   color-scheme: dark;
-  --ink: 11 21 38;
-  --ink-900: 18 32 51;
-  --ink-850: 14 26 44;
-  --ink-800: 11 21 38;
-  --ink-700: 24 40 64;
-  --ink-600: 32 50 76;
-  --ink-500: 48 68 96;
-  --bone: 250 248 244;
-  --bone-50: 255 253 249;
-  --bone-100: 250 248 244;
-  --bone-200: 243 239 230;
-  --bone-300: 196 204 214;
-  --muted: 183 192 204;
-  --ash: 183 192 204;
-  --hairline: 42 58 82;
-  --signal: 232 197 122;
-  --signal-deep: 212 164 76;
-  --aqua: 212 164 76;
-  --aqua-deep: 184 138 54;
-  --aqua-glow: 232 197 122;
-  --aqua-hi: 224 180 94;
-  --aqua-on-pale: 31 138 101;
-  --sand: 24 40 64;
-  --amber: 32 50 76;
-  --ember: 18 32 51;
-  --live: 61 168 128;
+  --ink: 10 25 54;
+  --ink-900: 15 35 71;
+  --ink-850: 15 35 71;
+  --ink-800: 10 25 54;
+  --ink-700: 19 41 78;
+  --ink-600: 29 78 216;
+  --ink-500: 59 130 246;
+  --bone: 255 255 255;
+  --bone-50: 255 255 255;
+  --bone-100: 245 249 255;
+  --bone-200: 219 234 254;
+  --bone-300: 147 197 253;
+  --muted: 191 219 254;
+  --ash: 191 219 254;
+  --hairline: 59 130 246;
+  --signal: 250 204 21;
+  --signal-deep: 245 197 66;
+  --aqua: 96 165 250;
+  --aqua-deep: 59 130 246;
+  --aqua-glow: 147 197 253;
+  --aqua-hi: 191 219 254;
+  --aqua-on-pale: 29 78 216;
+  --sand: 19 41 78;
+  --amber: 29 78 216;
+  --ember: 15 35 71;
+  --live: 34 197 94;
   --shadow: 0 0 0;
-  --sel-bg: 48 68 96;
-  --btn-top: 232 197 122;
-  --btn-mid: 212 164 76;
-  --btn-bot: 184 138 54;
+  --sel-bg: 29 78 216;
+  --btn-top: 250 204 21;
+  --btn-mid: 245 197 66;
+  --btn-bot: 234 179 8;
 }
 
 /* ------------------------------------------------------------------ *
@@ -524,20 +524,21 @@ html.dark,
   .btn-signal,
   .btn-aqua {
     @apply btn;
-    color: #fff;
-    background: linear-gradient(180deg, rgb(var(--aqua-hi)) 0%, rgb(var(--aqua)) 55%, rgb(var(--aqua-deep)) 100%);
-    --btn-glow: rgba(255, 255, 255, 0.35);
+    color: #0a1936;
+    background: #facc15;
+    --btn-glow: rgba(250, 204, 21, 0.35);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.35),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.12),
-      0 0 0 1px rgb(var(--aqua-deep) / 0.6),
-      0 14px 30px -12px rgb(var(--aqua) / 0.7);
+      inset 0 -1px 0 rgba(10, 25, 54, 0.12),
+      0 0 0 1px #eab308,
+      0 14px 30px -12px rgba(234, 179, 8, 0.55);
   }
   html.dark .btn-ink,
   html.dark .btn-bone,
   html.dark .btn-signal,
   html.dark .btn-aqua {
-    background: linear-gradient(180deg, rgb(66 128 214) 0%, rgb(48 106 196) 55%, rgb(38 92 178) 100%);
+    color: #0a1936;
+    background: #facc15;
     --btn-glow: rgba(150, 190, 245, 0.3);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.2),
@@ -790,4 +791,128 @@ html.dark,
     /* Footer wordmark slides home as you reach the bottom */
     .sd-wordmark { animation: sd-wordmark linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
   }
+}
+
+/* Client login: brand black / white / slate / electric blue. Portaled to body, so these sit outside .gx. */
+.login-modal-scrim { background: rgba(10, 25, 54, 0.76); }
+.login-modal {
+  background: #0a1936;
+  color: #ffffff;
+  box-shadow: 0 0 0 1px rgba(147, 197, 253, 0.28), 0 28px 64px -24px rgba(0, 0, 0, 0.7);
+}
+.login-modal-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #f4f6fa;
+  color: #05070b;
+  font-size: 0.8125rem;
+  font-weight: 800;
+}
+.login-modal-chip svg { color: #1d4ed8; }
+.login-modal-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -4px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+  cursor: pointer;
+}
+.login-modal-title {
+  margin: 1.5rem 0 0;
+  color: #ffffff;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+@media (min-width: 640px) {
+  .login-modal-title { margin-top: 2rem; }
+}
+.login-modal-body { color: #f4f6fa; font-weight: 600; }
+.login-modal-slot {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 16px;
+  border-radius: 14px;
+  background: #0f2347;
+  box-shadow: inset 0 0 0 1px rgba(147, 197, 253, 0.28);
+}
+.login-modal-kicker {
+  color: #f4f6fa;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.login-modal-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #22c55e;
+}
+.login-modal-note { color: #f4f6fa; font-weight: 600; }
+.login-modal-note svg { color: #22c55e; }
+.login-modal-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #0f2347;
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(147, 197, 253, 0.28);
+  font-weight: 650;
+}
+@media (min-width: 640px) {
+  .login-modal-step { flex-direction: column; gap: 10px; }
+}
+.login-modal-num {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 999px;
+  background: #1d4ed8;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+.login-modal-primary,
+.login-modal-secondary {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.login-modal-primary {
+  background: #facc15;
+  color: #0a1936;
+  box-shadow: none;
+}
+.login-modal-primary:hover { background: #eab308; }
+.login-modal :focus-visible { outline: 2px solid #facc15; outline-offset: 3px; }
+.login-modal-secondary {
+  background: transparent;
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.32);
 }

@@ -9,7 +9,7 @@ import {
 
 const COPY = {
   en: { tagline: "Building your vision", loading: "Loading" },
-  es: { tagline: "Construyendo tu visión", loading: "Cargando" },
+  es: { tagline: "Construyendo su visión", loading: "Cargando" },
 } as const;
 
 /**

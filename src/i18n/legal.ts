@@ -56,7 +56,7 @@ const privacyEn: LegalDoc = {
       id: "collect",
       heading: "2. Information we collect",
       paragraphs: [
-        "The contact form asks for your name, your business name, a phone number, and a short note about what you need. Those four are required. You can also choose a package and your industry, and a plan you built on our site can be included in your note. Those are optional; if you leave them on “not sure,” that is what we record. You tick a box to say you have read this policy and the Terms of Service before the form can send. We add the date and time of the submission. A hidden field exists only to catch automated spam. On a real submission it is empty, and it is not about you.",
+        "The contact form asks for your name, your business name, and a phone number. Those three are required. A short note about what you need is optional. You can also choose a package and your industry, and a plan you built on our site can be included in your note. Those are optional; if you leave them on “not sure,” that is what we record. You tick a box to say you have read this policy and the Terms of Service before the form can send. We add the date and time of the submission. A hidden field exists only to catch automated spam. On a real submission it is empty, and it is not about you.",
         "That submission is the only personal information this site collects from you. Our host, Netlify, stores it in the form list named “enquiries.” We read those submissions in a private dashboard on this site so we can reply, prepare a quote, and keep a follow-up stage and a private note on the enquiry. We use your phone number to call or text you back about the enquiry you sent. The form tells you we reply within one business day. We do not add you to a mailing list, and we do not sell or share what you send.",
         "We keep a submission for as long as it takes to answer you and keep a record of the job, and no longer. Ask us to delete it at {email} and we delete the submission and the note we kept with it, unless the law requires us to keep it.",
         "There are no sign-ups, accounts, chat widgets, or analytics. The demo websites run entirely in your browser; nothing you do with them is sent to us.",
@@ -162,7 +162,7 @@ const privacyEs: LegalDoc = {
       id: "collect",
       heading: "2. Información que recopilamos",
       paragraphs: [
-        "El formulario de contacto pide su nombre, el nombre de su negocio, un número de teléfono y una nota breve sobre lo que necesita. Esos cuatro datos son obligatorios. También puede elegir un paquete y su tipo de negocio, y un plan que haya armado en nuestro sitio puede ir incluido en su nota. Esos datos son opcionales; si los deja en “aún no lo sé”, eso es lo que registramos. Antes de que el formulario pueda enviarse, usted marca una casilla para decir que ha leído esta política y los Términos de Servicio. Agregamos la fecha y la hora del envío. Hay un campo oculto solo para detectar envíos automáticos. En un envío real queda vacío y no trata de usted.",
+        "El formulario de contacto pide su nombre, el nombre de su negocio y un número de teléfono. Esos tres datos son obligatorios. Una nota breve sobre lo que necesita es opcional. También puede elegir un paquete y su tipo de negocio, y un plan que haya armado en nuestro sitio puede ir incluido en su nota. Esos datos son opcionales; si los deja en “aún no lo sé”, eso es lo que registramos. Antes de que el formulario pueda enviarse, usted marca una casilla para decir que ha leído esta política y los Términos de Servicio. Agregamos la fecha y la hora del envío. Hay un campo oculto solo para detectar envíos automáticos. En un envío real queda vacío y no trata de usted.",
         "Ese envío es la única información personal que este sitio recopila de usted. Nuestro proveedor de alojamiento, Netlify, lo guarda en la lista de formularios llamada “enquiries”. Leemos esos envíos en un panel privado de este sitio para responderle, preparar una cotización y llevar una etapa de seguimiento y una nota privada sobre la consulta. Usamos su teléfono para llamarle o enviarle un mensaje de texto sobre la consulta que envió. El formulario le dice que respondemos en un día hábil. No lo agregamos a ninguna lista de correo y no vendemos ni compartimos lo que usted envía.",
         "Conservamos el envío el tiempo necesario para responderle y llevar un registro del trabajo, y no más. Si nos pide eliminarlo en {email}, eliminamos el envío y la nota que guardamos con él, salvo que la ley nos obligue a conservarlo.",
         "No hay inscripciones, cuentas, ventanas de chat ni analítica. Los sitios web de demostración funcionan completamente en su navegador; nada de lo que haga con ellos se nos envía.",
@@ -366,7 +366,7 @@ const termsEn: LegalDoc = {
       id: "referrals",
       heading: "11. Referral rewards",
       paragraphs: [
-        "If you are a Serma client whose account is paid up and you refer a business that becomes a Serma client, that business gets $100 off its build fee, and you get one month of your monthly plan fee free. The free month is credited to your next bill after the referred business makes its first monthly payment.",
+        "If you are a Serma client whose account is paid up and you refer a business that becomes a Serma client, you get 1 month free and that business gets 1 month free. Each free month is credited to the next bill after the referred business makes its first monthly payment.",
         "Each new business counts once, and only for the first client who referred it. You cannot refer yourself or another location of your own business. Rewards have no cash value and cannot be exchanged for money. There is no limit on how many businesses you can refer. Serma may change or end the program for future referrals by updating these Terms; rewards already earned are kept.",
       ],
       draft: true,
@@ -593,7 +593,7 @@ const termsEs: LegalDoc = {
       id: "referrals",
       heading: "11. Recompensas por recomendar",
       paragraphs: [
-        "Si es cliente de Serma con su cuenta al día y recomienda un negocio que se hace cliente de Serma, ese negocio recibe $100 de descuento en su pago de creación y usted recibe gratis un mes de la cuota de su plan mensual. El mes gratis se acredita en su siguiente factura después de que el negocio recomendado haga su primer pago mensual.",
+        "Si es cliente de Serma con su cuenta al día y recomienda un negocio que se hace cliente de Serma, usted recibe 1 mes gratis y ese negocio también recibe 1 mes gratis. Cada mes gratis se acredita en la siguiente factura después de que el negocio recomendado haga su primer pago mensual.",
         "Cada negocio nuevo cuenta una sola vez, y solo para el primer cliente que lo recomendó. No puede recomendarse a sí mismo ni a otro local de su propio negocio. Las recompensas no tienen valor en efectivo ni se cambian por dinero. No hay límite de negocios que puede recomendar. Serma puede cambiar o terminar el programa para recomendaciones futuras actualizando estos Términos; las recompensas ya ganadas se mantienen.",
       ],
       draft: true,

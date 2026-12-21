@@ -199,8 +199,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     group: "money",
     q: { en: "Do you reward referrals?", es: "¿Dan recompensas por recomendar?" },
     a: {
-      en: "Yes. Send us a business: they get $100 off their build fee, and your next month is free once their plan starts. No limit. Text us their name and number, or tell them to mention you.",
-      es: "Sí. Recomiéndenos un negocio: recibe $100 de descuento en su creación, y su próximo mes es gratis cuando empiece su plan. Sin límite. Mándenos su nombre y número, o dígale que lo mencione.",
+      en: "Yes. Refer a business: once they sign up, you get 1 month free and they get 1 month free. No limit. Text us their name and number, or tell them to mention you.",
+      es: "Sí. Recomiende un negocio: en cuanto se inscriba, usted recibe 1 mes gratis y ellos también. Sin límite. Mándenos su nombre y número, o dígales que lo mencionen.",
     },
   },
   {
