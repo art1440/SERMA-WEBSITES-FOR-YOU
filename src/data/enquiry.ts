@@ -31,7 +31,7 @@ export const ENQUIRY: Record<
   errBusiness: { en: "What is your business called?", es: "¿Cómo se llama su negocio?" },
   errPhone: {
     en: "That number looks short. Please add the area code, e.g. (512) 555-0134.",
-    es: "Ese número parece incompleto. Agregue el código de área, p. ej. (512) 555-0134.",
+    es: "Ese número parece incompleto. Agregue el código de área, por ejemplo (512) 555-0134.",
   },
   errNeed: { en: "A line or two about what you need is plenty.", es: "Con una o dos líneas sobre lo que necesita basta." },
   errConsent: { en: "Please tick this box so we can contact you.", es: "Marque esta casilla para que podamos contactarlo." },
@@ -39,12 +39,12 @@ export const ENQUIRY: Record<
   doneTitle: { en: "Thanks, we have it.", es: "Gracias, ya lo tenemos." },
   doneBody: {
     en: "We will text or call you within one business day.",
-    es: "Le enviaremos un mensaje o le llamaremos dentro de un día hábil.",
+    es: "Le llamamos o le mandamos un mensaje en un día hábil.",
   },
   errorTitle: { en: "That did not go through.", es: "No se pudo enviar." },
   errorKept: {
     en: "Nothing you typed was lost. Press the button to try again, or email us at",
-    es: "No se perdió nada de lo que escribió. Presione el botón para intentar de nuevo, o escríbanos a",
+    es: "No se perdió nada de lo que escribió. Toque el botón para intentar de nuevo, o escríbanos a",
   },
   errorMail: { en: "Email us instead", es: "Escríbanos por correo" },
 };

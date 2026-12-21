@@ -24,13 +24,13 @@ export type FaqItem = {
 
 export const FAQ_HEADING: L10n = {
   en: "Questions? Calm, straight answers.",
-  es: "¿Preguntas? Respuestas claras y tranquilas.",
+  es: "¿Preguntas? Respuestas claras, sin rodeos.",
 };
 
 export const FAQ_GROUPS: { id: FaqGroupId; label: L10n }[] = [
   { id: "start", label: { en: "Before you start", es: "Antes de empezar" } },
   { id: "money", label: { en: "Price and peace of mind", es: "Precio y tranquilidad" } },
-  { id: "after", label: { en: "After you go live", es: "Después de publicar" } },
+  { id: "after", label: { en: "After you go live", es: "Cuando su sitio ya está en línea" } },
   { id: "why", label: { en: "Why us, and why now", es: "Por qué nosotros, y por qué ahora" } },
 ];
 
@@ -45,7 +45,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     },
     a: {
       en: "Keep Instagram and Facebook. You don’t own them, and customers can’t easily find your hours, prices, or number there. A website shows up when people search, puts your number one tap away, and turns those visits into calls.",
-      es: "Conserve Instagram y Facebook. No son suyas, y ahí al cliente le cuesta encontrar su horario, sus precios o su número. Un sitio web aparece cuando lo buscan, deja su número a un toque y convierte esas visitas en llamadas.",
+      es: "Quédese con Instagram y Facebook. Esas cuentas no son suyas, y ahí al cliente le cuesta encontrar su horario, sus precios o su número. Un sitio web aparece cuando lo buscan, deja su número a un toque y convierte esas visitas en llamadas.",
     },
   },
   {
@@ -53,11 +53,11 @@ export const FAQ_ITEMS: FaqItem[] = [
     group: "start",
     q: {
       en: "I’m not good with tech. Is that a problem?",
-      es: "No soy bueno con la tecnología. ¿Es un problema?",
+      es: "No me llevo bien con la tecnología. ¿Eso es un problema?",
     },
     a: {
       en: "Not at all. You never touch a setting. Your part is a 15-minute call and a few phone photos. We write, design, and set everything up. You say yes or tell us what to change.",
-      es: "Para nada. Usted nunca toca una configuración. Su parte es una llamada de 15 minutos y unas fotos. Nosotros escribimos, diseñamos y dejamos todo listo. Usted dice que sí o qué cambiar.",
+      es: "Para nada. Usted no tiene que tocar ninguna configuración. Su parte es una plática de 15 minutos y unas fotos. Nosotros escribimos, diseñamos y dejamos todo listo. Usted dice que sí o nos dice qué cambiar.",
     },
   },
   {
@@ -81,7 +81,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     },
     a: {
       en: "If people search for you and call or book, yes. Barbershops, restaurants, food trucks, contractors, and more. See “Our work” for examples.",
-      es: "Si la gente lo busca y le llama o hace cita, sí. Barberías, restaurantes, food trucks, contratistas y más. Vea “Nuestro trabajo” para ejemplos.",
+      es: "Si la gente lo busca y le llama o le agenda, sí. Barberías, restaurantes, food trucks, contratistas y más. Vea ejemplos en “Nuestro trabajo”.",
     },
   },
   {
@@ -93,7 +93,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     },
     a: {
       en: "You see the finished site before you pay. Your price is written down before you commit. A real person replies within one business day. If you don’t love it, you don’t pay.",
-      es: "Ve el sitio terminado antes de pagar. Su precio queda por escrito antes de comprometerse. Una persona real le responde en un día hábil. Si no le encanta, no paga.",
+      es: "Usted ve el sitio terminado antes de pagar. Su precio queda por escrito antes de comprometerse. Una persona real le responde en un día hábil. Si no le encanta, no paga.",
     },
   },
   {
@@ -105,7 +105,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     },
     a: {
       en: "Yes. No card, no contract, no catch. Tell us about your business and we design your homepage for free. Love it? We build the rest. Not for you? You owe nothing.",
-      es: "Sí. Sin tarjeta, sin contrato y sin trampa. Cuéntenos de su negocio y diseñamos su página de inicio gratis. ¿Le encanta? Hacemos el resto. ¿No es para usted? No debe nada.",
+      es: "Sí. Sin tarjeta, sin contrato y sin trampa. Cuéntenos de su negocio y le diseñamos su página de inicio gratis. ¿Le encanta? Hacemos el resto. ¿No es para usted? No debe nada.",
     },
   },
 
@@ -119,7 +119,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     },
     a: {
       en: "There isn’t one. You see the finished site first. Your first payment is due the day you say yes. If you don’t love it, you owe nothing.",
-      es: "No hay ninguna. Ve el sitio terminado primero. Su primer pago se cobra el día que dice que sí. Si no le encanta, no debe nada.",
+      es: "No hay ninguna. Primero ve el sitio terminado. Su primer pago se cobra el día que dice que sí. Si no le encanta, no debe nada.",
     },
   },
   {
@@ -131,7 +131,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     },
     a: {
       en: "Almost. Foundation is {foundation}/mo, Local Growth {local}/mo, and Revenue Partner {partner}/mo, plus a one-time build fee quoted for your business. One contractor job, six repeat haircuts, or 15 repeat food orders covers the month.",
-      es: "Casi. Fundación cuesta {foundation}/mes, Crecimiento Local {local}/mes y Socio de Ingresos {partner}/mes, más un pago único de creación cotizado para su negocio. Un trabajo de contratista, seis cortes repetidos o 15 pedidos de comida repetidos cubren el mes.",
+      es: "Casi. Fundación cuesta {foundation}/mes, Crecimiento Local {local}/mes y Socio de Ingresos {partner}/mes, más un pago único por hacer el sitio, cotizado para su negocio. Con un trabajo de contratista, seis cortes que se repiten o 15 pedidos de comida, ya cubrió el mes.",
     },
   },
   {
@@ -143,7 +143,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     },
     a: {
       en: "Hosting, domain, security, help from a real person, and the edits in your plan. Building the site is a separate one-time fee, quoted for your business. First payment is due when you approve the finished site.",
-      es: "Hospedaje, dominio, seguridad, ayuda de una persona real y los cambios de su plan. Hacer el sitio es un pago único aparte, cotizado para su negocio. El primer pago se cobra cuando aprueba el sitio terminado.",
+      es: "Hospedaje, dominio, seguridad, ayuda de una persona real y los cambios de su plan. Hacer el sitio es un pago único aparte, cotizado para su negocio. El primer pago se cobra cuando usted aprueba el sitio terminado.",
     },
   },
   {
@@ -155,7 +155,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     },
     a: {
       en: "You choose. Standard is {term} months. 24 months is $10 less a month per site, locked in. Month to month is $20 more a month per site, cancel with 30 days’ notice. Length starts on your first payment. After a {term}- or 24-month plan, it continues month to month at the same price. Leave early and you pay the months that are left.",
-      es: "Usted elige. El estándar es de {term} meses. Con 24 meses paga $10 menos al mes por sitio, precio congelado. Mes a mes cuesta $20 más al mes por sitio, y cancela con 30 días de aviso. La duración empieza en su primer pago. Al terminar un plan de {term} o 24 meses, sigue mes a mes al mismo precio. Si se va antes, paga los meses que falten.",
+      es: "Usted elige. El plan normal es de {term} meses. Con 24 meses paga $10 menos al mes por sitio, y el precio queda fijo. Mes a mes cuesta $20 más al mes por sitio, y puede cancelar con 30 días de aviso. El plazo empieza en su primer pago. Al terminar un plan de {term} o 24 meses, sigue mes a mes al mismo precio. Si se va antes, paga los meses que falten.",
     },
   },
   {
@@ -163,11 +163,11 @@ export const FAQ_ITEMS: FaqItem[] = [
     group: "money",
     q: {
       en: "How much is the one-time build fee?",
-      es: "¿Cuánto cuesta el pago único de creación?",
+      es: "¿Cuánto cuesta el pago único por hacer el sitio?",
     },
     a: {
       en: "It depends on pages, services, photos, and extras like booking. A food truck with one menu costs less than a salon with ten services. We quote the exact amount before you commit. You pay once, after you approve the finished site.",
-      es: "Depende de páginas, servicios, fotos y extras como citas. Un food truck con un menú cuesta menos que un salón con diez servicios. Le damos el monto exacto antes de que se comprometa. Se paga una vez, después de aprobar el sitio terminado.",
+      es: "Depende de las páginas, los servicios, las fotos y extras como citas. Un food truck con un menú cuesta menos que un salón con diez servicios. Le damos el monto exacto antes de que se comprometa. Se paga una vez, después de que usted aprueba el sitio terminado.",
     },
   },
   {
@@ -200,7 +200,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     q: { en: "Do you reward referrals?", es: "¿Dan recompensas por recomendar?" },
     a: {
       en: "Yes. Refer a business: once they sign up, you get 1 month free and they get 1 month free. No limit. Text us their name and number, or tell them to mention you.",
-      es: "Sí. Recomiende un negocio: en cuanto se inscriba, usted recibe 1 mes gratis y ellos también. Sin límite. Mándenos su nombre y número, o dígales que lo mencionen.",
+      es: "Sí. Recomiéndenos un negocio: en cuanto se inscriba, usted recibe 1 mes gratis y ellos también. Sin límite. Mándenos su nombre y número, o dígales que lo mencionen a usted.",
     },
   },
   {
@@ -209,7 +209,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     q: { en: "Can you do my logo and photos too?", es: "¿También pueden hacer mi logo y mis fotos?" },
     a: {
       en: "Yes. A logo refresh is $249 and a photo shoot at your business is $399, paid once with your build fee. Real photos and a sharp logo help more visitors call.",
-      es: "Sí. Un logo renovado cuesta $249 y una sesión de fotos en su negocio cuesta $399, pagados una vez con la creación. Fotos reales y un logo nítido ayudan a que más gente llame.",
+      es: "Sí. Un logo renovado cuesta $249 y una sesión de fotos en su negocio cuesta $399. Se pagan una vez, junto con el sitio. Fotos reales y un logo nítido ayudan a que más gente llame.",
     },
   },
   {
@@ -221,7 +221,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     },
     a: {
       en: "Tell us what to change, and we change it. If you still don’t love it, you owe nothing: no first payment, no {term}-month plan. The {term} months start on your first payment, due only when you approve.",
-      es: "Díganos qué cambiar, y lo cambiamos. Si aun así no le encanta, no debe nada: ni primer pago, ni plan de {term} meses. Los {term} meses empiezan en su primer pago, que solo se cobra cuando usted aprueba.",
+      es: "Díganos qué cambiar, y lo cambiamos. Si aun así no le encanta, no debe nada: ni el primer pago, ni el plan de {term} meses. Los {term} meses empiezan en su primer pago, que solo se cobra cuando usted aprueba.",
     },
   },
   {
@@ -233,7 +233,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     },
     a: {
       en: "Foundation ({foundation}/mo) is a phone-ready site that turns searches into calls. Local Growth ({local}/mo) adds English and Spanish, automatic review texts, one way to bring customers back, and a monthly report. Revenue Partner ({partner}/mo) runs every follow-up together. Each plan has a one-time build fee quoted for your business. Not sure? Request the free preview and we’ll tell you which one fits.",
-      es: "Fundación ({foundation}/mes) es un sitio para el teléfono que convierte búsquedas en llamadas. Crecimiento Local ({local}/mes) suma inglés y español, mensajes automáticos de reseña, una forma de hacer volver a sus clientes e informe mensual. Socio de Ingresos ({partner}/mes) activa todo el seguimiento junto. Cada plan lleva un pago único de creación cotizado para su negocio. ¿No está seguro? Pida la vista previa gratis y le diremos cuál le conviene.",
+      es: "Fundación ({foundation}/mes) es un sitio para el celular que convierte búsquedas en llamadas. Crecimiento Local ({local}/mes) suma inglés y español, mensajes automáticos de reseña, una forma de que vuelvan sus clientes e informe mensual. Socio de Ingresos ({partner}/mes) pone todo el seguimiento a trabajar junto. Cada plan lleva un pago único por hacer el sitio, cotizado para su negocio. ¿No está seguro? Pida la vista previa gratis y le decimos cuál le conviene.",
     },
   },
   {
@@ -245,7 +245,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     },
     a: {
       en: "Ready to review within 7 days of our 15-minute call, once we have your details and photos. If it isn’t, your first month is free. It goes live as soon as you say yes.",
-      es: "Listo para revisar a más tardar 7 días después de nuestra llamada de 15 minutos, cuando tengamos sus datos y fotos. Si no lo está, su primer mes es gratis. Sale en línea en cuanto usted diga que sí.",
+      es: "Listo para revisar a más tardar 7 días después de nuestra plática de 15 minutos, cuando ya tengamos sus datos y fotos. Si no lo está, su primer mes es gratis. Sale en línea en cuanto usted diga que sí.",
     },
   },
   {
@@ -257,7 +257,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     },
     a: {
       en: "Text or email us what to change. You never log in. Foundation and Local Growth include monthly updates. Revenue Partner includes priority edits.",
-      es: "Mándenos por mensaje o correo lo que hay que cambiar. Usted nunca entra a ningún lado. Fundación y Crecimiento Local incluyen cambios mensuales. Socio de Ingresos incluye cambios prioritarios.",
+      es: "Mándenos por mensaje o correo lo que hay que cambiar. Usted no tiene que entrar a ningún sistema. Fundación y Crecimiento Local incluyen cambios mensuales. Socio de Ingresos incluye cambios prioritarios.",
     },
   },
   {
@@ -269,7 +269,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     },
     a: {
       en: "No. Look at “Our work”, or get your free preview. Agencies bill for meetings and hourly changes, often thousands before launch. We use flat packages, and you pay only after you approve the finished site.",
-      es: "No. Vea “Nuestro trabajo” o pida su vista previa gratis. Las agencias cobran reuniones y cambios por hora, a menudo miles antes de publicar. Nosotros usamos paquetes de precio fijo, y usted paga solo después de aprobar el sitio terminado.",
+      es: "No. Vea “Nuestro trabajo” o pida su vista previa gratis. Las agencias cobran reuniones y cambios por hora, a menudo miles antes de salir en línea. Nosotros usamos paquetes de precio fijo, y usted paga solo después de aprobar el sitio terminado.",
     },
   },
 
@@ -283,7 +283,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     },
     a: {
       en: "You get a clear site with your number one tap away, plus a Google Business Profile set up or polished. Local Growth and Revenue Partner add automatic review texts. We won’t promise the #1 spot. We will make you look like the best choice when people find you.",
-      es: "Recibe un sitio claro, con su número a un toque, y su Perfil de Google Business creado o arreglado. Crecimiento Local y Socio de Ingresos suman mensajes automáticos de reseña. No le prometemos el primer lugar. Sí hacemos que se vea como la mejor opción cuando lo encuentren.",
+      es: "Usted recibe un sitio claro, con su número a un toque, y su perfil de Google creado o arreglado. Crecimiento Local y Socio de Ingresos suman mensajes automáticos de reseña. No le prometemos el primer lugar. Sí hacemos que se vea como la mejor opción cuando lo encuentren.",
     },
   },
   {
@@ -307,7 +307,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     },
     a: {
       en: "Yes. We design for phones first. It loads fast, and tap-to-call stays on every screen.",
-      es: "Sí. Lo diseñamos primero para el teléfono. Carga rápido, y el botón para llamar está en cada pantalla.",
+      es: "Sí. Lo diseñamos primero para el celular. Carga rápido, y el botón para llamar está en cada pantalla.",
     },
   },
   {
@@ -319,7 +319,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     },
     a: {
       en: "Text or email us the change. You never log in. Foundation and Local Growth include monthly updates. Revenue Partner includes priority edits. If something is outside your plan, we tell you the price first.",
-      es: "Mándenos el cambio por mensaje o correo. Nunca tiene que entrar a ningún lado. Fundación y Crecimiento Local incluyen cambios mensuales. Socio de Ingresos incluye cambios prioritarios. Si algo queda fuera de su plan, le decimos el precio primero.",
+      es: "Mándenos el cambio por mensaje o correo. Usted no tiene que entrar a ningún sistema. Fundación y Crecimiento Local incluyen cambios mensuales. Socio de Ingresos incluye cambios prioritarios. Si algo queda fuera de su plan, le decimos el precio primero.",
     },
   },
   {
@@ -331,7 +331,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     },
     a: {
       en: "Photos you give us stay yours. The website, design, code, and any domain we register stay with Serma Web Design. Paying the build fee does not change that. You can use the site while your plan is active. If you cancel, the site goes offline and nothing transfers, unless a written buyout says otherwise.",
-      es: "Las fotos que usted nos entrega siguen siendo suyas. El sitio, el diseño, el código y cualquier dominio que registremos siguen siendo de Serma Web Design. Pagar la creación no cambia eso. Puede usar el sitio mientras su plan esté activo. Si cancela, el sitio queda fuera de línea y nada se le transfiere, salvo una compra por escrito.",
+      es: "Las fotos que usted nos entrega siguen siendo suyas. El sitio, el diseño, el código y cualquier dominio que registremos siguen siendo de Serma Web Design. Pagar por hacer el sitio no cambia eso. Usted puede usar el sitio mientras su plan esté activo. Si cancela, el sitio se apaga y nada se le transfiere, salvo que haya una compra por escrito.",
     },
   },
   {
@@ -369,7 +369,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     },
     a: {
       en: "Most customers look you up before they call. If they can’t find you, they call someone else. A clear, fast site with your number one tap away gives them a reason to pick you. We can’t promise a number. We build every page to make your phone ring.",
-      es: "La mayoría de los clientes lo buscan antes de llamar. Si no lo encuentran, le llaman a otro. Un sitio claro y rápido, con su número a un toque, les da una razón para elegirlo. No podemos prometer una cifra. Cada página la hacemos para que su teléfono suene.",
+      es: "La mayoría de los clientes lo buscan antes de llamar. Si no lo encuentran, le llaman a otro. Un sitio claro y rápido, con su número a un toque, les da una razón para elegirlo a usted. No podemos prometer una cifra. Cada página la hacemos para que su teléfono suene.",
     },
   },
   {
@@ -381,7 +381,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     },
     a: {
       en: "People are searching for what you do today. Every week without a site sends some of them to a competitor. The preview is free, you pay only when you love the finished site, and it’s ready to review within 7 days.",
-      es: "Hoy mismo hay gente buscando lo que usted hace. Cada semana sin sitio manda a algunos con la competencia. La vista previa es gratis, solo paga cuando le encanta el sitio terminado, y está listo para revisar en 7 días.",
+      es: "Hoy mismo hay gente buscando lo que usted hace. Cada semana sin sitio manda a algunos con la competencia. La vista previa es gratis, usted paga solo cuando le encanta el sitio terminado, y está listo para revisar en 7 días.",
     },
   },
   {
@@ -393,7 +393,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     },
     a: {
       en: "Leave your name and number in the form. We call or text within one business day for a 15-minute chat. No card, no pressure. Then you see your site before you pay a cent.",
-      es: "Deje su nombre y número en el formulario. Le llamamos o escribimos en un día hábil para una charla de 15 minutos. Sin tarjeta, sin presión. Luego ve su sitio antes de pagar un centavo.",
+      es: "Deje su nombre y número en el formulario. Le llamamos o le mandamos un mensaje en un día hábil para una plática de 15 minutos. Sin tarjeta, sin presión. Luego usted ve su sitio antes de pagar un centavo.",
     },
   },
 ];

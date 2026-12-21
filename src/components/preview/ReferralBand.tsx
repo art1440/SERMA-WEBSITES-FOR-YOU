@@ -16,10 +16,10 @@ const COPY = {
     cta: "Ask about referrals",
   },
   es: {
-    eyebrow: "Programa de Referidos · Sin Límite",
-    title: "Recomiende un negocio — ambos reciben 1 mes gratis.",
-    body: "¿Conoce a otro dueño de negocio que quiere más clientes? Mándenoslo. En cuanto se inscriba, usted recibe 1 mes gratis y ellos también — sin límite.",
-    cta: "Preguntar por referidos",
+    eyebrow: "Recomendaciones · Sin límite",
+    title: "Recomiéndenos un negocio. Los dos reciben 1 mes gratis.",
+    body: "¿Conoce a otro dueño que quiere más clientes? Pásenos su contacto. En cuanto se inscriba, usted recibe 1 mes gratis y ellos también. Sin límite.",
+    cta: "Preguntar por recomendaciones",
   },
 } as const;
 

@@ -398,7 +398,7 @@ export function EnquiryForm({ prefill }: { prefill?: string } = {}) {
             className="enquire-text"
             href={
               locale === "es"
-                ? "sms:+15127740374?&body=Hola%20Serma%2C%20quiero%20una%20vista%20previa%20gratis%20para%20mi%20negocio."
+                ? "sms:+15127740374?&body=Hola%20Serma%2C%20quiero%20una%20vista%20previa%20gratis%20de%20mi%20sitio."
                 : "sms:+15127740374?&body=Hi%20Serma%2C%20I%27d%20like%20a%20free%20preview%20for%20my%20business."
             }
           >
