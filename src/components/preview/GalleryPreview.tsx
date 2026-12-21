@@ -23,7 +23,7 @@ import { siteConfig } from "@/config/site";
 import { useLanguage } from "@/context/LanguageContext";
 import { NicheProvider } from "@/context/NicheContext";
 import { DEMOS, type DemoId } from "@/data/demos";
-import { BUILD_FEE, PLAN, STRIPE_PAY, TIERS, usd, type AddonId, type OnceId, type RetentionId, type Tier } from "@/data/pricing";
+import { BUILD_FEE, STRIPE_PAY, TIERS, usd, type AddonId, type OnceId, type RetentionId, type Tier } from "@/data/pricing";
 import { fill, type Locale } from "@/i18n/types";
 import { asset } from "@/lib/asset";
 import { localeHref } from "@/lib/localeHref";
@@ -861,138 +861,157 @@ function BuildFee() {
   );
 }
 
-/**
- * Cards lean toward the pointer and a soft light follows it. Fine pointers only; one listener
- * on the grid, CSS variables do the rest, so React never re-renders on pointer move.
- */
-function useCardLight() {
-  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== "mouse") return;
-    const card = (e.target as HTMLElement).closest<HTMLElement>(".plan");
-    if (!card) return;
-    const r = card.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width;
-    const py = (e.clientY - r.top) / r.height;
-    card.style.setProperty("--mx", `${px * 100}%`);
-    card.style.setProperty("--my", `${py * 100}%`);
-    card.style.setProperty("--rx", `${(px - 0.5) * 6}deg`);
-    card.style.setProperty("--ry", `${(0.5 - py) * 5}deg`);
-  };
-  const onPointerLeave = (e: React.PointerEvent<HTMLDivElement>) => {
-    e.currentTarget.querySelectorAll<HTMLElement>(".plan").forEach((c) => {
-      c.style.setProperty("--rx", "0deg");
-      c.style.setProperty("--ry", "0deg");
-    });
-  };
-  return { onPointerMove, onPointerLeave };
-}
-
 /** A package picked on a card or built in the plan builder; the summary rides into the enquiry form. */
 type Pick = { tier: Tier; summary?: string };
 
 function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
   const { locale, c } = useCopy();
   const phone = usePhone();
-  const light = useCardLight();
+  const reduce = useReducedMotionSafe();
   const tiers = phone ? [...TIERS].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))) : TIERS;
   // Local Growth by default: most visitors keep the default, and it is the recommended plan.
+  const [goal, setGoal] = useState<Tier["id"]>("local");
   const [builderPlan, setBuilderPlan] = useState<Tier["id"]>("local");
+  const [builderOpen, setBuilderOpen] = useState(false);
   const [addons, setAddons] = useState<AddonId[]>([]);
   const [once, setOnce] = useState<OnceId[]>([]);
   const [retention, setRetention] = useState<RetentionId>("rebooking");
+
+  const pickGoal = (id: Tier["id"]) => {
+    setGoal(id);
+    setBuilderPlan(id);
+    if (!phone) return;
+    const card = document.getElementById(`plan-${id}`);
+    card?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+  };
+
   return (
-    <section id="pricing" className="tile dark pricing-x" aria-labelledby="pricing-title" data-nav-dark>
-      {/* Slow drifting light behind the cards: navy, royal blue and a warm sand. */}
-      <div className="aurora" aria-hidden="true">
-        <span className="blob b1" />
-        <span className="blob b2" />
-        <span className="blob b3" />
-      </div>
+    <section id="pricing" className="tile pricing-x" aria-labelledby="pricing-title">
       <div className="wrap">
         <Rise className="center">
           <p className="eyebrow">{c.pricingEyebrow}</p>
           <h2 id="pricing-title" className="h2" style={{ marginTop: 10 }}>
             {c.pricingTitle}
             <br />
-            <span className="glow-text">{c.pricingTitle2}</span>
+            <span className="pricing-title-2">{c.pricingTitle2}</span>
           </h2>
           <p className="bridge">{c.pricingLead}</p>
         </Rise>
 
-        <div data-pricing-board>
-          <div className="plans" onPointerMove={light.onPointerMove} onPointerLeave={light.onPointerLeave}>
-            {tiers.map((tier, i) => (
-              <Rise key={tier.id} delay={i * 0.1} className="plan-cell">
-                <div className={`plan${tier.featured ? " featured" : ""}`}>
-                  {tier.featured ? <span className="plan-ring" aria-hidden="true" /> : null}
-                  <span className="plan-light" aria-hidden="true" />
-                  {tier.featured ? <span className="flag">{c.popular}</span> : null}
-                  <h3 className="h3 plan-name">
-                    {tier.name[locale]}
-                    {tier.kicker ? <span className="kicker">{tier.kicker[locale]}</span> : null}
-                  </h3>
-                  <p className="tagline">{tier.tagline[locale]}</p>
-                  <p className="best-for">{tier.bestFor[locale]}</p>
-                  <div className="price">
-                    {tier.price.from ? <span className="from">{c.from.toLowerCase()}</span> : null}
-                    <span className="amt tabular">{usd(tier.price.amount)}</span>
-                    <span className="per">{c.perMo}</span>
-                  </div>
-                  <p className="terms">
-                    <span className="block fee-line">{BUILD_FEE.line[locale]}</span>
-                    <span className="block">{c.term(PLAN.termMonths)}</span>
-                  </p>
-                  <p className="closer">{tier.closer ? tier.closer[locale] : ""}</p>
-                  <div className="plan-actions">
-                    <a href={PREVIEW_CTA} className="pill glow" onClick={() => {
-                        setBuilderPlan(tier.id);
-                        onChoose({ tier });
-                      }}>
-                      {c.choose}
-                    </a>
-                    <a
-                      href={STRIPE_PAY[tier.id]}
-                      className="plan-pay"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${c.payHint} ${tier.name[locale]}`}
-                    >
-                      {c.payHint}
-                    </a>
-                  </div>
-                  <ul>
-                    {tier.inherits ? (
-                      <li className="inherits">
-                        <span>{tier.inherits[locale]}</span>
-                      </li>
-                    ) : null}
-                    {tier.features.map((f) => (
-                      <li key={f.en} className={f.excluded ? "excluded" : undefined}>
-                        {f.excluded ? <Dash /> : <Check />}
-                        <span>{f[locale]}</span>
-                        {f.soon ? <span className="soon">{c.soon}</span> : null}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Rise>
+        <div className="goal-bar" role="group" aria-label={c.goalLabel}>
+          <p className="goal-label">{c.goalLabel}</p>
+          <div className="goal-options">
+            {c.goals.map((option) => (
+              <button
+                key={option.id}
+                type="button"
+                className={goal === option.id ? "on" : undefined}
+                aria-pressed={goal === option.id}
+                onClick={() => pickGoal(option.id)}
+              >
+                {option.label}
+              </button>
             ))}
           </div>
         </div>
 
-        <PlanBuilder
-          locale={locale}
-          plan={builderPlan}
-          onPlan={setBuilderPlan}
-          addons={addons}
-          onAddons={setAddons}
-          once={once}
-          onOnce={setOnce}
-          retention={retention}
-          onRetention={setRetention}
-          href={PREVIEW_CTA}
-          onSend={(tier, summary) => onChoose({ tier, summary })}
-        />
+        <div data-pricing-board>
+          <div className="plans">
+            {tiers.map((tier, i) => {
+              const picked = goal === tier.id;
+              return (
+                <Rise key={tier.id} delay={i * 0.1} className="plan-cell">
+                  <div
+                    id={`plan-${tier.id}`}
+                    className={`plan${tier.featured ? " featured" : ""}${picked ? " picked" : ""}`}
+                  >
+                    {tier.featured ? <span className="flag">{c.popular}</span> : null}
+                    {picked ? <p className="flag rec">{c.recommendedForYou}</p> : null}
+                    <h3 className="h3 plan-name">{tier.name[locale]}</h3>
+                    <p className="best-for">{tier.bestFor[locale]}</p>
+                    <div className="price">
+                      {tier.price.from ? <span className="from">{c.from.toLowerCase()}</span> : null}
+                      <span className="amt tabular">{usd(tier.price.amount)}</span>
+                      <span className="per">{c.perMo}</span>
+                    </div>
+                    <p className="closer">{tier.closer ? tier.closer[locale] : ""}</p>
+                    <div className="plan-actions">
+                      <a
+                        href={PREVIEW_CTA}
+                        className={`pill${tier.featured ? " glow" : ""}`}
+                        onClick={() => {
+                          setBuilderPlan(tier.id);
+                          onChoose({ tier });
+                        }}
+                      >
+                        {c.choose}
+                      </a>
+                      <a
+                        href={STRIPE_PAY[tier.id]}
+                        className="plan-pay"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${c.payHint} ${tier.name[locale]}`}
+                      >
+                        {c.payHint}
+                      </a>
+                    </div>
+                    <p className="inherits">{tier.inherits ? tier.inherits[locale] : c.includesLabel}</p>
+                    <ul>
+                      {tier.features.map((f) => (
+                        <li key={f.en} className={f.excluded ? "excluded" : undefined}>
+                          {f.excluded ? <Dash /> : <Check />}
+                          <span>
+                            {f.lead ? <strong>{f.lead[locale]}:</strong> : null}
+                            {f.lead ? " " : null}
+                            {f[locale]}
+                          </span>
+                          {f.soon ? <span className="soon">{c.soon}</span> : null}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </Rise>
+              );
+            })}
+          </div>
+        </div>
+
+        <ul className="trust-strip">
+          <li>{c.trustDown}</li>
+          <li>{c.trustPreview}</li>
+          <li>{c.trustTerm}</li>
+          <li>{BUILD_FEE.line[locale]}</li>
+        </ul>
+
+        <div className="builder-callout">
+          <button
+            type="button"
+            className="builder-toggle"
+            aria-expanded={builderOpen}
+            aria-controls="build"
+            onClick={() => setBuilderOpen((open) => !open)}
+          >
+            {builderOpen ? c.builderClose : c.builderToggle}
+          </button>
+          {builderOpen ? (
+            <div className="pricing-builder dark" data-nav-dark>
+              <PlanBuilder
+                locale={locale}
+                plan={builderPlan}
+                onPlan={setBuilderPlan}
+                addons={addons}
+                onAddons={setAddons}
+                once={once}
+                onOnce={setOnce}
+                retention={retention}
+                onRetention={setRetention}
+                href={PREVIEW_CTA}
+                onSend={(tier, summary) => onChoose({ tier, summary })}
+              />
+            </div>
+          ) : null}
+        </div>
 
         <BuildFee />
         <ReferralBand locale={locale} />

@@ -101,8 +101,8 @@ export function ReferralBand({ locale = "en" }: { locale?: Locale }) {
         <svg viewBox="0 0 320 170" className="ref-arc">
           <defs>
             <linearGradient id="ref-grad" x1="0" x2="1">
-              <stop offset="0" stopColor="#f0c987" />
-              <stop offset="1" stopColor="#9fb8ff" />
+              <stop offset="0" stopColor="#2563eb" />
+              <stop offset="1" stopColor="#60a5fa" />
             </linearGradient>
           </defs>
           {/* The dots stay dots: a solid stroke draws inside a mask and reveals the dotted line. */}

@@ -195,7 +195,13 @@ function PriceCard({ tier, onPick }: { tier: Tier; onPick: (tier: Tier) => void 
               <motion.li key={f.en} variants={itemVariants} className="flex items-start gap-3 text-[0.9375rem] font-medium leading-snug">
                 <Tick soon={f.soon} excluded={f.excluded} />
                 <span className={f.soon || f.excluded ? "text-ash" : "text-bone"}>
-                  {f[locale]}
+                  {f.lead ? (
+                    <>
+                      <strong>{f.lead[locale]}:</strong> {f[locale]}
+                    </>
+                  ) : (
+                    f[locale]
+                  )}
                   {f.soon ? (
                     <span className="ml-2 inline-block whitespace-nowrap rounded-full border border-bone/20 px-2 py-px align-[1px] text-[0.6875rem] font-medium text-ash">
                       {p.soon}

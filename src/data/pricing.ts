@@ -14,7 +14,7 @@ import type { L10n, Locale } from "@/i18n/types";
  * Monthly prices are flat: `from` is false, so no card says "from".
  * Every feature is a two-language string.
  */
-export type Feature = L10n & { soon?: boolean; excluded?: boolean };
+export type Feature = L10n & { soon?: boolean; excluded?: boolean; lead?: L10n };
 
 export type Price = {
   /** Whole US dollars a month. */
@@ -89,23 +89,40 @@ export const TIERS: Tier[] = [
       es: "Un sitio a medida, pensado para el teléfono, que convierte búsquedas en llamadas y cotizaciones.",
     },
     bestFor: {
-      en: "Best for getting found, called, and booked with a professional presence.",
-      es: "Ideal para que lo encuentren, le llamen y le pidan trabajo, con una presencia profesional.",
+      en: "Best for: a pro website that gets you found.",
+      es: "Ideal para: un sitio profesional que lo haga encontrar.",
     },
     price: { amount: 149, from: false },
     closer: {
-      en: "One extra booked job, or a handful of repeat visits, pays for the month.",
-      es: "Un trabajo extra, o unas cuantas visitas repetidas, paga el mes.",
+      en: "Pays for itself with 2–3 new clients.",
+      es: "Se paga solo con 2 o 3 clientes nuevos.",
     },
     features: [
-      { en: "Custom website built for phones", es: "Sitio web a medida, pensado para el teléfono" },
       {
-        en: "A form that sends new job and quote requests straight to your phone and email",
-        es: "Un formulario que manda los trabajos y cotizaciones nuevos directo a su teléfono y correo",
+        lead: { en: "Phone-ready site", es: "Sitio para el teléfono" },
+        en: "Custom pages that load fast and look sharp on mobile.",
+        es: "Páginas a medida, rápidas y claras en el celular.",
       },
-      { en: "Click-to-call and social / map links", es: "Llamada con un toque y enlaces a redes y mapa" },
-      { en: "Google Business Profile setup", es: "Configuración de su Perfil de Empresa en Google" },
-      { en: "Hosting, security, and monthly updates", es: "Hospedaje, seguridad y actualizaciones mensuales" },
+      {
+        lead: { en: "Quote requests", es: "Pedidos de cotización" },
+        en: "New jobs land on your phone and email.",
+        es: "Los trabajos nuevos llegan a su teléfono y correo.",
+      },
+      {
+        lead: { en: "Tap to call", es: "Llamada con un toque" },
+        en: "One tap for calls, maps, and socials.",
+        es: "Un toque para llamar, ver el mapa y las redes.",
+      },
+      {
+        lead: { en: "Google profile", es: "Perfil de Google" },
+        en: "Setup so nearby searches can find you.",
+        es: "Configuración para que lo encuentren en búsquedas cercanas.",
+      },
+      {
+        lead: { en: "Hosting and updates", es: "Hospedaje y cambios" },
+        en: "Security, hosting, and monthly edits included.",
+        es: "Seguridad, hospedaje y cambios mensuales incluidos.",
+      },
     ],
   },
   {
@@ -116,8 +133,8 @@ export const TIERS: Tier[] = [
       es: "El sitio, más el seguimiento que hace volver a sus clientes y llena la agenda.",
     },
     bestFor: {
-      en: "Best for more clients, repeat visits, and a fuller week.",
-      es: "Ideal para más clientes, visitas repetidas y una semana más llena.",
+      en: "Best for: more Google calls and repeat visits.",
+      es: "Ideal para: más llamadas y clientes que vuelven.",
     },
     kicker: { en: "Recommended", es: "Recomendado" },
     cta: { en: "Request Free Preview", es: "Pedir vista previa gratis" },
@@ -125,17 +142,35 @@ export const TIERS: Tier[] = [
     featured: true,
     inherits: { en: "Everything in Foundation, plus:", es: "Todo lo de Fundación, y además:" },
     closer: {
-      en: "Six repeat haircuts, or 15 repeat food orders, pays for the month.",
-      es: "Seis cortes repetidos, o 15 pedidos de comida repetidos, pagan el mes.",
+      en: "Pays for itself with a few repeat visits.",
+      es: "Se paga solo con unas cuantas visitas repetidas.",
     },
     features: [
-      { en: "Website in English and Spanish", es: "Sitio en inglés y en español" },
-      { en: "Automatic texts that ask happy customers for a Google review", es: "Mensajes automáticos que piden a clientes contentos una reseña en Google" },
       {
-        en: "Choice of 1: texts to bring past customers back, QR loyalty rewards and counter stands, or a text when you miss a call",
-        es: "Elija 1: mensajes para que vuelvan sus clientes, recompensas QR y soportes de mostrador, o un mensaje cuando pierde una llamada",
+        lead: { en: "English and Spanish", es: "Inglés y español" },
+        en: "The whole site in both languages.",
+        es: "El sitio completo en los dos idiomas.",
       },
-      { en: "Monthly report of calls and results", es: "Informe mensual de llamadas y resultados" },
+      {
+        lead: { en: "Google review texts", es: "Mensajes de reseña" },
+        en: "Happy customers get a review request after a visit.",
+        es: "Los clientes contentos reciben un pedido de reseña después de la visita.",
+      },
+      {
+        lead: { en: "One return system", es: "Un sistema para que vuelvan" },
+        en: "Pick repeat-customer texts, QR rewards, or missed-call texts.",
+        es: "Elija mensajes para que vuelvan, recompensas QR o mensajes por llamadas perdidas.",
+      },
+      {
+        lead: { en: "Monthly report", es: "Informe mensual" },
+        en: "Calls and results, in plain numbers.",
+        es: "Llamadas y resultados, en números claros.",
+      },
+      {
+        lead: { en: "Foundation included", es: "Fundación incluida" },
+        en: "The phone-ready site, hosting, and monthly updates.",
+        es: "El sitio para el teléfono, hospedaje y cambios mensuales.",
+      },
     ],
   },
   {
@@ -146,29 +181,46 @@ export const TIERS: Tier[] = [
       es: "Todo el seguimiento junto, para que vuelvan los clientes de antes y los nuevos reserven más rápido.",
     },
     bestFor: {
-      en: "Best for owners who want Serma handling the full follow-up.",
-      es: "Ideal si quiere que Serma se encargue de todo el seguimiento.",
+      en: "Best for: automated growth and rebooking.",
+      es: "Ideal para: crecimiento automático y reservas.",
     },
     kicker: { en: "Full partnership", es: "Alianza completa" },
     price: { amount: 399, from: false },
     inherits: { en: "Everything in Local Growth, plus:", es: "Todo lo de Crecimiento Local, y además:" },
     closer: {
-      en: "One contractor job pays for the month, with room to spare.",
-      es: "Un trabajo de contratista paga el mes, y todavía sobra.",
+      en: "One extra job can cover the month.",
+      es: "Un trabajo extra puede cubrir el mes.",
     },
     features: [
       {
-        en: "Review texts, missed-call text-back, and repeat-customer texts or QR rewards, all running together",
-        es: "Mensajes de reseña, respuesta a llamadas perdidas y mensajes para que vuelvan, o recompensas QR, todo a la vez",
-      },
-      { en: "Slow-day texts that fill empty chairs and weekday tables", es: "Mensajes para días flojos que llenan sillas vacías y mesas entre semana" },
-      {
-        en: "Help showing up higher on Google and Apple Maps, plus weekly photo updates",
-        es: "Ayuda para aparecer más arriba en Google Maps y Apple Maps, más fotos semanales",
+        lead: { en: "All follow-up on", es: "Todo el seguimiento activo" },
+        en: "Reviews, missed calls, and repeat visits run together.",
+        es: "Reseñas, llamadas perdidas y visitas repetidas, todo a la vez.",
       },
       {
-        en: "Priority edits and a phone line that shows the calls your site and Maps bring in",
-        es: "Cambios prioritarios y una línea que muestra las llamadas que traen su sitio y Maps",
+        lead: { en: "Slow-day texts", es: "Mensajes para días flojos" },
+        en: "Fill empty chairs and weekday tables.",
+        es: "Llene sillas vacías y mesas entre semana.",
+      },
+      {
+        lead: { en: "Maps visibility", es: "Visibilidad en Maps" },
+        en: "Help showing up on Google and Apple Maps.",
+        es: "Ayuda para aparecer en Google Maps y Apple Maps.",
+      },
+      {
+        lead: { en: "Weekly photos", es: "Fotos semanales" },
+        en: "Fresh photos keep the listing current.",
+        es: "Fotos nuevas mantienen el perfil al día.",
+      },
+      {
+        lead: { en: "Priority edits", es: "Cambios prioritarios" },
+        en: "Faster updates when you need a change.",
+        es: "Actualizaciones más rápidas cuando necesita un cambio.",
+      },
+      {
+        lead: { en: "Call tracking", es: "Seguimiento de llamadas" },
+        en: "See the calls your site and Maps bring in.",
+        es: "Vea las llamadas que traen su sitio y Maps.",
       },
     ],
   },
