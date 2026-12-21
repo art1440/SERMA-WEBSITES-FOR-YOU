@@ -2560,9 +2560,6 @@ html:has(.gx) body { background: #f5f9ff; }
 .gx .cost-compare {
   margin: 36px 0 8px;
 }
-.gx #plan-partner {
-  scroll-margin-top: 88px;
-}
 .gx .cost-compare-head {
   text-align: center;
   max-width: 720px;

@@ -3,7 +3,7 @@
 import { GALLERY } from "@/components/preview/galleryCopy";
 import { useLanguage } from "@/context/LanguageContext";
 import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
-import type { MouseEvent } from "react";
+import { useEffect, useRef, type MouseEvent } from "react";
 
 function CheckMark() {
   return (
@@ -24,14 +24,20 @@ function layoutTop(el: HTMLElement) {
   return y;
 }
 
-function alignPartner(behavior: ScrollBehavior) {
+function visualTop(el: HTMLElement) {
+  return el.getBoundingClientRect().top + window.scrollY;
+}
+
+function alignPartner(behavior: ScrollBehavior, mode: "layout" | "visual") {
   const plan = document.getElementById("plan-partner");
   if (!plan) return;
   const nav = document.querySelector(".nav");
   const navH = nav?.getBoundingClientRect().height ?? 52;
   const flag = plan.querySelector(".flag");
   const flagLift = flag ? Math.max(0, plan.getBoundingClientRect().top - flag.getBoundingClientRect().top) : 16;
-  const top = layoutTop(plan) - navH - flagLift - 16;
+  // Layout mode ignores the entrance rise. Visual mode uses the resting lift on the featured card.
+  const planY = mode === "visual" ? visualTop(plan) : layoutTop(plan);
+  const top = planY - navH - flagLift - 20;
   window.scrollTo({ top: Math.max(0, top), behavior });
 }
 
@@ -40,12 +46,47 @@ export function CostCompare() {
   const { locale } = useLanguage();
   const c = GALLERY[locale].costCompare;
   const reduce = useReducedMotionSafe();
+  const settleTimer = useRef<number | null>(null);
+
+  const clearSettle = () => {
+    if (settleTimer.current == null) return;
+    window.clearTimeout(settleTimer.current);
+    settleTimer.current = null;
+  };
+
+  useEffect(() => () => clearSettle(), []);
 
   const goToPartner = (e: MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    alignPartner(reduce ? "auto" : "smooth");
+    clearSettle();
+    alignPartner(reduce ? "auto" : "smooth", "layout");
+    if (reduce) return;
+
+    const stop = () => {
+      clearSettle();
+      window.removeEventListener("wheel", stop);
+      window.removeEventListener("touchmove", stop);
+      window.removeEventListener("pointerdown", stop);
+      window.removeEventListener("keydown", onKey);
+    };
+    const onKey = (ev: KeyboardEvent) => {
+      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(ev.key)) stop();
+    };
+
+    window.addEventListener("wheel", stop, { passive: true });
+    window.addEventListener("touchmove", stop, { passive: true });
+    window.addEventListener("pointerdown", stop);
+    window.addEventListener("keydown", onKey);
+
     // Rise finishes after the cards enter view, so land once more on the resting position.
-    if (!reduce) window.setTimeout(() => alignPartner("auto"), 1000);
+    settleTimer.current = window.setTimeout(() => {
+      settleTimer.current = null;
+      window.removeEventListener("wheel", stop);
+      window.removeEventListener("touchmove", stop);
+      window.removeEventListener("pointerdown", stop);
+      window.removeEventListener("keydown", onKey);
+      alignPartner("auto", "visual");
+    }, 1000);
   };
 
   return (
