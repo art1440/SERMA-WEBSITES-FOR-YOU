@@ -1077,7 +1077,7 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
 /* ------------------------------------------------------------------ Finale */
 
 function Finale() {
-  const { locale, c } = useCopy();
+  const { c } = useCopy();
   const phone = usePhone();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
@@ -1087,7 +1087,7 @@ function Finale() {
       src={asset("/media/work/barbershop/hero-wide-v1-640.webp")}
       srcSet={`${asset("/media/work/barbershop/hero-wide-v1-640.webp")} 640w, ${asset("/media/work/barbershop/hero-wide-v1.webp")} 1600w`}
       sizes="100vw"
-      alt={barbershop.hero.image.alt[locale]}
+      alt=""
       loading="lazy"
     />
   );
