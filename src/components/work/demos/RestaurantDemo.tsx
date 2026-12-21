@@ -100,7 +100,7 @@ export function RestaurantDemo() {
             </ul>
           </nav>
           <Magnetic className="ml-auto shrink-0 lg:ml-0" strength={0.2} max={6}>
-            <BookButton className={`${BTN_SOLID} h-10 px-5 text-[0.875rem]`}>
+            <BookButton intent="table" className={`${BTN_SOLID} h-10 px-5 text-[0.875rem]`}>
               <RollText>{L(c.nav.reserve)}</RollText>
             </BookButton>
           </Magnetic>
@@ -275,11 +275,11 @@ export function RestaurantDemo() {
               <p className="mt-6 max-w-[46ch] text-[1.0625rem] leading-relaxed text-[#F7E4CF]/90">{L(c.visit.body)}</p>
               <div className="mt-9 flex flex-wrap gap-3 sm:gap-4">
                 <Magnetic className="flex-1 sm:flex-none">
-                  <BookButton className={`${BTN_SOLID} h-14 w-full px-4 text-[0.9375rem] sm:px-8 sm:text-[1rem]`}>
+                  <BookButton intent="table" className={`${BTN_SOLID} h-14 w-full px-4 text-[0.9375rem] sm:px-8 sm:text-[1rem]`}>
                     <RollText>{L(c.visit.reserve)}</RollText>
                   </BookButton>
                 </Magnetic>
-                <BookButton className={`${BTN_LINE} h-14 flex-1 px-4 text-[0.9375rem] sm:flex-none sm:px-8 sm:text-[1rem]`}>
+                <BookButton intent="pickup" className={`${BTN_LINE} h-14 flex-1 px-4 text-[0.9375rem] sm:flex-none sm:px-8 sm:text-[1rem]`}>
                   <RollText>{L(c.visit.pickup)}</RollText>
                 </BookButton>
               </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { barbershop } from "@/data/demos/barbershop";
 import { beauty } from "@/data/demos/beauty";
@@ -128,7 +128,8 @@ function AppointmentFlow({
   const days = useMemo(() => upcomingDays(6), []);
   const [step, setStep] = useState(0);
   const [serviceId, setServiceId] = useState(services[0]?.id ?? "");
-  const [person, setPerson] = useState(people[0] ?? "");
+  const [personIndex, setPersonIndex] = useState(0);
+  const person = people[personIndex] ?? people[0] ?? "";
   const [day, setDay] = useState(0);
   const [time, setTime] = useState(TIME_SLOTS[2]);
   const t = DRAWER_THEMES[theme];
@@ -160,8 +161,8 @@ function AppointmentFlow({
       {step === 1 && (
         <div className="space-y-2">
           <p className={`text-[0.8125rem] font-semibold ${t.muted}`}>{peopleLabel}</p>
-          {people.map((p) => (
-            <Choice key={p} theme={theme} selected={person === p} onClick={() => setPerson(p)}>
+          {people.map((p, i) => (
+            <Choice key={p} theme={theme} selected={personIndex === i} onClick={() => setPersonIndex(i)}>
               <span className="font-semibold">{p}</span>
             </Choice>
           ))}
@@ -214,17 +215,28 @@ function AppointmentFlow({
 function RestaurantFlow() {
   const { locale } = useLanguage();
   const L = (v: L10n) => v[locale];
-  const { bookingOpen, closeBooking } = useDemoBookingState();
+  const { bookingOpen, bookingIntent, closeBooking } = useDemoBookingState();
   const theme: DrawerThemeId = "restaurant";
   const t = DRAWER_THEMES[theme];
-  const items = restaurant.menu.courses.flatMap((c) => c.items);
+  const pickupItems = useMemo(() => restaurant.menu.courses.filter((c) => c.id !== "catering").flatMap((c) => c.items), []);
+  const cateringItems = useMemo(() => restaurant.menu.courses.find((c) => c.id === "catering")?.items ?? [], []);
   const [mode, setMode] = useState<"pickup" | "catering" | "table">("pickup");
-  const [picked, setPicked] = useState<string>(items[0]?.id ?? "");
+  const items = mode === "catering" ? cateringItems : pickupItems;
+  const [picked, setPicked] = useState<string>(pickupItems[0]?.id ?? "");
   const [party, setParty] = useState("2");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [done, setDone] = useState(false);
-  const dish = items.find((i) => i.id === picked);
+  const dish = items.find((i) => i.id === picked) ?? items[0];
+
+  useEffect(() => {
+    if (!bookingOpen) return;
+    const next = bookingIntent === "table" || bookingIntent === "catering" || bookingIntent === "pickup" ? bookingIntent : "pickup";
+    setMode(next);
+    setDone(false);
+    const list = next === "catering" ? cateringItems : pickupItems;
+    setPicked(list[0]?.id ?? "");
+  }, [bookingOpen, bookingIntent, cateringItems, pickupItems]);
 
   const resetClose = () => {
     setDone(false);
@@ -263,7 +275,16 @@ function RestaurantFlow() {
                 ["table", locale === "es" ? "Mesa" : "Table"],
               ] as const
             ).map(([id, label]) => (
-              <Choice key={id} theme={theme} selected={mode === id} onClick={() => setMode(id)}>
+              <Choice
+                key={id}
+                theme={theme}
+                selected={mode === id}
+                onClick={() => {
+                  setMode(id);
+                  const list = id === "catering" ? cateringItems : pickupItems;
+                  setPicked(list[0]?.id ?? "");
+                }}
+              >
                 <span className="block text-center text-[0.875rem] font-semibold">{label}</span>
               </Choice>
             ))}
@@ -281,7 +302,7 @@ function RestaurantFlow() {
           ) : (
             <div className="space-y-2">
               <p className={`text-[0.8125rem] font-semibold ${t.muted}`}>{locale === "es" ? "Plato" : "Dish"}</p>
-              {items.slice(0, 6).map((item) => (
+              {items.map((item) => (
                 <Choice key={item.id} theme={theme} selected={picked === item.id} onClick={() => setPicked(item.id)}>
                   <span className="flex justify-between gap-3 font-semibold">
                     <span>{L(item.name)}</span>
@@ -426,7 +447,7 @@ export function DemoFlows({ id }: { id: DemoId }) {
         <button
           type="button"
           data-book
-          onClick={openBooking}
+          onClick={() => openBooking(id === "restaurant" ? "pickup" : undefined)}
           className={`inline-flex h-12 flex-1 items-center justify-center rounded-full text-[0.9375rem] font-semibold ${STICKY_PRIMARY[id]}`}
         >
           {bookLabel}

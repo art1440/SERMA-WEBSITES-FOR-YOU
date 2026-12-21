@@ -10,9 +10,10 @@ import { DemoFlows } from "./interactive/DemoFlows";
 import { DemoSalesPill } from "./interactive/DemoSalesPill";
 import { SmoothScroll } from "./motion/SmoothScroll";
 
-type BookingValue = { bookingOpen: boolean; openBooking: () => void; closeBooking: () => void };
+type BookingValue = { bookingOpen: boolean; bookingIntent: string | null; openBooking: (intent?: string) => void; closeBooking: () => void };
 const DemoBookingContext = createContext<BookingValue>({
   bookingOpen: false,
+  bookingIntent: null,
   openBooking: () => undefined,
   closeBooking: () => undefined,
 });
@@ -20,11 +21,11 @@ const DemoBookingContext = createContext<BookingValue>({
 export const useDemoBooking = () => useContext(DemoBookingContext);
 export const useDemoBookingState = () => useContext(DemoBookingContext);
 
-/** Booking button for demo pages: opens the "this is a demo" sheet. */
-export function BookButton({ className, children }: { className?: string; children: ReactNode }) {
+/** Booking button for demo pages: opens the matching request drawer. */
+export function BookButton({ className, children, intent }: { className?: string; children: ReactNode; intent?: string }) {
   const { openBooking } = useDemoBooking();
   return (
-    <button type="button" data-book className={className} onClick={openBooking}>
+    <button type="button" data-book className={className} onClick={() => openBooking(intent)}>
       {children}
     </button>
   );
@@ -37,15 +38,22 @@ export function DemoShell({ id, className, children }: { id: DemoId; className?:
   const [capture, setCapture] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [bookingIntent, setBookingIntent] = useState<string | null>(null);
   const mainRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     setCapture(new URLSearchParams(window.location.search).get("capture") === "1");
   }, []);
 
-  const openBooking = useCallback(() => setSheetOpen(true), []);
+  const openBooking = useCallback((intent?: string) => {
+    setBookingIntent(intent ?? null);
+    setSheetOpen(true);
+  }, []);
   const closeSheet = useCallback(() => setSheetOpen(false), []);
-  const ctx = useMemo(() => ({ bookingOpen: sheetOpen, openBooking, closeBooking: closeSheet }), [sheetOpen, openBooking, closeSheet]);
+  const ctx = useMemo(
+    () => ({ bookingOpen: sheetOpen, bookingIntent, openBooking, closeBooking: closeSheet }),
+    [sheetOpen, bookingIntent, openBooking, closeSheet],
+  );
 
   const showRibbon = !capture && !dismissed;
 

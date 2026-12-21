@@ -199,7 +199,7 @@ export function SalonDemo() {
           imgClassName="lg:[object-position:0%_20%]"
           scrims={HERO_SCRIMS}
         />
-        <div className="flex flex-1 flex-col px-4 pb-32 pt-5 sm:px-8 sm:pb-12 sm:pt-8 lg:px-14 lg:pb-16 lg:pt-10">
+        <div className="flex flex-1 flex-col px-4 pb-32 pt-5 sm:px-8 sm:pb-32 sm:pt-8 lg:px-14 lg:pb-16 lg:pt-10">
           <HeroRise delay={0.05}>
             <p className={`${KICKER} text-[#3B1F2B]`}>
               {L(c.hero.kicker)}

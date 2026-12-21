@@ -93,7 +93,7 @@ export function BarbershopDemo() {
       */}
       <RazorCutHero
         lines={[L(c.hero.lines[0]), L(c.hero.lines[1])]}
-        className="relative isolate flex flex-col overflow-hidden px-4 pb-32 pt-5 sm:px-8 sm:pb-12 sm:pt-8 lg:px-[max(3rem,calc((100%_-_1384px)/2))] lg:pb-14"
+        className="relative isolate flex flex-col overflow-hidden px-4 pb-32 pt-5 sm:px-8 sm:pb-32 sm:pt-8 lg:px-[max(3rem,calc((100%_-_1384px)/2))] lg:pb-14"
         style={{ minHeight: `min(960px, max(560px, calc(100svh - var(--demo-ribbon) - ${NAV_H}px)))` }}
         headlineClassName={`${DISPLAY} text-[clamp(48px,10vw,176px)] leading-[0.9] tracking-[-0.02em] text-[#EFE6D6]`}
         before={

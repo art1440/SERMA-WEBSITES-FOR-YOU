@@ -118,11 +118,11 @@ export function Hero() {
         <Rise onLoad yOnly delay={0.45}>
           <div className="mt-6 flex flex-wrap gap-3 sm:mt-9 sm:gap-4">
             <Magnetic className="flex-1 sm:flex-none">
-              <BookButton className={`${BTN_SOLID} h-[3.25rem] w-full px-6 text-[0.9375rem] sm:h-14 sm:px-8 sm:text-[1rem]`}>
+              <BookButton intent="table" className={`${BTN_SOLID} h-[3.25rem] w-full px-6 text-[0.9375rem] sm:h-14 sm:px-8 sm:text-[1rem]`}>
                 <RollText>{L(c.hero.reserve)}</RollText>
               </BookButton>
             </Magnetic>
-            <BookButton className={`${BTN_LINE} h-[3.25rem] flex-1 px-6 text-[0.9375rem] sm:h-14 sm:flex-none sm:px-8 sm:text-[1rem]`}>
+            <BookButton intent="pickup" className={`${BTN_LINE} h-[3.25rem] flex-1 px-6 text-[0.9375rem] sm:h-14 sm:flex-none sm:px-8 sm:text-[1rem]`}>
               <RollText>{L(c.hero.pickup)}</RollText>
             </BookButton>
           </div>

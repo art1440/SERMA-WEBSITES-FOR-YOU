@@ -387,7 +387,7 @@ export function ServiceDemo() {
         />
 
         <div
-          className={`${WRAP} flex flex-col justify-end pb-32 pt-24 sm:pb-14 lg:flex-row lg:items-end lg:justify-between lg:gap-10 lg:pb-[clamp(3rem,9svh,6.5rem)]`}
+          className={`${WRAP} flex flex-col justify-end pb-32 pt-24 sm:pb-32 lg:flex-row lg:items-end lg:justify-between lg:gap-10 lg:pb-[clamp(3rem,9svh,6.5rem)]`}
         >
           <div className="max-w-[40rem] lg:max-w-[33rem] xl:max-w-[36rem]">
             <p className="text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-[#EAF6F4] sm:text-[0.8125rem] sm:tracking-[0.14em] lg:text-[#A9D3CC]">

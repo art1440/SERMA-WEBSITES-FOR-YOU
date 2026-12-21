@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useInView } from "framer-motion";
-import { useRef, type CSSProperties } from "react";
+import { useRef, type CSSProperties, type ReactNode } from "react";
 import type { DemoImage } from "@/data/demos";
 import { HorizontalGallery, RevealImage, TextReveal, useIsDesktop } from "@/components/work/motion";
 import { useDemoStill } from "@/components/work/useDemoStill";
@@ -103,7 +103,15 @@ function ProjectCard({ p, sheet, pinned, near, L }: { p: ContractorProject; shee
   );
 }
 
-export function ProjectsGallery({ projects, L }: { projects: ContractorContent["projects"]; L: (v: L10n) => string }) {
+export function ProjectsGallery({
+  projects,
+  L,
+  toolbar,
+}: {
+  projects: ContractorContent["projects"];
+  L: (v: L10n) => string;
+  toolbar?: ReactNode;
+}) {
   const still = useDemoStill();
   const desktop = useIsDesktop();
   const pinned = desktop && !still;
@@ -123,6 +131,7 @@ export function ProjectsGallery({ projects, L }: { projects: ContractorContent["
         className="demo-display mt-5 text-balance text-[clamp(2.5rem,9vw,3.25rem)] font-extrabold leading-[0.95] tracking-[-0.005em] text-[#E9F0FA] lg:text-[clamp(3.25rem,4.6vw,4.75rem)]"
       />
       <p className="mt-6 max-w-[40ch] text-[1.0625rem] leading-relaxed text-[#C4D5EC]">{L(projects.intro)}</p>
+      {toolbar ? <div className="mt-6">{toolbar}</div> : null}
     </div>
   );
 
@@ -137,6 +146,7 @@ export function ProjectsGallery({ projects, L }: { projects: ContractorContent["
       {/* Unpinned (phones, tablets, still), the heading sits above the scroller so the first card is in view. */}
       {!pinned && <div className="mx-auto mb-10 w-full max-w-[1360px] px-4 sm:px-6 lg:px-10">{lead}</div>}
       <HorizontalGallery
+        key={projects.items.map((p) => p.id).join("-")}
         label={L(projects.label)}
         top={UNDER_HEADER}
         lead={pinned ? lead : undefined}

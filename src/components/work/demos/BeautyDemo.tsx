@@ -237,7 +237,7 @@ export function BeautyDemo() {
             "max-sm:hidden bg-gradient-to-t from-[#1E2A24]/70 via-[#1E2A24]/15 via-30% to-transparent to-55%",
           ]}
         />
-        <div className={`${WRAP} flex w-full flex-1 flex-col justify-end pb-32 pt-8 sm:pb-16 sm:pt-14 lg:pb-14`}>
+        <div className={`${WRAP} flex w-full flex-1 flex-col justify-end pb-32 pt-8 sm:pb-32 sm:pt-14 lg:pb-14`}>
           <HeroHeadline lines={c.hero.headline.map(L)} />
           <div className="mt-7 grid gap-x-16 sm:mt-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
             <div>

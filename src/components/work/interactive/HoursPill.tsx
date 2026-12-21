@@ -26,19 +26,27 @@ export function HoursPill({
   }, []);
 
   const rows = hours.map((h) => ({ days: h.days.en, time: h.time[locale] }));
-  const status = now ? hoursForToday(rows, now) : { open: false, todayLabel: hours[0]?.time[locale] ?? null };
-  const open = Boolean(now && status.open);
+  const status = now ? hoursForToday(rows, now) : null;
+  const open = Boolean(status?.open);
 
   return (
     <p className={className}>
-      <span className={`mr-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.75rem] font-semibold ${open ? openClassName : closedClassName}`}>
-        <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${open ? "bg-current" : "bg-current opacity-70"}`} />
-        {open ? demoFlowCopy.openNow[locale] : demoFlowCopy.closedNow[locale]}
-      </span>
+      {status ? (
+        <span className={`mr-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.75rem] font-semibold ${open ? openClassName : closedClassName}`}>
+          <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${open ? "bg-current" : "bg-current opacity-70"}`} />
+          {open ? demoFlowCopy.openNow[locale] : demoFlowCopy.closedNow[locale]}
+        </span>
+      ) : (
+        <span className={`mr-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.75rem] font-semibold ${closedClassName}`}>
+          {demoFlowCopy.hours[locale]}
+        </span>
+      )}
       <span>
-        {status.todayLabel
-          ? `${demoFlowCopy.todayHours[locale]} · ${status.todayLabel}`
-          : demoFlowCopy.closedToday[locale]}
+        {status
+          ? status.todayLabel
+            ? `${demoFlowCopy.todayHours[locale]} · ${status.todayLabel}`
+            : demoFlowCopy.closedToday[locale]
+          : hours.map((h) => `${h.days[locale]} ${h.time[locale]}`).join(" · ")}
         {` · ${location}`}
       </span>
     </p>

@@ -157,7 +157,7 @@ export function ContractorDemo() {
             "max-lg:hidden bg-[linear-gradient(90deg,rgba(10,27,49,0.88)_0%,rgba(10,27,49,0.78)_min(480px,42%),rgba(10,27,49,0.45)_min(680px,58%),rgba(10,27,49,0)_min(960px,80%))]",
           ]}
         />
-        <div className={`${WRAP} flex flex-1 flex-col pb-32 pt-8 sm:pb-20 sm:pt-14 lg:justify-center lg:pb-16 lg:pt-12`}>
+        <div className={`${WRAP} flex flex-1 flex-col pb-32 pt-8 sm:pb-32 sm:pt-14 lg:justify-center lg:pb-16 lg:pt-12`}>
           <p className={`${LABEL} flex items-start gap-2.5 text-[#E9F0FA]`}>
             <span aria-hidden="true" className="mt-[0.3em] h-2 w-2 shrink-0 bg-[#FF7A1A]" />
             {L(c.hero.kicker)}
@@ -282,35 +282,27 @@ export function ContractorDemo() {
       </section>
 
       {/* ------------------------------------- projects: details A-201 (the peak) */}
-      <div className={`${WRAP} pt-10`}>
-        <DemoTabs
-          label={L(c.projects.label)}
-          value={projectTab}
-          onChange={setProjectTab}
-          tabs={[
-            { id: "all", label: es ? "Todo" : "All" },
-            { id: "kitchens", label: es ? "Cocinas" : "Kitchens" },
-            { id: "baths", label: es ? "Baños" : "Baths" },
-            { id: "additions", label: es ? "Ampliaciones" : "Additions" },
-            { id: "outdoor", label: es ? "Exterior" : "Outdoor" },
-            { id: "whole", label: es ? "Casa completa" : "Whole home" },
-          ]}
-          tabClassName="border border-[#9BB8E0]/40 px-3 py-2 text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-[#E9F0FA] transition-colors hover:border-[#FF7A1A]"
-          activeClassName="border border-[#FF7A1A] bg-[#FF7A1A] px-3 py-2 text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-[#0F2440]"
-        />
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {filteredProjects.map((p) => (
-            <li key={p.id} className="overflow-hidden border border-[#9BB8E0]/30 bg-[#0A1B31]">
-              <img src={p.image.small} alt={L(p.image.alt)} width={p.image.width} height={p.image.height} className="aspect-[4/3] w-full object-cover" />
-              <div className="p-4">
-                <p className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-[#FF7A1A]">{p.location}</p>
-                <p className="demo-display mt-1 text-[1.25rem] font-extrabold leading-tight">{L(p.title)}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <ProjectsGallery projects={c.projects} L={L} />
+      <ProjectsGallery
+        projects={{ ...c.projects, items: filteredProjects }}
+        L={L}
+        toolbar={
+          <DemoTabs
+            label={L(c.projects.label)}
+            value={projectTab}
+            onChange={setProjectTab}
+            tabs={[
+              { id: "all", label: es ? "Todo" : "All" },
+              { id: "kitchens", label: es ? "Cocinas" : "Kitchens" },
+              { id: "baths", label: es ? "Baños" : "Baths" },
+              { id: "additions", label: es ? "Ampliaciones" : "Additions" },
+              { id: "outdoor", label: es ? "Exterior" : "Outdoor" },
+              { id: "whole", label: es ? "Casa completa" : "Whole home" },
+            ]}
+            tabClassName="border border-[#9BB8E0]/40 px-3 py-2 text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-[#E9F0FA] transition-colors hover:border-[#FF7A1A]"
+            activeClassName="border border-[#FF7A1A] bg-[#FF7A1A] px-3 py-2 text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-[#0F2440]"
+          />
+        }
+      />
 
       {/* --------------------------------------------- process: chain dim A-301 */}
       <section id="process" aria-labelledby="process-title" style={{ ...SCROLL_MARGIN, ...GRID_DARK }} className="bg-[#0A1B31]">
