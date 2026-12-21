@@ -880,9 +880,9 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
   const phone = usePhone();
   const reduce = useReducedMotionSafe();
   const tiers = phone ? [...TIERS].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))) : TIERS;
-  // Local Growth by default: most visitors keep the default, and it is the recommended plan.
-  const [goal, setGoal] = useState<Tier["id"]>("local");
-  const [builderPlan, setBuilderPlan] = useState<Tier["id"]>("local");
+  // Revenue Partner by default: the growth pick, and the plan the pricing cards spotlight.
+  const [goal, setGoal] = useState<Tier["id"]>("partner");
+  const [builderPlan, setBuilderPlan] = useState<Tier["id"]>("partner");
   const [builderOpen, setBuilderOpen] = useState(false);
   const [addons, setAddons] = useState<AddonId[]>([]);
   const [once, setOnce] = useState<OnceId[]>([]);
@@ -963,9 +963,10 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
                 <Rise key={tier.id} delay={i * 0.1} className="plan-cell">
                   <div
                     id={`plan-${tier.id}`}
-                    className={`plan${tier.featured ? " featured" : ""}${picked ? " picked" : ""}`}
+                    className={`plan${tier.featured ? " featured" : ""}${tier.popular ? " bridge" : ""}${picked ? " picked" : ""}`}
                   >
                     {tier.featured ? <span className="flag">{c.popular}</span> : null}
+                    {tier.popular ? <span className="flag popular">{c.popularBridge}</span> : null}
                     {picked ? <p className="flag rec">{c.recommendedForYou}</p> : null}
                     <h3 className="h3 plan-name">{tier.name[locale]}</h3>
                     <p className="best-for">{tier.bestFor[locale]}</p>
@@ -974,7 +975,7 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
                       <span className="amt tabular">{usd(tier.price.amount)}</span>
                       <span className="per">{c.perMo}</span>
                     </div>
-                    <p className="closer">{tier.closer ? tier.closer[locale] : ""}</p>
+                    <p className={`closer${tier.featured ? " roi" : ""}`}>{tier.closer ? tier.closer[locale] : ""}</p>
                     <div className="plan-actions">
                       <a
                         href={PREVIEW_CTA}

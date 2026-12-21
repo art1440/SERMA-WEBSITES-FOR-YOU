@@ -2284,6 +2284,33 @@ html:has(.gx) body { background: #f8f8f6; }
   box-shadow: none;
 }
 .gx .pricing-x .plan.featured .pill:hover { background: #1e40af; filter: none; }
+.gx .pricing-x .plan.bridge {
+  box-shadow: inset 0 0 0 1px #d1d5db, 0 16px 32px -24px rgba(11, 15, 23, 0.35);
+}
+@media (min-width: 901px) {
+  .gx .pricing-x .plan.bridge { transform: translateY(-4px); }
+}
+.gx .pricing-x .plan .flag.popular {
+  background: #ffffff;
+  color: #0b0f17;
+  box-shadow: inset 0 0 0 1px #0b0f17;
+}
+.gx .pricing-x .plan .closer.roi {
+  max-width: 320px;
+  min-height: 0;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #34d399 !important;
+}
+@media (max-width: 420px) {
+  .gx .pricing-x .plan .flag {
+    white-space: normal;
+    max-width: calc(100% - 24px);
+    text-align: center;
+    line-height: 1.25;
+  }
+}
 .gx .trust-strip li:nth-child(1) { box-shadow: inset 0 0 0 1px #a7f3d0; color: #15803d; }
 .gx .trust-strip li:nth-child(2) { box-shadow: inset 0 0 0 1px #bfdbfe; color: #1d4ed8; }
 .gx .trust-strip li:nth-child(3) { box-shadow: inset 0 0 0 1px #e5e7eb; color: #0b0f17; }
