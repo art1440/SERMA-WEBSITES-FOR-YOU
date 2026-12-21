@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { DemoCredit } from "@/components/work/DemoCredit";
 import { PhotoCredit } from "@/components/work/PhotoCredit";
@@ -7,6 +8,9 @@ import { ExpandImage, HeroBackdrop, Magnetic, Parallax, RollText, ScrollProgress
 import { barbershop as c } from "@/data/demos/barbershop";
 import type { L10n } from "@/i18n/types";
 import { BookButton } from "../DemoShell";
+import { DemoTabs } from "../interactive/DemoTabs";
+import { DemoReviewStrip } from "../interactive/DemoReviewStrip";
+import { HoursPill } from "../interactive/HoursPill";
 import { RazorCutHero } from "../signatures/RazorCutHero";
 import { Barbers } from "./barbershop/Barbers";
 import { CraftStrip } from "./barbershop/CraftStrip";
@@ -31,6 +35,11 @@ import { DISPLAY, FOCUS, NAV_H, Rise, SCROLL_MARGIN, STICKY_TOP } from "./barber
 export function BarbershopDemo() {
   const { locale } = useLanguage();
   const L = (v: L10n) => v[locale];
+  const [menuTab, setMenuTab] = useState("all");
+  const menuItems = useMemo(
+    () => (menuTab === "all" ? c.services.items : c.services.items.filter((s) => s.category === menuTab)),
+    [menuTab],
+  );
 
   const navLinks = [
     { href: "#prices", label: L(c.nav.services) },
@@ -84,7 +93,7 @@ export function BarbershopDemo() {
       */}
       <RazorCutHero
         lines={[L(c.hero.lines[0]), L(c.hero.lines[1])]}
-        className="relative isolate flex flex-col overflow-hidden px-4 pb-8 pt-5 sm:px-8 sm:pb-12 sm:pt-8 lg:px-[max(3rem,calc((100%_-_1384px)/2))] lg:pb-14"
+        className="relative isolate flex flex-col overflow-hidden px-4 pb-32 pt-5 sm:px-8 sm:pb-32 sm:pt-8 lg:px-[max(3rem,calc((100%_-_1384px)/2))] lg:pb-14"
         style={{ minHeight: `min(960px, max(560px, calc(100svh - var(--demo-ribbon) - ${NAV_H}px)))` }}
         headlineClassName={`${DISPLAY} text-[clamp(48px,10vw,176px)] leading-[0.9] tracking-[-0.02em] text-[#EFE6D6]`}
         before={
@@ -100,10 +109,19 @@ export function BarbershopDemo() {
                 "max-sm:hidden bg-gradient-to-t from-[#0E0E0E]/85 via-[#0E0E0E]/30 via-30% to-transparent to-55%",
               ]}
             />
-            <p className="mb-auto flex items-center justify-between gap-4 pb-10 text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-[#EFE6D6]/80">
-              <span>{c.address}</span>
-              <span className="hidden sm:inline">{c.phone}</span>
-            </p>
+            <div className="mb-auto flex flex-col gap-3 pb-10">
+              <p className="flex items-center justify-between gap-4 text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-[#EFE6D6]/80">
+                <span>{c.address}</span>
+                <span className="hidden sm:inline">{c.phone}</span>
+              </p>
+              <HoursPill
+                hours={c.hours}
+                location={c.address}
+                className="text-[0.8125rem] text-[#EFE6D6]"
+                openClassName="bg-[#C9A45C] text-[#0E0E0E]"
+                closedClassName="bg-[#EFE6D6]/15 text-[#EFE6D6]"
+              />
+            </div>
           </>
         }
         after={
@@ -134,7 +152,21 @@ export function BarbershopDemo() {
             </h2>
             <p className="max-w-[40ch] leading-relaxed text-[#A8A091] md:justify-self-end md:text-[1.0625rem]">{L(c.services.intro)}</p>
           </Rise>
-          <PriceList items={c.services.items} note={c.services.note} minutes={c.services.minutes} L={L} />
+          <DemoTabs
+            className="mt-10"
+            label={L(c.services.title)}
+            value={menuTab}
+            onChange={setMenuTab}
+            tabs={[
+              { id: "all", label: locale === "es" ? "Todo" : "All" },
+              { id: "cuts", label: locale === "es" ? "Cortes" : "Cuts" },
+              { id: "beards", label: locale === "es" ? "Barbas" : "Beards" },
+              { id: "combos", label: locale === "es" ? "Combos" : "Combos" },
+            ]}
+            tabClassName="rounded-full border border-[#EFE6D6]/25 px-4 py-2 text-[0.8125rem] font-semibold uppercase tracking-[0.12em] text-[#EFE6D6] transition-colors hover:border-[#C9A45C]"
+            activeClassName="rounded-full border border-[#C9A45C] bg-[#C9A45C] px-4 py-2 text-[0.8125rem] font-semibold uppercase tracking-[0.12em] text-[#0E0E0E]"
+          />
+          <PriceList items={menuItems} note={c.services.note} minutes={c.services.minutes} L={L} />
         </div>
       </section>
 
@@ -230,6 +262,12 @@ export function BarbershopDemo() {
           id="reviews-title"
           text={L(c.reviewsTitle)}
           className={`${DISPLAY} max-w-[16ch] text-[clamp(2.25rem,4.5vw,3.75rem)] uppercase leading-[0.95]`}
+        />
+        <DemoReviewStrip
+          className="mt-10"
+          items={c.reviews.map((r) => ({ quote: L(r.quote), name: r.name }))}
+          cardClassName="rounded-2xl border border-[#EFE6D6]/12 bg-[#151413] p-5"
+          starClassName="text-[#C9A45C]"
         />
         <ul className="mt-14 border-t border-[#EFE6D6]/15">
           {c.reviews.map((r, i) => (

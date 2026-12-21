@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useInView } from "framer-motion";
-import { useRef, type CSSProperties } from "react";
+import { useRef, type CSSProperties, type ReactNode } from "react";
 import type { DemoImage } from "@/data/demos";
 import { HorizontalGallery, RevealImage, TextReveal, useIsDesktop } from "@/components/work/motion";
 import { useDemoStill } from "@/components/work/useDemoStill";
@@ -103,7 +103,15 @@ function ProjectCard({ p, sheet, pinned, near, L }: { p: ContractorProject; shee
   );
 }
 
-export function ProjectsGallery({ projects, L }: { projects: ContractorContent["projects"]; L: (v: L10n) => string }) {
+export function ProjectsGallery({
+  projects,
+  L,
+  toolbar,
+}: {
+  projects: ContractorContent["projects"];
+  L: (v: L10n) => string;
+  toolbar?: ReactNode;
+}) {
   const still = useDemoStill();
   const desktop = useIsDesktop();
   const pinned = desktop && !still;
@@ -136,10 +144,16 @@ export function ProjectsGallery({ projects, L }: { projects: ContractorContent["
     >
       {/* Unpinned (phones, tablets, still), the heading sits above the scroller so the first card is in view. */}
       {!pinned && <div className="mx-auto mb-10 w-full max-w-[1360px] px-4 sm:px-6 lg:px-10">{lead}</div>}
+      {toolbar ? (
+        <div className="border-y border-[#9BB8E0]/20 bg-[#0F2440] px-4 py-3 sm:px-6 lg:px-10">
+          <div className="mx-auto w-full max-w-[1360px]">{toolbar}</div>
+        </div>
+      ) : null}
       <HorizontalGallery
         label={L(projects.label)}
         top={UNDER_HEADER}
         lead={pinned ? lead : undefined}
+        scrollResetKey={projects.items.map((p) => p.id).join("-")}
         trackClassName="gap-6 sm:gap-8 lg:gap-14"
         gutterClassName="px-4 sm:px-6 lg:px-10"
       >

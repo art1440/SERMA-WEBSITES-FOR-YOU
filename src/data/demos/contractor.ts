@@ -39,6 +39,7 @@ export type ContractorProject = {
   /** Scope first, then one detail worth knowing. */
   facts: { label: L10n; value: L10n }[];
   image: DemoImage;
+  category: "kitchens" | "baths" | "additions" | "outdoor" | "whole";
 };
 
 export type ContractorStep = {
@@ -391,6 +392,7 @@ export const contractor: ContractorContent = {
     items: [
       {
         id: "addition",
+        category: "additions",
         detail: "1",
         title: { en: "Two-story addition", es: "Ampliación de dos plantas" },
         location: "Cedar Hollow",
@@ -413,6 +415,7 @@ export const contractor: ContractorContent = {
       },
       {
         id: "kitchen",
+        category: "kitchens",
         detail: "2",
         title: { en: "Open kitchen & island", es: "Cocina abierta con isla" },
         location: "Birch Hill",
@@ -435,6 +438,7 @@ export const contractor: ContractorContent = {
       },
       {
         id: "bath",
+        category: "baths",
         detail: "3",
         title: { en: "Curbless primary shower", es: "Ducha a ras de suelo" },
         location: "Maple Row",
@@ -457,6 +461,7 @@ export const contractor: ContractorContent = {
       },
       {
         id: "wholehome",
+        category: "whole",
         detail: "4",
         title: { en: "Whole-home remodel", es: "Reforma integral" },
         location: "Oak Terrace",
@@ -479,6 +484,7 @@ export const contractor: ContractorContent = {
       },
       {
         id: "deck",
+        category: "outdoor",
         detail: "5",
         title: { en: "Cedar deck & built-in bench", es: "Terraza de cedro con banco" },
         location: "Linden Park",
@@ -501,6 +507,7 @@ export const contractor: ContractorContent = {
       },
       {
         id: "attic",
+        category: "additions",
         detail: "6",
         title: { en: "Attic primary suite", es: "Suite en el ático" },
         location: "Willow Bend",
@@ -523,6 +530,7 @@ export const contractor: ContractorContent = {
       },
       {
         id: "porch",
+        category: "outdoor",
         detail: "7",
         title: { en: "Covered back porch", es: "Porche trasero cubierto" },
         location: "Millbrook",
@@ -545,6 +553,7 @@ export const contractor: ContractorContent = {
       },
       {
         id: "windowseat",
+        category: "whole",
         detail: "8",
         title: { en: "Window seat & built-ins", es: "Banco de ventana a medida" },
         location: "Elm Park",

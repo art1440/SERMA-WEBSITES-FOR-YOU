@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useMemo, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { DemoCredit } from "@/components/work/DemoCredit";
 import { PhotoCredit } from "@/components/work/PhotoCredit";
@@ -21,6 +21,9 @@ import {
   waveDelay,
 } from "@/components/work/motion";
 import { BookButton } from "../DemoShell";
+import { DemoReviewStrip } from "../interactive/DemoReviewStrip";
+import { DemoTabs } from "../interactive/DemoTabs";
+import { HoursPill } from "../interactive/HoursPill";
 import { ColourRibbon } from "../signatures/ColourRibbon";
 import { useDemoStill } from "../useDemoStill";
 import { Lookbook } from "./salon/Lookbook";
@@ -122,6 +125,11 @@ export function SalonDemo() {
   const fine = useFinePointer();
   // Touch screens (no hover) and still mode get the service photos inline instead.
   const thumbs = !fine || still;
+  const [menuTab, setMenuTab] = useState("all");
+  const menuItems = useMemo(
+    () => (menuTab === "all" ? c.services.items : c.services.items.filter((s) => s.category === menuTab)),
+    [menuTab],
+  );
 
   const navLinks = [
     { href: "#menu", label: L(c.nav.menu) },
@@ -191,7 +199,7 @@ export function SalonDemo() {
           imgClassName="lg:[object-position:0%_20%]"
           scrims={HERO_SCRIMS}
         />
-        <div className="flex flex-1 flex-col px-4 pb-7 pt-5 sm:px-8 sm:pb-12 sm:pt-8 lg:px-14 lg:pb-16 lg:pt-10">
+        <div className="flex flex-1 flex-col px-4 pb-32 pt-5 sm:px-8 sm:pb-32 sm:pt-8 lg:px-14 lg:pb-16 lg:pt-10">
           <HeroRise delay={0.05}>
             <p className={`${KICKER} text-[#3B1F2B]`}>
               {L(c.hero.kicker)}
@@ -200,6 +208,13 @@ export function SalonDemo() {
               </span>
               <span className="mt-1.5 block whitespace-nowrap sm:mt-0 sm:inline">{c.address}</span>
             </p>
+            <HoursPill
+              hours={c.hours}
+              location={c.address}
+              className="mt-3 text-[0.8125rem] text-[#3B1F2B]"
+              openClassName="bg-[#9B4A6B] text-[#F6E9EA]"
+              closedClassName="bg-[#3B1F2B]/10 text-[#3B1F2B]"
+            />
           </HeroRise>
           <div className="mt-auto pt-16 lg:max-w-[min(46vw,44rem)]">
             <HeroHeadline
@@ -258,10 +273,25 @@ export function SalonDemo() {
               </p>
             </Rise>
           </div>
-          <HoverPreview images={c.services.items.map((s) => s.image)} frameClassName="w-[230px] aspect-[3/4] rounded-t-[999px]" className="min-w-0">
+          <div className="min-w-0">
+          <DemoTabs
+            className="mb-8"
+            label={L(c.services.kicker)}
+            value={menuTab}
+            onChange={setMenuTab}
+            tabs={[
+              { id: "all", label: locale === "es" ? "Todo" : "All" },
+              { id: "cut", label: locale === "es" ? "Corte" : "Cut" },
+              { id: "colour", label: locale === "es" ? "Color" : "Colour" },
+              { id: "bridal", label: locale === "es" ? "Novias" : "Bridal" },
+            ]}
+            tabClassName="rounded-full border border-[#3B1F2B]/20 px-4 py-2 text-[0.8125rem] font-medium uppercase tracking-[0.14em] text-[#3B1F2B] transition-colors hover:border-[#9B4A6B]"
+            activeClassName="rounded-full border border-[#9B4A6B] bg-[#9B4A6B] px-4 py-2 text-[0.8125rem] font-medium uppercase tracking-[0.14em] text-[#F6E9EA]"
+          />
+          <HoverPreview images={menuItems.map((s) => s.image)} frameClassName="w-[230px] aspect-[3/4] rounded-t-[999px]" className="min-w-0">
             {(bind) => (
               <ol className="border-t border-[#3B1F2B]/15">
-                {c.services.items.map((s, i, all) => (
+                {menuItems.map((s, i, all) => (
                   <Rise
                     as="li"
                     key={s.name.en}
@@ -308,6 +338,7 @@ export function SalonDemo() {
               </ol>
             )}
           </HoverPreview>
+          </div>
         </div>
       </section>
 
@@ -334,6 +365,12 @@ export function SalonDemo() {
           <h2 id="reviews-title" className={`${KICKER} text-center text-[#6E4E5A]`}>
             {L(c.reviewsTitle)}
           </h2>
+          <DemoReviewStrip
+            className="mx-auto mt-10 max-w-[980px]"
+            items={c.reviews.map((r) => ({ quote: L(r.quote), name: r.name }))}
+            cardClassName="rounded-[24px] bg-[#F6E9EA] p-5 text-[#3B1F2B] shadow-sm"
+            starClassName="text-[#9B4A6B]"
+          />
           <figure className="mx-auto mt-10 max-w-[980px] text-center">
             <span aria-hidden="true" className={`mx-auto mb-10 block h-[2px] w-12 bg-[var(--salon-accent)] ${ACCENT_T}`} />
             <blockquote className="demo-display mx-auto max-w-[26ch] text-[clamp(1.75rem,3.4vw,2.875rem)] italic leading-[1.2] text-[#3B1F2B]">

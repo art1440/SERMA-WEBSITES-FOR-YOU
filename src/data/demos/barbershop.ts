@@ -9,7 +9,7 @@ import { demoImage, heroImage, type DemoContent, type DemoImage } from "./index"
  * rest are Unsplash photos (credited in the footer) graded warm to match.
  */
 
-export type BarberService = { name: L10n; detail: L10n; minutes: number; price: number; image: DemoImage };
+export type BarberService = { name: L10n; detail: L10n; minutes: number; price: number; image: DemoImage; category: "cuts" | "beards" | "combos" };
 export type RitualStep = { key: string; tool: L10n; title: L10n; body: L10n; image: DemoImage };
 export type Barber = { name: string; role: L10n; bio: L10n; image: DemoImage };
 
@@ -148,6 +148,7 @@ export const barbershop: BarberContent = {
         minutes: 40,
         price: 35,
         image: CLASSIC_CUT,
+        category: "cuts",
       },
       {
         name: { en: "Skin fade", es: "Degradado a piel" },
@@ -158,6 +159,7 @@ export const barbershop: BarberContent = {
         minutes: 45,
         price: 40,
         image: FADE,
+        category: "cuts",
       },
       {
         name: { en: "Beard line-up", es: "Perfilado de barba" },
@@ -168,6 +170,7 @@ export const barbershop: BarberContent = {
         minutes: 20,
         price: 25,
         image: RAZOR,
+        category: "beards",
       },
       {
         name: { en: "Hot-towel shave", es: "Afeitado con toalla caliente" },
@@ -178,6 +181,7 @@ export const barbershop: BarberContent = {
         minutes: 40,
         price: 45,
         image: HOT_TOWEL,
+        category: "beards",
       },
       {
         name: { en: "Cut + beard", es: "Corte + barba" },
@@ -188,6 +192,7 @@ export const barbershop: BarberContent = {
         minutes: 60,
         price: 60,
         image: RAZOR_FINISH,
+        category: "combos",
       },
     ],
     note: {
