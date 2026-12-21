@@ -4,7 +4,7 @@ import plugin from "tailwindcss/plugin";
 /**
  * SermaWebDesign — "Liquid Glass" token system (see docs/design-system.md).
  * Light "morning sky" palette rendered through translucent, light-catching
- * glass surfaces. No purple / neon. Contrast table lives with the colours below.
+ * glass surfaces. No neon. Contrast table lives with the colours below.
  * Hairlines are decorative structure only (never the sole carrier of meaning).
  */
 const config: Config = {

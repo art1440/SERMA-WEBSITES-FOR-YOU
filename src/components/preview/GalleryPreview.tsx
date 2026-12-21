@@ -241,13 +241,6 @@ function Hero({ reduce }: { reduce: boolean }) {
 
   return (
     <section className={`hero dark${still ? " static" : ""}`} aria-labelledby="hero-title" data-nav-dark>
-      <div className="hero-aurora" aria-hidden="true">
-        <span className="hb hb1" />
-        <span className="hb hb2" />
-        <span className="hb hb3" />
-        <span className="hb hb4" />
-        <span className="hb hb5" />
-      </div>
       <div className="hero-grid" aria-hidden="true" />
       <div className="wrap hero-layout">
         <MotionConfig reducedMotion="user">
@@ -405,10 +398,6 @@ function Statement({ reduce }: { reduce: boolean }) {
   return (
     <section ref={ref} className={`statement${rest ? " static" : ""}`} aria-labelledby="statement-title">
       <div className="statement-pin">
-        <div className="hero-aurora st-aurora" aria-hidden="true">
-          <span className="hb hb1" />
-          <span className="hb hb2" />
-        </div>
         <div className="st-grid wrap">
           <div className="st-copy">
             <p className="eyebrow st-eyebrow">
@@ -566,11 +555,6 @@ function Why() {
   return (
     <section id="why" className="tile why dark" aria-labelledby="why-title" data-nav-dark>
       <span id="why-serma" className="anchor-alias" aria-hidden="true" />
-      <div className="why-aurora" aria-hidden="true">
-        <span className="why-blob b1" />
-        <span className="why-blob b2" />
-        <span className="why-blob b3" />
-      </div>
       <div className="wrap">
         <Rise className="center">
           <p className="eyebrow">{c.whyEyebrow}</p>

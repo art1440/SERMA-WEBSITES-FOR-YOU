@@ -78,7 +78,7 @@ uppercase mono on buttons**. Minimum 44×44px touch target.
 ## 6. Colour & contrast
 - Palette: ink `#0D0D0B`, bone `#F1EDE4`, muted `#5C584F` (light text secondary), ash `#A8A296` (dark text secondary), signal `#E5582A`, signal-deep `#B23F14`.
   Ambient tints (`sand`, `amber`, `ember`) are decorative only — never text.
-- **No purple, indigo or neon gradients.**
+- **No neon gradients.**
 - WCAG 2.1 AA: body text ≥ 4.5:1, large text ≥ 3:1 **against the worst-case backdrop**.
   Body/small text on glass → use `glass-solid`. Signal orange text on light → use `text-signal-deep`.
 
