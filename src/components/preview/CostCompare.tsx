@@ -28,6 +28,20 @@ function visualTop(el: HTMLElement) {
   return el.getBoundingClientRect().top + window.scrollY;
 }
 
+/** True once the plan card's entrance rise has finished, or when that motion is skipped. */
+function riseSettled(plan: HTMLElement) {
+  const cell = plan.closest(".plan-cell");
+  if (!(cell instanceof HTMLElement)) return true;
+  const style = getComputedStyle(cell);
+  if (Number(style.opacity) < 0.99) return false;
+  const transform = style.transform;
+  if (!transform || transform === "none") return true;
+  const matrix = transform.match(/matrix\(([^)]+)\)/);
+  if (!matrix) return false;
+  const ty = Number(matrix[1].split(",")[5] ?? 0);
+  return Math.abs(ty) < 0.5;
+}
+
 function alignPartner(behavior: ScrollBehavior, mode: "layout" | "visual") {
   const plan = document.getElementById("plan-partner");
   if (!plan) return;
@@ -78,15 +92,22 @@ export function CostCompare() {
     window.addEventListener("pointerdown", stop);
     window.addEventListener("keydown", onKey);
 
-    // Rise finishes after the cards enter view, so land once more on the resting position.
-    settleTimer.current = window.setTimeout(() => {
-      settleTimer.current = null;
-      window.removeEventListener("wheel", stop);
-      window.removeEventListener("touchmove", stop);
-      window.removeEventListener("pointerdown", stop);
-      window.removeEventListener("keydown", onKey);
-      alignPartner("auto", "visual");
-    }, 1000);
+    // Wait until the entrance rise finishes, then land on the resting card position.
+    const started = performance.now();
+    const settle = () => {
+      const plan = document.getElementById("plan-partner");
+      if (plan && (riseSettled(plan) || performance.now() - started > 2200)) {
+        settleTimer.current = null;
+        window.removeEventListener("wheel", stop);
+        window.removeEventListener("touchmove", stop);
+        window.removeEventListener("pointerdown", stop);
+        window.removeEventListener("keydown", onKey);
+        alignPartner("auto", "visual");
+        return;
+      }
+      settleTimer.current = window.setTimeout(settle, 50);
+    };
+    settleTimer.current = window.setTimeout(settle, 50);
   };
 
   return (
