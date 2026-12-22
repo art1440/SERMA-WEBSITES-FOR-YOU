@@ -1022,7 +1022,19 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
           </div>
         </div>
 
-        <PilotStrip />
+        <PilotStrip
+          onClaim={() => {
+            const partner = TIERS.find((tier) => tier.id === "partner");
+            if (!partner) return;
+            onChoose({
+              tier: partner,
+              summary:
+                locale === "es"
+                  ? "Quiero el piloto pagado de 30 días del plan Socio de Ingresos por $149."
+                  : "I'm interested in the 30-day paid pilot of the Revenue Partner plan for $149.",
+            });
+          }}
+        />
 
         <ReferralBand locale={locale} />
 

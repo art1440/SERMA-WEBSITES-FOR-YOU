@@ -6,13 +6,14 @@ import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 import type { MouseEvent } from "react";
 
 /** Compact 30-day paid pilot offer under the three pricing cards. */
-export function PilotStrip() {
+export function PilotStrip({ onClaim }: { onClaim: () => void }) {
   const { locale } = useLanguage();
   const c = GALLERY[locale].pilot;
   const reduce = useReducedMotionSafe();
 
   const goToForm = (e: MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
+    onClaim();
     const form = document.getElementById("enquire");
     if (!form) return;
     const nav = document.querySelector(".nav");
