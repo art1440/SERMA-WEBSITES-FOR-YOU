@@ -2922,4 +2922,66 @@ html:has(.gx) body { background: #f5f9ff; }
   }
   .gx .hero-what { margin-top: 8px; font-size: 15px; max-width: 34em; }
   .gx .hero-copy .ctas { margin-top: 16px; }
+
+  /* Thumb-sized Stripe links under the three pricing cards. Desktop stays a compact text link. */
+  .gx .pricing-x .plan-pay {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 10px;
+    line-height: 1.35;
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  /* overflow-x: clip on .gx would otherwise trap a fixed sheet inside the page scroller. */
+  html.gx-menu-open .gx { overflow: visible; }
+
+  .gx .nav.menu-open {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+    background: #0a1936;
+    border-bottom-color: rgba(219, 234, 254, 0.16);
+  }
+  .gx .nav.menu-open .nav-in {
+    flex: 0 0 auto;
+    height: 52px;
+  }
+  .gx .nav.menu-open .nav-sheet,
+  .gx .nav.menu-open.on-dark .nav-sheet {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    gap: 4px;
+    min-height: 0;
+    padding: 12px 16px calc(20px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #0a1936;
+    color: #ffffff;
+    border-bottom: 0;
+    box-shadow: none;
+  }
+  .gx .nav.menu-open .nav-sheet a {
+    color: #ffffff;
+  }
+  .gx .nav.menu-open .nav-sheet .pill {
+    margin-top: auto;
+    background: #facc15;
+    color: #0a1936;
+  }
+  html.gx-menu-open .gx .dock {
+    visibility: hidden;
+    pointer-events: none;
+  }
 }

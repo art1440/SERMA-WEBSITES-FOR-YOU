@@ -126,6 +126,17 @@ function Nav() {
   const [onDark, setOnDark] = useState(true);
   const [loginOpen, setLoginOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const unlockPageScroll = () => {
+    const html = document.documentElement;
+    html.style.overflow = "";
+    document.body.style.overflow = "";
+    html.classList.remove("gx-menu-open");
+  };
+  const closeMenu = () => {
+    // Unlock before the browser follows a hash, otherwise overflow:hidden swallows the jump.
+    unlockPageScroll();
+    setMenuOpen(false);
+  };
   useEffect(() => {
     // The bar takes on the tone of whatever is passing beneath it (checked at its mid-line).
     const on = () => {
@@ -155,21 +166,39 @@ function Nav() {
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false);
+      if (e.key === "Escape") closeMenu();
     };
-    const onScroll = () => setMenuOpen(false);
     window.addEventListener("keydown", onKey);
-    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+  // Phones: freeze the page behind the full-screen sheet so hero buttons cannot peek or scroll through.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const phone = window.matchMedia("(max-width: 760px)");
+    if (!phone.matches) return;
+    const html = document.documentElement;
+    const body = document.body;
+    const prevHtml = html.style.overflow;
+    const prevBody = body.style.overflow;
+    html.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+    html.classList.add("gx-menu-open");
+    const onWide = () => {
+      if (!phone.matches) closeMenu();
+    };
+    phone.addEventListener("change", onWide);
     return () => {
-      window.removeEventListener("keydown", onKey);
-      window.removeEventListener("scroll", onScroll);
+      html.style.overflow = prevHtml;
+      body.style.overflow = prevBody;
+      html.classList.remove("gx-menu-open");
+      phone.removeEventListener("change", onWide);
     };
   }, [menuOpen]);
   const next = locale === "en" ? "es" : "en";
   return (
     <header className={`nav${scrolled ? " scrolled" : ""}${onDark ? " on-dark" : ""}${menuOpen ? " menu-open" : ""}`}>
       <div className="wrap nav-in">
-        <a href="#top" className="nav-brand" aria-label={c.home}>
+        <a href="#top" className="nav-brand" aria-label={c.home} onClick={() => menuOpen && closeMenu()}>
           <Wordmark className="" markClassName="h-[19px]" />
         </a>
         <nav className="nav-links" aria-label={c.navLabel}>
@@ -179,7 +208,7 @@ function Nav() {
           <a href="#pricing">{c.pricing}</a>
         </nav>
         <div className="nav-actions">
-          <a href="#why" className="nav-util nav-why">
+          <a href="#why" className="nav-util nav-why" onClick={() => menuOpen && closeMenu()}>
             {c.whyNav}
           </a>
           <a
@@ -191,7 +220,7 @@ function Nav() {
           >
             {c.switchCode}
           </a>
-          <button type="button" className="nav-util login" onClick={() => setLoginOpen(true)} aria-label={c.login}>
+          <button type="button" className="nav-util login" onClick={() => { closeMenu(); setLoginOpen(true); }} aria-label={c.login}>
             <Lock size={15} strokeWidth={1.8} aria-hidden="true" />
           </button>
           <a href={PREVIEW_CTA} className="pill sm">
@@ -203,7 +232,7 @@ function Nav() {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? c.closeMenu : c.menu}
-            onClick={() => setMenuOpen((v) => !v)}
+            onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
           >
             <span className="nav-menu-icon" aria-hidden="true" />
           </button>
@@ -211,19 +240,19 @@ function Nav() {
       </div>
       {menuOpen ? (
         <nav id="mobile-menu" className="nav-sheet" aria-label={c.navLabel}>
-          <a href="#how" onClick={() => setMenuOpen(false)}>
+          <a href="#how" onClick={closeMenu}>
             {c.how}
           </a>
-          <a href="#why" onClick={() => setMenuOpen(false)}>
+          <a href="#why" onClick={closeMenu}>
             {c.whyNav}
           </a>
-          <a href="#work" onClick={() => setMenuOpen(false)}>
+          <a href="#work" onClick={closeMenu}>
             {c.work}
           </a>
-          <a href="#pricing" onClick={() => setMenuOpen(false)}>
+          <a href="#pricing" onClick={closeMenu}>
             {c.pricing}
           </a>
-          <a href={PREVIEW_CTA} className="pill" onClick={() => setMenuOpen(false)}>
+          <a href={PREVIEW_CTA} className="pill" onClick={closeMenu}>
             {c.cta}
           </a>
         </nav>
