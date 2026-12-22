@@ -165,13 +165,13 @@ function Nav() {
       return;
     }
     // The sheet unmounts on click, which can cancel the browser's hash jump. Drive the scroll ourselves.
+    // Record the history entry before scrolling so Back can restore the offset we are leaving.
     e.preventDefault();
-    menuHash.current = href;
     closeMenu();
+    if (location.hash !== href) history.pushState(null, "", href);
     const id = href.slice(1);
     requestAnimationFrame(() => {
       document.getElementById(id)?.scrollIntoView({ block: "start" });
-      if (location.hash !== href) history.pushState(null, "", href);
     });
   };
   useFocusTrap(headerRef, menuOpen, closeMenu);
