@@ -10,7 +10,7 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
-import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { CalendarClock, Globe, Lock, Mail, Phone, PhoneMissed, Star } from "lucide-react";
 import { BootLoaderReady } from "@/components/layout/BootLoaderReady";
 import { ClientLoginModal } from "@/components/layout/ClientLoginModal";
@@ -37,6 +37,7 @@ import { fill, type Locale } from "@/i18n/types";
 import { asset } from "@/lib/asset";
 import { localeHref } from "@/lib/localeHref";
 import { MOTION } from "@/lib/motion";
+import { useFocusTrap } from "@/lib/useFocusTrap";
 import { usePhone } from "@/lib/usePhone";
 import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 import "./gallery.css";
@@ -126,21 +127,64 @@ function Nav() {
   const [onDark, setOnDark] = useState(true);
   const [loginOpen, setLoginOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const menuScrollY = useRef(0);
+  const menuHash = useRef("");
   const unlockPageScroll = () => {
     const html = document.documentElement;
     html.style.overflow = "";
     document.body.style.overflow = "";
     html.classList.remove("gx-menu-open");
   };
+  const restoreMenuScroll = () => {
+    if (location.hash !== menuHash.current) return;
+    const y = menuScrollY.current;
+    window.scrollTo(0, y);
+    requestAnimationFrame(() => window.scrollTo(0, y));
+  };
+  const uncoverPage = () => {
+    for (const el of document.querySelectorAll<HTMLElement>("#main, .gx footer, .gx .dock, a[href='#main']")) {
+      el.inert = false;
+    }
+  };
   const closeMenu = () => {
-    // Unlock before the browser follows a hash, otherwise overflow:hidden swallows the jump.
+    // Unlock and uncover before the browser follows a hash, otherwise the jump is swallowed.
     unlockPageScroll();
+    uncoverPage();
     setMenuOpen(false);
   };
+  const openMenu = () => {
+    menuScrollY.current = window.scrollY;
+    menuHash.current = location.hash;
+    setMenuOpen(true);
+  };
+  const onMenuAnchor = (e: MouseEvent<HTMLAnchorElement>) => {
+    const href = e.currentTarget.getAttribute("href") ?? "";
+    if (!href.startsWith("#")) {
+      closeMenu();
+      return;
+    }
+    // The sheet unmounts on click, which can cancel the browser's hash jump. Drive the scroll ourselves.
+    e.preventDefault();
+    menuHash.current = href;
+    closeMenu();
+    const id = href.slice(1);
+    requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView({ block: "start" });
+      history.replaceState(null, "", href);
+    });
+  };
+  useFocusTrap(headerRef, menuOpen, closeMenu);
   useEffect(() => {
     // The bar takes on the tone of whatever is passing beneath it (checked at its mid-line).
     const on = () => {
       setScrolled(window.scrollY > 8);
+      // The open phone sheet covers the viewport, so sampling under it would clear onDark
+      // and let the light-theme hover paint the close icon navy on navy.
+      if (document.querySelector(".gx .nav.menu-open")) {
+        setOnDark(true);
+        return;
+      }
       // Sample across the bar, skipping the header and open menu, so a gallery gap or sheet
       // cannot flip the tone away from the section covering most of the bar.
       const nav = document.querySelector<HTMLElement>(".gx .nav");
@@ -183,6 +227,13 @@ function Nav() {
     html.style.overflow = "hidden";
     body.style.overflow = "hidden";
     html.classList.add("gx-menu-open");
+    const covered = [
+      document.getElementById("main"),
+      document.querySelector(".gx footer, .gx .foot"),
+      document.querySelector(".gx .dock"),
+      document.querySelector('a[href="#main"]'),
+    ].filter((el): el is HTMLElement => el instanceof HTMLElement);
+    for (const el of covered) el.inert = true;
     const onWide = () => {
       if (!phone.matches) closeMenu();
     };
@@ -191,14 +242,20 @@ function Nav() {
       html.style.overflow = prevHtml;
       body.style.overflow = prevBody;
       html.classList.remove("gx-menu-open");
+      for (const el of covered) el.inert = false;
       phone.removeEventListener("change", onWide);
+      // Sticky-to-fixed can clamp scroll near the bottom. Restore unless a hash jump already moved the page.
+      restoreMenuScroll();
     };
   }, [menuOpen]);
   const next = locale === "en" ? "es" : "en";
   return (
-    <header className={`nav${scrolled ? " scrolled" : ""}${onDark ? " on-dark" : ""}${menuOpen ? " menu-open" : ""}`}>
+    <header
+      ref={headerRef}
+      className={`nav${scrolled ? " scrolled" : ""}${onDark || menuOpen ? " on-dark" : ""}${menuOpen ? " menu-open" : ""}`}
+    >
       <div className="wrap nav-in">
-        <a href="#top" className="nav-brand" aria-label={c.home} onClick={() => menuOpen && closeMenu()}>
+        <a href="#top" className="nav-brand" aria-label={c.home} onClick={(e) => menuOpen && onMenuAnchor(e)}>
           <Wordmark className="" markClassName="h-[19px]" />
         </a>
         <nav className="nav-links" aria-label={c.navLabel}>
@@ -208,7 +265,7 @@ function Nav() {
           <a href="#pricing">{c.pricing}</a>
         </nav>
         <div className="nav-actions">
-          <a href="#why" className="nav-util nav-why" onClick={() => menuOpen && closeMenu()}>
+          <a href="#why" className="nav-util nav-why" onClick={(e) => menuOpen && onMenuAnchor(e)}>
             {c.whyNav}
           </a>
           <a
@@ -232,7 +289,7 @@ function Nav() {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? c.closeMenu : c.menu}
-            onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
+            onClick={() => (menuOpen ? closeMenu() : openMenu())}
           >
             <span className="nav-menu-icon" aria-hidden="true" />
           </button>
@@ -240,19 +297,19 @@ function Nav() {
       </div>
       {menuOpen ? (
         <nav id="mobile-menu" className="nav-sheet" aria-label={c.navLabel}>
-          <a href="#how" onClick={closeMenu}>
+          <a href="#how" onClick={onMenuAnchor}>
             {c.how}
           </a>
-          <a href="#why" onClick={closeMenu}>
+          <a href="#why" onClick={onMenuAnchor}>
             {c.whyNav}
           </a>
-          <a href="#work" onClick={closeMenu}>
+          <a href="#work" onClick={onMenuAnchor}>
             {c.work}
           </a>
-          <a href="#pricing" onClick={closeMenu}>
+          <a href="#pricing" onClick={onMenuAnchor}>
             {c.pricing}
           </a>
-          <a href={PREVIEW_CTA} className="pill" onClick={closeMenu}>
+          <a href={PREVIEW_CTA} className="pill" onClick={onMenuAnchor}>
             {c.cta}
           </a>
         </nav>

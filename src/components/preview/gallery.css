@@ -2938,6 +2938,12 @@ html:has(.gx) body { background: #f5f9ff; }
 
   /* overflow-x: clip on .gx would otherwise trap a fixed sheet inside the page scroller. */
   html.gx-menu-open .gx { overflow: visible; }
+  /* Keep the sticky bar's space in the document so opening the sheet does not clamp scroll. */
+  html.gx-menu-open .gx::before {
+    content: "";
+    display: block;
+    height: calc(52px + env(safe-area-inset-top));
+  }
 
   .gx .nav.menu-open {
     position: fixed;
@@ -2956,6 +2962,14 @@ html:has(.gx) body { background: #f5f9ff; }
   .gx .nav.menu-open .nav-in {
     flex: 0 0 auto;
     height: 52px;
+  }
+  .gx .nav.menu-open .nav-brand,
+  .gx .nav.menu-open .nav-util,
+  .gx .nav.menu-open .nav-util:hover {
+    color: #ffffff;
+  }
+  .gx .nav.menu-open .nav-util:hover {
+    background: rgba(255, 255, 255, 0.08);
   }
   .gx .nav.menu-open .nav-sheet,
   .gx .nav.menu-open.on-dark .nav-sheet {
