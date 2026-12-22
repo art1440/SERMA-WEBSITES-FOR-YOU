@@ -17,6 +17,7 @@ import { ClientLoginModal } from "@/components/layout/ClientLoginModal";
 import { EnquiryForm } from "@/components/sections/EnquiryForm";
 import { CostCompare } from "@/components/preview/CostCompare";
 import { GalleryFaq } from "@/components/preview/GalleryFaq";
+import { PilotStrip } from "@/components/preview/PilotStrip";
 import { PlanBuilder } from "@/components/preview/PlanBuilder";
 import { ReferralBand } from "@/components/preview/ReferralBand";
 import { Wordmark } from "@/components/ui/Wordmark";
@@ -1020,6 +1021,8 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
             })}
           </div>
         </div>
+
+        <PilotStrip />
 
         <ReferralBand locale={locale} />
 

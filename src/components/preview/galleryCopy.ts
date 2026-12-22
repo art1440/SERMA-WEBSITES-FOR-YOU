@@ -272,6 +272,12 @@ export const GALLERY = {
       footnote:
         "Based on 2026 published US agency and software rates (local SEO, website care plans, missed-call/review platforms, and SMS loyalty tools).",
     },
+    pilot: {
+      badge: "30-Day Paid Pilot",
+      title: "Want to test it first? Try the full $399 Revenue Partner system for 30 days for $149.",
+      sub: "We agree on one clear 30-day win target together. Hit the target and continue at $399/mo — or cancel before Day 30 with no long-term lock-in.",
+      cta: "Claim the $149 30-Day Pilot",
+    },
     pricingEyebrow: "Pricing",
     pricingTitle: "Pick the plan that fits.",
     pricingTitle2: "Pay only when you love it.",
@@ -623,6 +629,12 @@ export const GALLERY = {
       cta: "Ver el plan de $399",
       footnote:
         "Basado en tarifas públicas en EE. UU. en 2026 de agencias y plataformas de SEO local, sitios web, reseñas y mensajes SMS.",
+    },
+    pilot: {
+      badge: "Piloto pagado de 30 días",
+      title: "¿Prefiere probarlo primero? Pruebe el plan completo Socio de Ingresos ($399) por 30 días por $149.",
+      sub: "Acordamos juntos una meta clara para sus primeros 30 días. Si la cumplimos, sigue en el plan de $399/mes; si no, cancele antes del día 30 sin compromisos largos.",
+      cta: "Solicitar el piloto de 30 días ($149)",
     },
     pricingEyebrow: "Precios",
     pricingTitle: "Elija el plan que le queda.",

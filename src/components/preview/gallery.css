@@ -2796,6 +2796,70 @@ html:has(.gx) body { background: #f5f9ff; }
   }
 }
 
+/* ---------- 30-day paid pilot strip under the pricing cards ---------- */
+.gx .pilot-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px 24px;
+  align-items: center;
+  margin: 28px 0 0;
+  padding: 22px 24px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #1e40af 0%, #0a1936 100%);
+  color: #ffffff;
+  box-shadow: inset 0 0 0 2px #facc15, inset 4px 0 0 #1d4ed8;
+}
+.gx .pilot-badge {
+  display: inline-flex;
+  margin: 0;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #facc15;
+  color: #0a1936;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.gx .pilot-title {
+  margin: 10px 0 0;
+  color: #ffffff;
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+.gx .pilot-sub {
+  margin: 8px 0 0;
+  max-width: 68ch;
+  color: #dbeafe;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.gx .pilot-cta {
+  background: #facc15 !important;
+  color: #0a1936 !important;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.gx .pilot-cta:hover {
+  background: #eab308 !important;
+  color: #0a1936 !important;
+}
+@media (max-width: 900px) {
+  .gx .pilot-strip {
+    grid-template-columns: 1fr;
+    padding: 20px 18px;
+  }
+  .gx .pilot-cta {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
 @media (max-width: 760px) {
   .gx .hero-title .accent {
     background: none;
