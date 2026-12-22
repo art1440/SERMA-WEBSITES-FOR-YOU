@@ -171,7 +171,7 @@ function Nav() {
     const id = href.slice(1);
     requestAnimationFrame(() => {
       document.getElementById(id)?.scrollIntoView({ block: "start" });
-      history.replaceState(null, "", href);
+      if (location.hash !== href) history.pushState(null, "", href);
     });
   };
   useFocusTrap(headerRef, menuOpen, closeMenu);
