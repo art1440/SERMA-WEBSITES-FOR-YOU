@@ -20,11 +20,11 @@ import { useEffect, useRef } from "react";
  *  - prefers-reduced-motion: one still frame, the clock and the pointer never advance.
  */
 const CONFIG = {
-  bgColor: "#062334",
-  colorA: "#2b7be8",
-  colorB: "#2bc8e8",
-  colorC: "#4fe0d8",
-  colorD: "#7fe8a0",
+  bgColor: "#0f172a",
+  colorA: "#14532d",
+  colorB: "#1f6b45",
+  colorC: "#1f6b45",
+  colorD: "#86b89a",
   scale: 1,
   speed: 0.33,
   tilt: 1.87,

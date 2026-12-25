@@ -122,9 +122,9 @@ function Nav() {
   const { locale } = useLanguage();
   const { c } = useCopy();
   const [scrolled, setScrolled] = useState(false);
-  // True from the first paint: the page opens on the navy hero, so the bar must not flash light
-  // before hydration. The scroll check below corrects it at once anywhere else.
-  const [onDark, setOnDark] = useState(true);
+  // True from the first paint only when a dark band sits under the bar. The hero is now
+  // light alabaster, so the bar starts in its light treatment until a dark section arrives.
+  const [onDark, setOnDark] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -328,7 +328,7 @@ function Hero({ reduce }: { reduce: boolean }) {
   const still = reduce;
 
   return (
-    <section className={`hero dark${still ? " static" : ""}`} aria-labelledby="hero-title" data-nav-dark>
+    <section className={`hero${still ? " static" : ""}`} aria-labelledby="hero-title">
       <div className="hero-grid" aria-hidden="true" />
       <div className="wrap hero-layout">
         <MotionConfig reducedMotion="user">
@@ -381,14 +381,16 @@ function Hero({ reduce }: { reduce: boolean }) {
             >
               {c.leadBefore}
             </motion.p>
-            <motion.p
-              className="hero-what"
-              initial={still ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, ease: EASE, delay: 0.62 }}
-            >
-              {c.whatWeBuild}
-            </motion.p>
+            {c.whatWeBuild ? (
+              <motion.p
+                className="hero-what"
+                initial={still ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.9, ease: EASE, delay: 0.62 }}
+              >
+                {c.whatWeBuild}
+              </motion.p>
+            ) : null}
             <motion.div
               className="ctas"
               initial={still ? false : { opacity: 0, y: 12 }}

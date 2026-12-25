@@ -61,10 +61,10 @@ const en = {
   },
   hero: {
     eyebrow: "For local and service businesses that want more clients, repeat visits, and revenue.",
-    headline: ["More clients.", "Repeat visits.", "Real revenue."],
-    headlineEmphasis: "Real revenue.",
-    sub: "Your next customer is searching for you right now. We make them call, book, and come back. You pay only after you see it and say yes.",
-    subBold: ["searching for you right now", "You pay only after you see it and say yes."],
+    headline: ["You manage the business.", "We manage the systems."],
+    headlineEmphasis: "We manage the systems.",
+    sub: "Websites, automatic booking, Google reviews, and client follow-up built to bring you more calls and repeat customers — all handled for you.",
+    subBold: ["automatic booking", "Google reviews"],
     status: "Preview it first. Pay only when you love it",
     ctaNote: "Free · No card needed · Takes 1 minute",
     statusDetail: "Calls · Bookings · Follow-ups",
@@ -268,7 +268,7 @@ export type Dictionary = Widen<typeof en>;
  */
 const es: Dictionary = {
   meta: {
-    title: "SermaWebDesign — Más clientes. Más dinero.",
+    title: "SermaWebDesign — Usted maneja su negocio. Nosotros manejamos sus sistemas.",
   },
   common: {
     skipToContent: "Saltar al contenido principal",
@@ -319,10 +319,10 @@ const es: Dictionary = {
   },
   hero: {
     eyebrow: "Para negocios locales y de servicios que quieren más clientes, más visitas y más ingresos.",
-    headline: ["Más clientes.", "Visitas repetidas.", "Ingresos de verdad."],
-    headlineEmphasis: "Ingresos de verdad.",
-    sub: "Su próximo cliente lo está buscando ahora mismo. Hacemos que le llamen, le agenden y vuelvan. Usted paga solo después de verlo y decir que sí.",
-    subBold: ["lo está buscando ahora mismo", "Usted paga solo después de verlo y decir que sí."],
+    headline: ["Usted maneja su negocio.", "Nosotros manejamos sus sistemas."],
+    headlineEmphasis: "Nosotros manejamos sus sistemas.",
+    sub: "Sitios web, citas automáticas, reseñas en Google y seguimiento de clientes para traerle más llamadas y clientes frecuentes — todo funcionando en automático.",
+    subBold: ["citas automáticas", "reseñas en Google"],
     status: "Véalo primero. Pague solo si le encanta",
     ctaNote: "Gratis · Sin tarjeta · 1 minuto",
     statusDetail: "Llamadas · Citas · Seguimiento",
