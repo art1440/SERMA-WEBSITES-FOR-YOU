@@ -46,7 +46,7 @@ const privacyEn: LegalDoc = {
       heading: "1. Our zero-cookie, zero-tracker design",
       paragraphs: [
         "This website does not set cookies and does not use analytics scripts, advertising pixels, session-replay tools, fingerprinting, or any other third-party tracking technology. Fonts, images, and videos are served from our own domain, so your browser does not contact Google or any other third party when you visit.",
-        "Your language choice (English or Spanish) is kept only in your browser’s memory while the page is open. It is not stored in a cookie or in local storage and is never sent to us. On your first visit we read your browser’s preferred language locally to choose a default.",
+        "Your language choice (English or Spanish) is stored in your browser’s local storage under the key serma_lang so the site can remember it on later visits. It is not a cookie, it is not used for tracking, and it is never sent to us. On your first visit we ask you to choose English or Español.",
         "Your colour theme (light or dark) and a note that you have already looked through the work examples stay in session storage in your browser until you close the tab. They are not sent to us.",
         "The public pages do not set a cookie. The private lead dashboard we use to read enquiries sets one sign-in cookie, lasting 12 hours, and only after we sign in. Visitors never receive it.",
         "Because the public pages use no cookies or trackers, we do not display a cookie banner. If this ever changes, we will update this policy and ask for your consent before any non-essential technology is used.",
@@ -152,7 +152,7 @@ const privacyEs: LegalDoc = {
       heading: "1. Diseño sin cookies y sin rastreadores",
       paragraphs: [
         "Este sitio web no instala cookies y no utiliza scripts de analítica, píxeles publicitarios, herramientas de grabación de sesiones, huellas digitales del navegador ni ninguna otra tecnología de rastreo de terceros. Las fuentes, imágenes y videos se sirven desde nuestro propio dominio, por lo que su navegador no se comunica con Google ni con ningún otro tercero cuando nos visita.",
-        "Su elección de idioma (inglés o español) se conserva únicamente en la memoria de su navegador mientras la página está abierta. No se guarda en una cookie ni en el almacenamiento local y nunca se nos envía. En su primera visita leemos localmente el idioma preferido de su navegador para elegir un idioma predeterminado.",
+        "Su elección de idioma (inglés o español) se guarda en el almacenamiento local de su navegador con la clave serma_lang para recordarla en visitas posteriores. No es una cookie, no se usa para rastreo y nunca se nos envía. En su primera visita le pedimos que elija English o Español.",
         "Su tema de color (claro u oscuro) y una marca de que ya recorrió los ejemplos de trabajo se guardan en el almacenamiento de sesión de su navegador hasta que cierra la pestaña. No se nos envían.",
         "Las páginas públicas no instalan ninguna cookie. El panel privado que usamos para leer las consultas instala una cookie de inicio de sesión que dura 12 horas, y solo después de que nosotros iniciamos sesión. Los visitantes nunca la reciben.",
         "Como las páginas públicas no usan cookies ni rastreadores, no mostramos un aviso de cookies. Si esto cambia, actualizaremos esta política y le pediremos su consentimiento antes de usar cualquier tecnología no esencial.",

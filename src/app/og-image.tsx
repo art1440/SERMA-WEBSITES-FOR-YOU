@@ -16,11 +16,11 @@ export const contentType = "image/png";
 
 // Brand values from tailwind.config.ts / globals.css (light scheme). Allowed here: the image renders outside the page.
 const BRAND = {
-  skyTop: "#F8F7F4",
-  skyMid: "#F8F7F4",
-  skyLow: "#E7E5E0",
-  text: "#0F172A",
-  textSoft: "#334155",
+  skyTop: "#E8F0F8",
+  skyMid: "#E8F0F8",
+  skyLow: "#DCE6F2",
+  text: "#0B1220",
+  textSoft: "#1E293B",
   accent: "#1E3A5F",
   accentGlow: "#B4832C",
 };

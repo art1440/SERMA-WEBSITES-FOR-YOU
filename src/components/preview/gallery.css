@@ -7,12 +7,12 @@
  */
 
 .gx {
-  /* Midnight navy, royal and sky blue, warm gold, and ice white. */
-  --canvas: #ffffff;
-  --parchment: #f8f7f4;
-  --ink: #0f172a;
-  --ink-2: #334155;
-  --hair: #e7e5e0;
+  /* Midnight navy, royal and sky blue, warm gold, and cool mist blue. */
+  --canvas: #e8f0f8;
+  --parchment: #dce6f2;
+  --ink: #0b1220;
+  --ink-2: #1e293b;
+  --hair: #cbd5e1;
   --tile: #0f172a;
   --tile-2: #1f2937;
   --on-dark: #ffffff;
@@ -3274,3 +3274,147 @@ html:has(.gx) body { background: #f8f7f4; }
   background: #e4ecf4;
   color: #1e3a5f;
 }
+
+/* ---------- Cool mist blue surfaces + sharper ink contrast ---------- */
+html:has(.gx),
+html:has(.gx) body { background: #e8f0f8; }
+.gx { background: #e8f0f8; color: #0b1220; }
+.gx .hero {
+  color: #0b1220;
+  background: #e8f0f8;
+}
+.gx .hero-grid {
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+}
+.gx .statement { background: #dce6f2; color: #0b1220; }
+.gx .steps { background: #e8f0f8; color: #0b1220; }
+.gx .why { background: #dce6f2; }
+.gx .services { background: #e8f0f8; }
+.gx .work { background: #dce6f2; }
+.gx .faq { background: #e8f0f8; color: #0b1220; }
+.gx .enquire {
+  background: #dce6f2;
+  color: #0b1220;
+  --ink: 232 240 248;
+  --bone: 11 18 32;
+  --ash: 30 41 59;
+  --muted: 51 65 85;
+  --hairline: 203 213 225;
+}
+
+.gx .hero h1, .gx .hero .display,
+.gx .hero-title, .gx .hero-title .wword,
+.gx .statement .st-title, .gx .statement .h2,
+.gx .steps .h2, .gx .step-card h3,
+.gx .why .h2, .gx .why-card h3,
+.gx .services .h2, .gx .svc-card h3,
+.gx .work .h2, .gx .work-copy h3,
+.gx .faq .h2, .gx .faq-item h3,
+.gx .enquire .h2 {
+  color: #0b1220;
+}
+.gx .hero .lead,
+.gx .hero .hero-promise,
+.gx .statement .lead,
+.gx .steps .lead,
+.gx .step-card p,
+.gx .why .lead,
+.gx .svc-card > p,
+.gx .services .lead,
+.gx .work-head .lead,
+.gx .st-sub,
+.gx .st-tabs,
+.gx .sr-text small,
+.gx .why-card p,
+.gx .faq .lead,
+.gx .enquire .lead,
+.gx .enquire .text-ash,
+.gx .cost-card-separate .cost-item-note,
+.gx .cost-card-separate .cost-total-label,
+.gx .cost-card-separate .cost-total-note {
+  color: #1e293b;
+}
+.gx .hero .eyebrow,
+.gx .st-eyebrow,
+.gx .steps .eyebrow,
+.gx .why .eyebrow,
+.gx .services .eyebrow,
+.gx .work .eyebrow,
+.gx .work-copy .kicker,
+.gx .faq .eyebrow,
+.gx .enquire .eyebrow,
+.gx .why-card .why-kicker {
+  color: #1e3a5f;
+}
+.gx .hero-chip,
+.gx .hero-price,
+.gx .hero-live-card,
+.gx .hero-biz,
+.gx .hero-biz:nth-child(3n + 1),
+.gx .hero-biz:nth-child(3n + 2),
+.gx .hero-biz:nth-child(3n + 3),
+.gx .st-card,
+.gx .st-search,
+.gx .sr-row,
+.gx .st-toast,
+.gx .step-card,
+.gx .svc-tabs,
+.gx .svc-card,
+.gx .svc-card .svc-preview,
+.gx .work-filters button,
+.gx .work-tile,
+.gx .work-controls button,
+.gx .why-card,
+.gx .faq-item,
+.gx .enquire-panel,
+.gx .enquire .hero-night,
+.gx .enquire .field,
+.gx .ref-callout {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: inset 0 0 0 1px #cbd5e1, 0 16px 36px -24px rgba(15, 23, 42, 0.22);
+}
+.gx .hero-chip,
+.gx .hero-biz,
+.gx .hero-biz:nth-child(3n + 1),
+.gx .hero-biz:nth-child(3n + 2),
+.gx .hero-biz:nth-child(3n + 3),
+.gx .work-filters button,
+.gx .svc-tabs {
+  color: #1e293b;
+}
+.gx .hero-chip strong,
+.gx .hero-live-card strong { color: #1e3a5f; }
+.gx .hero-live-card > div span { color: #1e293b; }
+.gx .hero-price:hover { background: #ffffff; box-shadow: inset 0 0 0 1px #1e3a5f; }
+.gx .st-sub em { color: #0b1220; }
+.gx .sr-pin { background: #dce6f2; color: #1e293b; }
+.gx .sr-row.you { background: #e4ecf4; }
+.gx .step-card.featured {
+  background: #111827;
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1.5px #1e3a5f, 0 0 0 6px rgba(30, 58, 95, 0.12);
+}
+.gx .step-card.featured h3 { color: #ffffff; }
+.gx .step-card.featured .step-num { color: #d4a853; }
+.gx .step-card.featured p { color: #e2e8f0; }
+.gx .pricing-x .eyebrow,
+.gx .pricing-title-2,
+.gx .cost-compare .eyebrow,
+.gx .pricing-x .fee-eyebrow,
+.gx .pricing-x .ref-card .eyebrow { color: #d4a853; }
+.gx .steps-strip li::after,
+.gx .step-card::before { box-shadow: 0 0 0 4px #e8f0f8; }
+.gx .work-filters button.on,
+.gx .svc-tabs button.on { background: #1e3a5f; color: #ffffff; box-shadow: none; }
+.gx .faq-item { background: #ffffff; }
+.gx .faq-item.open { box-shadow: inset 0 0 0 2px #1e3a5f; }
+.gx .enquire .field { background: #ffffff; color: #0b1220 !important; }
+.gx .enquire .enquire-text-hint { color: #334155; }
+.gx .svc-preview.review span { color: #854d0e; }
+.gx .why-card p { color: #1e293b !important; }
+.gx .step-card p { color: #1e293b; }
+.gx .hero-title .accent,
+.gx .hero .hero-title .accent { color: #1e3a5f; }
