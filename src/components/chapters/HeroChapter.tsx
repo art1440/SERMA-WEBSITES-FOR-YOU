@@ -34,7 +34,7 @@ export function HeroChapter() {
       id="home"
       aria-labelledby="hero-title"
       data-theme="dark"
-      className="hero-night relative isolate -mt-16 min-h-[100svh] overflow-hidden sm:-mt-[4.25rem] bg-[#062334] text-bone"
+      className="hero-night relative isolate -mt-16 min-h-[100svh] overflow-hidden sm:-mt-[4.25rem] bg-[#0f172a] text-bone"
     >
       <SoffitGradient />
       {/* The navbar's sentinel: once this scrolls past the top, the bar turns back into glass. */}

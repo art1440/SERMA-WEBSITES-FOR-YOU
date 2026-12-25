@@ -8,13 +8,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "SermaWebDesign",
-    title: "More clients. More money.",
+    title: "You manage the business. We manage the systems.",
     description:
-      "Your next customer is searching for you right now. We build the website and follow-up that make them call you, and you don’t pay until you’ve seen it and said yes.",
+      "Websites, automatic booking, Google reviews, and client follow-up built to bring you more calls and repeat customers — all handled for you.",
     url: `${siteUrl}${BASE_PATH}/`,
     locale: "en_US",
     alternateLocale: ["es_US"],
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SERMA — More clients. More money." }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SERMA — You manage the business. We manage the systems." }],
   },
 };
 

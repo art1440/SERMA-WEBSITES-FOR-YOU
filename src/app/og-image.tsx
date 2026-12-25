@@ -10,19 +10,19 @@ import {
 
 /** Rendered once at build time; works with `output: "export"`. */
 export const dynamic = "force-static";
-export const alt = "SERMA — More clients. More money.";
+export const alt = "SERMA — You manage the business. We manage the systems.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 // Brand values from tailwind.config.ts / globals.css (light scheme). Allowed here: the image renders outside the page.
 const BRAND = {
-  skyTop: "#FAF8F4",
-  skyMid: "#F3EFE6",
-  skyLow: "#E8C57A",
-  text: "#0B1526",
-  textSoft: "#4D5A6E",
-  accent: "#1F8A65",
-  accentGlow: "#D4A44C",
+  skyTop: "#F8F7F4",
+  skyMid: "#F8F7F4",
+  skyLow: "#E7E5E0",
+  text: "#0F172A",
+  textSoft: "#334155",
+  accent: "#1E3A5F",
+  accentGlow: "#B4832C",
 };
 
 export default function Image() {
@@ -92,11 +92,11 @@ export default function Image() {
               maxWidth: 900,
             }}
           >
-            <span>More clients.</span>
-            <span>More money.</span>
+            <span>You manage the business.</span>
+            <span style={{ color: BRAND.accent }}>We manage the systems.</span>
           </div>
-          <div style={{ marginTop: 28, fontSize: 30, color: BRAND.textSoft }}>
-            Preview it free. Pay only when you love it.
+          <div style={{ marginTop: 28, fontSize: 28, color: BRAND.textSoft, maxWidth: 920 }}>
+            Websites, booking, reviews, and follow-up — all handled for you.
           </div>
         </div>
       </div>

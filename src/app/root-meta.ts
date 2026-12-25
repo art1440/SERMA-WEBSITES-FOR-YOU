@@ -4,12 +4,12 @@ import { BASE_PATH } from "@/lib/asset";
 const siteUrl = process.env.SITE_URL ?? "https://sermawebdesign.com";
 
 const SITE_DESCRIPTION =
-  "Websites and follow-up for barbershops, restaurants, food trucks, contractors and other local service businesses that want more clients, repeat visits and revenue. Preview it first, and pay only when you love it.";
+  "Websites, automatic booking, Google reviews, and client follow-up built to bring you more calls and repeat customers — all handled for you.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "SermaWebDesign — More Clients. More Money.",
+    default: "SermaWebDesign — You manage the business. We manage the systems.",
     template: "%s — SermaWebDesign",
   },
   description: SITE_DESCRIPTION,
@@ -25,19 +25,19 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "SermaWebDesign",
-    title: "More clients. More money.",
+    title: "You manage the business. We manage the systems.",
     description:
-      "Your next customer is searching for you right now. We build the website and follow-up that make them call you, and you don’t pay until you’ve seen it and said yes.",
+      "Websites, automatic booking, Google reviews, and client follow-up built to bring you more calls and repeat customers — all handled for you.",
     // Stable URL. The generator lives in src/app/og-image.tsx; the static build also
     // copies its output to /opengraph-image (see scripts/stabilize-og.mjs).
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SERMA — More clients. More money." }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SERMA — You manage the business. We manage the systems." }],
     locale: "en_US",
     alternateLocale: ["es_US"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "More clients. More money.",
-    description: "Your next customer is searching for you. We build the website and follow-up that make them call you. Pay only when you love it.",
+    title: "You manage the business. We manage the systems.",
+    description: "Websites, automatic booking, Google reviews, and client follow-up — all handled for you.",
     images: ["/opengraph-image"],
   },
   robots: { index: true, follow: true },
@@ -46,8 +46,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F5F9FF" },
-    { media: "(prefers-color-scheme: dark)", color: "#0A1936" },
+    { media: "(prefers-color-scheme: light)", color: "#f8f7f4" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f172a" },
   ],
   colorScheme: "light dark",
 };
