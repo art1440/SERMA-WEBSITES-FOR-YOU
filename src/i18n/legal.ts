@@ -305,7 +305,7 @@ const termsEn: LegalDoc = {
         "Every website has a one-time build fee for the design and build. It depends on the size of your business and your site, and we quote it in writing before you pay anything. You choose how to pay it:",
       ],
       list: [
-        "$0 down: the build fee is spread evenly over your first 12 monthly payments. Available on 12- and 24-month plans only.",
+        "Spread over 12 months: the build fee is spread evenly over your first 12 monthly payments. Available on 12- and 24-month plans only.",
         "3 payments: the build fee is split into three equal payments, charged with your first three monthly payments.",
         "Pay in full: you pay the whole build fee with your first payment and get 10% off it.",
       ],
@@ -530,7 +530,7 @@ const termsEs: LegalDoc = {
         "Cada sitio web tiene un pago único por el diseño y el trabajo de hacerlo. Depende del tamaño de su negocio y de su sitio, y se lo cotizamos por escrito antes de que pague nada. Usted elige cómo pagarlo:",
       ],
       list: [
-        "$0 de entrada: el pago por hacer el sitio se reparte en partes iguales en sus primeros 12 pagos mensuales. Disponible solo en planes de 12 y 24 meses.",
+        "En 12 pagos mensuales: el pago por hacer el sitio se reparte en partes iguales en sus primeros 12 pagos mensuales. Disponible solo en planes de 12 y 24 meses.",
         "3 pagos: el pago por hacer el sitio se divide en tres pagos iguales, cobrados con sus tres primeros pagos mensuales.",
         "Pago completo: paga todo el pago por hacer el sitio con su primer pago y recibe un 10% de descuento.",
       ],

@@ -32,7 +32,7 @@ import { contractor } from "@/data/demos/contractor";
 import { restaurant } from "@/data/demos/restaurant";
 import { salon } from "@/data/demos/salon";
 import { service } from "@/data/demos/service";
-import { BUILD_FEE, STRIPE_PAY, TIERS, usd, type AddonId, type OnceId, type RetentionId, type Tier } from "@/data/pricing";
+import { BUILD_FEE, STRIPE_PAY, TIERS, approxPerDay, usd, type AddonId, type OnceId, type RetentionId, type Tier } from "@/data/pricing";
 import { fill, type Locale } from "@/i18n/types";
 import { asset } from "@/lib/asset";
 import { localeHref } from "@/lib/localeHref";
@@ -1026,6 +1026,8 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
           <p className="bridge">{c.pricingLead}</p>
         </Rise>
 
+        <CostCompare />
+
         <div className="goal-bar" role="group" aria-label={c.goalLabel}>
           <p className="goal-label">{c.goalLabel}</p>
           <div className="goal-options">
@@ -1042,8 +1044,6 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
             ))}
           </div>
         </div>
-
-        <CostCompare />
 
         <div data-pricing-board>
           <div className="plans">
@@ -1065,6 +1065,7 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
                       <span className="amt tabular">{usd(tier.price.amount)}</span>
                       <span className="per">{c.perMo}</span>
                     </div>
+                    {tier.featured ? <p className="per-day">{c.perDay(approxPerDay(tier.price.amount))}</p> : null}
                     <p className={`closer${tier.featured ? " roi" : ""}`}>{tier.closer ? tier.closer[locale] : ""}</p>
                     <div className="plan-actions">
                       <a
@@ -1107,6 +1108,8 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
             })}
           </div>
         </div>
+
+        <p className="pricing-gain">{c.pricingGain}</p>
 
         <PilotStrip />
 

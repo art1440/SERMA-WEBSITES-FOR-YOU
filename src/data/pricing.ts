@@ -186,8 +186,8 @@ export const TIERS: Tier[] = [
     featured: true,
     inherits: { en: "Everything in Local Growth, plus:", es: "Todo lo de Crecimiento Local, y además:" },
     closer: {
-      en: "Just $5/day more than Local Growth — 1 extra job pays for it.",
-      es: "Solo $5 al día más que Crecimiento Local. Con 1 trabajo extra, ya se pagó.",
+      en: "1 saved contractor job, 6 repeat haircuts, or 15 repeat food orders pays for the whole month.",
+      es: "Con 1 trabajo de contratista, 6 cortes que se repiten o 15 pedidos de comida, ya pagó el mes.",
     },
     features: [
       {
@@ -244,6 +244,11 @@ export function usdc(amount: number): string {
 
 /** The lowest monthly price on the site. */
 export const FROM_MONTHLY = Math.min(...TIERS.map((t) => t.price.amount));
+
+/** Rounded daily cost of a monthly price, using a 30-day month. $399 → 13, $149 → 5. */
+export function approxPerDay(amount: number, days = 30): number {
+  return Math.max(1, Math.round(amount / days));
+}
 
 const tier = (id: Tier["id"]) => TIERS.find((t) => t.id === id)!;
 
@@ -503,10 +508,10 @@ export const PREPAY_MONTHS = 10;
 
 /** How the client wants to pay the one-time build fee (the amount itself is always quoted). */
 export type BuildPayId = "spread" | "split" | "full";
-/** "$0 down" spreads the build fee over the first year, so it needs a 12 or 24 month plan. */
+/** Spreading the build fee over the first year needs a 12 or 24 month plan. */
 export const buildPayAllowed = (id: BuildPayId, term: TermId) => !(id === "spread" && term === "flex");
 export const BUILD_PAY: { id: BuildPayId; label: L10n; note: L10n }[] = [
-  { id: "spread", label: { en: "$0 down", es: "$0 de entrada" }, note: { en: "Spread over your first 12 months", es: "Repartido en sus primeros 12 meses" } },
+  { id: "spread", label: { en: "Spread over 12 months", es: "En 12 pagos mensuales" }, note: { en: "Split evenly across your first year", es: "Repartido en partes iguales el primer año" } },
   { id: "split", label: { en: "3 payments", es: "3 pagos" }, note: { en: "Split into three monthly payments", es: "Dividido en tres pagos mensuales" } },
   { id: "full", label: { en: "Pay in full", es: "Pago completo" }, note: { en: "Save 10% on the build fee", es: "Ahorre 10% en el trabajo del sitio" } },
 ];

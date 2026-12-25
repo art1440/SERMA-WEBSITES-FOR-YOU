@@ -43,7 +43,7 @@ import "./gallery.css";
  *  - On Starter or Business, Growth's extras cost more one by one than Growth does as a package.
  *    Once they do, a strip offers the switch with the exact saving; when Growth is only a little
  *    more, it says "for just $X more".
- *  - "$0 down" is the default way to pay the build fee: the biggest objection, removed up front.
+ *  - Spreading the build fee over 12 months is the default: the biggest objection, removed up front.
  *
  * Motion: the total rolls (Odometer), summary rows slide in and out with layout, the nudge rises
  * in, and when a plan change flips several add-ons to "Included" they flip left to right, 40ms
@@ -85,7 +85,7 @@ const COPY = {
     prepayOff: "Available on 12 and 24 month plans",
     prepayOn: (n: number) => `12 months for the price of ${n}`,
     fee: "One-time build fee",
-    feeFlex: " ($0 down needs a 12 or 24 month plan)",
+    feeFlex: " (spreading the build fee needs a 12 or 24 month plan)",
     feeGroup: "How to pay the build fee",
     yourPlan: "Your plan",
     barLabel: (v: string) => `Your plan: ${v} a month. See summary.`,
@@ -155,7 +155,7 @@ const COPY = {
     prepayOff: "Disponible en planes de 12 y 24 meses",
     prepayOn: (n: number) => `12 meses por el precio de ${n}`,
     fee: "Pago único por hacer el sitio",
-    feeFlex: " ($0 de entrada pide un plan de 12 o 24 meses)",
+    feeFlex: " (repartir el pago pide un plan de 12 o 24 meses)",
     feeGroup: "Cómo pagar el sitio",
     yourPlan: "Su plan",
     barLabel: (v: string) => `Su plan: ${v} al mes. Ver resumen.`,
