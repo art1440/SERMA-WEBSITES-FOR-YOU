@@ -1,0 +1,142 @@
+.lang-modal-root {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.lang-modal-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.48);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.lang-modal {
+  position: relative;
+  width: min(440px, 100%);
+  padding: 32px 28px 28px;
+  border-radius: 22px;
+  background: #ffffff;
+  color: #0b1220;
+  box-shadow:
+    0 0 0 1px rgba(203, 213, 225, 0.9),
+    0 28px 64px -24px rgba(15, 23, 42, 0.45);
+}
+
+.lang-modal-brand {
+  display: flex;
+  justify-content: center;
+  color: #0b1220;
+}
+
+.lang-modal-title {
+  margin: 22px 0 0;
+  text-align: center;
+  font-size: clamp(1.45rem, 4vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #0b1220;
+}
+
+.lang-modal-sub {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #1e293b;
+}
+
+.lang-modal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.lang-modal-choice {
+  display: flex;
+  min-height: 132px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px 12px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 18px;
+  background: #ffffff;
+  color: #0b1220;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.lang-modal-choice.is-primary {
+  border-color: #1e3a5f;
+  box-shadow: 0 0 0 1px #1e3a5f;
+}
+
+.lang-modal-choice:hover,
+.lang-modal-choice:focus-visible {
+  border-color: #1e3a5f;
+  box-shadow: 0 0 0 1px #1e3a5f;
+}
+
+.lang-modal-choice:active {
+  transform: scale(0.98);
+}
+
+.lang-modal-badge {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: #1e3a5f;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.lang-modal-label {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.lang-modal :focus-visible {
+  outline: 2px solid #1e3a5f;
+  outline-offset: 3px;
+}
+
+@media (max-width: 420px) {
+  .lang-modal {
+    padding: 26px 18px 20px;
+    border-radius: 20px;
+  }
+
+  .lang-modal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lang-modal-choice {
+    min-height: 88px;
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 14px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lang-modal-choice {
+    transition: none;
+  }
+}

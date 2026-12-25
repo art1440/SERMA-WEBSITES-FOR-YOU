@@ -14,6 +14,7 @@ import { Fragment, useEffect, useRef, useState, type MouseEvent, type ReactNode 
 import { CalendarClock, Globe, Lock, Mail, Phone, PhoneMissed, Star } from "lucide-react";
 import { BootLoaderReady } from "@/components/layout/BootLoaderReady";
 import { ClientLoginModal } from "@/components/layout/ClientLoginModal";
+import { LanguageModal } from "@/components/layout/LanguageModal";
 import { EnquiryForm } from "@/components/sections/EnquiryForm";
 import { CostCompare } from "@/components/preview/CostCompare";
 import { GalleryFaq } from "@/components/preview/GalleryFaq";
@@ -35,6 +36,7 @@ import { service } from "@/data/demos/service";
 import { BUILD_FEE, STRIPE_PAY, TIERS, approxPerDay, usd, type AddonId, type OnceId, type RetentionId, type Tier } from "@/data/pricing";
 import { fill, type Locale } from "@/i18n/types";
 import { asset } from "@/lib/asset";
+import { writeLangPref } from "@/lib/langPref";
 import { localeHref } from "@/lib/localeHref";
 import { MOTION } from "@/lib/motion";
 import { useFocusTrap } from "@/lib/useFocusTrap";
@@ -274,6 +276,7 @@ function Nav() {
             lang={next}
             hrefLang={next}
             aria-label={c.switchTo}
+            onClick={() => writeLangPref(next)}
           >
             {c.switchCode}
           </a>
@@ -1353,6 +1356,7 @@ export function GalleryPreview() {
     <NicheProvider>
       <div className="gx" id="top">
         <BootLoaderReady />
+        <LanguageModal />
         <Nav />
         <main id="main" tabIndex={-1} style={{ outline: "none" }}>
           <Hero reduce={reduce} />

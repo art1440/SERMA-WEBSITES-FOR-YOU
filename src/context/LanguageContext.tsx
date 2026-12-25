@@ -5,15 +5,14 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { dictionaries, type Dictionary } from "@/i18n/dictionary";
 import type { Locale } from "@/i18n/types";
 import { BASE_PATH } from "@/lib/asset";
+import { barePath, homeUrl, isHomePath, langFromSearch, readLangPref, writeLangPref } from "@/lib/langPref";
 
 /**
- * Zero-cookie language engine.
- * - Language lives only in React state: no cookies, no localStorage, no tracking.
- * - Internal navigation uses next/link, so the choice survives page changes without storage.
- * - Switching is a synchronous state update (no network, no reload).
- * - First visit to /: follows the browser's preferred language (read locally, never transmitted).
- * - /es is always Spanish. The EN/ES switch swaps between / and /es (history.pushState, so the
- *   page, open tab and scroll position stay put) and an explicit pick is never overridden by detection.
+ * Language engine.
+ * - `/es` is Spanish in the server HTML; `/` is English.
+ * - A `?lang=` hint or a stored `serma_lang` preference wins after hydration.
+ * - First visit with no preference leaves the URL language in place and the homepage modal asks.
+ * - Switching writes `serma_lang` so the first-visit modal never returns.
  */
 type LanguageContextValue = {
   locale: Locale;
@@ -27,44 +26,44 @@ type LanguageContextValue = {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-/** Path without the deployment base path or trailing slash ("" is the home page). */
-function bare(pathname: string): string {
-  const p = BASE_PATH && pathname.startsWith(BASE_PATH) ? pathname.slice(BASE_PATH.length) : pathname;
-  return p.replace(/\/+$/, "");
-}
-
-const isEsPath = (pathname: string) => bare(pathname) === "/es";
+const isEsPath = (pathname: string) => barePath(pathname) === "/es";
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   // /es renders Spanish from the very first (server) render so the exported HTML is Spanish.
   const [locale, setLocaleState] = useState<Locale>(isEsPath(pathname) ? "es" : "en");
-  const lastPath = useRef(bare(pathname));
+  const lastPath = useRef(barePath(pathname));
 
-  // First load on /: an explicit ?lang= hint (used by policy links that open in a new tab) wins,
-  // otherwise follow the browser's preferred language. Read locally, never stored or sent.
-  // /es is always Spanish and is never second-guessed by detection.
+  // After hydration: ?lang= wins, then a stored preference. First visit with neither
+  // leaves the document language alone so the homepage modal can ask.
   useEffect(() => {
-    if (isEsPath(window.location.pathname)) return;
-    const hint = new URLSearchParams(window.location.search).get("lang");
-    if (hint === "es" || hint === "en") {
+    const hint = langFromSearch();
+    if (hint) {
+      writeLangPref(hint);
       setLocaleState(hint);
+      if (isHomePath(window.location.pathname) && isEsPath(window.location.pathname) !== (hint === "es")) {
+        window.location.replace(homeUrl(hint));
+      }
       return;
     }
-    const preferred = navigator.languages?.[0] ?? navigator.language ?? "en";
-    if (preferred.toLowerCase().startsWith("es")) setLocaleState("es");
+    const stored = readLangPref();
+    if (!stored) return;
+    setLocaleState(stored);
+    if (isHomePath(window.location.pathname) && isEsPath(window.location.pathname) !== (stored === "es")) {
+      window.location.replace(homeUrl(stored));
+    }
   }, []);
 
   // Arriving on /es (link, back/forward) makes Spanish the visitor's language for the rest of the visit.
   useEffect(() => {
     if (isEsPath(pathname)) setLocaleState("es");
-    lastPath.current = bare(pathname);
+    lastPath.current = barePath(pathname);
   }, [pathname]);
 
   // Back/forward between / and /es follows the URL; other history moves (tabs, other pages) leave the language alone.
   useEffect(() => {
     const onPop = () => {
-      const now = bare(window.location.pathname);
+      const now = barePath(window.location.pathname);
       const before = lastPath.current;
       lastPath.current = now;
       if (now === before) return;
@@ -80,17 +79,21 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = locale;
   }, [locale]);
 
-  const setLocale = useCallback((next: Locale) => setLocaleState(next), []);
+  const setLocale = useCallback((next: Locale) => {
+    writeLangPref(next);
+    setLocaleState(next);
+  }, []);
 
   const switchLocale = useCallback((next: Locale) => {
+    writeLangPref(next);
     setLocaleState(next);
-    const here = bare(window.location.pathname);
+    const here = barePath(window.location.pathname);
     if (here !== "" && here !== "/es") return; // legal pages keep their own URL
     if (here === (next === "es" ? "/es" : "")) return;
     const target = next === "es" ? "/es/" : "/";
     // Same document, new URL: the open tab and scroll position survive. Next syncs usePathname.
     window.history.pushState(null, "", `${BASE_PATH}${target}${window.location.search}${window.location.hash}`);
-    lastPath.current = bare(window.location.pathname);
+    lastPath.current = barePath(window.location.pathname);
   }, []);
 
   const value = useMemo<LanguageContextValue>(
