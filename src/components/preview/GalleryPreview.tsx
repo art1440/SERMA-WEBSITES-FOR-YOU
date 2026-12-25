@@ -11,7 +11,7 @@ import {
   type MotionValue,
 } from "framer-motion";
 import { Fragment, useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
-import { CalendarClock, Globe, Lock, Mail, Phone, PhoneMissed, Star } from "lucide-react";
+import { CalendarClock, Globe, Lock, Mail, Megaphone, Phone, PhoneMissed, QrCode, Star } from "lucide-react";
 import { BootLoaderReady } from "@/components/layout/BootLoaderReady";
 import { ClientLoginModal } from "@/components/layout/ClientLoginModal";
 import { LanguageModal } from "@/components/layout/LanguageModal";
@@ -22,7 +22,7 @@ import { PilotStrip } from "@/components/preview/PilotStrip";
 import { PlanBuilder } from "@/components/preview/PlanBuilder";
 import { ReferralBand } from "@/components/preview/ReferralBand";
 import { Wordmark } from "@/components/ui/Wordmark";
-import { GALLERY, type GalleryCopy } from "@/components/preview/galleryCopy";
+import { GALLERY } from "@/components/preview/galleryCopy";
 import { siteConfig } from "@/config/site";
 import { useLanguage } from "@/context/LanguageContext";
 import { NicheProvider } from "@/context/NicheContext";
@@ -33,7 +33,7 @@ import { contractor } from "@/data/demos/contractor";
 import { restaurant } from "@/data/demos/restaurant";
 import { salon } from "@/data/demos/salon";
 import { service } from "@/data/demos/service";
-import { BUILD_FEE, STRIPE_PAY, TIERS, approxPerDay, usd, type AddonId, type OnceId, type RetentionId, type Tier } from "@/data/pricing";
+import { BUILD_FEE, STRIPE_PAY, TIERS, approxPerDay, usd, type AddonId, type OnceId, type Tier } from "@/data/pricing";
 import { fill, type Locale } from "@/i18n/types";
 import { asset } from "@/lib/asset";
 import { writeLangPref } from "@/lib/langPref";
@@ -716,44 +716,12 @@ function Why() {
 
 /* ------------------------------------------------------------------ Services */
 
-function ServicePreview({ item }: { item: GalleryCopy["services"][number]["items"][number] }) {
-  if (item.preview === "review") {
-    return (
-      <p className="svc-preview review">
-        <span aria-hidden="true">★★★★★</span> “{item.previewText}”
-      </p>
-    );
-  }
-  if (item.preview === "punch") {
-    const filled = Number(item.previewAction) || 4;
-    return (
-      <p className="svc-preview punch">
-        <span className="svc-dots" aria-hidden="true">
-          {Array.from({ length: 5 }, (_, i) => (
-            <i key={i} className={i < filled ? "on" : undefined} />
-          ))}
-        </span>
-        {item.previewText}
-      </p>
-    );
-  }
-  if (item.preview === "alert") {
-    return <p className="svc-preview alert">{item.previewText}</p>;
-  }
-  return (
-    <p className="svc-preview sms">
-      <span>{item.previewText}</span>
-      {"previewAction" in item && item.previewAction ? <b>{item.previewAction}</b> : null}
-    </p>
-  );
-}
+const SERVICE_ICONS = [Globe, PhoneMissed, Star, CalendarClock, Megaphone, QrCode] as const;
 
 function Services() {
   const { c } = useCopy();
-  const [tab, setTab] = useState<string>(c.services[0].id);
-  const active = c.services.find((s) => s.id === tab) ?? c.services[0];
   return (
-    <section id="services" className={`tile services svc-${active.id}`} aria-labelledby="services-title">
+    <section id="services" className="tile services" aria-labelledby="services-title">
       <span id="how-we-bring-clients" className="anchor-alias" aria-hidden="true" />
       <div className="wrap">
         <Rise className="center">
@@ -764,43 +732,35 @@ function Services() {
           <p className="lead" style={{ marginTop: 16 }}>
             {c.servicesLead}
           </p>
+          <p className="svc-works">
+            <strong>{c.servicesWorksFor}</strong>
+            <span>{c.servicesWorksList}</span>
+          </p>
         </Rise>
-        <div className="svc-tabs" role="tablist" aria-label={c.servicesTabsLabel}>
-          {c.services.map((s) => (
-            <button
-              key={s.id}
-              type="button"
-              role="tab"
-              id={`svc-tab-${s.id}`}
-              aria-selected={tab === s.id}
-              aria-controls={`svc-panel-${s.id}`}
-              className={tab === s.id ? "on" : undefined}
-              data-industry={s.id}
-              onClick={() => setTab(s.id)}
-            >
-              {s.label}
-            </button>
-          ))}
+        <div className="svc-grid">
+          {c.serviceCards.map((item, i) => {
+            const Icon = SERVICE_ICONS[i] ?? Globe;
+            return (
+              <Rise key={item.name} delay={i * 0.05}>
+                <article className="svc-item">
+                  <div className="svc-item-top">
+                    <span className="svc-badge">{item.badge}</span>
+                    <span className="svc-icon" aria-hidden="true">
+                      <Icon size={20} strokeWidth={2} />
+                    </span>
+                  </div>
+                  <h3>{item.name}</h3>
+                  <p>{item.detail}</p>
+                  {"note" in item && item.note ? <p className="svc-note">{item.note}</p> : null}
+                </article>
+              </Rise>
+            );
+          })}
         </div>
-        <div className="svc-panel" role="tabpanel" id={`svc-panel-${active.id}`} aria-labelledby={`svc-tab-${active.id}`}>
-          {active.items.map((item) => (
-            <article key={item.name} className="svc-card">
-              <h3>{item.name}</h3>
-              <p>{item.detail}</p>
-              <ServicePreview item={item} />
-            </article>
-          ))}
-        </div>
-        <div className="svc-payback">
-          <p>{active.payback}</p>
-          <div className="svc-actions">
-            <a href="#pricing" className="pill">
-              {c.servicesPricing}
-            </a>
-            <a href={c.servicesDemoHref} className="pill ghost" target="_blank" rel="noopener noreferrer">
-              {c.servicesDemo}
-            </a>
-          </div>
+        <div className="svc-cta">
+          <a href={c.servicesDemoHref} className="pill" target="_blank" rel="noopener noreferrer">
+            {c.servicesDemo}
+          </a>
         </div>
       </div>
     </section>
@@ -1007,7 +967,6 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
   const [builderOpen, setBuilderOpen] = useState(false);
   const [addons, setAddons] = useState<AddonId[]>([]);
   const [once, setOnce] = useState<OnceId[]>([]);
-  const [retention, setRetention] = useState<RetentionId>("rebooking");
 
   const pickGoal = (id: Tier["id"]) => {
     setGoal(id);
@@ -1174,8 +1133,6 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
               onAddons={setAddons}
               once={once}
               onOnce={setOnce}
-              retention={retention}
-              onRetention={setRetention}
               href={PREVIEW_CTA}
               onSend={(tier, summary) => onChoose({ tier, summary })}
             />

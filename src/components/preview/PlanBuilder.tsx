@@ -10,7 +10,6 @@ import {
   MAX_BUILD_FEE,
   MAX_SITES,
   ONCE,
-  RETENTION_IDS,
   parseFee,
   PREPAY_MONTHS,
   TERMS,
@@ -27,7 +26,6 @@ import {
   type BuildPayId,
   type OnceId,
   type PlanChoice,
-  type RetentionId,
   type TermId,
   type Tier,
 } from "@/data/pricing";
@@ -66,11 +64,9 @@ const COPY = {
     s4: "How you want to pay",
     mo: "/mo",
     hintPartner: (price: string) => `All included in your ${price}/mo. No extra add-on fees.`,
-    hintLocal: "English and Spanish site, Google review texts, one way to bring customers back, and a monthly results report.",
-    hintFoundation: "A site built for phones, a form for new jobs, tap-to-call, Google profile, hosting and monthly updates.",
+    hintLocal: "Everything in Foundation, plus 5-Star Google Reviews, Repeat-Client Reminders, and a monthly performance check-in.",
+    hintFoundation: "High-Converting Website, Missed-Call Text-Back, Google Business Profile setup, and hosting & updates.",
     needsBigger: "Included on a higher plan",
-    retentionTitle: "One way to bring customers back",
-    retentionHint: "Local Growth includes one. Pick the one that matches how your customers return.",
     included: "Included",
     sitesHint: "Every extra site costs less, and each one can be on any package.",
     sitesGroup: "Number of sites",
@@ -96,7 +92,7 @@ const COPY = {
     feeLine: "+ build fee, quoted for your business",
     haveTitle: (price: string) => `All included for just ${price}/mo`,
     haveBody: (price: string, value: string) =>
-      `Reviews, repeat-customer texts, missed-call text-back, slow-day promos, Maps updates, and call tracking, all in your ${price}/mo (over ${value}/mo if bought separately).`,
+      `5-Star Google Reviews, Repeat-Client Reminders, Missed-Call Text-Back, Slow-Day Promo Blasts, QR Loyalty Rewards, Maps updates, and call tracking, all in your ${price}/mo (over ${value}/mo if bought separately).`,
     saveTitle: (n: number, v: string, name: string) => `${name} includes ${n === 1 ? "this" : `all ${n} of these`} for ${v}.`,
     saveBody: (v: string) => `Switch and save ${v} a month.`,
     same: "For the same price,",
@@ -136,11 +132,9 @@ const COPY = {
     s4: "Cómo quiere pagar",
     mo: "/mes",
     hintPartner: (price: string) => `Todo incluido en sus ${price}/mes. Sin cargos extra.`,
-    hintLocal: "Sitio en inglés y español, mensajes de reseña en Google, una forma de que vuelvan sus clientes e informe mensual.",
-    hintFoundation: "Sitio pensado para el celular, formulario para trabajos nuevos, llamada con un toque, perfil de Google, hospedaje y cambios mensuales.",
+    hintLocal: "Todo lo de Fundación, más Reseñas de 5 Estrellas, Recordatorios Para Regresar y una revisión mensual de resultados.",
+    hintFoundation: "Sitio Web Que Trae Clientes, Mensaje por Llamada Perdida, perfil de Google listo, hospedaje y cambios.",
     needsBigger: "Incluido en un plan más alto",
-    retentionTitle: "Una forma de que vuelvan sus clientes",
-    retentionHint: "Crecimiento Local incluye una. Elija la que mejor vaya con cómo vuelven sus clientes.",
     included: "Incluido",
     sitesHint: "Cada sitio extra cuesta menos, y cada uno puede ir en cualquier paquete.",
     sitesGroup: "Número de sitios",
@@ -166,7 +160,7 @@ const COPY = {
     feeLine: "+ pago por hacer el sitio, cotizado para su negocio",
     haveTitle: (price: string) => `Todo incluido por solo ${price}/mes`,
     haveBody: (price: string, value: string) =>
-      `Reseñas, mensajes para que vuelvan, respuesta a llamadas perdidas, días flojos, fotos en Maps y conteo de llamadas: todo en sus ${price}/mes (más de ${value}/mes si se compran por separado).`,
+      `Reseñas de 5 Estrellas, Recordatorios Para Regresar, Mensaje por Llamada Perdida, Promos Para Días Flojos, Tarjeta de Lealtad QR, fotos en Maps y conteo de llamadas: todo en sus ${price}/mes (más de ${value}/mes si se compran por separado).`,
     saveTitle: (n: number, v: string, name: string) => `${name} incluye ${n === 1 ? "esto" : `estos ${n} extras`} por ${v}.`,
     saveBody: (v: string) => `Cámbiese y ahorre ${v} al mes.`,
     same: "Por el mismo precio,",
@@ -210,8 +204,6 @@ type Props = {
   onAddons?: Dispatch<SetStateAction<AddonId[]>>;
   once?: OnceId[];
   onOnce?: Dispatch<SetStateAction<OnceId[]>>;
-  retention?: RetentionId;
-  onRetention?: (id: RetentionId) => void;
 };
 
 function Tick() {
@@ -280,9 +272,6 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
   const [ownOnce, setOwnOnce] = useState<OnceId[]>([]);
   const once = shared.once ?? ownOnce;
   const setOnce = shared.onOnce ?? setOwnOnce;
-  const [ownRetention, setOwnRetention] = useState<RetentionId>("rebooking");
-  const retention = shared.retention ?? ownRetention;
-  const setRetention = shared.onRetention ?? setOwnRetention;
 
   // The build fee the client was quoted, as typed. Also prefilled from a link: ?fee=1500#build
   const [feeText, setFeeText] = useState("");
@@ -295,7 +284,7 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
   const feeTooBig = Number.isFinite(feeNum) && feeNum > MAX_BUILD_FEE;
   const buildFee = Number.isFinite(feeNum) && feeNum > 0 && !feeTooBig ? feeNum : undefined;
 
-  const choice: PlanChoice = { plan, addons, extraSites, term, prepay, buildPay, once, buildFee, retention };
+  const choice: PlanChoice = { plan, addons, extraSites, term, prepay, buildPay, once, buildFee };
   const q = quote(choice, locale);
   const upgradeName = q.upgradeTo ? name(q.upgradeTo) : "";
   const upgradePrice = q.upgradeTo ? tierOf(q.upgradeTo).price.amount : 0;
@@ -353,31 +342,10 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
             <p className="b-step-title">
               <span className="b-num">2</span> {T.s2}
             </p>
-            {plan === "local" ? (
-              <div className="b-retention">
-                <p className="b-label">{T.retentionTitle}</p>
-                <p className="b-hint" style={{ marginTop: 0 }}>
-                  {T.retentionHint}
-                </p>
-                <Seg
-                  id="retention"
-                  label={T.retentionTitle}
-                  value={retention}
-                  onChange={setRetention}
-                  options={RETENTION_IDS.map((id) => ({
-                    id,
-                    label:
-                      locale === "es"
-                        ? { rebooking: "Mensajes para que vuelvan", loyalty: "Recompensas QR", textback: "Llamadas perdidas" }[id]
-                        : { rebooking: "Repeat-customer texts", loyalty: "QR loyalty stands", textback: "Missed-call texts" }[id],
-                  }))}
-                />
-              </div>
-            ) : null}
             <div className="b-addons">
               {ADDONS.map((a, i) => {
                 const blocked = a.notOn?.includes(plan);
-                const included = addonIncluded(plan, a, retention);
+                const included = addonIncluded(plan, a);
                 const on = !blocked && (included || addons.includes(a.id));
                 return (
                   <button
