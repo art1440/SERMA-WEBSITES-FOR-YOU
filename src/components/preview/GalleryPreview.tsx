@@ -261,7 +261,6 @@ function Nav() {
           <Wordmark className="" markClassName="h-[19px]" />
         </a>
         <nav className="nav-links" aria-label={c.navLabel}>
-          <a href="#how">{c.how}</a>
           <a href="#why" className="nav-why-link">{c.whyNav}</a>
           <a href="#work">{c.work}</a>
           <a href="#pricing">{c.pricing}</a>
@@ -300,9 +299,6 @@ function Nav() {
       </div>
       {menuOpen ? (
         <nav id="mobile-menu" className="nav-sheet" aria-label={c.navLabel}>
-          <a href="#how" onClick={onMenuAnchor}>
-            {c.how}
-          </a>
           <a href="#why" onClick={onMenuAnchor}>
             {c.whyNav}
           </a>
@@ -591,46 +587,6 @@ function Result({
         </motion.span>
       ) : null}
     </motion.div>
-  );
-}
-
-/* ------------------------------------------------------------------ Steps */
-
-function Steps() {
-  const { c } = useCopy();
-  return (
-    <section id="how" className="steps" aria-labelledby="how-title">
-      <div className="wrap">
-        <Rise className="center">
-          <p className="eyebrow">{c.howEyebrow}</p>
-          <h2 id="how-title" className="h2 steps-title" style={{ marginTop: 10 }}>
-            {c.howTitle}
-            <br />
-            {c.howTitle2}
-          </h2>
-          <p className="lead" style={{ marginTop: 16 }}>
-            {c.howLead}
-          </p>
-        </Rise>
-        <ol className="steps-strip">
-          {c.howSteps.map((step, i) => (
-            <li key={step.num}>
-              <Rise delay={i * 0.08}>
-                <article className={`step-card${"featured" in step && step.featured ? " featured" : ""}`}>
-                  {"badge" in step && step.badge ? <span className="step-badge">{step.badge}</span> : null}
-                  <span className="step-num tabular" aria-hidden="true">
-                    {step.num}
-                  </span>
-                  <h3>{step.title}</h3>
-                  <p>{step.detail}</p>
-                  <span className="step-chip">{step.chip}</span>
-                </article>
-              </Rise>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
   );
 }
 
@@ -964,7 +920,6 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
   // Revenue Partner by default: the growth pick, and the plan the pricing cards spotlight.
   const [goal, setGoal] = useState<Tier["id"]>("partner");
   const [builderPlan, setBuilderPlan] = useState<Tier["id"]>("partner");
-  const [builderOpen, setBuilderOpen] = useState(false);
   const [addons, setAddons] = useState<AddonId[]>([]);
   const [once, setOnce] = useState<OnceId[]>([]);
 
@@ -979,17 +934,6 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
 
   useEffect(() => {
     const fee = new URLSearchParams(window.location.search).get("fee");
-    if (window.location.hash === "#build" || fee) setBuilderOpen(true);
-    const openFromHash = () => {
-      if (window.location.hash === "#build") setBuilderOpen(true);
-    };
-    window.addEventListener("hashchange", openFromHash);
-    return () => window.removeEventListener("hashchange", openFromHash);
-  }, []);
-
-  useEffect(() => {
-    if (!builderOpen) return;
-    const fee = new URLSearchParams(window.location.search).get("fee");
     if (window.location.hash !== "#build" && !fee) return;
     // Next.js resets scroll to the top after load, so jump again once that settles.
     // Later in-page hash changes must not reuse a leftover fee query to pull the page back.
@@ -999,11 +943,16 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
     };
     const frame = window.requestAnimationFrame(go);
     const timer = window.setTimeout(go, 350);
+    const onHash = () => {
+      if (window.location.hash === "#build") go();
+    };
+    window.addEventListener("hashchange", onHash);
     return () => {
       window.cancelAnimationFrame(frame);
       window.clearTimeout(timer);
+      window.removeEventListener("hashchange", onHash);
     };
-  }, [builderOpen, reduce]);
+  }, [reduce]);
 
   return (
     <section id="pricing" className="tile pricing-x dark" aria-labelledby="pricing-title" data-nav-dark>
@@ -1102,6 +1051,20 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
           </div>
         </div>
 
+        <div className="pricing-builder dark" data-nav-dark>
+          <PlanBuilder
+            locale={locale}
+            plan={builderPlan}
+            onPlan={setBuilderPlan}
+            addons={addons}
+            onAddons={setAddons}
+            once={once}
+            onOnce={setOnce}
+            href={PREVIEW_CTA}
+            onSend={(tier, summary) => onChoose({ tier, summary })}
+          />
+        </div>
+
         <p className="pricing-gain">{c.pricingGain}</p>
 
         <PilotStrip />
@@ -1114,31 +1077,6 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
           <li>{c.trustTerm}</li>
           <li>{BUILD_FEE.line[locale]}</li>
         </ul>
-
-        <div className="builder-callout">
-          <button
-            type="button"
-            className="builder-toggle"
-            aria-expanded={builderOpen}
-            aria-controls="build"
-            onClick={() => setBuilderOpen((open) => !open)}
-          >
-            {builderOpen ? c.builderClose : c.builderToggle}
-          </button>
-          <div className="pricing-builder dark" data-nav-dark hidden={!builderOpen}>
-            <PlanBuilder
-              locale={locale}
-              plan={builderPlan}
-              onPlan={setBuilderPlan}
-              addons={addons}
-              onAddons={setAddons}
-              once={once}
-              onOnce={setOnce}
-              href={PREVIEW_CTA}
-              onSend={(tier, summary) => onChoose({ tier, summary })}
-            />
-          </div>
-        </div>
 
         <BuildFee />
       </div>
@@ -1252,7 +1190,6 @@ function Footer() {
         <div className="foot-cols">
           <div>
             <h4>{c.websites}</h4>
-            <a href="#how">{c.how}</a>
             <a href="#pricing">{c.pricing}</a>
           </div>
           <div>
@@ -1347,7 +1284,6 @@ export function GalleryPreview() {
         <main id="main" tabIndex={-1} style={{ outline: "none" }}>
           <Hero reduce={reduce} />
           <Statement reduce={reduce} />
-          <Steps />
           <Why />
           <Services />
           <Work />

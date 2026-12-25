@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState, type Dispatch, type MouseEvent, type SetStateAction } from "react";
+import { useEffect, useRef, useState, type Dispatch, type MouseEvent, type SetStateAction } from "react";
 import { Odometer } from "@/components/ui/Odometer";
 import {
   ADDONS,
@@ -262,6 +262,8 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
   const reduce = useReducedMotionSafe();
   const T = COPY[locale];
   const name = (id: Tier["id"]) => tierOf(id).name[locale];
+  const sectionRef = useRef<HTMLElement>(null);
+  const [inBuilder, setInBuilder] = useState(false);
   const [ownAddons, setOwnAddons] = useState<AddonId[]>([]);
   const addons = shared.addons ?? ownAddons;
   const setAddons = shared.onAddons ?? setOwnAddons;
@@ -279,6 +281,27 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
     // Same reading as the field, so a link and typing behave the same (an oversized fee shows the warning).
     const raw = new URLSearchParams(window.location.search).get("fee");
     if (raw && Number.isFinite(parseFee(raw))) setFeeText(String(parseFee(raw)));
+  }, []);
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const update = () => {
+      const rect = section.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // Keep the floating total inside the builder: hide it while only a sliver peeks in
+      // from the pricing cards above or the sections below.
+      setInBuilder(rect.top < vh - 120 && rect.bottom > 120);
+    };
+    update();
+    const io = new IntersectionObserver(update, { threshold: [0, 0.05, 0.15, 0.35, 0.6, 1] });
+    io.observe(section);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
   const feeNum = parseFee(feeText);
   const feeTooBig = Number.isFinite(feeNum) && feeNum > MAX_BUILD_FEE;
@@ -305,7 +328,7 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
           : null;
 
   return (
-    <section className="builder" id="build" aria-labelledby="build-title">
+    <section ref={sectionRef} className={`builder${inBuilder ? " is-inview" : ""}`} id="build" aria-labelledby="build-title">
       <div className="center">
         <p className="eyebrow">{T.eyebrow}</p>
         <h2 id="build-title" className="h2" style={{ marginTop: 10 }}>
@@ -612,7 +635,13 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
         </div>
 
         {/* Mobile: the running total rides along the bottom while the steps scroll past. */}
-        <a href="#build-summary" className="b-bar" aria-label={T.barLabel(usd(q.monthly))}>
+        <a
+          href="#build-summary"
+          className="b-bar"
+          aria-label={T.barLabel(usd(q.monthly))}
+          aria-hidden={!inBuilder}
+          tabIndex={inBuilder ? undefined : -1}
+        >
           <span>{T.yourPlan}</span>
           <strong className="tabular">
             {usd(q.monthly)}

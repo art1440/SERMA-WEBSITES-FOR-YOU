@@ -185,7 +185,6 @@ html:has(.gx) #why-serma,
 html:has(.gx) #porque,
 html:has(.gx) #services,
 html:has(.gx) #how-we-bring-clients,
-html:has(.gx) #how,
 html:has(.gx) #work,
 html:has(.gx) #pricing,
 html:has(.gx) #build,
@@ -213,7 +212,6 @@ html:has(.gx) #porque {
   html:has(.gx) #porque,
   html:has(.gx) #services,
   html:has(.gx) #how-we-bring-clients,
-  html:has(.gx) #how,
   html:has(.gx) #work,
   html:has(.gx) #pricing,
   html:has(.gx) #build,
@@ -476,134 +474,6 @@ html:has(.gx) #porque {
   .gx .statement:not(.static) .st-card { scale: 0.78; }
 }
 @media (prefers-reduced-motion: reduce) { .gx .st-caret, .gx .st-toast-icon { animation: none; } }
-
-/* ---------- Steps: three-step forest strip ---------- */
-.gx .steps {
-  position: relative;
-  overflow: clip;
-  isolation: isolate;
-  padding-block: clamp(72px, 10vw, 120px);
-  background: radial-gradient(120% 80% at 50% 0%, #111827 0%, #111827 54%, #111827 100%);
-  color: var(--on-dark);
-}
-.gx .steps .lead { color: #a1a9b8; }
-.gx .steps-title { font-size: clamp(32px, 4.2vw, 54px); }
-.gx .steps-strip {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 18px;
-  margin: 40px 0 0;
-  padding: 28px 0 0;
-  list-style: none;
-}
-.gx .steps-strip::before {
-  content: "";
-  position: absolute;
-  left: 16%;
-  right: 16%;
-  top: 9px;
-  height: 2px;
-  background: linear-gradient(90deg, rgba(215, 227, 239, 0.2), #1e3a5f 50%, rgba(215, 227, 239, 0.2));
-}
-.gx .steps-strip li { position: relative; display: flex; }
-.gx .steps-strip li > div { width: 100%; height: 100%; }
-.gx .steps-strip li::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: -25px;
-  width: 12px;
-  height: 12px;
-  margin-left: -6px;
-  border-radius: 50%;
-  background: #e4ecf4;
-  box-shadow: 0 0 0 4px #111827;
-}
-.gx .steps-strip li:nth-child(2)::after { background: #1e3a5f; }
-.gx .step-card {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100%;
-  padding: 28px 24px 24px;
-  border-radius: 24px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 24px 48px -28px rgba(0, 0, 0, 0.55);
-}
-.gx .step-card.featured {
-  background: linear-gradient(180deg, rgba(30, 58, 95, 0.16), rgba(16, 34, 58, 0.92));
-  box-shadow: inset 0 0 0 1.5px rgba(30, 58, 95, 0.7), 0 0 0 6px rgba(30, 58, 95, 0.08), 0 28px 60px -24px rgba(30, 58, 95, 0.35);
-}
-.gx .step-badge {
-  display: inline-flex;
-  margin-bottom: 14px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 750;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: #0f172a;
-  background: #1e3a5f;
-}
-.gx .step-num {
-  display: block;
-  font-size: 13px;
-  font-weight: 750;
-  letter-spacing: 0.12em;
-  color: #1e3a5f;
-}
-.gx .step-card.featured .step-num { color: #1e3a5f; }
-.gx .step-card h3 { margin: 10px 0 0; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.15; letter-spacing: -0.03em; color: #ffffff; }
-.gx .step-card p { margin: 12px 0 18px; color: #cbd5e1; font-size: 15.5px; line-height: 1.45; }
-.gx .step-chip {
-  display: inline-flex;
-  align-self: flex-start;
-  margin-top: auto;
-  padding: 6px 11px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 650;
-  color: #ffffff;
-  background: rgba(215, 227, 239, 0.12);
-  box-shadow: inset 0 0 0 1px rgba(215, 227, 239, 0.28);
-}
-.gx .step-card.featured .step-chip {
-  color: #0f172a;
-  background: #1e3a5f;
-  box-shadow: none;
-}
-@media (max-width: 760px) {
-  .gx .steps-strip { grid-template-columns: 1fr; gap: 14px; margin-top: 28px; padding: 0 0 0 28px; }
-  .gx .steps-strip::before {
-    left: 11px;
-    right: auto;
-    top: 18px;
-    bottom: 18px;
-    width: 2px;
-    height: auto;
-    background: linear-gradient(180deg, rgba(215, 227, 239, 0.15), #1e3a5f 50%, rgba(215, 227, 239, 0.15));
-  }
-  .gx .steps-strip li::after { display: none; }
-  .gx .step-card { padding: 22px 18px 20px; }
-  .gx .step-chip { margin-top: 18px; }
-  .gx .step-card::before {
-    content: "";
-    position: absolute;
-    left: -23px;
-    top: 26px;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: #e4ecf4;
-    box-shadow: 0 0 0 4px #111827;
-  }
-  .gx .step-card.featured::before { background: #1e3a5f; }
-}
 
 /* ---------- Why: leak vs fix, on a navy editorial band ---------- */
 .gx .why {
@@ -1221,6 +1091,7 @@ html:has(.gx) #porque {
 .gx .b-pay-note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--muted-dark); text-align: center; }
 .gx .b-safe { margin: 10px 0 0; font-size: 12.5px; color: var(--muted-dark); text-align: center; }
 .gx .b-bar { display: none; }
+.gx .builder:not(.is-inview) .b-bar { display: none !important; }
 @keyframes gx-glint { 60%, 100% { transform: translateX(120%); } }
 
 @media (max-width: 900px) {
@@ -1641,7 +1512,6 @@ html:has(.gx) #porque {
 .gx .hero .hero-cta:hover { background: #1e3a5f; }
 .gx .hero-live-icon,
 .gx .why-tag,
-.gx .step-badge,
 .gx .svc-preview.sms b { color: #ffffff; background: #1e3a5f; }
 .gx .why-card.tone-emerald .why-tag { background: #1e3a5f; color: #ffffff; }
 .gx .why { background: radial-gradient(120% 80% at 50% 0%, #1f2937 0%, #111827 52%, #111827 100%); }
@@ -1679,31 +1549,6 @@ html:has(.gx) #porque {
 .gx .st-toast-icon { background: #1e3a5f; color: #ffffff; box-shadow: none; }
 .gx .st-toast { background: #ffffff; color: #0f172a; box-shadow: 0 16px 36px -18px rgba(15, 23, 42, 0.35), inset 0 0 0 1px #e7e5e0; }
 .gx .st-wash { display: none; }
-
-/* How it works: cool slate, step 02 in electric blue */
-.gx .steps { background: #f8f7f4; color: #0f172a; }
-.gx .steps .lead { color: #475569; }
-.gx .steps .eyebrow { color: #1e3a5f; }
-.gx .step-card {
-  background: #ffffff;
-  box-shadow: inset 0 0 0 1px #e7e5e0, 0 16px 36px -24px rgba(15, 23, 42, 0.28);
-}
-.gx .step-card h3 { color: #0f172a; }
-.gx .step-card p { color: #475569; }
-.gx .step-num { color: #1e3a5f; }
-.gx .step-chip { color: #0f172a; background: #e4ecf4; box-shadow: inset 0 0 0 1px #e7e5e0; }
-.gx .step-card.featured {
-  background: #111827;
-  box-shadow: inset 0 0 0 1.5px #1e3a5f, 0 0 0 6px rgba(30, 58, 95, 0.12);
-}
-.gx .step-card.featured h3,
-.gx .step-card.featured .step-num { color: #ffffff; }
-.gx .step-card.featured p { color: #cbd5e1; }
-.gx .step-card.featured .step-chip { color: #ffffff; background: #1e3a5f; box-shadow: none; }
-.gx .steps-strip li::after,
-.gx .step-card::before { background: #e4ecf4; box-shadow: 0 0 0 4px #f8f7f4; }
-.gx .steps-strip li:nth-child(2)::after,
-.gx .step-card.featured::before { background: #1e3a5f; }
 
 /* Services: white proof cards */
 .gx .services { background: #f8f7f4; }
@@ -1848,22 +1693,17 @@ html:has(.gx) #porque {
 .gx .b-step-title,
 .gx .b-total-num,
 .gx .svc-payback p,
-.gx .why-roi,
-.gx .step-card.featured h3 {
+.gx .why-roi {
   font-weight: 800;
   color: #ffffff;
 }
-.gx .hero-live-card > div span,
-.gx .step-card.featured p { color: #f1f5f9; font-weight: 600; }
+.gx .hero-live-card > div span { color: #f1f5f9; font-weight: 600; }
 .gx .hero .lead,
 .gx .hero .hero-promise { color: #ffffff; font-weight: 800; }
-.gx .steps .lead,
-.gx .step-card p,
 .gx .svc-card > p,
 .gx .work-head .lead,
 .gx .st-sub { color: #1e293b; font-weight: 600; }
 .gx .st-eyebrow,
-.gx .steps .eyebrow,
 .gx .work-copy .kicker,
 .gx .svc-preview.review span { color: #1e3a5f; font-weight: 800; }
 .gx .work-filters button { font-weight: 700; color: #0f172a; }
@@ -2142,23 +1982,8 @@ html:has(.gx) #porque {
   font-weight: 800;
   box-shadow: inset 0 0 0 1px #e7e5e0;
 }
-.gx .builder-callout { margin: 36px auto 0; max-width: none; text-align: center; }
-.gx .builder-toggle {
-  min-height: 48px;
-  padding: 12px 20px;
-  border: 0;
-  border-radius: 999px;
-  background: #ffffff;
-  color: #111827;
-  font: inherit;
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: inset 0 0 0 1px #e7e5e0, 0 10px 24px -18px rgba(17, 24, 39, 0.3);
-}
-.gx .builder-toggle:hover { box-shadow: inset 0 0 0 1px #1e3a5f, 0 10px 24px -18px rgba(30, 58, 95, 0.35); }
 .gx .pricing-builder {
-  margin-top: 18px;
+  margin-top: 36px;
   padding: 28px 20px 24px;
   border-radius: 28px;
   text-align: left;
@@ -2170,7 +1995,6 @@ html:has(.gx) #porque {
   --glow-blue: #162c49;
   --accent-dark: #7eb0dd;
 }
-.gx .pricing-builder[hidden] { display: none; }
 .gx .pricing-builder .builder { margin-top: 0; }
 .gx .pricing-x .pricing-builder .h2,
 .gx .pricing-x .pricing-builder .h3,
@@ -2339,26 +2163,6 @@ html:has(.gx) body { background: #f8f7f4; }
 .gx .sr-row.you { background: #e4ecf4; }
 .gx .sr-text small b { color: #1e3a5f; }
 
-.gx .steps { background: #ffffff; }
-.gx .steps .eyebrow { color: #1e3a5f; }
-.gx .step-num { color: #1e3a5f; }
-.gx .step-chip { color: #0f172a; background: #e4ecf4; box-shadow: inset 0 0 0 1px #e7e5e0; }
-.gx .step-card.featured {
-  background: #0f172a;
-  border: 2px solid #1e3a5f;
-  box-shadow: none;
-}
-.gx .step-card.featured h3,
-.gx .step-card.featured .step-num { color: #ffffff; }
-.gx .step-card.featured p { color: #e7e5e0; }
-.gx .step-badge,
-.gx .step-card.featured .step-chip {
-  color: #0f172a;
-  background: #1e3a5f;
-}
-.gx .steps-strip li:nth-child(2)::after,
-.gx .step-card.featured::before { background: #1e3a5f; }
-
 .gx .why { background: #f8f7f4; }
 .gx .why .h2,
 .gx .why .lead,
@@ -2517,12 +2321,6 @@ html:has(.gx) body { background: #f8f7f4; }
   box-shadow: inset 0 0 0 1px rgba(215, 227, 239, 0.28);
   color: #e7e5e0;
 }
-.gx .builder-toggle {
-  background: #1f2937;
-  color: #ffffff;
-  box-shadow: inset 0 0 0 1px rgba(215, 227, 239, 0.35);
-}
-.gx .builder-toggle:hover { box-shadow: inset 0 0 0 1px #1e3a5f; }
 .gx .pricing-x .fee-card {
   background: #1f2937;
   color: #ffffff;
@@ -2617,7 +2415,7 @@ html:has(.gx) body { background: #f8f7f4; }
   margin: 28px 0 8px;
 }
 .gx .pricing-gain {
-  margin: 18px auto 0;
+  margin: 28px auto 0;
   max-width: 640px;
   text-align: center;
   font-size: 16px;
@@ -3219,7 +3017,6 @@ html:has(.gx) body { background: #f8f7f4; }
 .gx .st-sub { color: #334155; }
 .gx .st-sub em { color: #0f172a; }
 .gx .st-win { color: #1e3a5f; }
-.gx .steps { background: #f8f7f4; }
 .gx .why { background: #ffffff; }
 .gx .services { background: #f8f7f4; }
 .gx .work { background: #ffffff; }
@@ -3303,12 +3100,6 @@ html:has(.gx) body { background: #f8f7f4; }
   background: #0f172a;
   box-shadow: inset 0 0 0 1.5px #b4832c, 0 22px 48px -24px rgba(15, 23, 42, 0.7);
 }
-.gx .step-card.featured {
-  background: #111827;
-  border: 1px solid #d4a853;
-}
-.gx .step-badge,
-.gx .step-card.featured .step-chip,
 .gx .why-tag,
 .gx .why-card.tone-emerald .why-tag,
 .gx .ref-pill {
@@ -3333,8 +3124,6 @@ html:has(.gx) body { background: #f8f7f4; }
   background: #1e3a5f;
   color: #ffffff;
 }
-.gx .step-card.featured .step-num { color: #d4a853; }
-
 @media (max-width: 760px) {
   .gx .hero-copy .display { font-size: clamp(30px, 9.2vw, 42px); }
   .gx .hero-title .accent { color: #1e3a5f; }
@@ -3362,7 +3151,6 @@ html:has(.gx) body { background: #f8f7f4; }
 .gx .b-sched-save {
   color: #7eb0dd !important;
 }
-.gx .step-chip,
 .gx .why-roi,
 .gx .sr-row.you {
   background: #e4ecf4;
@@ -3383,7 +3171,6 @@ html:has(.gx) body { background: #e8f0f8; }
     linear-gradient(90deg, rgba(15, 23, 42, 0.055) 1px, transparent 1px);
 }
 .gx .statement { background: #dce6f2; color: #0b1220; }
-.gx .steps { background: #e8f0f8; color: #0b1220; }
 .gx .why { background: #dce6f2; }
 .gx .services { background: #e8f0f8; }
 .gx .work { background: #dce6f2; }
@@ -3401,7 +3188,6 @@ html:has(.gx) body { background: #e8f0f8; }
 .gx .hero h1, .gx .hero .display,
 .gx .hero-title, .gx .hero-title .wword,
 .gx .statement .st-title, .gx .statement .h2,
-.gx .steps .h2, .gx .step-card h3,
 .gx .why .h2, .gx .why-card h3,
 .gx .services .h2, .gx .svc-card h3,
 .gx .work .h2, .gx .work-copy h3,
@@ -3412,8 +3198,6 @@ html:has(.gx) body { background: #e8f0f8; }
 .gx .hero .lead,
 .gx .hero .hero-promise,
 .gx .statement .lead,
-.gx .steps .lead,
-.gx .step-card p,
 .gx .why .lead,
 .gx .svc-card > p,
 .gx .services .lead,
@@ -3432,7 +3216,6 @@ html:has(.gx) body { background: #e8f0f8; }
 }
 .gx .hero .eyebrow,
 .gx .st-eyebrow,
-.gx .steps .eyebrow,
 .gx .why .eyebrow,
 .gx .services .eyebrow,
 .gx .work .eyebrow,
@@ -3453,7 +3236,6 @@ html:has(.gx) body { background: #e8f0f8; }
 .gx .st-search,
 .gx .sr-row,
 .gx .st-toast,
-.gx .step-card,
 .gx .svc-tabs,
 .gx .svc-card,
 .gx .svc-card .svc-preview,
@@ -3486,21 +3268,11 @@ html:has(.gx) body { background: #e8f0f8; }
 .gx .st-sub em { color: #0b1220; }
 .gx .sr-pin { background: #dce6f2; color: #1e293b; }
 .gx .sr-row.you { background: #e4ecf4; }
-.gx .step-card.featured {
-  background: #111827;
-  color: #ffffff;
-  box-shadow: inset 0 0 0 1.5px #1e3a5f, 0 0 0 6px rgba(30, 58, 95, 0.12);
-}
-.gx .step-card.featured h3 { color: #ffffff; }
-.gx .step-card.featured .step-num { color: #d4a853; }
-.gx .step-card.featured p { color: #e2e8f0; }
 .gx .pricing-x .eyebrow,
 .gx .pricing-title-2,
 .gx .pricing-x .fee-eyebrow,
 .gx .pricing-x .ref-card .eyebrow { color: #d4a853; }
 .gx .cost-compare .eyebrow { color: #e8c57b; }
-.gx .steps-strip li::after,
-.gx .step-card::before { box-shadow: 0 0 0 4px #e8f0f8; }
 .gx .work-filters button.on,
 .gx .svc-tabs button.on { background: #1e3a5f; color: #ffffff; box-shadow: none; }
 .gx .faq-item { background: #ffffff; }
@@ -3509,7 +3281,6 @@ html:has(.gx) body { background: #e8f0f8; }
 .gx .enquire .enquire-text-hint { color: #334155; }
 .gx .svc-preview.review span { color: #854d0e; }
 .gx .why-card p { color: #1e293b !important; }
-.gx .step-card p { color: #1e293b; }
 .gx .hero-title .accent,
 .gx .hero .hero-title .accent { color: #1e3a5f; }
 
