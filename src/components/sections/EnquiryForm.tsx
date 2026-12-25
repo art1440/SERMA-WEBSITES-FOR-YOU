@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Check, Loader2, MessageCircle } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useNiche } from "@/context/NicheContext";
-import { siteConfig } from "@/config/site";
+import { siteConfig, smsPreviewHref } from "@/config/site";
 import { ENQUIRY, phoneValid } from "@/data/enquiry";
 import { NICHES } from "@/data/niches";
 import { TIERS, usd, type Tier } from "@/data/pricing";
@@ -396,11 +396,7 @@ export function EnquiryForm({ prefill }: { prefill?: string } = {}) {
           </div>
           <a
             className="enquire-text"
-            href={
-              locale === "es"
-                ? "sms:+15127740374?&body=Hola%20Serma%2C%20quiero%20una%20vista%20previa%20gratis%20de%20mi%20sitio."
-                : "sms:+15127740374?&body=Hi%20Serma%2C%20I%27d%20like%20a%20free%20preview%20for%20my%20business."
-            }
+            href={smsPreviewHref(locale) ?? undefined}
           >
             <MessageCircle aria-hidden="true" size={18} strokeWidth={2} />
             {t.pricing.textUs}

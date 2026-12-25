@@ -35,6 +35,8 @@ export type Tier = {
   popular?: boolean;
   /** "Everything in X, plus:" line above the list (Local Growth and Revenue Partner). */
   inherits?: L10n;
+  /** Compact reminder of the services already included from earlier plans. */
+  includesSummary?: L10n;
   /** Short line under the monthly price. */
   closer?: L10n;
   /** One line under the name: who this package is for. */
@@ -102,23 +104,23 @@ export const TIERS: Tier[] = [
     features: [
       {
         lead: { en: "High-Converting Website", es: "Sitio Web Que Trae Clientes" },
-        en: "Turns Google searches into phone calls and quote requests 24/7.",
-        es: "Convierte búsquedas en Google en llamadas y cotizaciones, las 24 horas.",
+        en: "Built to turn Google searches into calls & quotes",
+        es: "Hecho para convertir búsquedas en Google en llamadas y cotizaciones",
       },
       {
         lead: { en: "Missed-Call Text-Back", es: "Mensaje por Llamada Perdida" },
-        en: "Texts missed callers back in seconds so they book you, not your competitor.",
-        es: "Si pierde una llamada, el cliente recibe un mensaje en segundos para que le agende a usted.",
+        en: "Texts missed callers back in seconds",
+        es: "Si no puede contestar, el cliente recibe un mensaje en segundos",
       },
       {
-        lead: { en: "Google Business Profile setup", es: "Perfil de Google listo" },
-        en: "Setup so nearby searches can find you.",
-        es: "Lo dejamos listo para que lo encuentren cuando busquen cerca.",
+        lead: { en: "Local SEO & Google Profile", es: "SEO Local y Perfil de Google" },
+        en: "Set up so nearby clients find you on Maps",
+        es: "Listo para que clientes cercanos lo encuentren en Maps",
       },
       {
-        lead: { en: "Hosting & updates", es: "Hospedaje y cambios" },
-        en: "Security, hosting, and monthly edits included.",
-        es: "Seguridad, hospedaje y cambios mensuales incluidos.",
+        lead: { en: "Hosting & Monthly Updates", es: "Hosting y Cambios Mensuales" },
+        en: "We keep your site fast, secure & updated",
+        es: "Mantenemos su sitio rápido, seguro y al día",
       },
     ],
   },
@@ -138,6 +140,10 @@ export const TIERS: Tier[] = [
     price: { amount: 249, from: false },
     popular: true,
     inherits: { en: "Everything in Foundation, plus:", es: "Todo lo de Fundación, y además:" },
+    includesSummary: {
+      en: "Website · Missed-Call Text-Back · Google Profile · Hosting",
+      es: "Sitio Web · Mensaje por Llamada Perdida · Google Maps · Hosting",
+    },
     closer: {
       en: "Pays for itself with a few repeat visits.",
       es: "Se paga solo con unas cuantas visitas que se repiten.",
@@ -145,18 +151,18 @@ export const TIERS: Tier[] = [
     features: [
       {
         lead: { en: "5-Star Google Reviews", es: "Reseñas de 5 Estrellas" },
-        en: "Sends automatic post-visit texts that grow your Google Maps ranking.",
-        es: "Después de cada visita sale un mensaje automático que le ayuda a subir en Google Maps.",
+        en: "Automatic review texts after every visit",
+        es: "Mensajes automáticos pidiendo reseña después de cada visita",
       },
       {
         lead: { en: "Repeat-Client Reminders", es: "Recordatorios Para Regresar" },
-        en: "Brings regulars back automatically every 2 weeks (or on your schedule).",
-        es: "Trae de vuelta a sus clientes de siempre cada 2 semanas, o cuando usted lo indique.",
+        en: "Texts regulars every 2 weeks so they rebook",
+        es: "Les escribe a sus clientes cada 2 semanas para que vuelvan",
       },
       {
-        lead: { en: "Monthly performance check-in", es: "Revisión mensual de resultados" },
-        en: "Calls and results, in plain numbers.",
-        es: "Llamadas y resultados, en números claros.",
+        lead: { en: "Monthly Results Check-In", es: "Revisión Mensual de Resultados" },
+        en: "Plain numbers on your calls & repeat clients",
+        es: "Números claros de sus llamadas y clientes que regresan",
       },
     ],
   },
@@ -174,7 +180,11 @@ export const TIERS: Tier[] = [
     kicker: { en: "Best value", es: "Mejor valor" },
     price: { amount: 399, from: false },
     featured: true,
-    inherits: { en: "Everything in Local Growth, plus:", es: "Todo lo de Crecimiento Local, y además:" },
+    inherits: { en: "All 7 Serma Systems Included", es: "Todo de Local Growth + Foundation, más:" },
+    includesSummary: {
+      en: "Website · Missed-Call Text-Back · Google Profile · 5-Star Reviews · Repeat-Client Reminders",
+      es: "Sitio Web · Llamada Perdida · Google Maps · Reseñas · Recordatorios",
+    },
     closer: {
       en: "1 saved contractor job, 6 repeat haircuts, or 15 repeat food orders pays for the whole month.",
       es: "Con 1 trabajo de contratista, 6 cortes que se repiten o 15 pedidos de comida, ya pagó el mes.",
@@ -182,18 +192,18 @@ export const TIERS: Tier[] = [
     features: [
       {
         lead: { en: "Slow-Day Promo Blasts", es: "Promos Para Días Flojos" },
-        en: "Sends targeted text offers to past clients to fill empty chairs, tables, or schedules.",
-        es: "Manda ofertas por mensaje a clientes anteriores para llenar sillas, mesas o la agenda en días flojos.",
+        en: "Targeted text offers to fill empty days fast",
+        es: "Ofertas por mensaje para llenar días vacíos rápido",
       },
       {
         lead: { en: "QR Loyalty Rewards", es: "Tarjeta de Lealtad QR" },
-        en: "Scannable counter QR punch card. Contractors get Instant Quote & Owner Alert instead.",
-        es: "Código QR en el mostrador para que vuelvan. Los contratistas reciben Cotizaciones y Alerta al Dueño.",
+        en: "Turns visitors into regulars. Contractors: Instant Quote & Owner Alert",
+        es: "Convierte visitas en clientes frecuentes. Contratistas: Cotización y Alerta al Dueño",
       },
       {
-        lead: { en: "Priority support & custom promos", es: "Soporte prioritario y promociones a su medida" },
-        en: "Same-day updates — text us a photo, price, or promo anytime.",
-        es: "Cambios el mismo día: mándenos una foto, un precio o una promo cuando quiera.",
+        lead: { en: "Priority Same-Day Edits", es: "Cambios Prioritarios el Mismo Día" },
+        en: "Text us a photo, price, or promo anytime",
+        es: "Mándenos una foto, un precio o una promo cuando quiera",
       },
     ],
   },

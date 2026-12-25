@@ -7,8 +7,8 @@ import { useEffect, useRef, type MouseEvent } from "react";
 
 function CheckMark() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-      <path d="m3.5 8.4 2.9 2.9 6.1-6.6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="m3.5 8.4 2.9 2.9 6.1-6.6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -125,7 +125,10 @@ export function CostCompare() {
           <h4 className="cost-card-title">{c.separateTitle}</h4>
           <ul className="cost-list">
             {c.items.map((item) => (
-              <li key={item.name}>
+              <li key={item.num}>
+                <span className="cost-num" aria-hidden="true">
+                  {item.num}
+                </span>
                 <div className="cost-item-copy">
                   <strong>{item.name}</strong>
                   {item.note ? <span className="cost-item-note">{item.note}</span> : null}
@@ -146,22 +149,28 @@ export function CostCompare() {
           <h4 className="cost-card-title">{c.sermaTitle}</h4>
           <ul className="cost-list">
             {c.items.map((item) => (
-              <li key={item.name}>
+              <li key={item.num}>
+                <span className="cost-num cost-num-on" aria-hidden="true">
+                  <CheckMark />
+                  <span className="cost-num-label">{item.num}</span>
+                </span>
                 <div className="cost-item-copy">
                   <strong>{item.name}</strong>
-                  <span className="cost-item-note">{c.includedNote}</span>
+                  <span className="cost-item-note">{item.benefit}</span>
                 </div>
-                <span className="cost-included">
-                  <span className="cost-check">
-                    <CheckMark />
-                  </span>
-                  {c.included}
+                <span className="cost-value">
+                  <s className="cost-market">{item.price}</s>
+                  <span className="cost-included">{c.included}</span>
                 </span>
               </li>
             ))}
           </ul>
           <div className="cost-total">
             <span className="cost-total-label">{c.sermaTotalLabel}</span>
+            <span className="cost-value-anchor">
+              <span>{c.valueLabel}</span>
+              <s>{c.separateTotal}</s>
+            </span>
             <strong className="cost-total-amt">{c.sermaTotal}</strong>
             <span className="cost-total-note">{c.sermaTotalNote}</span>
             <a href="#plan-partner" className="pill cost-cta" onClick={goToPartner}>

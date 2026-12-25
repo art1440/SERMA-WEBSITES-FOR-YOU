@@ -1081,13 +1081,14 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
                       </a>
                     </div>
                     <p className="inherits">{tier.inherits ? tier.inherits[locale] : c.includesLabel}</p>
+                    {tier.includesSummary ? <p className="includes-summary">{tier.includesSummary[locale]}</p> : null}
                     <ul>
                       {tier.features.map((f) => (
                         <li key={f.en} className={f.excluded ? "excluded" : undefined}>
                           {f.excluded ? <Dash /> : <Check />}
                           <span>
-                            {f.lead ? <strong>{f.lead[locale]}:</strong> : null}
-                            {f.lead ? " " : null}
+                            {f.lead ? <strong>{f.lead[locale]}</strong> : null}
+                            {f.lead ? " — " : null}
                             {f[locale]}
                           </span>
                           {f.soon ? <span className="soon">{c.soon}</span> : null}

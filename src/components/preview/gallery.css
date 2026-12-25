@@ -2089,13 +2089,30 @@ html:has(.gx) #porque {
   color: #1e3a5f;
 }
 .gx .pricing-x .plan.featured .inherits { color: #7eb0dd; }
+.gx .pricing-x .plan .includes-summary {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(232, 240, 248, 0.1);
+  color: #e8f0f8;
+  box-shadow: inset 0 0 0 1px rgba(126, 176, 221, 0.28);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.gx .pricing-x .plan.featured .includes-summary {
+  background: rgba(232, 197, 123, 0.12);
+  color: #e8f0f8;
+  box-shadow: inset 0 0 0 1px rgba(232, 197, 123, 0.4);
+}
 .gx .pricing-x .plan ul {
   margin: 10px 0 0;
-  font-size: 15px;
-  line-height: 1.4;
+  font-size: 14.5px;
+  line-height: 1.35;
 }
 .gx .pricing-x .plan li {
-  padding: 10px 0;
+  padding: 8px 0;
   border-top: 1px solid #e7e5e0;
   color: #111827;
   font-weight: 600;
@@ -2595,7 +2612,7 @@ html:has(.gx) body { background: #f8f7f4; }
 .gx .foot-note,
 .gx .foot-legal { border-color: rgba(215, 227, 239, 0.22); }
 
-/* ---------- Cost comparison: separate vendors vs. Serma, above the plan cards ---------- */
+/* ---------- Cost comparison: buying separately vs. all-in-one with Serma ---------- */
 .gx .cost-compare {
   margin: 28px 0 8px;
 }
@@ -2639,37 +2656,37 @@ html:has(.gx) body { background: #f8f7f4; }
 }
 .gx .cost-compare-lead {
   margin: 12px auto 0;
-  max-width: 560px;
+  max-width: 620px;
   font-size: 16px;
   font-weight: 600;
   line-height: 1.45;
-  color: #e7e5e0;
+  color: #e8f0f8;
   text-wrap: pretty;
 }
 .gx .cost-compare-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 18px;
-  align-items: start;
+  align-items: stretch;
 }
 .gx .cost-card {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 26px 22px 22px;
+  padding: 24px 20px 20px;
   border-radius: 28px;
 }
 .gx .cost-card-separate {
   background: #ffffff;
   color: #0f172a;
-  box-shadow: inset 0 0 0 1px #e7e5e0, 0 18px 40px -28px rgba(15, 23, 42, 0.45);
+  box-shadow: inset 0 0 0 1px #d7e3ef, 0 18px 40px -28px rgba(15, 23, 42, 0.45);
 }
 .gx .cost-card-serma {
   position: relative;
-  background: linear-gradient(180deg, #162c49 0%, #0f172a 100%);
+  background: #0f172a;
   color: #ffffff;
-  box-shadow: inset 0 0 0 2px #1e3a5f, 0 22px 48px -24px rgba(30, 58, 95, 0.7);
-  padding-top: 34px;
+  box-shadow: inset 0 0 0 1.5px #b4832c, 0 22px 48px -24px rgba(15, 23, 42, 0.7);
+  padding-top: 32px;
 }
 .gx .cost-badge {
   position: absolute;
@@ -2680,8 +2697,9 @@ html:has(.gx) body { background: #f8f7f4; }
   max-width: calc(100% - 28px);
   padding: 6px 12px;
   border-radius: 999px;
-  background: #1e3a5f;
-  color: #0f172a;
+  background: #e8f0f8;
+  color: #1e3a5f;
+  box-shadow: inset 0 0 0 1px #b4832c;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -2690,7 +2708,7 @@ html:has(.gx) body { background: #f8f7f4; }
   line-height: 1.2;
 }
 .gx .cost-card-title {
-  margin: 0 0 16px;
+  margin: 0 0 12px;
   font-size: clamp(20px, 2vw, 26px);
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -2704,44 +2722,86 @@ html:has(.gx) body { background: #f8f7f4; }
   padding: 0;
   display: grid;
   gap: 0;
+  flex: 1;
 }
 .gx .cost-list li {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 10px 14px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 8px 10px;
   align-items: start;
-  padding: 12px 0;
-  border-top: 1px solid #e7e5e0;
+  padding: 9px 0;
+  border-top: 1px solid #e8f0f8;
 }
 .gx .cost-card-serma .cost-list li {
-  border-top-color: rgba(231, 229, 224, 0.22);
+  border-top-color: rgba(126, 176, 221, 0.22);
 }
+.gx .cost-num {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 22px;
+  margin-top: 1px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #e8f0f8;
+  color: #1e3a5f;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+.gx .cost-num-on {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 42px;
+  background: rgba(180, 131, 44, 0.16);
+  color: #e8c57b;
+  box-shadow: inset 0 0 0 1px rgba(232, 197, 123, 0.45);
+}
+.gx .cost-num-label { font-size: 10px; font-weight: 800; letter-spacing: 0.03em; }
 .gx .cost-item-copy {
   min-width: 0;
 }
 .gx .cost-item-copy strong {
   display: block;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 800;
-  line-height: 1.3;
+  line-height: 1.28;
 }
 .gx .cost-card-separate .cost-item-copy strong { color: #0f172a; }
 .gx .cost-card-serma .cost-item-copy strong { color: #ffffff; }
 .gx .cost-item-note {
   display: block;
-  margin-top: 3px;
+  margin-top: 2px;
   font-size: 12px;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.32;
 }
-.gx .cost-card-separate .cost-item-note { color: #64748b; }
-.gx .cost-card-serma .cost-item-note { color: #e7e5e0; }
+.gx .cost-card-separate .cost-item-note { color: #1e3a5f; }
+.gx .cost-card-serma .cost-item-note { color: #e8f0f8; }
 .gx .cost-item-price {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1.3;
-  color: #b42318;
+  color: #1e3a5f;
   text-align: right;
+  white-space: nowrap;
+  padding-top: 1px;
+}
+.gx .cost-value {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  padding-top: 1px;
+}
+.gx .cost-market {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #7eb0dd;
   text-decoration: line-through;
   text-decoration-thickness: 1.5px;
   white-space: nowrap;
@@ -2749,38 +2809,48 @@ html:has(.gx) body { background: #f8f7f4; }
 .gx .cost-included {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13px;
+  justify-content: center;
+  min-height: 22px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(180, 131, 44, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(232, 197, 123, 0.55);
+  font-size: 11px;
   font-weight: 800;
-  color: #1e3a5f;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #e8c57b;
   white-space: nowrap;
 }
-.gx .cost-check {
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 999px;
-  background: #6096c8;
-  color: #0f172a;
-}
 .gx .cost-total {
-  margin-top: 8px;
-  padding-top: 16px;
-  border-top: 1px solid #e7e5e0;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #e8f0f8;
 }
 .gx .cost-card-serma .cost-total {
-  border-top-color: rgba(180, 131, 44, 0.35);
+  border-top-color: rgba(180, 131, 44, 0.4);
 }
 .gx .cost-total-label {
   display: block;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.gx .cost-card-separate .cost-total-label { color: #64748b; }
-.gx .cost-card-serma .cost-total-label { color: #e7e5e0; }
+.gx .cost-card-separate .cost-total-label { color: #1e3a5f; }
+.gx .cost-card-serma .cost-total-label { color: #e8c57b; }
+.gx .cost-value-anchor {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #7eb0dd;
+}
+.gx .cost-value-anchor s {
+  text-decoration-thickness: 1.5px;
+}
 .gx .cost-total-amt {
   display: block;
   margin-top: 4px;
@@ -2789,10 +2859,10 @@ html:has(.gx) body { background: #f8f7f4; }
   letter-spacing: -0.03em;
   line-height: 1.1;
 }
-.gx .cost-card-separate .cost-total-amt { color: #b42318; }
+.gx .cost-card-separate .cost-total-amt { color: #0f172a; }
 .gx .cost-card-serma .cost-total-amt {
-  color: #1e3a5f;
-  font-size: clamp(22px, 2.6vw, 30px);
+  color: #e8c57b;
+  font-size: clamp(24px, 2.6vw, 32px);
 }
 .gx .cost-total-note {
   display: block;
@@ -2801,27 +2871,29 @@ html:has(.gx) body { background: #f8f7f4; }
   font-weight: 600;
   line-height: 1.4;
 }
-.gx .cost-card-separate .cost-total-note { color: #334155; }
-.gx .cost-card-serma .cost-total-note { color: #e7e5e0; }
+.gx .cost-card-separate .cost-total-note { color: #1e3a5f; }
+.gx .cost-card-serma .cost-total-note { color: #e8f0f8; }
 .gx .cost-cta {
   width: 100%;
-  margin-top: 16px;
+  margin-top: 14px;
+  min-height: 48px;
+  padding: 12px 22px;
   background: #1e3a5f !important;
-  color: #0f172a !important;
+  color: #ffffff !important;
   font-weight: 800;
 }
 .gx .cost-cta:hover {
   background: #162c49 !important;
-  color: #0f172a !important;
+  color: #ffffff !important;
 }
 .gx .cost-footnote {
   margin: 14px auto 0;
-  max-width: 720px;
+  max-width: 760px;
   text-align: center;
   font-size: 12px;
   font-weight: 500;
   line-height: 1.45;
-  color: #e7e5e0;
+  color: #e8f0f8;
 }
 @media (max-width: 900px) {
   .gx .cost-compare-grid {
@@ -2830,16 +2902,12 @@ html:has(.gx) body { background: #f8f7f4; }
     margin-inline: auto;
     gap: 22px;
   }
-  .gx .cost-card { padding: 22px 18px 18px; }
-  .gx .cost-card-serma { padding-top: 32px; }
+  .gx .cost-card { padding: 22px 16px 16px; }
+  .gx .cost-card-serma { padding-top: 30px; }
   .gx .cost-badge { font-size: 10px; letter-spacing: 0.04em; padding: 6px 10px; white-space: nowrap; }
-  .gx .cost-list li {
-    grid-template-columns: 1fr;
-    gap: 6px;
-  }
-  .gx .cost-item-price,
-  .gx .cost-included { justify-self: start; text-align: left; }
-  .gx .cost-item-price { white-space: normal; }
+  .gx .cost-list li { gap: 7px 8px; padding: 8px 0; }
+  .gx .cost-item-copy strong { font-size: 13.5px; }
+  .gx .cost-item-note { font-size: 11.5px; }
 }
 @media (max-width: 420px) {
   .gx .cost-compare { margin-top: 28px; }
@@ -2853,6 +2921,8 @@ html:has(.gx) body { background: #f8f7f4; }
     letter-spacing: 0.03em;
     padding: 6px 8px;
   }
+  .gx .cost-num-on { min-width: 38px; }
+  .gx .cost-included { padding: 2px 7px; font-size: 10px; }
 }
 
 /* ---------- 30-day paid pilot strip under the pricing cards ---------- */
@@ -3159,9 +3229,9 @@ html:has(.gx) body { background: #f8f7f4; }
 .gx .dark .eyebrow,
 .gx .pricing-x .eyebrow,
 .gx .pricing-title-2,
-.gx .cost-compare .eyebrow,
 .gx .pricing-x .fee-eyebrow,
 .gx .pricing-x .ref-card .eyebrow { color: #d4a853; }
+.gx .cost-compare .eyebrow { color: #e8c57b; }
 
 .gx .pricing-x { background: #111827; color: #ffffff; }
 .gx .pricing-x .plan {
@@ -3181,11 +3251,15 @@ html:has(.gx) body { background: #f8f7f4; }
 }
 .gx .pricing-x .plan .flag,
 .gx .pricing-x .plan .flag.popular,
-.gx .cost-badge,
 .gx .pilot-badge {
   background: #fdf8ec;
   color: #854d0e;
   box-shadow: inset 0 0 0 1px #d4a853;
+}
+.gx .cost-badge {
+  background: #e8f0f8;
+  color: #1e3a5f;
+  box-shadow: inset 0 0 0 1px #b4832c;
 }
 .gx .pricing-x .plan.featured .flag.rec {
   background: #fdf8ec;
@@ -3194,9 +3268,10 @@ html:has(.gx) body { background: #f8f7f4; }
 }
 .gx .pricing-x .plan.featured .price .amt,
 .gx .pricing-x .plan .per-day,
+.gx .pilot-bonus { color: #d4a853; }
 .gx .cost-included,
 .gx .cost-card-serma .cost-total-amt,
-.gx .pilot-bonus { color: #d4a853; }
+.gx .cost-card-serma .cost-total-label { color: #e8c57b; }
 .gx .pricing-x .plan .best-for,
 .gx .pricing-x .plan .closer,
 .gx .pricing-x .plan .inherits,
@@ -3220,10 +3295,13 @@ html:has(.gx) body { background: #f8f7f4; }
   background: #162c49 !important;
   color: #ffffff !important;
 }
-.gx .cost-card-serma,
 .gx .pilot-strip {
   background: #111827;
   box-shadow: inset 0 0 0 1px rgba(212, 168, 83, 0.45);
+}
+.gx .cost-card-serma {
+  background: #0f172a;
+  box-shadow: inset 0 0 0 1.5px #b4832c, 0 22px 48px -24px rgba(15, 23, 42, 0.7);
 }
 .gx .step-card.featured {
   background: #111827;
@@ -3350,7 +3428,7 @@ html:has(.gx) body { background: #e8f0f8; }
 .gx .cost-card-separate .cost-item-note,
 .gx .cost-card-separate .cost-total-label,
 .gx .cost-card-separate .cost-total-note {
-  color: #1e293b;
+  color: #1e3a5f;
 }
 .gx .hero .eyebrow,
 .gx .st-eyebrow,
@@ -3418,9 +3496,9 @@ html:has(.gx) body { background: #e8f0f8; }
 .gx .step-card.featured p { color: #e2e8f0; }
 .gx .pricing-x .eyebrow,
 .gx .pricing-title-2,
-.gx .cost-compare .eyebrow,
 .gx .pricing-x .fee-eyebrow,
 .gx .pricing-x .ref-card .eyebrow { color: #d4a853; }
+.gx .cost-compare .eyebrow { color: #e8c57b; }
 .gx .steps-strip li::after,
 .gx .step-card::before { box-shadow: 0 0 0 4px #e8f0f8; }
 .gx .work-filters button.on,
