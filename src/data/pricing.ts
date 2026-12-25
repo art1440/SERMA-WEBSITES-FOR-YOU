@@ -87,12 +87,12 @@ export const TIERS: Tier[] = [
     id: "foundation",
     name: { en: "Foundation", es: "Fundación" },
     tagline: {
-      en: "A custom site built for phones that turns searches into calls and quote requests.",
-      es: "Un sitio a medida, pensado para el teléfono, que convierte búsquedas en llamadas y cotizaciones.",
+      en: "High-Converting Website plus Missed-Call Text-Back, so searches and missed calls still reach you.",
+      es: "Sitio Web Que Trae Clientes y Mensaje por Llamada Perdida, para que las búsquedas y las llamadas perdidas sí le lleguen.",
     },
     bestFor: {
-      en: "Best for: a pro website that gets you found.",
-      es: "Ideal para: un sitio profesional para que lo encuentren.",
+      en: "Best for: a High-Converting Website that gets you found.",
+      es: "Ideal para: un Sitio Web Que Trae Clientes, para que lo encuentren.",
     },
     price: { amount: 149, from: false },
     closer: {
@@ -101,27 +101,22 @@ export const TIERS: Tier[] = [
     },
     features: [
       {
-        lead: { en: "Phone-ready site", es: "Sitio para el teléfono" },
-        en: "Custom pages that load fast and look sharp on mobile.",
-        es: "Páginas a medida, rápidas y claras en el celular.",
+        lead: { en: "High-Converting Website", es: "Sitio Web Que Trae Clientes" },
+        en: "Turns Google searches into phone calls and quote requests 24/7.",
+        es: "Convierte búsquedas en Google en llamadas y cotizaciones, las 24 horas.",
       },
       {
-        lead: { en: "Quote requests", es: "Pedidos de cotización" },
-        en: "New jobs land on your phone and email.",
-        es: "Los trabajos nuevos llegan a su teléfono y correo.",
+        lead: { en: "Missed-Call Text-Back", es: "Mensaje por Llamada Perdida" },
+        en: "Texts missed callers back in seconds so they book you, not your competitor.",
+        es: "Si pierde una llamada, el cliente recibe un mensaje en segundos para que le agende a usted.",
       },
       {
-        lead: { en: "Tap to call", es: "Llamada con un toque" },
-        en: "One tap for calls, maps, and socials.",
-        es: "Un toque para llamar, ver el mapa y las redes.",
-      },
-      {
-        lead: { en: "Google profile", es: "Perfil de Google" },
+        lead: { en: "Google Business Profile setup", es: "Perfil de Google listo" },
         en: "Setup so nearby searches can find you.",
         es: "Lo dejamos listo para que lo encuentren cuando busquen cerca.",
       },
       {
-        lead: { en: "Hosting and updates", es: "Hospedaje y cambios" },
+        lead: { en: "Hosting & updates", es: "Hospedaje y cambios" },
         en: "Security, hosting, and monthly edits included.",
         es: "Seguridad, hospedaje y cambios mensuales incluidos.",
       },
@@ -131,12 +126,12 @@ export const TIERS: Tier[] = [
     id: "local",
     name: { en: "Local Growth", es: "Crecimiento Local" },
     tagline: {
-      en: "The site plus the follow-up that brings customers back and fills the calendar.",
-      es: "El sitio, más el seguimiento que hace volver a sus clientes y llena la agenda.",
+      en: "Everything in Foundation, plus 5-Star Google Reviews and Repeat-Client Reminders.",
+      es: "Todo lo de Fundación, más Reseñas de 5 Estrellas y Recordatorios Para Regresar.",
     },
     bestFor: {
-      en: "Best for: more Google calls and repeat visits.",
-      es: "Ideal para: más llamadas y clientes que vuelven.",
+      en: "Best for: more Google calls and clients who come back.",
+      es: "Ideal para: más llamadas y clientes que regresan.",
     },
     kicker: { en: "Popular", es: "Popular" },
     cta: { en: "Request Free Preview", es: "Pida su vista previa gratis" },
@@ -149,22 +144,17 @@ export const TIERS: Tier[] = [
     },
     features: [
       {
-        lead: { en: "English and Spanish", es: "Inglés y español" },
-        en: "The whole site in both languages.",
-        es: "El sitio completo en los dos idiomas.",
+        lead: { en: "5-Star Google Reviews", es: "Reseñas de 5 Estrellas" },
+        en: "Sends automatic post-visit texts that grow your Google Maps ranking.",
+        es: "Después de cada visita sale un mensaje automático que le ayuda a subir en Google Maps.",
       },
       {
-        lead: { en: "Google review texts", es: "Mensajes de reseña" },
-        en: "Happy customers get a review request after a visit.",
-        es: "Los clientes contentos reciben un mensaje pidiendo reseña después de la visita.",
+        lead: { en: "Repeat-Client Reminders", es: "Recordatorios Para Regresar" },
+        en: "Brings regulars back automatically every 2 weeks (or on your schedule).",
+        es: "Trae de vuelta a sus clientes de siempre cada 2 semanas, o cuando usted lo indique.",
       },
       {
-        lead: { en: "One repeat-client system", es: "Un sistema para que vuelvan" },
-        en: "Pick rebooking texts, QR rewards, or missed-call text-back.",
-        es: "Elija mensajes para que vuelvan, recompensas QR o respuesta a llamadas perdidas.",
-      },
-      {
-        lead: { en: "Monthly report", es: "Informe mensual" },
+        lead: { en: "Monthly performance check-in", es: "Revisión mensual de resultados" },
         en: "Calls and results, in plain numbers.",
         es: "Llamadas y resultados, en números claros.",
       },
@@ -174,12 +164,12 @@ export const TIERS: Tier[] = [
     id: "partner",
     name: { en: "Revenue Partner", es: "Socio de Ingresos" },
     tagline: {
-      en: "Every follow-up working together, so past customers come back and new ones book faster.",
-      es: "Todo el seguimiento junto, para que vuelvan los clientes de antes y los nuevos reserven más rápido.",
+      en: "Everything in Local Growth, plus Slow-Day Promo Blasts and QR Loyalty Rewards.",
+      es: "Todo lo de Crecimiento Local, más Promos Para Días Flojos y Tarjeta de Lealtad QR.",
     },
     bestFor: {
-      en: "Best for: automated growth and rebooking.",
-      es: "Ideal para: crecimiento en automático y más citas.",
+      en: "Best for: filling slow days and turning visitors into regulars.",
+      es: "Ideal para: llenar días flojos y convertir visitas en clientes frecuentes.",
     },
     kicker: { en: "Best value", es: "Mejor valor" },
     price: { amount: 399, from: false },
@@ -191,36 +181,19 @@ export const TIERS: Tier[] = [
     },
     features: [
       {
-        en: "Automatic missed-call text-back so leads never call a competitor",
-        es: "Si pierde una llamada, el cliente recibe un mensaje automático para que no le llame a la competencia",
+        lead: { en: "Slow-Day Promo Blasts", es: "Promos Para Días Flojos" },
+        en: "Sends targeted text offers to past clients to fill empty chairs, tables, or schedules.",
+        es: "Manda ofertas por mensaje a clientes anteriores para llenar sillas, mesas o la agenda en días flojos.",
       },
       {
-        en: "All return systems running together: rebooking texts, Google reviews & slow-day promos",
-        es: "Todo junto: mensajes para que vuelvan, reseñas en Google y promociones para días flojos",
+        lead: { en: "QR Loyalty Rewards", es: "Tarjeta de Lealtad QR" },
+        en: "Scannable counter QR punch card. Contractors get Instant Quote & Owner Alert instead.",
+        es: "Código QR en el mostrador para que vuelvan. Los contratistas reciben Cotizaciones y Alerta al Dueño.",
       },
       {
-        en: "Same-day priority updates — text us a photo, price, or promo anytime",
-        es: "Cambios prioritarios el mismo día: mándenos una foto, un precio o una promo cuando quiera",
-      },
-      {
-        lead: { en: "QR rewards", es: "Recompensas QR" },
-        en: "Counter stands and a repeat-customer rewards card.",
-        es: "Letreros para el mostrador y una tarjeta de recompensas.",
-      },
-      {
-        lead: { en: "Maps visibility", es: "Visibilidad en Maps" },
-        en: "Help showing up on Google and Apple Maps.",
-        es: "Ayuda para aparecer en Google Maps y Apple Maps.",
-      },
-      {
-        lead: { en: "Weekly photos", es: "Fotos semanales" },
-        en: "Fresh photos keep the listing current.",
-        es: "Fotos nuevas para que el perfil se vea al día.",
-      },
-      {
-        lead: { en: "Call tracking", es: "Seguimiento de llamadas" },
-        en: "See the calls your site and Maps bring in.",
-        es: "Vea las llamadas que le traen su sitio y Maps.",
+        lead: { en: "Priority support & custom promos", es: "Soporte prioritario y promociones a su medida" },
+        en: "Same-day updates — text us a photo, price, or promo anytime.",
+        es: "Cambios el mismo día: mándenos una foto, un precio o una promo cuando quiera.",
       },
     ],
   },
@@ -362,7 +335,7 @@ export const ADDONS: Addon[] = [
     retention: true,
     includedOn: ["partner"],
     badge: { en: "Repeat visits", es: "Visitas repetidas" },
-    name: { en: "Automatic repeat-customer texts", es: "Mensajes automáticos para que vuelvan sus clientes" },
+    name: { en: "Repeat-Client Reminders", es: "Recordatorios Para Regresar" },
     note: {
       en: "Every two weeks, a text reminds barbershop and service clients to book again.",
       es: "Cada dos semanas, un mensaje les recuerda a sus clientes de barbería y servicios que vuelvan a reservar.",
@@ -373,7 +346,7 @@ export const ADDONS: Addon[] = [
     monthly: 75,
     includedOn: ["local", "partner"],
     badge: { en: "More 5-star reviews", es: "Más reseñas de 5 estrellas" },
-    name: { en: "Automatic Google review texts", es: "Mensajes automáticos de reseña en Google" },
+    name: { en: "5-Star Google Reviews", es: "Reseñas de 5 Estrellas" },
     note: {
       en: "Happy customers get an automatic text to leave a Google review after a visit.",
       es: "Después de una visita, el cliente contento recibe un mensaje automático para dejar una reseña en Google.",
@@ -385,7 +358,7 @@ export const ADDONS: Addon[] = [
     retention: true,
     includedOn: ["partner"],
     badge: { en: "Repeat customers", es: "Clientes que vuelven" },
-    name: { en: "QR Loyalty Rewards & Physical Stands", es: "Recompensas QR y letreros para el mostrador" },
+    name: { en: "QR Loyalty Rewards", es: "Tarjeta de Lealtad QR" },
     note: {
       en: "Branded countertop/mirror QR stands and repeat-customer rewards card for restaurants, food trucks, and barbershops.",
       es: "Letreros QR con su marca para el mostrador o el espejo, y tarjeta de recompensas para restaurantes, food trucks y barberías.",
@@ -397,7 +370,7 @@ export const ADDONS: Addon[] = [
     retention: true,
     includedOn: ["partner"],
     badge: { en: "Stop losing calls", es: "No pierda más llamadas" },
-    name: { en: "Missed-Call Text-Back", es: "Respuesta a llamadas perdidas" },
+    name: { en: "Missed-Call Text-Back", es: "Mensaje por Llamada Perdida" },
     note: {
       en: "Replies in seconds when you miss a call, so the customer doesn't call the next shop.",
       es: "Si pierde una llamada, el cliente recibe un mensaje en segundos para que no le llame al de al lado.",
@@ -408,7 +381,7 @@ export const ADDONS: Addon[] = [
     monthly: 60,
     includedOn: ["partner"],
     badge: { en: "Fill slow days", es: "Llene los días flojos" },
-    name: { en: "Slow-day promo texts", es: "Mensajes para días flojos" },
+    name: { en: "Slow-Day Promo Blasts", es: "Promos Para Días Flojos" },
     note: {
       en: "Same-day text offers to past customers to fill empty chairs or slow weekday tables.",
       es: "Ofertas por mensaje a clientes anteriores para llenar sillas vacías o mesas flojas entre semana, el mismo día.",

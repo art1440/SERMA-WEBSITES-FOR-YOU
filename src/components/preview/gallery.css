@@ -658,10 +658,10 @@ html:has(.gx) #porque {
   .gx .why-card, .gx .why-card:hover { transform: none; }
 }
 
-/* ---------- Services by business type ---------- */
+/* ---------- What Serma Builds & Runs For You ---------- */
 .gx .services {
   padding-bottom: clamp(56px, 7vw, 88px);
-  background: #f8f7f4;
+  background: #e8f0f8;
 }
 .gx .svc-tabs {
   display: grid;
@@ -751,7 +751,7 @@ html:has(.gx) #porque {
   .gx .svc-payback { align-items: stretch; }
   .gx .svc-actions { width: 100%; flex-direction: column; }
   .gx .svc-actions .pill { flex: none; width: 100%; white-space: nowrap; }
-  .gx .why, .gx .services { padding-bottom: 168px; }
+  .gx .why, .gx .services { padding-bottom: 88px; }
 }
 
 /* ---------- Work: photo tiles ---------- */
@@ -1490,7 +1490,7 @@ html:has(.gx) #porque {
 @media (max-width: 760px) {
   .gx {
     overflow-x: clip;
-    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
     background: var(--parchment);
   }
   .gx .wrap, .gx .narrow { width: min(1180px, 100% - 32px); }
@@ -1595,22 +1595,25 @@ html:has(.gx) #porque {
   .gx .foot { padding-bottom: 28px; }
 
   .gx .dock {
-    display: flex; position: fixed; z-index: 45; left: 12px; right: 12px;
-    bottom: calc(10px + env(safe-area-inset-bottom));
-    gap: 8px; padding: 8px; border-radius: 999px;
-    background: #0f172a; box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+    display: flex; position: fixed; z-index: 45; left: 10px; right: 10px;
+    bottom: max(4px, env(safe-area-inset-bottom));
+    gap: 6px; padding: 4px; border-radius: 999px;
+    background: rgba(15, 23, 42, 0.88);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    backdrop-filter: saturate(160%) blur(14px);
+    box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.45);
   }
-  .gx .dock .pill { flex: 1; min-height: 48px; background: #1e3a5f; color: #0f172a; }
+  .gx .dock .pill { flex: 1; min-height: 40px; padding: 8px 14px; font-size: 15px; background: #1e3a5f; color: #ffffff; }
   .gx .dock-call {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    min-width: 96px; min-height: 48px; padding: 0 16px; border-radius: 999px;
-    background: rgba(255, 255, 255, 0.12); color: #e7e5e0; font-weight: 650;
+    min-width: 84px; min-height: 40px; padding: 0 14px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12); color: #e7e5e0; font-size: 15px; font-weight: 650;
   }
 }
 
 @media (max-width: 760px) {
   html:has(.gx) {
-    scroll-padding-bottom: calc(88px + env(safe-area-inset-bottom));
+    scroll-padding-bottom: calc(60px + env(safe-area-inset-bottom));
   }
 }
 @media (max-width: 760px) and (prefers-reduced-motion: reduce) {
@@ -3638,7 +3641,7 @@ html:has(.gx) body { background: #e8f0f8; }
 @media (max-width: 760px) {
   .gx section.why {
     padding-top: 96px;
-    padding-bottom: 168px;
+    padding-bottom: 88px;
   }
   .gx section.why .why-grid { grid-template-columns: 1fr; gap: 16px; margin-top: 28px; }
   .gx section.why .why-card { padding: 20px 18px 18px; }
@@ -3658,4 +3661,141 @@ html:has(.gx) body { background: #e8f0f8; }
   .gx section.why .why-card,
   .gx section.why .why-card:hover,
   .gx section.why .why-roi-cta { transform: none; }
+}
+
+/* ---------- Six-service lineup: website + the 5 live demo systems ---------- */
+.gx .services {
+  background: #e8f0f8;
+  color: #0b1220;
+}
+.gx .services .h2,
+.gx .svc-item h3 { color: #0b1220; }
+.gx .services .lead,
+.gx .svc-item p { color: #1e293b; }
+.gx .svc-works {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 8px;
+  margin: 18px auto 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px #cbd5e1;
+  font-size: 14px;
+  line-height: 1.35;
+  color: #1e293b;
+}
+.gx .svc-works strong {
+  color: #1e3a5f;
+  font-weight: 800;
+}
+.gx .svc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+.gx .svc-item {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 20px 20px 18px;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px #cbd5e1, 0 16px 36px -24px rgba(15, 23, 42, 0.22);
+}
+.gx .svc-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.gx .svc-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #1e3a5f;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+.gx .svc-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #e8f0f8;
+  color: #1e3a5f;
+}
+.gx .svc-item h3 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.gx .svc-item > p {
+  margin: 8px 0 0;
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+.gx .svc-note {
+  margin-top: 10px !important;
+  font-size: 13.5px !important;
+  font-weight: 700;
+  color: #1e3a5f !important;
+}
+.gx .svc-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+.gx .svc-cta .pill {
+  min-height: 48px;
+  padding: 12px 24px;
+  font-weight: 800;
+  background: #1e3a5f;
+  color: #ffffff;
+}
+.gx .svc-cta .pill:hover { background: #162c49; }
+
+@media (max-width: 980px) {
+  .gx .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .gx .svc-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 22px; }
+  .gx .svc-item { padding: 18px 16px 16px; }
+  .gx .svc-works { width: 100%; border-radius: 16px; }
+  .gx .svc-cta .pill { width: 100%; }
+  .gx .services { padding-bottom: 88px; }
+  .gx .dock {
+    left: 10px;
+    right: 10px;
+    bottom: max(4px, env(safe-area-inset-bottom));
+    gap: 6px;
+    padding: 4px;
+    background: rgba(15, 23, 42, 0.88);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    backdrop-filter: saturate(160%) blur(14px);
+    box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.45);
+  }
+  .gx .dock .pill {
+    min-height: 40px;
+    padding: 8px 14px;
+    font-size: 15px;
+    background: #1e3a5f;
+    color: #ffffff;
+  }
+  .gx .dock-call {
+    min-width: 84px;
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 15px;
+  }
 }

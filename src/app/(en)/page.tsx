@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     siteName: "SermaWebDesign",
     title: "You manage the business. We manage the systems.",
     description:
-      "Websites, automatic booking, Google reviews, and client follow-up built to bring you more calls and repeat customers — all handled for you.",
+      "High-Converting Website, Missed-Call Text-Back, 5-Star Google Reviews, and automatic follow-up — all handled for you.",
     url: `${siteUrl}${BASE_PATH}/`,
     locale: "en_US",
     alternateLocale: ["es_US"],
