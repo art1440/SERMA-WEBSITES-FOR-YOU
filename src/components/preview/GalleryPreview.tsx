@@ -643,44 +643,70 @@ const WHY_MARKS = [
   { Icon: Globe, tone: "emerald" },
 ] as const;
 
+function highlightRoi(text: string) {
+  return text.split(/(\d+)/).map((part, i) =>
+    /^\d+$/.test(part) ? (
+      <strong key={`${part}-${i}`} className="why-roi-num">
+        {part}
+      </strong>
+    ) : (
+      part
+    ),
+  );
+}
+
 function Why() {
   const { c } = useCopy();
   return (
-    <section id="why" className="tile why" aria-labelledby="why-title">
+    <section id="why" className="tile why" aria-labelledby="why-title" data-nav-dark>
       <span id="why-serma" className="anchor-alias" aria-hidden="true" />
+      <span id="porque" className="anchor-alias" aria-hidden="true" />
       <div className="wrap">
         <Rise className="center">
-          <p className="eyebrow">{c.whyEyebrow}</p>
-          <h2 id="why-title" className="h2" style={{ marginTop: 10 }}>
+          <p className="eyebrow why-eyebrow">{c.whyEyebrow}</p>
+          <h2 id="why-title" className="h2">
             {c.whyTitle}
           </h2>
-          <p className="lead" style={{ marginTop: 16 }}>
-            {c.whyLead}
-          </p>
+          <p className="lead">{c.whyLead}</p>
         </Rise>
         <div className="why-grid">
           {c.whyRows.map((row, i) => {
             const mark = WHY_MARKS[i] ?? WHY_MARKS[0];
             const Icon = mark.Icon;
+            const num = String(i + 1).padStart(2, "0");
             return (
               <Rise key={row.leak}>
-                <article className={`why-card tone-${mark.tone}`}>
+                <article className="why-card">
                   <div className="why-card-top">
-                    <span className="why-icon" aria-hidden="true">
-                      <Icon size={20} strokeWidth={1.9} />
-                    </span>
+                    <div className="why-card-id">
+                      <span className="why-num">{num}</span>
+                      <span className="why-icon" aria-hidden="true">
+                        <Icon size={20} strokeWidth={2} />
+                      </span>
+                    </div>
                     <span className="why-tag">{row.tag}</span>
                   </div>
-                  <p className="why-kicker">{c.whyLeak}</p>
-                  <h3>{row.leak}</h3>
-                  <p className="why-kicker fix">{c.whyFix}</p>
-                  <p>{row.fix}</p>
+                  <div className="why-leak">
+                    <p className="why-kicker">{c.whyLeak}</p>
+                    <h3>{row.leak}</h3>
+                  </div>
+                  <div className="why-fix">
+                    <p className="why-kicker fix">{c.whyFix}</p>
+                    <p className="why-fix-copy">{row.fix}</p>
+                  </div>
                 </article>
               </Rise>
             );
           })}
         </div>
-        <p className="why-roi">{c.whyRoi}</p>
+        <Rise>
+          <div className="why-roi">
+            <p className="why-roi-copy">{highlightRoi(c.whyRoi)}</p>
+            <a className="why-roi-cta" href={c.whyCtaHref} target="_blank" rel="noopener noreferrer">
+              {c.whyCta}
+            </a>
+          </div>
+        </Rise>
       </div>
     </section>
   );
