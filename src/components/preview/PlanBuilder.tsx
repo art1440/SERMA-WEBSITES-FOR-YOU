@@ -288,9 +288,9 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
     const update = () => {
       const rect = section.getBoundingClientRect();
       const vh = window.innerHeight;
-      // Keep the floating total inside the builder: hide it while only a sliver peeks in
-      // from the pricing cards above or the sections below.
-      setInBuilder(rect.top < vh - 120 && rect.bottom > 120);
+      // Show the floating total only while the visitor is inside the builder,
+      // not while the pricing cards above or the sections below still fill the screen.
+      setInBuilder(rect.top < vh * 0.55 && rect.bottom > vh * 0.35);
     };
     update();
     const io = new IntersectionObserver(update, { threshold: [0, 0.05, 0.15, 0.35, 0.6, 1] });
