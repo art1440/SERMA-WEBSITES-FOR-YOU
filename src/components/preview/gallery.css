@@ -3780,14 +3780,23 @@ html:has(.gx) body { background: #e8f0f8; }
 }
 .gx .hero-demo-link:hover { background: #162c49; color: #ffffff; }
 @media (max-width: 760px) {
+  .gx .hero-layout { gap: 12px; padding-bottom: 12px; }
+  .gx .hero-title { margin-top: 8px; }
+  .gx .hero-copy .display { font-size: clamp(30px, 8.6vw, 38px); }
+  .gx .hero .lead,
+  .gx .hero .hero-promise { font-size: 16px; margin-top: 12px; }
+  .gx .hero-copy .ctas { margin-top: 14px; }
+  .gx .hero-proof { gap: 10px; }
   .gx .hero-proof-card { border-radius: 18px; }
   .gx .hero-rank { padding: 12px; gap: 10px; }
   .gx .hero-rank-badge { min-width: 36px; height: 36px; border-radius: 10px; font-size: 14px; }
   .gx .hero-rank-copy strong { font-size: 15px; }
   .gx .hero-rank-copy span { font-size: 13px; }
-  .gx .hero-live-row { padding: 11px 6px; gap: 10px; }
+  .gx .hero-live-row { padding: 10px 6px; gap: 10px; }
   .gx .hero-live-icon { width: 34px; height: 34px; border-radius: 10px; }
   .gx .hero-live-row strong { font-size: 15px; }
   .gx .hero-live-row > div > span { font-size: 14px; }
   .gx .hero-demo-link { width: 100%; }
+  /* Spanish copy is longer; the demo link under the card already covers this action. */
+  html[lang="es"] .gx .hero-price { display: none; }
 }
