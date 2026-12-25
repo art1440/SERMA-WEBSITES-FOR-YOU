@@ -232,8 +232,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       es: "¿Qué paquete me conviene?",
     },
     a: {
-      en: "Foundation ({foundation}/mo) is a phone-ready site that turns searches into calls. Local Growth ({local}/mo) adds English and Spanish, automatic review texts, one way to bring customers back, and a monthly report. Revenue Partner ({partner}/mo) runs every follow-up together. Each plan has a one-time build fee quoted for your business. Not sure? Request the free preview and we’ll tell you which one fits.",
-      es: "Fundación ({foundation}/mes) es un sitio para el celular que convierte búsquedas en llamadas. Crecimiento Local ({local}/mes) suma inglés y español, mensajes automáticos de reseña, una forma de que vuelvan sus clientes e informe mensual. Socio de Ingresos ({partner}/mes) pone todo el seguimiento a trabajar junto. Cada plan lleva un pago único por hacer el sitio, cotizado para su negocio. ¿No está seguro? Pida la vista previa gratis y le decimos cuál le conviene.",
+      en: "Foundation ({foundation}/mo) is a High-Converting Website plus Missed-Call Text-Back. Local Growth ({local}/mo) adds 5-Star Google Reviews, Repeat-Client Reminders, and a monthly performance check-in. Revenue Partner ({partner}/mo) adds Slow-Day Promo Blasts and QR Loyalty Rewards. Each plan has a one-time build fee quoted for your business. Not sure? Request the free preview and we’ll tell you which one fits.",
+      es: "Fundación ({foundation}/mes) es un Sitio Web Que Trae Clientes, más Mensaje por Llamada Perdida. Crecimiento Local ({local}/mes) suma Reseñas de 5 Estrellas, Recordatorios Para Regresar y una revisión mensual de resultados. Socio de Ingresos ({partner}/mes) suma Promos Para Días Flojos y Tarjeta de Lealtad QR. Cada plan lleva un pago único por hacer el sitio, cotizado para su negocio. ¿No está seguro? Pida la vista previa gratis y le decimos cuál le conviene.",
     },
   },
   {

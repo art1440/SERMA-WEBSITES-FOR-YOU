@@ -292,9 +292,9 @@ export const PROMISES: Promise[] = [
 /* ------------------------------------------------------------------ Plan builder */
 
 /**
- * Add-ons for the "Build your plan" panel under the packages. Local Growth and Revenue Partner
- * already include some of these; the builder shows them as Included. Local Growth includes one
- * retention system of the owner's choice. Prices are whole US dollars a month.
+ * Add-ons for the "Build your plan" panel under the packages. Each plan already includes the
+ * services named on its pricing card; the builder shows those as Included. Prices are whole US
+ * dollars a month.
  */
 export type AddonId =
   | "rebooking"
@@ -307,16 +307,12 @@ export type AddonId =
   | "tracking"
   | "spanish";
 
-export type RetentionId = "rebooking" | "loyalty" | "textback";
-
-export const RETENTION_IDS: RetentionId[] = ["rebooking", "loyalty", "textback"];
-
 export type Addon = {
   id: AddonId;
   name: L10n;
   note: L10n;
   monthly: number;
-  /** Plans that already include this add-on. Local Growth's one retention pick is handled separately. */
+  /** Plans that already include this add-on. */
   includedOn?: Tier["id"][];
   /** Plans that can't take it. */
   notOn?: Tier["id"][];
@@ -324,16 +320,13 @@ export type Addon = {
   badge?: L10n;
   /** Gets a full-width, highlighted tile in the builder. */
   featured?: boolean;
-  /** True for the three retention systems Local Growth lets the owner choose from. */
-  retention?: boolean;
 };
 
 export const ADDONS: Addon[] = [
   {
     id: "rebooking",
     monthly: 75,
-    retention: true,
-    includedOn: ["partner"],
+    includedOn: ["local", "partner"],
     badge: { en: "Repeat visits", es: "Visitas repetidas" },
     name: { en: "Repeat-Client Reminders", es: "Recordatorios Para Regresar" },
     note: {
@@ -355,7 +348,6 @@ export const ADDONS: Addon[] = [
   {
     id: "loyalty",
     monthly: 85,
-    retention: true,
     includedOn: ["partner"],
     badge: { en: "Repeat customers", es: "Clientes que vuelven" },
     name: { en: "QR Loyalty Rewards", es: "Tarjeta de Lealtad QR" },
@@ -367,8 +359,7 @@ export const ADDONS: Addon[] = [
   {
     id: "textback",
     monthly: 75,
-    retention: true,
-    includedOn: ["partner"],
+    includedOn: ["foundation", "local", "partner"],
     badge: { en: "Stop losing calls", es: "No pierda más llamadas" },
     name: { en: "Missed-Call Text-Back", es: "Mensaje por Llamada Perdida" },
     note: {
@@ -430,11 +421,10 @@ export const ADDONS: Addon[] = [
   },
 ];
 
-/** True when this add-on is already covered by the chosen plan (and Local Growth's retention pick). */
-export function addonIncluded(plan: Tier["id"], addon: Addon, retention: RetentionId = "rebooking"): boolean {
+/** True when this add-on is already covered by the chosen plan. */
+export function addonIncluded(plan: Tier["id"], addon: Addon): boolean {
   if (addon.notOn?.includes(plan)) return false;
-  if (addon.includedOn?.includes(plan)) return true;
-  return plan === "local" && !!addon.retention && addon.id === retention;
+  return !!addon.includedOn?.includes(plan);
 }
 
 /** One-time extras: paid once, on top of the build fee. */
@@ -501,11 +491,7 @@ export type PlanChoice = {
   once?: OnceId[];
   /** The build fee Serma quoted, typed in by the client to see the full schedule. Optional. */
   buildFee?: number;
-  /** Local Growth includes one retention system. Ignored on other plans. */
-  retention?: RetentionId;
 };
-
-const retentionOf = (c: PlanChoice): RetentionId => c.retention ?? "rebooking";
 
 /**
  * Stripe Payment Links charge only the selected base monthly plan. Show a note
@@ -513,11 +499,10 @@ const retentionOf = (c: PlanChoice): RetentionId => c.retention ?? "rebooking";
  * yearly prepay, one-time extras, or a build-fee option.
  */
 export function stripePayNeedsNote(c: PlanChoice): boolean {
-  const retention = retentionOf(c);
   const paidAddons = c.addons.some((id) => {
     const addon = ADDONS.find((a) => a.id === id);
     if (!addon || addon.notOn?.includes(c.plan)) return false;
-    return !addonIncluded(c.plan, addon, retention);
+    return !addonIncluded(c.plan, addon);
   });
   return (
     paidAddons ||
@@ -592,15 +577,14 @@ const nextPlan = (id: Tier["id"]): Tier["id"] | null => (id === "foundation" ? "
 /** Prices a plan choice. Pure, so the panel and the enquiry summary always agree. */
 export function quote(c: PlanChoice, locale: Locale = "en") {
   const main = tier(c.plan);
-  const retention = retentionOf(c);
   const planLabel = locale === "es" ? `Plan ${main.name.es}` : `${main.name.en} plan`;
   const lines: QuoteLine[] = [{ key: "plan", label: planLabel, amount: main.price.amount }];
   // Included extras are listed even if the visitor did not tap them, so the plan's value is visible.
   const usable = ADDONS.filter(
-    (a) => (c.addons.includes(a.id) || addonIncluded(c.plan, a, retention)) && !a.notOn?.includes(c.plan),
+    (a) => (c.addons.includes(a.id) || addonIncluded(c.plan, a)) && !a.notOn?.includes(c.plan),
   );
   for (const a of usable) {
-    const included = addonIncluded(c.plan, a, retention);
+    const included = addonIncluded(c.plan, a);
     lines.push({ key: a.id, label: a.name[locale], amount: included ? 0 : a.monthly, included });
   }
   c.extraSites.forEach((id, i) => {
@@ -616,12 +600,12 @@ export function quote(c: PlanChoice, locale: Locale = "en") {
   const prepay = c.prepay && c.term !== "flex";
   const upgrade = nextPlan(c.plan);
   const upgradeExtras = upgrade
-    ? usable.filter((a) => addonIncluded(upgrade, a, retention) && !addonIncluded(c.plan, a, retention))
+    ? usable.filter((a) => addonIncluded(upgrade, a) && !addonIncluded(c.plan, a))
     : [];
   const extrasCost = upgradeExtras.reduce((s, a) => s + a.monthly, 0);
   const upgradePrice = upgrade ? tier(upgrade).price.amount : 0;
   const switchGap = !upgrade || upgradeExtras.length === 0 ? null : main.price.amount + extrasCost - upgradePrice;
-  const includedValue = ADDONS.filter((a) => addonIncluded(c.plan, a, retention)).reduce((s, a) => s + a.monthly, 0);
+  const includedValue = ADDONS.filter((a) => addonIncluded(c.plan, a)).reduce((s, a) => s + a.monthly, 0);
   const oneTime = ONCE.filter((o) => c.once?.includes(o.id)).map((o) => ({ key: o.id, label: o.name[locale], amount: o.price }));
   const oneTimeTotal = oneTime.reduce((s, o) => s + o.amount, 0);
   const fee = c.buildFee && c.buildFee > 0 && c.buildFee <= MAX_BUILD_FEE ? Math.round(c.buildFee) : 0;

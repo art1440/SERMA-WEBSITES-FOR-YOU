@@ -10,7 +10,6 @@ import {
   MAX_BUILD_FEE,
   MAX_SITES,
   ONCE,
-  RETENTION_IDS,
   parseFee,
   PREPAY_MONTHS,
   TERMS,
@@ -27,7 +26,6 @@ import {
   type BuildPayId,
   type OnceId,
   type PlanChoice,
-  type RetentionId,
   type TermId,
   type Tier,
 } from "@/data/pricing";
@@ -69,8 +67,6 @@ const COPY = {
     hintLocal: "Everything in Foundation, plus 5-Star Google Reviews, Repeat-Client Reminders, and a monthly performance check-in.",
     hintFoundation: "High-Converting Website, Missed-Call Text-Back, Google Business Profile setup, and hosting & updates.",
     needsBigger: "Included on a higher plan",
-    retentionTitle: "One way to bring customers back",
-    retentionHint: "Local Growth includes one. Pick the one that matches how your customers return.",
     included: "Included",
     sitesHint: "Every extra site costs less, and each one can be on any package.",
     sitesGroup: "Number of sites",
@@ -139,8 +135,6 @@ const COPY = {
     hintLocal: "Todo lo de Fundación, más Reseñas de 5 Estrellas, Recordatorios Para Regresar y una revisión mensual de resultados.",
     hintFoundation: "Sitio Web Que Trae Clientes, Mensaje por Llamada Perdida, perfil de Google listo, hospedaje y cambios.",
     needsBigger: "Incluido en un plan más alto",
-    retentionTitle: "Una forma de que vuelvan sus clientes",
-    retentionHint: "Crecimiento Local incluye una. Elija la que mejor vaya con cómo vuelven sus clientes.",
     included: "Incluido",
     sitesHint: "Cada sitio extra cuesta menos, y cada uno puede ir en cualquier paquete.",
     sitesGroup: "Número de sitios",
@@ -210,8 +204,6 @@ type Props = {
   onAddons?: Dispatch<SetStateAction<AddonId[]>>;
   once?: OnceId[];
   onOnce?: Dispatch<SetStateAction<OnceId[]>>;
-  retention?: RetentionId;
-  onRetention?: (id: RetentionId) => void;
 };
 
 function Tick() {
@@ -280,9 +272,6 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
   const [ownOnce, setOwnOnce] = useState<OnceId[]>([]);
   const once = shared.once ?? ownOnce;
   const setOnce = shared.onOnce ?? setOwnOnce;
-  const [ownRetention, setOwnRetention] = useState<RetentionId>("rebooking");
-  const retention = shared.retention ?? ownRetention;
-  const setRetention = shared.onRetention ?? setOwnRetention;
 
   // The build fee the client was quoted, as typed. Also prefilled from a link: ?fee=1500#build
   const [feeText, setFeeText] = useState("");
@@ -295,7 +284,7 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
   const feeTooBig = Number.isFinite(feeNum) && feeNum > MAX_BUILD_FEE;
   const buildFee = Number.isFinite(feeNum) && feeNum > 0 && !feeTooBig ? feeNum : undefined;
 
-  const choice: PlanChoice = { plan, addons, extraSites, term, prepay, buildPay, once, buildFee, retention };
+  const choice: PlanChoice = { plan, addons, extraSites, term, prepay, buildPay, once, buildFee };
   const q = quote(choice, locale);
   const upgradeName = q.upgradeTo ? name(q.upgradeTo) : "";
   const upgradePrice = q.upgradeTo ? tierOf(q.upgradeTo).price.amount : 0;
@@ -353,31 +342,10 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
             <p className="b-step-title">
               <span className="b-num">2</span> {T.s2}
             </p>
-            {plan === "local" ? (
-              <div className="b-retention">
-                <p className="b-label">{T.retentionTitle}</p>
-                <p className="b-hint" style={{ marginTop: 0 }}>
-                  {T.retentionHint}
-                </p>
-                <Seg
-                  id="retention"
-                  label={T.retentionTitle}
-                  value={retention}
-                  onChange={setRetention}
-                  options={RETENTION_IDS.map((id) => ({
-                    id,
-                    label:
-                      locale === "es"
-                        ? { rebooking: "Recordatorios Para Regresar", loyalty: "Tarjeta de Lealtad QR", textback: "Mensaje por Llamada Perdida" }[id]
-                        : { rebooking: "Repeat-Client Reminders", loyalty: "QR Loyalty Rewards", textback: "Missed-Call Text-Back" }[id],
-                  }))}
-                />
-              </div>
-            ) : null}
             <div className="b-addons">
               {ADDONS.map((a, i) => {
                 const blocked = a.notOn?.includes(plan);
-                const included = addonIncluded(plan, a, retention);
+                const included = addonIncluded(plan, a);
                 const on = !blocked && (included || addons.includes(a.id));
                 return (
                   <button

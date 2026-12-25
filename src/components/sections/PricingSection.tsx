@@ -15,7 +15,7 @@ import { siteConfig } from "@/config/site";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMotionPause } from "@/context/MotionPauseContext";
 import { useScene } from "@/context/SceneContext";
-import { BUILD_FEE, PROMISES, STRIPE_PAY, TIERS, approxPerDay, priceTokens, spokenPrice, type AddonId, type OnceId, type RetentionId, type Tier } from "@/data/pricing";
+import { BUILD_FEE, PROMISES, STRIPE_PAY, TIERS, approxPerDay, priceTokens, spokenPrice, type AddonId, type OnceId, type Tier } from "@/data/pricing";
 import { PriceAnchor } from "./PriceAnchor";
 import { fill } from "@/i18n/types";
 import { EASE_EDITORIAL, SPRING_SNAPPY } from "@/lib/motion";
@@ -242,7 +242,6 @@ export function PricingSection() {
   const [builderPlan, setBuilderPlan] = useState<Tier["id"]>("local");
   const [addons, setAddons] = useState<AddonId[]>([]);
   const [once, setOnce] = useState<OnceId[]>([]);
-  const [retention, setRetention] = useState<RetentionId>("rebooking");
   const mailto = `mailto:${siteConfig.contactEmail}?subject=${encodeURIComponent(p.emailSubject)}&body=${encodeURIComponent(p.emailBody)}`;
   const phone = siteConfig.contactPhone;
 
@@ -317,8 +316,6 @@ export function PricingSection() {
               onAddons={setAddons}
               once={once}
               onOnce={setOnce}
-              retention={retention}
-              onRetention={setRetention}
               href="#enquiry-form"
               onSend={(tier, summary, e) => {
                 e.preventDefault();

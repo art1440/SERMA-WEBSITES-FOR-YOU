@@ -33,7 +33,7 @@ import { contractor } from "@/data/demos/contractor";
 import { restaurant } from "@/data/demos/restaurant";
 import { salon } from "@/data/demos/salon";
 import { service } from "@/data/demos/service";
-import { BUILD_FEE, STRIPE_PAY, TIERS, approxPerDay, usd, type AddonId, type OnceId, type RetentionId, type Tier } from "@/data/pricing";
+import { BUILD_FEE, STRIPE_PAY, TIERS, approxPerDay, usd, type AddonId, type OnceId, type Tier } from "@/data/pricing";
 import { fill, type Locale } from "@/i18n/types";
 import { asset } from "@/lib/asset";
 import { writeLangPref } from "@/lib/langPref";
@@ -967,7 +967,6 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
   const [builderOpen, setBuilderOpen] = useState(false);
   const [addons, setAddons] = useState<AddonId[]>([]);
   const [once, setOnce] = useState<OnceId[]>([]);
-  const [retention, setRetention] = useState<RetentionId>("rebooking");
 
   const pickGoal = (id: Tier["id"]) => {
     setGoal(id);
@@ -1134,8 +1133,6 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
               onAddons={setAddons}
               once={once}
               onOnce={setOnce}
-              retention={retention}
-              onRetention={setRetention}
               href={PREVIEW_CTA}
               onSend={(tier, summary) => onChoose({ tier, summary })}
             />
