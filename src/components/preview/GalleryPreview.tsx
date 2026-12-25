@@ -325,6 +325,7 @@ const LIVE_ICONS = [PhoneMissed, CalendarClock, Star] as const;
 function Hero({ reduce }: { reduce: boolean }) {
   const { locale, c } = useCopy();
   const still = reduce;
+  const phone = siteConfig.contactPhone;
 
   return (
     <section className={`hero${still ? " static" : ""}`} aria-labelledby="hero-title">
@@ -405,28 +406,51 @@ function Hero({ reduce }: { reduce: boolean }) {
             </motion.div>
           </div>
 
-        <motion.ul
-          className="hero-live"
-          aria-label={c.heroLiveLabel}
+        <motion.div
+          className="hero-proof"
           initial={still ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: EASE, delay: 0.45 }}
         >
-          {c.heroLive.map((item, i) => {
-            const Icon = LIVE_ICONS[i] ?? Star;
-            return (
-              <li key={item.kicker} className={`hero-live-card live-${i + 1}`}>
-                <span className="hero-live-icon" aria-hidden="true">
-                  <Icon size={18} strokeWidth={2} />
-                </span>
-                <div>
-                  <strong>{item.kicker}</strong>
-                  <span>{item.text}</span>
-                </div>
-              </li>
-            );
-          })}
-        </motion.ul>
+          <div className="hero-proof-card">
+            <div className="hero-rank">
+              <span className="hero-rank-badge">{c.heroRank}</span>
+              <div className="hero-rank-copy">
+                <strong>{c.heroBiz}</strong>
+                <span>{c.heroBizMeta}</span>
+              </div>
+              {phone ? (
+                <a className="hero-rank-call" href={`tel:${phone.e164}`}>
+                  {c.call}
+                </a>
+              ) : (
+                <span className="hero-rank-call">{c.call}</span>
+              )}
+            </div>
+            <ul className="hero-live" aria-label={c.heroLiveLabel}>
+              {c.heroLive.map((item, i) => {
+                const Icon = LIVE_ICONS[i] ?? Star;
+                return (
+                  <li key={item.kicker} className="hero-live-row">
+                    <span className="hero-live-icon" aria-hidden="true">
+                      <Icon size={18} strokeWidth={2} />
+                    </span>
+                    <div>
+                      <p className="hero-live-top">
+                        <strong>{item.kicker}</strong>
+                        <span className="hero-live-time">{item.time}</span>
+                      </p>
+                      <span>{item.text}</span>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+          <a href={c.heroDemoHref} className="hero-demo-link" target="_blank" rel="noopener noreferrer">
+            {c.heroDemoBelow}
+          </a>
+        </motion.div>
         </MotionConfig>
       </div>
       <div className="hero-marquee" aria-label={c.marquee(c.businesses.join(", "))} role="img">
