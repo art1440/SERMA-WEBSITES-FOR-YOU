@@ -196,7 +196,8 @@ html:has(.gx) #enquire {
 html:has(.gx) #why,
 html:has(.gx) #why-serma,
 html:has(.gx) #porque {
-  scroll-margin-top: 28px;
+  /* Cancel the extra 84px scroll padding so the charcoal band sits flush under the 52px bar. */
+  scroll-margin-top: -32px;
 }
 .gx .anchor-alias {
   display: block;
@@ -223,7 +224,7 @@ html:has(.gx) #porque {
   html:has(.gx) #why,
   html:has(.gx) #why-serma,
   html:has(.gx) #porque {
-    scroll-margin-top: 32px;
+    scroll-margin-top: -36px;
   }
   .gx .nav-why {
     display: inline-flex;
@@ -3602,6 +3603,7 @@ html:has(.gx) body { background: #e8f0f8; }
 .gx section.why .why-roi-copy {
   margin: 0;
   flex: 1 1 280px;
+  min-width: 0;
   font-size: clamp(18px, 2vw, 24px);
   font-weight: 800;
   line-height: 1.35;
@@ -3644,9 +3646,11 @@ html:has(.gx) body { background: #e8f0f8; }
   .gx section.why .why-roi {
     flex-direction: column;
     align-items: stretch;
+    justify-content: flex-start;
+    gap: 16px;
     padding: 20px 18px;
   }
-  .gx section.why .why-roi-copy { font-size: 18px; }
+  .gx section.why .why-roi-copy { flex: none; font-size: 18px; }
   .gx section.why .why-roi-cta { width: 100%; white-space: normal; text-align: center; }
 }
 @media (hover: none) { .gx section.why .why-card:hover { transform: none; } }
