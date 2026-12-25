@@ -113,8 +113,10 @@ export const GALLERY = {
     whyEyebrow: "Why Serma",
     whyTitle: "Why your business needs Serma.",
     whyLead: "Good customers slip away while you work. We plug every leak automatically, so you keep the jobs.",
-    whyLeak: "The leak",
+    whyLeak: "What you're losing",
     whyFix: "How Serma fixes it",
+    whyCta: "See All 5 Systems Live →",
+    whyCtaHref: "https://serma-rewards-hub.netlify.app/demo",
     whyRows: [
       {
         leak: "Missed calls on the job",
@@ -476,6 +478,8 @@ export const GALLERY = {
     whyLead: "Mientras usted trabaja, se le van clientes buenos. Cerramos cada pérdida en automático, para que usted se quede con el trabajo.",
     whyLeak: "Lo que se le está yendo",
     whyFix: "Cómo lo arregla Serma",
+    whyCta: "Ver los 5 Sistemas en Vivo →",
+    whyCtaHref: "https://serma-rewards-hub.netlify.app/demo?lang=es",
     whyRows: [
       {
         leak: "Pierde llamadas mientras está en un trabajo",
