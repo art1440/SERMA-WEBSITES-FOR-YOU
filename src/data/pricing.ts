@@ -180,7 +180,7 @@ export const TIERS: Tier[] = [
     kicker: { en: "Best value", es: "Mejor valor" },
     price: { amount: 399, from: false },
     featured: true,
-    inherits: { en: "All 7 Serma Systems Included", es: "Todo de Local Growth + Foundation, más:" },
+    inherits: { en: "All 7 Serma Systems Included", es: "Los 7 sistemas de Serma incluidos" },
     includesSummary: {
       en: "Website · Missed-Call Text-Back · Google Profile · 5-Star Reviews · Repeat-Client Reminders",
       es: "Sitio Web · Llamada Perdida · Google Maps · Reseñas · Recordatorios",
