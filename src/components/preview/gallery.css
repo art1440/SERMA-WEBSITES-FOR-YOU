@@ -3797,6 +3797,4 @@ html:has(.gx) body { background: #e8f0f8; }
   .gx .hero-live-row strong { font-size: 15px; }
   .gx .hero-live-row > div > span { font-size: 14px; }
   .gx .hero-demo-link { width: 100%; }
-  /* Spanish copy is longer; the demo link under the card already covers this action. */
-  html[lang="es"] .gx .hero-price { display: none; }
 }

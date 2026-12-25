@@ -320,7 +320,7 @@ function Nav() {
 
 /* ------------------------------------------------------------------ Hero */
 
-const LIVE_ICONS = [PhoneMissed, CalendarClock, Star] as const;
+const LIVE_ICONS = [PhoneMissed, Star, CalendarClock] as const;
 
 function Hero({ reduce }: { reduce: boolean }) {
   const { locale, c } = useCopy();
@@ -399,9 +399,6 @@ function Hero({ reduce }: { reduce: boolean }) {
             >
               <a href={PREVIEW_CTA} className="pill hero-cta">
                 {c.cta} <span aria-hidden="true">→</span>
-              </a>
-              <a href={c.heroDemoHref} className="hero-price" target="_blank" rel="noopener noreferrer">
-                {c.heroSecondary} <Chevron />
               </a>
             </motion.div>
           </div>
