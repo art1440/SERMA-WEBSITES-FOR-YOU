@@ -8,15 +8,15 @@
  * The scheme is a class on <html>, NOT data-theme (a legacy styling hook).
  *
  * LIGHT "warm alabaster" — WCAG AA for every pairing used:
- *   bone on ink ...... 16.1:1  ·  ash on ink ........ 7.4:1
- *   aqua on ink ....... 8.6:1  ·  white on aqua ..... 8.6:1
- *   live on ink ....... 5.4:1
+ *   bone on ink ...... 16.1:1  ·  ash on ink ........ 5.1:1
+ *   aqua on ink ...... 10.7:1  ·  white on aqua .... 11.5:1
+ *   live on ink ...... 10.7:1
  *
  * DARK "charcoal slate" (ground #0F172A, lifted surfaces up to #1F2937) — WCAG AA:
  *   bone  #FFFFFF on ground ... ~16.1:1
  *   ash   #CBD5E1 on ground ... ~11:1
- *   aqua  #86B89A on ground ... ~7.4:1   (text accent >= 4.5:1)
- *   white on aqua fill ........ ~8.6:1
+ *   aqua  #7EB0DD on ground ... ~7.8:1   (text accent >= 4.5:1)
+ *   white on aqua fill ........ ~11.5:1
  * ------------------------------------------------------------------ */
 :root {
   color-scheme: light;
@@ -33,26 +33,26 @@
   --bone-200: 30 41 59;
   --bone-300: 51 65 85;
   --muted: 51 65 85;
-  --ash: 100 116 139;
+  --ash: 91 107 124;
   --hairline: 231 229 224;
   --signal: 161 98 7;
-  --signal-deep: 20 83 45;
-  --aqua: 20 83 45;
-  --aqua-deep: 15 63 34;
-  --aqua-glow: 31 107 69;
-  --aqua-hi: 20 83 45;
-  /* Forest emerald for text on a pale card. Same in both schemes. */
-  --aqua-on-pale: 20 83 45;
+  --signal-deep: 30 58 95;
+  --aqua: 30 58 95;
+  --aqua-deep: 22 44 73;
+  --aqua-glow: 29 64 104;
+  --aqua-hi: 30 58 95;
+  /* Oxford sapphire for text on a pale card. Same in both schemes. */
+  --aqua-on-pale: 30 58 95;
   --sand: 248 247 244;
   --amber: 253 248 236;
   --ember: 248 247 244;
-  --live: 21 128 61;
+  --live: 30 58 95;
   /* Shadow tint, selection, primary-button gradient. */
   --shadow: 15 23 42;
-  --sel-bg: 230 244 236;
-  --btn-top: 20 83 45;
-  --btn-mid: 15 63 34;
-  --btn-bot: 10 46 24;
+  --sel-bg: 228 236 244;
+  --btn-top: 30 58 95;
+  --btn-mid: 22 44 73;
+  --btn-bot: 16 34 58;
   /* Warm moon / stars (only drawn in dark mode). */
   --star: 212 168 83;
 }
@@ -71,26 +71,26 @@ html.dark,
   --bone-50: 255 255 255;
   --bone-100: 248 247 244;
   --bone-200: 231 229 224;
-  --bone-300: 197 217 204;
+  --bone-300: 215 227 239;
   --muted: 203 213 225;
   --ash: 203 213 225;
   --hairline: 75 85 99;
   --signal: 212 168 83;
   --signal-deep: 180 131 44;
-  --aqua: 134 184 154;
-  --aqua-deep: 31 107 69;
-  --aqua-glow: 197 217 204;
-  --aqua-hi: 230 244 236;
-  --aqua-on-pale: 20 83 45;
+  --aqua: 126 176 221;
+  --aqua-deep: 29 64 104;
+  --aqua-glow: 215 227 239;
+  --aqua-hi: 228 236 244;
+  --aqua-on-pale: 30 58 95;
   --sand: 31 41 55;
   --amber: 55 65 81;
   --ember: 17 24 39;
-  --live: 34 197 94;
+  --live: 96 150 200;
   --shadow: 0 0 0;
-  --sel-bg: 20 83 45;
-  --btn-top: 20 83 45;
-  --btn-mid: 15 63 34;
-  --btn-bot: 10 46 24;
+  --sel-bg: 30 58 95;
+  --btn-top: 30 58 95;
+  --btn-mid: 22 44 73;
+  --btn-bot: 16 34 58;
 }
 
 /* ------------------------------------------------------------------ *
@@ -355,16 +355,16 @@ html.dark,
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.9),
       0 1px 2px rgba(15, 23, 42, 0.05),
-      0 18px 44px -20px rgba(20, 83, 45, 0.28);
+      0 18px 44px -20px rgba(30, 58, 95, 0.28);
   }
   .glass-dark {
     color: rgb(var(--bone));
     background: linear-gradient(140deg, rgba(255, 255, 255, 0.82) 0%, rgba(248, 247, 244, 0.66) 55%, rgba(248, 247, 244, 0.74) 100%);
-    border: 1px solid rgba(20, 83, 45, 0.12);
+    border: 1px solid rgba(30, 58, 95, 0.12);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.95),
       0 1px 2px rgba(15, 23, 42, 0.04),
-      0 24px 54px -24px rgba(20, 83, 45, 0.32);
+      0 24px 54px -24px rgba(30, 58, 95, 0.32);
   }
   /* Denser tints where body text lives (keeps WCAG AA over any backdrop). */
   .glass.glass-solid {
@@ -411,7 +411,7 @@ html.dark,
     pointer-events: none;
   }
   .glass-dark::before {
-    background: linear-gradient(150deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0) 30%, rgba(197, 217, 204, 0) 70%, rgba(197, 217, 204, 0.55));
+    background: linear-gradient(150deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0) 30%, rgba(215, 227, 239, 0) 70%, rgba(215, 227, 239, 0.55));
   }
   /* Pointer sheen: a soft highlight that follows the cursor (set by <GlassSheen/>). */
   .glass::after,
@@ -427,10 +427,10 @@ html.dark,
     pointer-events: none;
   }
   .glass::after {
-    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, -20%), rgba(197, 217, 204, 0.3), transparent 62%);
+    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, -20%), rgba(215, 227, 239, 0.3), transparent 62%);
   }
   .glass-dark::after {
-    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, -20%), rgba(197, 217, 204, 0.32), transparent 62%);
+    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, -20%), rgba(215, 227, 239, 0.32), transparent 62%);
   }
 
   /* ---- Dark scheme: the same materials, re-tinted as smoked navy glass. ---- */
@@ -438,7 +438,7 @@ html.dark,
   html.dark .glass-dark {
     color: rgb(var(--bone));
     background: linear-gradient(140deg, rgba(31, 41, 55, 0.74) 0%, rgba(17, 24, 39, 0.52) 55%, rgba(31, 41, 55, 0.64) 100%);
-    border: 1px solid rgba(197, 217, 204, 0.16);
+    border: 1px solid rgba(215, 227, 239, 0.16);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.08),
       0 1px 2px rgba(0, 0, 0, 0.3),
@@ -461,11 +461,11 @@ html.dark,
   }
   html.dark .glass::before,
   html.dark .glass-dark::before {
-    background: linear-gradient(150deg, rgba(197, 217, 204, 0.32), rgba(255, 255, 255, 0) 32%, rgba(255, 255, 255, 0) 68%, rgba(31, 107, 69, 0.3));
+    background: linear-gradient(150deg, rgba(215, 227, 239, 0.32), rgba(255, 255, 255, 0) 32%, rgba(255, 255, 255, 0) 68%, rgba(96, 150, 200, 0.3));
   }
   html.dark .glass::after,
   html.dark .glass-dark::after {
-    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, -20%), rgba(31, 107, 69, 0.2), transparent 62%);
+    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, -20%), rgba(96, 150, 200, 0.2), transparent 62%);
   }
 
   /* "Pause animations" (MotionPauseContext) also freezes CSS keyframe loops
@@ -521,12 +521,12 @@ html.dark,
   .btn-aqua {
     @apply btn;
     color: #ffffff;
-    background: #14532d;
+    background: #1e3a5f;
     --btn-glow: rgba(255, 255, 255, 0.22);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.35),
       inset 0 -1px 0 rgba(15, 23, 42, 0.12),
-      0 0 0 1px #0f3f22,
+      0 0 0 1px #162c49,
       0 14px 30px -12px rgba(161, 98, 7, 0.55);
   }
   html.dark .btn-ink,
@@ -534,8 +534,8 @@ html.dark,
   html.dark .btn-signal,
   html.dark .btn-aqua {
     color: #ffffff;
-    background: #14532d;
-    --btn-glow: rgba(197, 217, 204, 0.3);
+    background: #1e3a5f;
+    --btn-glow: rgba(215, 227, 239, 0.3);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.2),
       inset 0 -1px 0 rgba(0, 0, 0, 0.2),
@@ -556,18 +556,18 @@ html.dark,
     --bone-50: 255 255 255;
     --bone-100: 248 247 244;
     --bone-200: 231 229 224;
-    --bone-300: 197 217 204;
+    --bone-300: 215 227 239;
     --muted: 203 213 225;
     --ash: 203 213 225;
     --hairline: 75 85 99;
-    --aqua: 134 184 154;
-    --aqua-deep: 31 107 69;
-    --aqua-glow: 197 217 204;
-    --aqua-hi: 230 244 236;
-    --live: 96 214 156;
+    --aqua: 126 176 221;
+    --aqua-deep: 29 64 104;
+    --aqua-glow: 215 227 239;
+    --aqua-hi: 228 236 244;
+    --live: 126 176 221;
     color: rgb(var(--bone));
     background:
-      radial-gradient(90% 60% at 50% 0%, rgba(20, 83, 45, 0.28), transparent 70%),
+      radial-gradient(90% 60% at 50% 0%, rgba(30, 58, 95, 0.28), transparent 70%),
       linear-gradient(170deg, rgb(31 41 55) 0%, rgb(17 24 39) 60%, rgb(15 23 42) 100%);
   }
   /* On navy, the primary button flips to white with a navy label (highest contrast on the card). */
@@ -576,7 +576,7 @@ html.dark,
     color: rgb(15 23 42);
     background: #fff;
     box-shadow:
-      0 0 0 4px rgba(197, 217, 204, 0.25),
+      0 0 0 4px rgba(215, 227, 239, 0.25),
       0 16px 32px -14px rgba(0, 0, 0, 0.6);
   }
   /* Quiet secondary: no fill, a single hairline, deep-blue label. */
@@ -665,7 +665,7 @@ html.dark,
     height: 26px;
     width: 26px;
     border-radius: 999px;
-    border: 1px solid rgba(20, 83, 45, 0.35);
+    border: 1px solid rgba(30, 58, 95, 0.35);
     background: radial-gradient(circle at 35% 30%, rgb(var(--ink-900)) 0%, rgb(var(--ink-700)) 55%, rgb(var(--btn-mid)) 100%);
     box-shadow: inset 0 1px 0 rgb(var(--ink-900)), 0 0 0 4px rgb(var(--aqua-glow) / 0.2), 0 6px 14px -4px rgb(var(--aqua) / 0.5);
     transition: transform var(--dur-fast, 150ms) var(--ease-editorial, cubic-bezier(0.22, 1, 0.36, 1));
@@ -674,7 +674,7 @@ html.dark,
     height: 26px;
     width: 26px;
     border-radius: 999px;
-    border: 1px solid rgba(20, 83, 45, 0.35);
+    border: 1px solid rgba(30, 58, 95, 0.35);
     background: radial-gradient(circle at 35% 30%, rgb(var(--ink-900)) 0%, rgb(var(--ink-700)) 55%, rgb(var(--btn-mid)) 100%);
     box-shadow: inset 0 1px 0 rgb(var(--ink-900)), 0 0 0 4px rgb(var(--aqua-glow) / 0.2), 0 6px 14px -4px rgb(var(--aqua) / 0.5);
     transition: transform var(--dur-fast, 150ms) var(--ease-editorial, cubic-bezier(0.22, 1, 0.36, 1));
@@ -794,7 +794,7 @@ html.dark,
 .login-modal {
   background: #0f172a;
   color: #ffffff;
-  box-shadow: 0 0 0 1px rgba(197, 217, 204, 0.28), 0 28px 64px -24px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 0 0 1px rgba(215, 227, 239, 0.28), 0 28px 64px -24px rgba(0, 0, 0, 0.7);
 }
 .login-modal-chip {
   display: inline-flex;
@@ -808,7 +808,7 @@ html.dark,
   font-size: 0.8125rem;
   font-weight: 800;
 }
-.login-modal-chip svg { color: #14532d; }
+.login-modal-chip svg { color: #1e3a5f; }
 .login-modal-close {
   display: grid;
   place-items: center;
@@ -843,7 +843,7 @@ html.dark,
   padding: 0 16px;
   border-radius: 14px;
   background: #1f2937;
-  box-shadow: inset 0 0 0 1px rgba(197, 217, 204, 0.28);
+  box-shadow: inset 0 0 0 1px rgba(215, 227, 239, 0.28);
 }
 .login-modal-kicker {
   color: #f8f7f4;
@@ -856,10 +856,10 @@ html.dark,
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: #22c55e;
+  background: #6096c8;
 }
 .login-modal-note { color: #f8f7f4; font-weight: 600; }
-.login-modal-note svg { color: #22c55e; }
+.login-modal-note svg { color: #6096c8; }
 .login-modal-step {
   display: flex;
   align-items: flex-start;
@@ -868,7 +868,7 @@ html.dark,
   border-radius: 14px;
   background: #1f2937;
   color: #ffffff;
-  box-shadow: inset 0 0 0 1px rgba(197, 217, 204, 0.28);
+  box-shadow: inset 0 0 0 1px rgba(215, 227, 239, 0.28);
   font-weight: 650;
 }
 @media (min-width: 640px) {
@@ -881,7 +881,7 @@ html.dark,
   height: 28px;
   flex: none;
   border-radius: 999px;
-  background: #14532d;
+  background: #1e3a5f;
   color: #ffffff;
   font-size: 0.75rem;
   font-weight: 800;
@@ -901,12 +901,12 @@ html.dark,
   cursor: pointer;
 }
 .login-modal-primary {
-  background: #14532d;
+  background: #1e3a5f;
   color: #ffffff;
   box-shadow: none;
 }
-.login-modal-primary:hover { background: #0f3f22; }
-.login-modal :focus-visible { outline: 2px solid #14532d; outline-offset: 3px; }
+.login-modal-primary:hover { background: #162c49; }
+.login-modal :focus-visible { outline: 2px solid #7eb0dd; outline-offset: 3px; }
 .login-modal-secondary {
   background: transparent;
   color: #ffffff;

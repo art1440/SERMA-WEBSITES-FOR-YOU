@@ -21,10 +21,10 @@ import { useEffect, useRef } from "react";
  */
 const CONFIG = {
   bgColor: "#0f172a",
-  colorA: "#14532d",
-  colorB: "#1f6b45",
-  colorC: "#1f6b45",
-  colorD: "#86b89a",
+  colorA: "#1e3a5f",
+  colorB: "#162c49",
+  colorC: "#162c49",
+  colorD: "#7eb0dd",
   scale: 1,
   speed: 0.33,
   tilt: 1.87,

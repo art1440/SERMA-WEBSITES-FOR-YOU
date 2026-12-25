@@ -21,7 +21,7 @@ const BRAND = {
   skyLow: "#E7E5E0",
   text: "#0F172A",
   textSoft: "#334155",
-  accent: "#14532D",
+  accent: "#1E3A5F",
   accentGlow: "#B4832C",
 };
 
