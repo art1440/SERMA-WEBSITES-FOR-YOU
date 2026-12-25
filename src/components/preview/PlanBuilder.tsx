@@ -287,10 +287,11 @@ export function PlanBuilder({ plan, onPlan, onSend, href, locale = "en", ...shar
     if (!section) return;
     const update = () => {
       const rect = section.getBoundingClientRect();
-      const vh = window.innerHeight;
-      // Show the floating total only while the visitor is inside the builder,
-      // not while the pricing cards above or the sections below still fill the screen.
-      setInBuilder(rect.top < vh * 0.55 && rect.bottom > vh * 0.35);
+      const mid = window.innerHeight * 0.5;
+      // The floating total belongs to the builder only: show it while the middle of
+      // the screen is inside that section, and hide it over the cards above or the
+      // sections below.
+      setInBuilder(rect.top < mid && rect.bottom > mid);
     };
     update();
     const io = new IntersectionObserver(update, { threshold: [0, 0.05, 0.15, 0.35, 0.6, 1] });
