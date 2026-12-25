@@ -187,6 +187,7 @@ function PriceCard({ tier, onPick }: { tier: Tier; onPick: (tier: Tier) => void 
           </div>
 
           <p className="mt-7 text-[0.75rem] font-bold uppercase tracking-[0.12em] text-aqua">{tier.inherits ? tier.inherits[locale] : p.includes}</p>
+          {tier.includesSummary ? <p className="mt-2 text-[0.8125rem] font-medium leading-snug text-ash">{tier.includesSummary[locale]}</p> : null}
 
           <motion.ul
             className="mt-4 grid gap-3"
@@ -202,7 +203,7 @@ function PriceCard({ tier, onPick }: { tier: Tier; onPick: (tier: Tier) => void 
                 <span className={f.soon || f.excluded ? "text-ash" : "text-bone"}>
                   {f.lead ? (
                     <>
-                      <strong>{f.lead[locale]}:</strong> {f[locale]}
+                      <strong>{f.lead[locale]}</strong> — {f[locale]}
                     </>
                   ) : (
                     f[locale]
