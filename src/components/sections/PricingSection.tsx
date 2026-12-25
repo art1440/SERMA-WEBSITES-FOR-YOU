@@ -15,7 +15,7 @@ import { siteConfig } from "@/config/site";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMotionPause } from "@/context/MotionPauseContext";
 import { useScene } from "@/context/SceneContext";
-import { BUILD_FEE, PROMISES, STRIPE_PAY, TIERS, priceTokens, spokenPrice, type AddonId, type OnceId, type RetentionId, type Tier } from "@/data/pricing";
+import { BUILD_FEE, PROMISES, STRIPE_PAY, TIERS, approxPerDay, priceTokens, spokenPrice, type AddonId, type OnceId, type RetentionId, type Tier } from "@/data/pricing";
 import { PriceAnchor } from "./PriceAnchor";
 import { fill } from "@/i18n/types";
 import { EASE_EDITORIAL, SPRING_SNAPPY } from "@/lib/motion";
@@ -148,6 +148,11 @@ function PriceCard({ tier, onPick }: { tier: Tier; onPick: (tier: Tier) => void 
                 />
                 <span className="text-[1.125rem] font-bold text-bone/80">{p.price.perMonth}</span>
               </p>
+              {tier.featured ? (
+                <p className="mt-2 text-sm font-bold text-aqua-glow">
+                  {locale === "es" ? `~$${approxPerDay(price.amount)} al día` : `~$${approxPerDay(price.amount)}/day`}
+                </p>
+              ) : null}
             </div>
             <p className="mt-3 text-sm leading-snug">
               <span className="block font-semibold text-aqua-glow">{BUILD_FEE.line[locale]}</span>

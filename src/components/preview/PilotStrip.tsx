@@ -28,6 +28,7 @@ export function PilotStrip() {
         <h3 id="pilot-title" className="pilot-title">
           {c.title}
         </h3>
+        <p className="pilot-bonus">{c.bonus}</p>
         <p className="pilot-sub">{c.sub}</p>
       </div>
       <a href="#enquire" className="pill pilot-cta" onClick={goToForm}>
