@@ -22,7 +22,7 @@ export const GALLERY = {
     leadEm: "",
     whatWeBuild: "",
     cta: "Request Free Preview",
-    heroDemoHref: "https://serma-rewards-hub.netlify.app/demo",
+    heroDemoHref: "/demo",
     heroDemoBelow: "Try the live phone demo →",
     heroLiveLabel: "Serma working right now",
     heroRank: "#1",
@@ -92,7 +92,7 @@ export const GALLERY = {
     whyLeak: "What you're losing",
     whyFix: "How Serma fixes it",
     whyCta: "See All 5 Systems Live →",
-    whyCtaHref: "https://serma-rewards-hub.netlify.app/demo",
+    whyCtaHref: "/demo",
     whyRows: [
       {
         leak: "Missed calls on the job",
@@ -122,7 +122,7 @@ export const GALLERY = {
     servicesWorksFor: "Works for:",
     servicesWorksList: "Barbershops · Restaurants · Food Trucks · Contractors · Salons",
     servicesDemo: "Try All 5 Systems Live →",
-    servicesDemoHref: "https://serma-rewards-hub.netlify.app/demo",
+    servicesDemoHref: "/demo",
     serviceCards: [
       {
         badge: "WEBSITE",
@@ -339,7 +339,7 @@ export const GALLERY = {
     leadEm: "",
     whatWeBuild: "",
     cta: "Pida su vista previa gratis",
-    heroDemoHref: "https://serma-rewards-hub.netlify.app/demo?lang=es",
+    heroDemoHref: "/demo?lang=es",
     heroDemoBelow: "Probar el demo en vivo →",
     heroLiveLabel: "Así trabaja Serma ahora mismo",
     heroRank: "#1",
@@ -409,7 +409,7 @@ export const GALLERY = {
     whyLeak: "Lo que se le está yendo",
     whyFix: "Cómo lo arregla Serma",
     whyCta: "Ver los 5 Sistemas en Vivo →",
-    whyCtaHref: "https://serma-rewards-hub.netlify.app/demo?lang=es",
+    whyCtaHref: "/demo?lang=es",
     whyRows: [
       {
         leak: "Pierde llamadas mientras está en un trabajo",
@@ -439,7 +439,7 @@ export const GALLERY = {
     servicesWorksFor: "Ideal para:",
     servicesWorksList: "Barberías · Restaurantes · Food Trucks · Contratistas · Salones",
     servicesDemo: "Probar los 5 Sistemas en Vivo →",
-    servicesDemoHref: "https://serma-rewards-hub.netlify.app/demo?lang=es",
+    servicesDemoHref: "/demo?lang=es",
     serviceCards: [
       {
         badge: "WEBSITE",

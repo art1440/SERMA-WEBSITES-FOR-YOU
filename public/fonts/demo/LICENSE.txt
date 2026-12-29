@@ -1,0 +1,6 @@
+Clash Display and Satoshi are published by Indian Type Foundry on Fontshare
+(https://www.fontshare.com). They are used here under the Fontshare Free Font
+License, which allows self-hosting for personal and commercial use.
+
+These files are only loaded by the interactive 5-service demo, the demo loyalty
+card, and the demo staff dashboard.

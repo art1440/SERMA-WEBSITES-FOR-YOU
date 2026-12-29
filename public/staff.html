@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex" />
+<title>Staff Dashboard · Serma Rewards</title>
+<link rel="stylesheet" href="/fonts/demo/demo-fonts.css" />
+<style>
+  :root{
+    --navy:#0B1220; --navy-2:#111B2E; --card:#14203A;
+    --gold:#C9A24A; --gold-2:#E6C878; --gold-dim:#8C7234;
+    --text:#F4EFE3; --muted:#A9B1C3; --line:rgba(201,162,74,.26);
+    --ok:#6FCF97; --ok-bg:rgba(111,207,151,.14);
+    --err:#F28B82; --err-bg:rgba(242,139,130,.15);
+    --warn:#F6C453;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--navy);color:var(--text);
+    font-family:"Satoshi",ui-sans-serif,system-ui;min-height:100dvh}
+  body{background:radial-gradient(110% 50% at 50% -10%, rgba(201,162,74,.14), transparent 60%), var(--navy)}
+  .wrap{max-width:960px;margin:0 auto;padding:18px 16px calc(36px + env(safe-area-inset-bottom))}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+  .brand{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .top-right{display:flex;align-items:center;gap:10px}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .lang button{background:transparent;color:var(--muted);border:0;padding:6px 11px;font:600 12.5px "Satoshi";cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--gold);color:var(--navy)}
+  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:7px 12px;font:600 12.5px "Satoshi";cursor:pointer}
+  .btn-ghost:hover{color:var(--text);border-color:var(--gold)}
+
+  .card{background:linear-gradient(180deg,var(--card),var(--navy-2));border:1px solid var(--line);
+    border-radius:20px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.4);margin-bottom:16px}
+  h1{font-family:"Clash Display","Satoshi",sans-serif;font-weight:600;font-size:28px;margin:0 0 4px}
+  h2{font-family:"Clash Display","Satoshi",sans-serif;font-weight:600;font-size:20px;margin:0 0 12px}
+  .sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+
+  /* PIN screen */
+  .pin-wrap{max-width:400px;margin:40px auto}
+  input[type=password],input[type=text],input[type=tel],input[type=search]{
+    width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);
+    background:#0C1526;color:var(--text);font:500 16px "Satoshi";outline:none}
+  input:focus{border-color:var(--gold)}
+  .pin-input{text-align:center;font-size:24px;letter-spacing:.35em;font-family:ui-monospace,monospace}
+  .btn{padding:12px 16px;border:0;border-radius:12px;cursor:pointer;font:700 15px "Satoshi";
+    color:var(--navy);background:linear-gradient(90deg,var(--gold),var(--gold-2))}
+  .btn:disabled{opacity:.55;cursor:wait}
+  .btn-full{width:100%;margin-top:12px;padding:15px}
+  .btn-ok{background:var(--ok);color:#062312}
+  .btn-sm{padding:7px 11px;font-size:12.5px;border-radius:9px}
+  .btn-out{background:rgba(201,162,74,.12);color:var(--gold-2);border:1px solid var(--line)}
+  .btn-danger{background:rgba(242,139,130,.14);color:var(--err);border:1px solid rgba(242,139,130,.35)}
+
+  /* KPI Grid */
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+  @media(min-width:720px){.kpis{grid-template-columns:repeat(6,1fr)}}
+  .kpi{background:rgba(11,18,32,.6);border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center}
+  .kpi-val{font-family:"Clash Display","Satoshi",sans-serif;font-size:24px;font-weight:700;color:var(--gold-2)}
+  .kpi-lbl{font-size:11.5px;color:var(--muted);margin-top:2px}
+
+  /* Verify box */
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row > input{flex:1;min-width:200px}
+  .verify-result{margin-top:14px;padding:16px;border-radius:14px;border:1px solid var(--line);background:rgba(11,18,32,.55)}
+  .verify-result.alert-fraud{border-color:var(--err);background:var(--err-bg)}
+  .verify-result.alert-ready{border-color:var(--ok);background:var(--ok-bg)}
+  .badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700}
+  .badge-ok{background:var(--ok);color:#062312}
+  .badge-gold{background:var(--gold);color:var(--navy)}
+  .badge-err{background:var(--err);color:#2b0706}
+  .badge-muted{background:rgba(169,177,195,.18);color:var(--muted)}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+  /* Table */
+  .table-wrap{overflow-x:auto;margin-top:12px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid rgba(201,162,74,.15);white-space:nowrap}
+  th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+  .msg{min-height:18px;margin-top:10px;font-size:13.5px}
+  .msg.ok{color:var(--ok)} .msg.err{color:var(--err)}
+  [hidden]{display:none!important}
+  .seg{display:flex;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:4px 0 10px}
+  .seg button{flex:1;background:transparent;color:var(--muted);border:0;padding:12px 6px;font:700 14px "Satoshi";cursor:pointer}
+  .seg button + button{border-left:1px solid var(--line)}
+  .seg button[aria-pressed="true"]{background:linear-gradient(90deg,var(--gold),var(--gold-2));color:var(--navy)}
+  .modehint{font-size:13px;color:var(--muted);margin:0 0 14px}
+  .codepanel{border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center;background:rgba(11,18,32,.55)}
+  .codepanel.off{opacity:.55}
+  .codelbl{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .bigcode{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:800;color:var(--gold-2);
+    font-size:64px;letter-spacing:.22em;line-height:1.1;margin:6px 0 4px;text-shadow:0 0 24px rgba(201,162,74,.35)}
+  .codefoot{font-size:12px;color:var(--muted);margin-bottom:10px}
+  .codebtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .bigoverlay{position:fixed;inset:0;background:rgba(5,8,16,.97);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px}
+  .bigoverlay .bigcode{font-size:min(34vw,260px);letter-spacing:.12em}
+  .bigoverlay .biz{font-family:"Clash Display","Satoshi",sans-serif;font-size:26px;color:var(--text)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <div class="brand">Serma Staff Dashboard</div>
+    <div class="top-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+      <button type="button" class="btn-ghost" id="refreshBtn" hidden>Refresh</button>
+      <button type="button" class="btn-ghost" id="lockBtn" hidden>Lock</button>
+    </div>
+  </div>
+
+  <!-- PIN Gate -->
+  <section class="card pin-wrap" id="pinCard">
+    <h1 id="pinTitle">Staff Sign-In</h1>
+    <p class="sub" id="pinSub">Enter your business PIN to verify and redeem customer rewards.</p>
+    <form id="pinForm">
+      <input class="pin-input" id="pinInput" type="password" inputmode="numeric" maxlength="10" placeholder="••••" autocomplete="off" required />
+      <button class="btn btn-full" id="pinBtn" type="submit">Unlock Dashboard</button>
+      <div class="msg" id="pinMsg"></div>
+    </form>
+  </section>
+
+  <!-- Main Dashboard -->
+  <div id="dash" hidden>
+    <div style="margin-bottom:14px">
+      <h1 id="bizName">Business</h1>
+      <p class="sub" id="bizMeta"></p>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-val" id="kMembers">0</div><div class="kpi-lbl" id="lMembers">Members</div></div>
+      <div class="kpi"><div class="kpi-val" id="kPunches">0</div><div class="kpi-lbl" id="lPunches">Check-ins</div></div>
+      <div class="kpi"><div class="kpi-val" id="kWaiting">0</div><div class="kpi-lbl" id="lWaiting">Rewards Ready</div></div>
+      <div class="kpi"><div class="kpi-val" id="kRedeemed">0</div><div class="kpi-lbl" id="lRedeemed">Redeemed</div></div>
+      <div class="kpi"><div class="kpi-val" id="kMissed">0</div><div class="kpi-lbl" id="lMissed">Missed Calls</div></div>
+      <div class="kpi"><div class="kpi-val" id="kSms">0</div><div class="kpi-lbl" id="lSms">Texts Sent</div></div>
+    </div>
+
+    <!-- Check-In Security -->
+    <section class="card" id="secCard">
+      <h2 id="sTitle">Check-In Security</h2>
+      <div class="seg" role="group" aria-label="Check-in security mode" id="modeSeg">
+        <button type="button" data-mode="open" id="mOpen" aria-pressed="false">Open</button>
+        <button type="button" data-mode="daily_code" id="mDaily" aria-pressed="false">Daily Code</button>
+        <button type="button" data-mode="staff_only" id="mStaff" aria-pressed="false">Staff Only</button>
+      </div>
+      <p class="modehint" id="modeHint"></p>
+      <div class="codepanel" id="codePanel">
+        <div class="codelbl" id="codeLbl">Today's 4-Digit Register Code</div>
+        <div class="bigcode" id="todayCode">----</div>
+        <div class="codefoot" id="codeFoot"></div>
+        <div class="codebtns">
+          <button type="button" class="btn btn-out btn-sm" id="showBigBtn">Show Big</button>
+          <button type="button" class="btn btn-out btn-sm" id="copyCodeBtn">Copy</button>
+          <button type="button" class="btn btn-danger btn-sm" id="rotateBtn">Rotate Code Now</button>
+        </div>
+      </div>
+      <div class="msg" id="secMsg"></div>
+    </section>
+
+    <!-- Anti-Fraud Verify & Redeem -->
+    <section class="card">
+      <h2 id="vTitle">Verify &amp; Redeem Reward (Anti-Fraud)</h2>
+      <p class="sub" id="vSub">Enter a customer's phone number or one-time claim code (e.g. SRM-4821) to verify live database status.</p>
+      <form id="verifyForm" class="row">
+        <input id="verifyInput" type="text" placeholder="SRM-4821 or (512) 555-0123" autocomplete="off" />
+        <button class="btn" type="submit" id="verifyBtn">Verify Live</button>
+      </form>
+      <div class="msg" id="verifyMsg"></div>
+      <div id="verifyResult" class="verify-result" hidden></div>
+    </section>
+
+    <!-- Walk-in Manual Punch -->
+    <section class="card">
+      <h2 id="wTitle">Walk-In +1 Manual Punch</h2>
+      <p class="sub" id="wSub">For customers without a phone or who forgot to scan the QR code.</p>
+      <form id="walkinForm" class="row">
+        <input id="walkinPhone" type="tel" placeholder="(512) 555-0123" required />
+        <input id="walkinName" type="text" placeholder="First name (optional)" maxlength="80" />
+        <button class="btn" type="submit" id="walkinBtn">+1 Punch</button>
+      </form>
+      <div class="msg" id="walkinMsg"></div>
+    </section>
+
+    <!-- Customer Directory -->
+    <section class="card">
+      <div class="row" style="align-items:center;justify-content:space-between;margin-bottom:8px">
+        <h2 style="margin:0" id="dTitle">Customer Directory</h2>
+        <input id="dirFilter" type="search" placeholder="Search name, phone, or code..." style="max-width:280px" />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th id="thCustomer">Customer</th>
+              <th id="thPunches">Card</th>
+              <th id="thRewards">Rewards</th>
+              <th id="thVisits">Visits</th>
+              <th id="thLast">Last Visit</th>
+              <th id="thSms">SMS</th>
+              <th id="thActions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="dirBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+<div class="bigoverlay" id="bigOverlay" hidden>
+    <div class="biz" id="bigBiz"></div>
+    <div class="codelbl" id="bigLbl">Today's 4-Digit Register Code</div>
+    <div class="bigcode" id="bigCode">----</div>
+    <button type="button" class="btn" id="bigClose">Close</button>
+  </div>
+</main>
+
+<script>
+(function () {
+  var API = "/api/staff-api";
+  var params = new URLSearchParams(location.search);
+  var pathSlug = (location.pathname.match(/\/staff\/([a-z0-9-]+)/i) || [])[1];
+  var slug = (pathSlug || params.get("c") || params.get("slug") || "").toLowerCase();
+  if (slug && slug !== "demo-barbershop" && slug !== "demo-tacos") slug = "";
+
+  var T = {
+    en: {
+      pinTitle: "Staff Sign-In", pinSub: "Enter your business PIN to verify and redeem customer rewards.",
+      pinBtn: "Unlock Dashboard", badPin: "Invalid PIN. Please try again.", noSlug: "Missing business code in URL.",
+      refresh: "Refresh", lock: "Lock",
+      lMembers: "Members", lPunches: "Check-ins", lWaiting: "Rewards Ready", lRedeemed: "Redeemed", lMissed: "Missed Calls", lSms: "Texts Sent",
+      vTitle: "Verify & Redeem Reward (Anti-Fraud)",
+      vSub: "Enter a customer's phone number or one-time claim code (e.g. SRM-4821) to verify live database status.",
+      verifyBtn: "Verify Live",
+      wTitle: "Walk-In +1 Manual Punch", wSub: "For customers without a phone or who forgot to scan the QR code.", walkinBtn: "+1 Punch",
+      dTitle: "Customer Directory",
+      thCustomer: "Customer", thPunches: "Card", thRewards: "Rewards", thVisits: "Visits", thLast: "Last Visit", thSms: "SMS", thActions: "Actions",
+      redeemBtn: "Redeem 1 Reward", addPunchBtn: "+1 Punch", undoBtn: "Undo Punch",
+      alreadyRedeemed: "STOP — ALREADY REDEEMED",
+      alreadyRedeemedNote: function (ts) { return "This code was already used on " + ts + ". Do not honor a screenshot."; },
+      notFound: "No matching customer or claim code found.",
+      readyBadge: function (n) { return n + (n === 1 ? " REWARD READY" : " REWARDS READY"); },
+      zeroRewards: "0 rewards available",
+      lastRedeemed: "Last redeemed:",
+      smsYes: "Opted in", smsNo: "No SMS",
+      redeemedOk: "Reward redeemed and burned in database!",
+      punchAdded: "Manual punch added!",
+      punchUndone: "Last punch removed.",
+      emptyDir: "No customers checked in yet.",
+      sTitle: "Check-In Security", mOpen: "Open", mDaily: "Daily Code", mStaff: "Staff Only",
+      hints: { open: "Customers scan and check themselves in with their phone number.",
+               daily_code: "Customers must enter today's 4-digit register code to check in. Tell them the code at the counter.",
+               staff_only: "Customers can view their card, but only staff add punches with +1 Punch." },
+      codeLbl: "Today's 4-Digit Register Code", bigLbl: "Today's 4-Digit Register Code",
+      codeFootActive: "Changes automatically at midnight (Central time).",
+      codeFootIdle: "Not required in this mode. Switch to Daily Code to require it.",
+      showBigBtn: "Show Big", copyCodeBtn: "Copy", rotateBtn: "Rotate Code Now", bigClose: "Close",
+      copied: "Code copied.", rotated: "New code generated. The old code no longer works.",
+      rotateConfirm: "Rotate today's code now? The current code will stop working immediately.",
+      modeSaved: "Check-in mode updated."
+    },
+    es: {
+      pinTitle: "Acceso de Personal", pinSub: "Ingrese el PIN de su negocio para verificar y canjear recompensas.",
+      pinBtn: "Desbloquear Panel", badPin: "PIN incorrecto. Intente de nuevo.", noSlug: "Falta el código del negocio en la URL.",
+      refresh: "Actualizar", lock: "Bloquear",
+      lMembers: "Miembros", lPunches: "Visitas QR", lWaiting: "Premios Listos", lRedeemed: "Canjeados", lMissed: "Llamadas Perd.", lSms: "SMS Enviados",
+      vTitle: "Verificar y Canjear Premio (Anti-Fraude)",
+      vSub: "Ingrese el celular del cliente o código único (ej. SRM-4821) para verificar en vivo en la base de datos.",
+      verifyBtn: "Verificar en Vivo",
+      wTitle: "Agregar +1 Sello Manual", wSub: "Para clientes sin teléfono o que olvidaron escanear el código QR.", walkinBtn: "+1 Sello",
+      dTitle: "Directorio de Clientes",
+      thCustomer: "Cliente", thPunches: "Tarjeta", thRewards: "Premios", thVisits: "Visitas", thLast: "Última Visita", thSms: "SMS", thActions: "Acciones",
+      redeemBtn: "Canjear 1 Premio", addPunchBtn: "+1 Sello", undoBtn: "Deshacer",
+      alreadyRedeemed: "ALTO — YA FUE CANJEADO",
+      alreadyRedeemedNote: function (ts) { return "Este código ya fue usado el " + ts + ". No acepte capturas de pantalla."; },
+      notFound: "No se encontró cliente ni código.",
+      readyBadge: function (n) { return n + (n === 1 ? " PREMIO LISTO" : " PREMIOS LISTOS"); },
+      zeroRewards: "0 premios disponibles",
+      lastRedeemed: "Último canje:",
+      smsYes: "Activo", smsNo: "Sin SMS",
+      redeemedOk: "¡Premio canjeado y marcado en la base de datos!",
+      punchAdded: "¡Sello manual agregado!",
+      punchUndone: "Último sello eliminado.",
+      emptyDir: "Aún no hay clientes registrados.",
+      sTitle: "Seguridad de Registro", mOpen: "Abierto", mDaily: "Código Diario", mStaff: "Solo Personal",
+      hints: { open: "Los clientes escanean y registran su visita con su número de celular.",
+               daily_code: "Los clientes deben ingresar el código de 4 dígitos de hoy para registrar su visita. Dígales el código en caja.",
+               staff_only: "Los clientes pueden ver su tarjeta, pero solo el personal agrega sellos con +1 Sello." },
+      codeLbl: "Código de Hoy en Caja (4 Dígitos)", bigLbl: "Código de Hoy en Caja (4 Dígitos)",
+      codeFootActive: "Cambia automáticamente a la medianoche (hora del Centro).",
+      codeFootIdle: "No se requiere en este modo. Cambie a Código Diario para pedirlo.",
+      showBigBtn: "Ver en Grande", copyCodeBtn: "Copiar", rotateBtn: "Cambiar Código Ahora", bigClose: "Cerrar",
+      copied: "Código copiado.", rotated: "Nuevo código generado. El código anterior ya no funciona.",
+      rotateConfirm: "¿Cambiar el código de hoy ahora? El código actual dejará de funcionar de inmediato.",
+      modeSaved: "Modo de registro actualizado."
+    }
+  };
+
+  var state = { lang: "en", token: null, data: null };
+  var tokenKey = "serma_staff_token_" + slug;
+  try { state.token = sessionStorage.getItem(tokenKey); } catch (e) {}
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" })[c]; }); }
+  function fmtDate(iso) {
+    if (!iso) return "—";
+    try { return new Date(iso).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); }
+    catch (e) { return iso; }
+  }
+
+  function applyLang() {
+    var t = T[state.lang];
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang));
+    });
+    ["pinTitle","pinSub","pinBtn","lMembers","lPunches","lWaiting","lRedeemed","lMissed","lSms",
+     "vTitle","vSub","verifyBtn","wTitle","wSub","walkinBtn","dTitle",
+     "thCustomer","thPunches","thRewards","thVisits","thLast","thSms","thActions",
+     "sTitle","mOpen","mDaily","mStaff","codeLbl","bigLbl","showBigBtn","copyCodeBtn","rotateBtn","bigClose"].forEach(function (id) {
+      if ($(id)) $(id).textContent = t[id];
+    });
+    $("refreshBtn").textContent = t.refresh;
+    $("lockBtn").textContent = t.lock;
+    if (state.data) renderDash();
+  }
+
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () { state.lang = b.dataset.lang; applyLang(); });
+  });
+
+  function authHeaders() {
+    var h = { "content-type": "application/json" };
+    if (state.token) h["x-staff-token"] = state.token;
+    return h;
+  }
+
+  function lockOut() {
+    state.token = null; state.data = null;
+    try { sessionStorage.removeItem(tokenKey); } catch (e) {}
+    $("dash").hidden = true; $("pinCard").hidden = false;
+    $("refreshBtn").hidden = true; $("lockBtn").hidden = true;
+    $("pinInput").value = "";
+  }
+
+  $("lockBtn").addEventListener("click", lockOut);
+  $("refreshBtn").addEventListener("click", function () { loadDashboard($("verifyInput").value.trim()); });
+
+  function loadDashboard(query) {
+    var url = API + "?slug=" + encodeURIComponent(slug) + (query ? "&q=" + encodeURIComponent(query) : "");
+    return fetch(url, { headers: authHeaders() })
+      .then(function (r) {
+        if (r.status === 401) { lockOut(); throw new Error("unauthorized"); }
+        return r.json().then(function (d) { return { ok: r.ok, d: d }; });
+      })
+      .then(function (x) {
+        if (!x.ok) throw new Error(x.d.error || "Error");
+        state.data = x.d;
+        $("pinCard").hidden = true; $("dash").hidden = false;
+        $("refreshBtn").hidden = false; $("lockBtn").hidden = false;
+        renderDash();
+      });
+  }
+
+  function renderLookup(lk) {
+    var box = $("verifyResult");
+    var t = T[state.lang];
+    if (!lk) { box.hidden = true; return; }
+    box.hidden = false;
+    box.className = "verify-result";
+
+    if (lk.code_status === "redeemed") {
+      box.classList.add("alert-fraud");
+      var cust = lk.customer;
+      box.innerHTML =
+        '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">' +
+          '<span class="badge badge-err">' + esc(t.alreadyRedeemed) + '</span>' +
+          '<strong>' + esc(lk.query.toUpperCase()) + '</strong>' +
+        '</div>' +
+        '<div style="font-size:14px">' + esc(t.alreadyRedeemedNote(fmtDate(lk.code_redeemed_at))) + '</div>' +
+        (cust ? '<div style="margin-top:8px;font-size:13px;color:var(--muted)">' + esc(cust.name || "Guest") + ' · ' + esc(cust.phone_e164) + ' · ' + cust.available_rewards + ' available now</div>' : '');
+      return;
+    }
+
+    if (!lk.customer) {
+      box.innerHTML = '<div style="color:var(--muted)">' + esc(t.notFound) + '</div>';
+      return;
+    }
+
+    var c = lk.customer;
+    if (c.available_rewards > 0) box.classList.add("alert-ready");
+    var statusBadge = c.available_rewards > 0
+      ? '<span class="badge badge-ok">' + esc(t.readyBadge(c.available_rewards)) + '</span>'
+      : '<span class="badge badge-muted">' + esc(t.zeroRewards) + '</span>';
+
+    box.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">' +
+        '<div><strong>' + esc(c.name || "Guest") + '</strong> <span style="color:var(--muted)">' + esc(c.phone_e164) + '</span></div>' +
+        statusBadge +
+      '</div>' +
+      '<div style="margin-top:8px;font-size:14px">' +
+        'Card: <strong>' + c.punches + ' / ' + c.punches_needed + '</strong> · Total punches: <strong>' + c.total_punches + '</strong>' +
+        (c.claim_code ? ' · Code: <strong style="font-family:monospace;color:var(--gold-2)">' + esc(c.claim_code) + '</strong>' : '') +
+      '</div>' +
+      (c.last_redeemed_at ? '<div style="margin-top:4px;font-size:12.5px;color:var(--muted)">' + esc(t.lastRedeemed) + ' ' + esc(fmtDate(c.last_redeemed_at)) + '</div>' : '') +
+      '<div class="actions">' +
+        (c.available_rewards > 0
+          ? '<button class="btn btn-ok btn-sm" data-act="redeem" data-cid="' + esc(c.id) + '" data-code="' + esc(c.claim_code || "") + '">' + esc(t.redeemBtn) + '</button>'
+          : '') +
+        '<button class="btn btn-out btn-sm" data-act="add_punch" data-cid="' + esc(c.id) + '">' + esc(t.addPunchBtn) + '</button>' +
+        (c.total_punches > 0
+          ? '<button class="btn btn-danger btn-sm" data-act="undo_punch" data-cid="' + esc(c.id) + '">' + esc(t.undoBtn) + '</button>'
+          : '') +
+      '</div>';
+  }
+
+  function renderDash() {
+    var d = state.data;
+    var t = T[state.lang];
+    $("bizName").textContent = d.business.business_name;
+    $("bizMeta").textContent = (d.business.reward_text || "") + " (" + d.business.punches_needed + " punches)";
+    $("kMembers").textContent = d.kpis.total_members;
+    $("kPunches").textContent = d.kpis.total_punches;
+    $("kWaiting").textContent = d.kpis.rewards_waiting;
+    $("kRedeemed").textContent = d.kpis.rewards_redeemed;
+    $("kMissed").textContent = d.kpis.missed_calls_saved;
+    $("kSms").textContent = d.kpis.texts_sent;
+
+    var mode = d.business.checkin_mode || "daily_code";
+    document.querySelectorAll("#modeSeg button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
+    });
+    $("modeHint").textContent = t.hints[mode] || "";
+    var code = d.business.today_code || "----";
+    $("todayCode").textContent = code.split("").join(" ");
+    $("bigCode").textContent = code.split("").join(" ");
+    $("bigBiz").textContent = d.business.business_name;
+    $("codePanel").classList.toggle("off", mode !== "daily_code");
+    $("codeFoot").textContent = mode === "daily_code" ? t.codeFootActive : t.codeFootIdle;
+
+    renderLookup(d.lookup);
+
+    var filter = ($("dirFilter").value || "").toLowerCase().trim();
+    var rows = d.customers.filter(function (c) {
+      if (!filter) return true;
+      return (c.name || "").toLowerCase().includes(filter) ||
+        c.phone_e164.toLowerCase().includes(filter) ||
+        (c.claim_code || "").toLowerCase().includes(filter);
+    });
+
+    var body = $("dirBody");
+    if (!rows.length) {
+      body.innerHTML = '<tr><td colspan="7" style="color:var(--muted);text-align:center;padding:20px">' + esc(t.emptyDir) + '</td></tr>';
+      return;
+    }
+
+    body.innerHTML = rows.map(function (c) {
+      var rew = c.available_rewards > 0
+        ? '<span class="badge badge-ok">' + c.available_rewards + ' ready</span>' +
+          (c.claim_code ? '<div style="font-size:11px;font-family:monospace;color:var(--gold-2);margin-top:2px">' + esc(c.claim_code) + '</div>' : '')
+        : '<span class="badge badge-muted">0 (' + c.redeemed_rewards + ' used)</span>';
+      return '<tr>' +
+        '<td><strong>' + esc(c.name || "Guest") + '</strong><div style="font-size:12px;color:var(--muted)">' + esc(c.phone_e164) + '</div></td>' +
+        '<td>' + c.punches + ' / ' + c.punches_needed + '</td>' +
+        '<td>' + rew + '</td>' +
+        '<td>' + c.total_punches + '</td>' +
+        '<td>' + esc(fmtDate(c.last_visit_at)) + '</td>' +
+        '<td><span class="badge ' + (c.sms_opted_in ? 'badge-gold' : 'badge-muted') + '">' + esc(c.sms_opted_in ? t.smsYes : t.smsNo) + '</span></td>' +
+        '<td>' +
+          (c.available_rewards > 0 ? '<button class="btn btn-ok btn-sm" data-act="redeem" data-cid="' + esc(c.id) + '" data-code="' + esc(c.claim_code || "") + '">' + esc(t.redeemBtn) + '</button> ' : '') +
+          '<button class="btn btn-out btn-sm" data-act="add_punch" data-cid="' + esc(c.id) + '">+1</button> ' +
+          (c.total_punches > 0 ? '<button class="btn btn-danger btn-sm" data-act="undo_punch" data-cid="' + esc(c.id) + '">-1</button>' : '') +
+        '</td>' +
+      '</tr>';
+    }).join("");
+  }
+
+  function runAction(payload, okMsg) {
+    $("verifyMsg").textContent = "";
+    fetch(API, { method: "POST", headers: authHeaders(), body: JSON.stringify(payload) })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (x) {
+        if (!x.ok) {
+          $("verifyMsg").className = "msg err";
+          $("verifyMsg").textContent = x.d.error || "Action failed";
+          return;
+        }
+        $("verifyMsg").className = "msg ok";
+        $("verifyMsg").textContent = okMsg;
+        return loadDashboard($("verifyInput").value.trim());
+      });
+  }
+
+  document.addEventListener("click", function (ev) {
+    var btn = ev.target.closest("button[data-act]");
+    if (!btn) return;
+    var act = btn.dataset.act;
+    var cid = btn.dataset.cid;
+    var code = btn.dataset.code;
+    var t = T[state.lang];
+    if (act === "redeem") {
+      runAction({ slug: slug, action: "redeem", contact_id: cid, claim_code: code || undefined }, t.redeemedOk);
+    } else if (act === "add_punch") {
+      runAction({ slug: slug, action: "add_punch", contact_id: cid }, t.punchAdded);
+    } else if (act === "undo_punch") {
+      runAction({ slug: slug, action: "undo_punch", contact_id: cid }, t.punchUndone);
+    }
+  });
+
+  function secAction(payload, okMsg) {
+    $("secMsg").textContent = "";
+    fetch(API, { method: "POST", headers: authHeaders(), body: JSON.stringify(payload) })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (x) {
+        if (!x.ok) { $("secMsg").className = "msg err"; $("secMsg").textContent = x.d.error || "Action failed"; return; }
+        if (x.d.dashboard) { state.data = x.d.dashboard; renderDash(); }
+        $("secMsg").className = "msg ok"; $("secMsg").textContent = okMsg;
+      })
+      .catch(function () { $("secMsg").className = "msg err"; $("secMsg").textContent = "Action failed"; });
+  }
+
+  document.querySelectorAll("#modeSeg button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (!state.data || state.data.business.checkin_mode === b.dataset.mode) return;
+      secAction({ slug: slug, action: "set_checkin_mode", checkin_mode: b.dataset.mode }, T[state.lang].modeSaved);
+    });
+  });
+
+  $("rotateBtn").addEventListener("click", function () {
+    var t = T[state.lang];
+    if (!confirm(t.rotateConfirm)) return;
+    secAction({ slug: slug, action: "rotate_daily_code" }, t.rotated);
+  });
+
+  $("showBigBtn").addEventListener("click", function () { $("bigOverlay").hidden = false; });
+  $("bigClose").addEventListener("click", function () { $("bigOverlay").hidden = true; });
+  $("bigOverlay").addEventListener("click", function (ev) { if (ev.target === $("bigOverlay")) $("bigOverlay").hidden = true; });
+
+  $("copyCodeBtn").addEventListener("click", function () {
+    var code = state.data && state.data.business.today_code;
+    if (!code) return;
+    var done = function () { $("secMsg").className = "msg ok"; $("secMsg").textContent = T[state.lang].copied; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, done);
+    else done();
+  });
+
+  $("pinForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var t = T[state.lang];
+    if (!slug) { $("pinMsg").className = "msg err"; $("pinMsg").textContent = t.noSlug; return; }
+    var pin = $("pinInput").value.trim();
+    $("pinBtn").disabled = true; $("pinMsg").textContent = "";
+    fetch(API, {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ slug: slug, action: "login", pin: pin })
+    })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (x) {
+        if (!x.ok) { $("pinMsg").className = "msg err"; $("pinMsg").textContent = t.badPin; return; }
+        state.token = x.d.token;
+        try { sessionStorage.setItem(tokenKey, state.token); } catch (e) {}
+        if (x.d.language === "es" || x.d.language === "en") state.lang = x.d.language;
+        applyLang();
+        return loadDashboard("");
+      })
+      .catch(function () { $("pinMsg").className = "msg err"; $("pinMsg").textContent = t.badPin; })
+      .finally(function () { $("pinBtn").disabled = false; });
+  });
+
+  $("verifyForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    $("verifyMsg").textContent = "";
+    loadDashboard($("verifyInput").value.trim());
+  });
+
+  $("walkinForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var t = T[state.lang];
+    var phone = $("walkinPhone").value.trim();
+    var name = $("walkinName").value.trim();
+    $("walkinBtn").disabled = true; $("walkinMsg").textContent = "";
+    fetch(API, {
+      method: "POST", headers: authHeaders(),
+      body: JSON.stringify({ slug: slug, action: "add_punch", phone: phone, name: name })
+    })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (x) {
+        if (!x.ok) { $("walkinMsg").className = "msg err"; $("walkinMsg").textContent = x.d.error || "Error"; return; }
+        $("walkinMsg").className = "msg ok";
+        $("walkinMsg").textContent = t.punchAdded;
+        $("walkinPhone").value = ""; $("walkinName").value = "";
+        return loadDashboard($("verifyInput").value.trim());
+      })
+      .finally(function () { $("walkinBtn").disabled = false; });
+  });
+
+  $("dirFilter").addEventListener("input", function () { if (state.data) renderDash(); });
+
+  applyLang();
+  if (!slug) { $("pinMsg").className = "msg err"; $("pinMsg").textContent = T[state.lang].noSlug; return; }
+  if (state.token) { loadDashboard("").catch(function () {}); }
+})();
+</script>
+</body>
+</html>
