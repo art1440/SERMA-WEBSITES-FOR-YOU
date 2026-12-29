@@ -1011,7 +1011,7 @@
   }
   function selectIndustry(key) {
     if (ORDER.indexOf(key) < 0) return;
-    ind = key; view = "customer"; punches = 2; quoteSent = false;
+    ind = key; view = "customer"; punches = 2; quoteSent = false; quoteData = null;
     setUrl(); renderAll(); play();
   }
 
@@ -1080,7 +1080,7 @@
     if (svc <= 4) {
       btn(t("replay"), "", function () { play(); }, "replayBtn");
     } else if (isQuote()) {
-      btn(t("replayQuote"), "", function () { view = "customer"; quoteSent = false; renderAll(); play(); }, "replayBtn");
+      btn(t("replayQuote"), "", function () { view = "customer"; quoteSent = false; quoteData = null; renderAll(); play(); }, "replayBtn");
     } else {
       var need = loyaltyNeed();
       var add = btn(t("addVisit"), "", function () { if (punches < need) punches++; view = "customer"; renderPhone(); updateLoyaltyResult(); }, "addVisit");
@@ -1296,7 +1296,7 @@
     b.addEventListener("click", function () { view = b.dataset.view; renderLeft(); renderPhone(); if (svc === 5 && isQuote() && view === "owner") playOwnerAlert(); });
   });
   document.querySelectorAll(".lang button").forEach(function (b) {
-    b.addEventListener("click", function () { lang = b.dataset.lang; quoteSent = false; setUrl(); renderAll(); play(); });
+    b.addEventListener("click", function () { lang = b.dataset.lang; quoteSent = false; quoteData = null; setUrl(); renderAll(); play(); });
   });
   setUrl();
   renderAll();

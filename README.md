@@ -19,7 +19,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. Check types with `npm run typecheck`. Production server: `npm run build` then `npm start`. The Netlify build is `STATIC_EXPORT=true npm run build`, which writes `out/`.
+Open http://localhost:3000. Check types with `npm run typecheck`. Production server: `npm run build` then `npm start`. The Netlify build is `STATIC_EXPORT=true npm run build`, which writes `out/`. Local `next dev` rewrites `/demo` onto `public/demo.html`; the loyalty APIs still need `netlify dev`.
 
 ## Environment variables
 

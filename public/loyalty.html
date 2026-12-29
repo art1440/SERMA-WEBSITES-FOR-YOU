@@ -147,7 +147,7 @@
       claimLabel: "One-Time Claim Code",
       claimNote: "Show this code or give your phone number to staff to redeem — verified live at the register.",
       consent: function (biz) {
-        return "Yes, text me appointment reminders, rewards and occasional offers from " + biz +
+        return "Yes, text me appointment reminders, rewards and occasional offers from " + esc(biz) +
           ". Consent is not required to earn punches. Msg & data rates may apply. Msg frequency varies. Reply STOP to opt out, HELP for help. See our <a href=\"/rewards/privacy\">Privacy Policy</a> and <a href=\"/rewards/terms\">Terms</a>.";
       },
       checkedIn: "You're checked in! See you next time.",
@@ -178,7 +178,7 @@
       claimLabel: "Código Único de Canje",
       claimNote: "Muestre este código o dé su número de celular al personal para canjear — verificado en vivo en caja.",
       consent: function (biz) {
-        return "Sí, quiero recibir por mensaje de texto recordatorios de citas, recompensas y ofertas ocasionales de " + biz +
+        return "Sí, quiero recibir por mensaje de texto recordatorios de citas, recompensas y ofertas ocasionales de " + esc(biz) +
           ". No es necesario aceptar para juntar sellos. Pueden aplicar tarifas de mensajes y datos. La frecuencia varía. Responda STOP para cancelar, HELP para ayuda. Vea nuestra <a href=\"/rewards/privacy\">Política de Privacidad</a> y <a href=\"/rewards/terms\">Términos</a>.";
       },
       checkedIn: "¡Visita registrada! Nos vemos pronto.",
@@ -203,6 +203,7 @@
   else if (saved === "es" || saved === "en") state.lang = saved;
 
   var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" })[c]; }); }
 
   function updateClock() {
     var el = $("liveClock");
@@ -257,7 +258,7 @@
 
   function apply(d) {
     if (d.business_name) state.biz = d.business_name;
-    if (d.punches_needed) state.needed = d.punches_needed;
+    if (d.punches_needed) state.needed = Math.max(1, Math.min(20, Number(d.punches_needed) || 5));
     if (typeof d.punches === "number") state.punches = d.punches;
     if ("reward_text" in d) state.reward = d.reward_text;
     if (typeof d.available_rewards === "number") state.available = d.available_rewards;
