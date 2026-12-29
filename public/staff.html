@@ -301,7 +301,7 @@
   try { state.token = sessionStorage.getItem(tokenKey); } catch (e) {}
 
   var $ = function (id) { return document.getElementById(id); };
-  function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" })[c]; }); }
+  function esc(s) { return String(s ?? "").replace(/[&<>"']/g, function (c) { return ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" })[c]; }); }
   function fmtDate(iso) {
     if (!iso) return "—";
     try { return new Date(iso).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); }
