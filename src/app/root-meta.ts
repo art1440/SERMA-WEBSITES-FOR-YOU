@@ -4,7 +4,7 @@ import { BASE_PATH } from "@/lib/asset";
 const siteUrl = process.env.SITE_URL ?? "https://sermawebdesign.com";
 
 const SITE_DESCRIPTION =
-  "High-Converting Website, Missed-Call Text-Back, 5-Star Google Reviews, and automatic follow-up — all handled for you.";
+  "More customers and more money on autopilot. Website, Google Maps, AI search, missed-call text-back, 5-star reviews, and repeat-client reminders — handled for you.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     siteName: "SermaWebDesign",
     title: "You manage the business. We manage the systems.",
     description:
-      "High-Converting Website, Missed-Call Text-Back, 5-Star Google Reviews, and automatic follow-up — all handled for you.",
+      "More customers and more money on autopilot. Website, Google Maps, AI search, missed-call text-back, 5-star reviews, and repeat-client reminders — handled for you.",
     // Stable URL. The generator lives in src/app/og-image.tsx; the static build also
     // copies its output to /opengraph-image (see scripts/stabilize-og.mjs).
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SERMA — You manage the business. We manage the systems." }],
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "You manage the business. We manage the systems.",
-    description: "High-Converting Website, Missed-Call Text-Back, 5-Star Google Reviews, and automatic follow-up — all handled for you.",
+    description: "More customers and more money on autopilot. Website, Google Maps, AI search, missed-call text-back, 5-star reviews, and repeat-client reminders — handled for you.",
     images: ["/opengraph-image"],
   },
   robots: { index: true, follow: true },

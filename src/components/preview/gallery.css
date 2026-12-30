@@ -189,7 +189,9 @@ html:has(.gx) #work,
 html:has(.gx) #pricing,
 html:has(.gx) #build,
 html:has(.gx) #faq,
-html:has(.gx) #enquire {
+html:has(.gx) #enquire,
+html:has(.gx) #pilot,
+html:has(.gx) #pilot-pricing {
   scroll-margin-top: 16px;
 }
 html:has(.gx) #why,
@@ -216,7 +218,9 @@ html:has(.gx) #porque {
   html:has(.gx) #pricing,
   html:has(.gx) #build,
   html:has(.gx) #faq,
-  html:has(.gx) #enquire {
+  html:has(.gx) #enquire,
+  html:has(.gx) #pilot,
+  html:has(.gx) #pilot-pricing {
     scroll-margin-top: 20px;
   }
   html:has(.gx) #why,
@@ -3797,4 +3801,187 @@ html:has(.gx) body { background: #e8f0f8; }
   .gx .hero-live-row strong { font-size: 15px; }
   .gx .hero-live-row > div > span { font-size: 14px; }
   .gx .hero-demo-link { width: 100%; }
+}
+
+/* ---------- Hero: pick your business ---------- */
+.gx .hero-pick { display: grid; min-width: 0; }
+.gx .hero-pick-card {
+  background: #ffffff;
+  color: #0b1220;
+  border-radius: 22px;
+  padding: 20px 18px 18px;
+  box-shadow: inset 0 0 0 1px #cbd5e1, 0 18px 40px -28px rgba(15, 23, 42, 0.28);
+}
+.gx .hero-pick-label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #1e3a5f;
+}
+.gx .hero-pick-hint {
+  margin: 6px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0b1220;
+}
+.gx .hero-pick-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+.gx .hero-pick-grid button {
+  min-height: 56px;
+  padding: 12px 12px;
+  border: 0;
+  border-radius: 16px;
+  background: #e8f0f8;
+  color: #0b1220;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px #cbd5e1;
+}
+.gx .hero-pick-grid button.on {
+  background: #1e3a5f;
+  color: #ffffff;
+  box-shadow: none;
+}
+.gx .hero-pick-panel {
+  margin-top: 16px;
+  padding-top: 16px;
+  box-shadow: inset 0 1px 0 #e8f0f8;
+}
+.gx .hero-pick-panel h2 {
+  margin: 0;
+  font-size: clamp(20px, 2vw, 24px);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  color: #0b1220;
+}
+.gx .hero-pick-panel p {
+  margin: 10px 0 0;
+  font-size: 15.5px;
+  line-height: 1.45;
+  font-weight: 600;
+  color: #1e293b;
+}
+.gx .hero-pick-panel .hero-demo-link {
+  display: flex;
+  width: 100%;
+  margin-top: 16px;
+  min-height: 56px;
+  font-size: 18px;
+}
+@media (max-width: 760px) {
+  .gx .hero-pick-card { border-radius: 18px; padding: 16px 14px 14px; }
+  .gx .hero-pick-grid { gap: 8px; }
+  .gx .hero-pick-grid button { min-height: 52px; font-size: 14px; padding: 10px 8px; }
+  .gx .hero-pick-panel h2 { font-size: 20px; }
+  .gx .hero-pick-panel p { font-size: 15px; }
+}
+
+/* ---------- Hero hook, service chips, and the early $149 pilot ---------- */
+.gx .hero-hook {
+  margin: 16px 0 0;
+  max-width: 18em;
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  color: #0b1220;
+  text-wrap: balance;
+}
+.gx .hero-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 38em;
+}
+.gx .hero-services li {
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.3;
+  color: #1e3a5f;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px #cbd5e1;
+}
+.gx .hero .hero-pilot-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.012em;
+  color: #1e3a5f !important;
+  background: #ffffff !important;
+  box-shadow: inset 0 0 0 1.5px #1e3a5f;
+  text-decoration: none;
+}
+.gx .hero .hero-pilot-cta:hover {
+  background: #e8f0f8 !important;
+  color: #162c49 !important;
+}
+.gx .hero-pilot-note {
+  margin: 10px 0 0;
+  max-width: 36em;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #1e3a5f;
+}
+.gx .pilot-band {
+  padding: 8px 0 28px;
+}
+.gx .pilot-band .pilot-strip {
+  margin: 0;
+}
+.gx .pilot-strip.compact {
+  background: #0f172a;
+  box-shadow: inset 0 0 0 2px #d4a853, 0 18px 40px -24px rgba(15, 23, 42, 0.45);
+}
+.gx .pilot-strip.compact .pilot-title {
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+}
+.gx section.why .why-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.gx section.why .why-card h3 {
+  margin: 0;
+}
+.gx section.why .why-detail {
+  margin: 10px 0 0;
+  color: #1e293b !important;
+  font-size: 15.5px;
+  line-height: 1.45;
+  font-weight: 600;
+}
+.gx .pricing-x .pilot-strip {
+  margin: 28px 0 8px;
+}
+@media (max-width: 980px) {
+  .gx section.why .why-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  .gx .hero-hook { margin-top: 12px; font-size: 20px; max-width: 16em; }
+  .gx .hero-services { margin-top: 12px; gap: 6px; }
+  .gx .hero-services li { font-size: 12px; padding: 5px 9px; }
+  .gx .hero .hero-pilot-cta { width: 100%; justify-content: center; }
+  .gx .hero-pilot-note { font-size: 12.5px; }
+  .gx .pilot-band { padding: 4px 0 20px; }
+  .gx section.why .why-grid { grid-template-columns: 1fr; }
 }
