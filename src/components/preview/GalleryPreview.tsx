@@ -324,10 +324,10 @@ function Nav() {
 type HeroPickId = GalleryCopy["heroPicks"][number]["id"];
 
 function liveDemoHref(base: string, industry: string, locale: Locale) {
-  const url = new URL(base);
+  const url = new URL(base, "https://sermawebdesign.com");
   if (industry) url.searchParams.set("industry", industry);
   if (locale === "es") url.searchParams.set("lang", "es");
-  return url.toString();
+  return `${url.pathname}${url.search}`;
 }
 
 const HERO_SYSTEM_ICONS = {

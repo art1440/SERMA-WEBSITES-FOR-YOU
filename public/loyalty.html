@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex" />
+<title>Loyalty Rewards</title>
+<link rel="stylesheet" href="/fonts/demo/demo-fonts.css" />
+<style>
+  :root{
+    --bg:#E8F0F8; --white:#FFFFFF; --line:#CBD5E1;
+    --ink:#0B1220; --text:#1E293B; --muted:#334155;
+    --blue:#1E3A5F; --blue-hover:#162C49; --sky:#7EB0DD;
+    --brass:#B4832C; --brass-ink:#7A5B1E;
+    --err:#9F2D2D; --ok:#1E3A5F;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+    font-family:"Source Sans 3",ui-sans-serif,system-ui;min-height:100dvh}
+  .wrap{max-width:440px;margin:0 auto;padding:20px 18px calc(28px + env(safe-area-inset-bottom))}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:12px}
+  .brand{font:600 15px "Source Serif 4",Georgia,serif;color:var(--blue);text-decoration:none}
+  .lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--white)}
+  .lang button{background:transparent;color:var(--ink);border:0;min-width:44px;min-height:40px;padding:8px 12px;font:600 13px "Source Sans 3";cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--blue);color:#fff}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:24px 20px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 12px 32px rgba(15,23,42,.07)}
+  h1{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:28px;line-height:1.15;margin:0 0 6px;color:var(--ink)}
+  .sub{color:var(--muted);margin:0 0 20px;font-size:15px}
+  .punches{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:6px 0 10px}
+  .punch{aspect-ratio:1;border-radius:50%;border:1.5px dashed #94A3B8;display:grid;place-items:center;
+    font-size:16px;color:transparent;background:#F8FBFE}
+  .punch.on{background:var(--blue);border:1.5px solid var(--blue);color:#fff}
+  .progress{font-size:14px;color:var(--muted);text-align:center;margin:4px 0 16px}
+  .reward{border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-align:center;
+    color:var(--ink);font-weight:600;margin-bottom:20px;background:#F8FBFE}
+  .reward.unlocked{background:#F8F1E3;color:var(--brass-ink);border-color:#E4D3AE}
+  .reward-title{font-size:15px;font-weight:600}
+  .claim-box{margin-top:10px;padding:10px 12px;border-radius:12px;background:#fff;border:1px dashed var(--line)}
+  .claim-label{font-size:12px;letter-spacing:.04em;color:var(--muted);font-weight:600}
+  .claim-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:28px;font-weight:700;letter-spacing:.12em;margin:2px 0;color:var(--ink)}
+  .claim-clock{font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;margin-top:4px;
+    padding:3px 10px;border-radius:999px;background:var(--bg);color:var(--blue)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--brass);display:inline-block}
+  .claim-note{font-size:12px;font-weight:500;margin-top:8px;line-height:1.35;color:var(--text)}
+  label.f{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px;font-weight:600}
+  input[type=tel],input[type=text]{width:100%;padding:14px 14px;border-radius:12px;border:1px solid var(--line);
+    background:#fff;color:var(--ink);font:500 17px "Source Sans 3";outline:none}
+  input:focus{border-color:var(--blue)}
+  .consent{display:flex;gap:10px;align-items:flex-start;margin:16px 0 6px;font-size:12.5px;line-height:1.45;color:var(--muted)}
+  .consent input{width:20px;height:20px;margin-top:1px;accent-color:var(--blue);flex:none}
+  .consent a{color:var(--blue)}
+  button.go{width:100%;margin-top:16px;padding:16px;border:0;border-radius:12px;cursor:pointer;
+    font:600 17px "Source Sans 3";color:#fff;background:var(--blue)}
+  button.go:hover{background:var(--blue-hover)}
+  button.go:disabled{opacity:.6;cursor:wait}
+  .msg{min-height:20px;margin-top:12px;text-align:center;font-size:14px}
+  .msg.err{color:var(--err)} .msg.ok{color:var(--ok)}
+  footer{margin-top:18px;text-align:center;font-size:12.5px;color:var(--muted)}
+  footer a{color:var(--blue);text-decoration:none;font-weight:600}
+  [hidden]{display:none!important}
+  .codebox{margin:4px 0 2px}
+  input.code4{text-align:center;font-size:30px!important;font-weight:700!important;letter-spacing:.45em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;padding:12px 14px!important}
+  .codehint{font-size:12px;color:var(--muted);margin:6px 0 0}
+  .staffnote{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;color:var(--blue);text-align:center;margin:12px 0 2px;background:var(--bg)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <a class="brand" id="backDemo" href="/demo">Serma Rewards</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+    </div>
+  </div>
+
+  <section class="card">
+    <h1 id="title">Your Loyalty Card</h1>
+    <p class="sub" id="biz">&nbsp;</p>
+
+    <div class="punches" id="punches" aria-label="Punch card"></div>
+    <div class="progress" id="progress"></div>
+
+    <div class="reward" id="rewardBox">
+      <div class="reward-title" id="rewardText"></div>
+      <div class="claim-box" id="claimBox" hidden>
+        <div class="claim-label" id="claimLabel">One-Time Claim Code</div>
+        <div class="claim-code" id="claimCode">SRM-0000</div>
+        <div class="claim-clock"><span class="dot"></span><span id="liveClock"></span></div>
+        <div class="claim-note" id="claimNote"></div>
+      </div>
+    </div>
+
+    <form id="form" novalidate>
+      <label class="f" for="phone" id="lPhone">Mobile number</label>
+      <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(512) 555-0123" required />
+
+      <div class="codebox" id="dailyCodeWrap" hidden>
+        <label class="f" for="dailyCode" id="lDailyCode">Today's Register Code</label>
+        <input class="code4" id="dailyCode" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="one-time-code" placeholder="• • • •" />
+        <p class="codehint" id="dailyCodeHint"></p>
+      </div>
+
+      <label class="f" for="name" id="lName">First name (optional)</label>
+      <input id="name" type="text" autocomplete="given-name" maxlength="80" />
+
+      <label class="consent">
+        <input id="consent" type="checkbox" />
+        <span id="consentText"></span>
+      </label>
+
+      <div class="staffnote" id="staffNote" hidden></div>
+      <button class="go" id="go" type="submit">Check in</button>
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+  <footer id="foot"></footer>
+</main>
+
+<script>
+(function () {
+  var ENDPOINT = "/api/qr-checkin";
+  var params = new URLSearchParams(location.search);
+  var pathSlug = (location.pathname.match(/\/(?:loyalty|rewards)\/([a-z0-9-]+)/i) || [])[1];
+  var slug = (pathSlug || params.get("c") || params.get("slug") || params.get("client") || "").toLowerCase();
+  if (slug && slug !== "demo-barbershop" && slug !== "demo-tacos") slug = "";
+
+  var T = {
+    en: {
+      title: "Your Loyalty Card", welcome: "Welcome to", phone: "Mobile number", name: "First name (optional)",
+      go: "Check in",
+      progress: function (a, b, avail) {
+        if (avail > 0 && a < b) return avail + (avail === 1 ? " reward ready" : " rewards ready") + " • " + a + " of " + b + " toward next";
+        return a + " of " + b + " punches";
+      },
+      rewardDefault: "Collect punches and unlock your reward.",
+      unlocked: function (n, text) {
+        var hdr = n > 1 ? n + " Rewards Ready" : "Reward Unlocked";
+        return text ? hdr + " — " + text : hdr;
+      },
+      claimLabel: "One-Time Claim Code",
+      claimNote: "Show this code or give your phone number to staff to redeem — verified live at the register.",
+      consent: function (biz) {
+        return "Yes, text me appointment reminders, rewards and occasional offers from " + esc(biz) +
+          ". Consent is not required to earn punches. Msg & data rates may apply. Msg frequency varies. Reply STOP to opt out, HELP for help. See our <a href=\"/rewards/privacy\">Privacy Policy</a> and <a href=\"/rewards/terms\">Terms</a>.";
+      },
+      checkedIn: "You're checked in! See you next time.",
+      dup: "You're already checked in for this visit.",
+      badPhone: "Please enter a valid phone number.",
+      noBiz: "This rewards link is missing its business code.",
+      unknown: "We couldn't find this business.",
+      generic: "Something went wrong. Please try again.",
+      foot: 'Powered by Serma Web Design · <a href="/rewards/privacy">Privacy</a> · <a href="/rewards/terms">Terms</a>',
+      dailyLabel: "Today's Register Code", dailyHint: "Ask the cashier for today's 4-digit code.",
+      needCode: "Please enter today's 4-digit register code.",
+      badCode: "That code isn't right. Ask the cashier for today's 4-digit code.",
+      staffNote: "Show your phone number to staff at checkout to earn today's punch.",
+      viewCard: "View My Card", joined: "You're on the list! Show your phone number to staff at checkout to earn today's punch."
+    },
+    es: {
+      title: "Su Tarjeta de Lealtad", welcome: "Le damos la bienvenida a", phone: "Número de celular", name: "Nombre (opcional)",
+      go: "Registrar visita",
+      progress: function (a, b, avail) {
+        if (avail > 0 && a < b) return avail + (avail === 1 ? " premio listo" : " premios listos") + " • " + a + " de " + b + " para el siguiente";
+        return a + " de " + b + " sellos";
+      },
+      rewardDefault: "Junte sellos y desbloquee su recompensa.",
+      unlocked: function (n, text) {
+        var hdr = n > 1 ? "¡" + n + " recompensas listas!" : "¡Recompensa desbloqueada!";
+        return text ? hdr + " — " + text : hdr;
+      },
+      claimLabel: "Código Único de Canje",
+      claimNote: "Muestre este código o dé su número de celular al personal para canjear — verificado en vivo en caja.",
+      consent: function (biz) {
+        return "Sí, quiero recibir por mensaje de texto recordatorios de citas, recompensas y ofertas ocasionales de " + esc(biz) +
+          ". No es necesario aceptar para juntar sellos. Pueden aplicar tarifas de mensajes y datos. La frecuencia varía. Responda STOP para cancelar, HELP para ayuda. Vea nuestra <a href=\"/rewards/privacy\">Política de Privacidad</a> y <a href=\"/rewards/terms\">Términos</a>.";
+      },
+      checkedIn: "¡Visita registrada! Nos vemos pronto.",
+      dup: "Ya registró esta visita.",
+      badPhone: "Por favor ingrese un número válido.",
+      noBiz: "A este enlace de recompensas le falta el código del negocio.",
+      unknown: "No encontramos este negocio.",
+      generic: "Algo salió mal. Intente de nuevo.",
+      foot: 'Desarrollado por Serma Web Design · <a href="/rewards/privacy">Privacidad</a> · <a href="/rewards/terms">Términos</a>',
+      dailyLabel: "Código de hoy en caja", dailyHint: "Pida al cajero el código de 4 dígitos de hoy.",
+      needCode: "Por favor ingrese el código de 4 dígitos de hoy.",
+      badCode: "Ese código no es correcto. Pida al cajero el código de 4 dígitos de hoy.",
+      staffNote: "Muestre su número de teléfono al personal al pagar para ganar el sello de hoy.",
+      viewCard: "Ver Mi Tarjeta", joined: "¡Ya está registrado! Muestre su número de teléfono al personal al pagar para ganar el sello de hoy."
+    }
+  };
+
+  var state = { lang: "en", biz: "our business", needed: 5, punches: 0, reward: null, available: 0, claimCode: null, mode: "open" };
+  var saved = null;
+  try { saved = localStorage.getItem("serma_lang"); } catch (e) {}
+  if (params.get("lang") === "es" || params.get("lang") === "en") state.lang = params.get("lang");
+  else if (saved === "es" || saved === "en") state.lang = saved;
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s ?? "").replace(/[&<>"']/g, function (c) { return ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" })[c]; }); }
+
+  function updateClock() {
+    var el = $("liveClock");
+    if (!el) return;
+    var now = new Date();
+    el.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  }
+  setInterval(updateClock, 1000);
+
+  var DEMO_REWARD = {
+    "demo-barbershop": { en: "Every 5th haircut is FREE", es: "Cada 5.º corte es GRATIS" },
+    "demo-tacos": { en: "On your 5th visit, a taco order is FREE", es: "En su 5.ª visita, una orden de tacos GRATIS" }
+  };
+  function rewardLabel() {
+    var demo = DEMO_REWARD[slug];
+    if (demo) return demo[state.lang] || demo.en;
+    return state.reward;
+  }
+
+  function demoHref() {
+    var q = new URLSearchParams();
+    q.set("lang", state.lang);
+    if (slug === "demo-tacos") q.set("industry", "food-truck");
+    else if (slug === "demo-barbershop") q.set("industry", "barbershop");
+    return "/demo?" + q.toString();
+  }
+
+  function render() {
+    var t = T[state.lang];
+    document.documentElement.lang = state.lang;
+    $("backDemo").href = demoHref();
+    $("title").textContent = t.title;
+    $("biz").textContent = t.welcome + " " + state.biz;
+    $("lPhone").textContent = t.phone;
+    $("lName").textContent = t.name;
+    $("go").textContent = state.mode === "staff_only" ? t.viewCard : t.go;
+    $("dailyCodeWrap").hidden = state.mode !== "daily_code";
+    $("lDailyCode").textContent = t.dailyLabel;
+    $("dailyCodeHint").textContent = t.dailyHint;
+    $("staffNote").hidden = state.mode !== "staff_only";
+    $("staffNote").textContent = t.staffNote;
+    $("consentText").innerHTML = t.consent(state.biz);
+    $("foot").innerHTML = t.foot;
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang));
+    });
+    var box = $("punches");
+    box.innerHTML = "";
+    box.style.gridTemplateColumns = "repeat(" + Math.min(state.needed, 5) + ",1fr)";
+    for (var i = 0; i < state.needed; i++) {
+      var d = document.createElement("div");
+      d.className = "punch" + (i < state.punches ? " on" : "");
+      d.textContent = "✓";
+      box.appendChild(d);
+    }
+    $("progress").textContent = t.progress(state.punches, state.needed, state.available);
+    var rb = $("rewardBox");
+    var unlocked = state.available > 0;
+    rb.classList.toggle("unlocked", unlocked);
+    $("rewardText").textContent = unlocked ? t.unlocked(state.available, rewardLabel()) : (rewardLabel() || t.rewardDefault);
+    $("claimBox").hidden = !(unlocked && state.claimCode);
+    if (unlocked && state.claimCode) {
+      $("claimLabel").textContent = t.claimLabel;
+      $("claimCode").textContent = state.claimCode;
+      $("claimNote").textContent = t.claimNote;
+      updateClock();
+    }
+  }
+
+  function msg(text, kind) { var m = $("msg"); m.textContent = text || ""; m.className = "msg " + (kind || ""); }
+
+  function apply(d) {
+    if (d.business_name) state.biz = d.business_name;
+    if (d.punches_needed) state.needed = Math.max(1, Math.min(20, Number(d.punches_needed) || 5));
+    if (typeof d.punches === "number") state.punches = d.punches;
+    if ("reward_text" in d) state.reward = d.reward_text;
+    if (typeof d.available_rewards === "number") state.available = d.available_rewards;
+    else state.available = d.reward_unlocked ? 1 : 0;
+    state.claimCode = d.claim_code || null;
+    if (d.checkin_mode === "open" || d.checkin_mode === "daily_code" || d.checkin_mode === "staff_only") state.mode = d.checkin_mode;
+    if (!saved && !params.get("lang") && (d.language === "es" || d.language === "en")) state.lang = d.language;
+    render();
+  }
+
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.lang = b.dataset.lang; saved = state.lang;
+      try { localStorage.setItem("serma_lang", state.lang); } catch (e) {}
+      render();
+    });
+  });
+
+  var phoneKey = "serma_phone_" + slug;
+  try { var p = localStorage.getItem(phoneKey); if (p) $("phone").value = p; } catch (e) {}
+
+  render();
+  if (!slug) { msg(T[state.lang].noBiz, "err"); $("go").disabled = true; return; }
+
+  var q = ENDPOINT + "?slug=" + encodeURIComponent(slug) + ($("phone").value ? "&phone=" + encodeURIComponent($("phone").value) : "");
+  fetch(q).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+    .then(function (x) { if (x.ok) apply(x.d); else msg(T[state.lang].unknown, "err"); })
+    .catch(function () {});
+
+  $("form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var t = T[state.lang];
+    var phone = $("phone").value.trim();
+    if (phone.replace(/\D/g, "").length < 10) { msg(t.badPhone, "err"); return; }
+    var daily = ($("dailyCode").value || "").replace(/\D/g, "");
+    if (state.mode === "daily_code" && daily.length !== 4) { msg(t.needCode, "err"); return; }
+    $("go").disabled = true; msg("");
+    fetch(ENDPOINT, {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ slug: slug, phone: phone, name: $("name").value.trim(), sms_consent: $("consent").checked, daily_code: state.mode === "daily_code" ? daily : undefined })
+    }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (x) {
+        if (!x.ok) {
+          if (x.d && x.d.checkin_mode) { state.mode = x.d.checkin_mode; render(); }
+          if (x.d && x.d.code_required) { msg(state.lang === "es" ? (x.d.error_es || t.badCode) : t.badCode, "err"); $("dailyCode").value = ""; return; }
+          msg(x.d && x.d.error ? x.d.error : t.generic, "err"); return;
+        }
+        apply(x.d);
+        try { localStorage.setItem(phoneKey, phone); } catch (e) {}
+        if (x.d.checkin_mode === "staff_only" && x.d.punch_added === false) msg(t.joined, "ok");
+        else msg(x.d.duplicate ? t.dup : t.checkedIn, "ok");
+      })
+      .catch(function () { msg(t.generic, "err"); })
+      .finally(function () { $("go").disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>

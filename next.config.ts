@@ -36,6 +36,26 @@ const nextConfig: NextConfig = {
             },
           ];
         },
+        // `next dev` / `next start` do not apply Netlify redirects. Map the
+        // public demo URLs onto the static HTML files in /public.
+        async rewrites() {
+          return [
+            { source: "/demo", destination: "/demo.html" },
+            { source: "/demo/", destination: "/demo.html" },
+            { source: "/loyalty/demo-barbershop", destination: "/loyalty.html" },
+            { source: "/loyalty/demo-barbershop/", destination: "/loyalty.html" },
+            { source: "/loyalty/demo-tacos", destination: "/loyalty.html" },
+            { source: "/loyalty/demo-tacos/", destination: "/loyalty.html" },
+            { source: "/staff/demo-barbershop", destination: "/staff.html" },
+            { source: "/staff/demo-barbershop/", destination: "/staff.html" },
+            { source: "/staff/demo-tacos", destination: "/staff.html" },
+            { source: "/staff/demo-tacos/", destination: "/staff.html" },
+            { source: "/rewards/privacy", destination: "/rewards/privacy.html" },
+            { source: "/rewards/privacy/", destination: "/rewards/privacy.html" },
+            { source: "/rewards/terms", destination: "/rewards/terms.html" },
+            { source: "/rewards/terms/", destination: "/rewards/terms.html" },
+          ];
+        },
       }),
 };
 

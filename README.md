@@ -2,13 +2,13 @@
 
 Bilingual (English and Spanish) marketing site for local businesses. The live site is [sermawebdesign.com](https://sermawebdesign.com). English is `/`. Spanish is `/es/`, and that page is its own address so search engines can index it.
 
-The home page (`/` and `/es/`) is the navy-and-beige gallery, in English and Spanish. `/preview` is the same page, left unindexed. Legal pages are `/privacy`, `/terms` and `/disclaimer`. A private lead dashboard lives at `/admin`.
+The home page (`/` and `/es/`) is the navy-and-beige gallery, in English and Spanish. `/preview` is the same page, left unindexed. Legal pages are `/privacy`, `/terms` and `/disclaimer`. A private lead dashboard lives at `/admin`. The interactive 5-service demo is `/demo` (`?lang=es` and `?industry=` work as before).
 
 **Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 3.4 · Framer Motion · Lenis on the demo pages · Geist for the gallery, and the older self-hosted serif and sans for the legal pages · Lucide.
 
 ## Hosting (Netlify)
 
-`netlify.toml` is what Netlify reads: build command `npm run build`, publish folder `out/`, Node 22, and `STATIC_EXPORT=true` so the build is a static site. The build writes the security headers (CSP, HSTS, and the rest) from `src/config/csp.ts` into `public/_headers`, which is copied into `out/`. Caching rules for `/admin`, `/media` and the share image stay in `netlify.toml`. The CRM function is `netlify/functions/crm.ts`.
+`netlify.toml` is what Netlify reads: build command `npm run build`, publish folder `out/`, Node 22, and `STATIC_EXPORT=true` so the build is a static site. The build writes the security headers (CSP, HSTS, and the rest) from `src/config/csp.ts` into `public/_headers`, which is copied into `out/`. Caching rules for `/admin`, `/media` and the share image stay in `netlify.toml`. The CRM function is `netlify/functions/crm.ts`. The demo loyalty APIs (`/api/qr-checkin`, `/api/staff-api`) are proxied by `netlify/functions/rewards-proxy.ts` for `demo-barbershop` and `demo-tacos` only.
 
 Every push to `main` redeploys. The custom domain is managed in Netlify, not in this repo.
 
@@ -19,7 +19,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. Check types with `npm run typecheck`. Production server: `npm run build` then `npm start`. The Netlify build is `STATIC_EXPORT=true npm run build`, which writes `out/`.
+Open http://localhost:3000. Check types with `npm run typecheck`. Production server: `npm run build` then `npm start`. The Netlify build is `STATIC_EXPORT=true npm run build`, which writes `out/`. Local `next dev` rewrites `/demo` onto `public/demo.html`; the loyalty APIs still need `netlify dev`.
 
 ## Environment variables
 
@@ -67,6 +67,17 @@ A private dashboard for everything people send through the pricing form and the 
 Then redeploy and open `https://<your-domain>/admin/`.
 
 **Local preview:** `npm run dev` and open http://localhost:3000/admin. Without the Netlify function running, any password opens fictional sample leads so the layout can be worked on. `netlify dev` runs the real function locally.
+
+## Interactive 5-service demo
+
+`/demo` is the phone demo linked from the homepage (English and Spanish). It is the same walkthrough that used to live on the Rewards hub, now served from this site:
+
+- `/demo` and `/demo/` — the 5-service demo (`public/demo.html`)
+- `/loyalty/demo-barbershop` and `/loyalty/demo-tacos` — live customer cards
+- `/staff/demo-barbershop` and `/staff/demo-tacos` — owner dashboards
+- `/rewards/privacy` and `/rewards/terms` — Rewards & SMS legal pages (this site's `/privacy` and `/terms` are unchanged)
+
+The demo fonts (Source Serif 4 and Source Sans 3) are self-hosted under `public/fonts/demo/` so the existing first-party CSP still holds. QR images encode `sermawebdesign.com` URLs. Check-in and staff API calls stay on this origin and are forwarded to the existing hub backend. Real client loyalty slugs are not served here.
 
 ## Demo sites
 

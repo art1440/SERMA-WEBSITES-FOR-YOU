@@ -38,7 +38,7 @@ export const GALLERY = {
     heroValueHref: "#cost-compare",
     cta: "Request Free Preview",
     pilotPrefill: "I'm interested in the $149 first month of the full 7-system Revenue Partner plan, then $399/mo.",
-    heroDemoHref: "https://serma-rewards-hub.netlify.app/demo",
+    heroDemoHref: "/demo",
     heroPickLabel: "Pick your business",
     heroPickHint: "See what Serma does for you.",
     heroPickCta: "See it live",
@@ -129,7 +129,7 @@ export const GALLERY = {
     whyTitle: "More customers. More calls. More revenue.",
     whyLead: "If they can't find you, call you, or come back, you lose the job.",
     whyCta: "See it live →",
-    whyCtaHref: "https://serma-rewards-hub.netlify.app/demo",
+    whyCtaHref: "/demo",
     whyRows: [
       {
         title: "Get found first",
@@ -159,7 +159,7 @@ export const GALLERY = {
     servicesWorksFor: "Works for:",
     servicesWorksList: "Barbershops · Restaurants · Food Trucks · Contractors · Salons",
     servicesDemo: "Try All 5 Systems Live →",
-    servicesDemoHref: "https://serma-rewards-hub.netlify.app/demo",
+    servicesDemoHref: "/demo",
     serviceCards: [
       {
         badge: "WEBSITE",
@@ -401,7 +401,7 @@ export const GALLERY = {
     heroValueHref: "#cost-compare",
     cta: "Pida su vista previa gratis",
     pilotPrefill: "Me interesa el primer mes por $149 del plan completo Socio de Ingresos de 7 sistemas, y luego $399/mes.",
-    heroDemoHref: "https://serma-rewards-hub.netlify.app/demo",
+    heroDemoHref: "/demo?lang=es",
     heroPickLabel: "Elija su negocio",
     heroPickHint: "Vea lo que Serma hace por usted.",
     heroPickCta: "Verlo en vivo",
@@ -492,7 +492,7 @@ export const GALLERY = {
     whyTitle: "Más clientes. Más llamadas. Más ingresos.",
     whyLead: "Si no lo encuentran, no le llaman o no regresan, se le va el trabajo.",
     whyCta: "Verlo en vivo →",
-    whyCtaHref: "https://serma-rewards-hub.netlify.app/demo?lang=es",
+    whyCtaHref: "/demo?lang=es",
     whyRows: [
       {
         title: "Que lo encuentren primero",
@@ -522,7 +522,7 @@ export const GALLERY = {
     servicesWorksFor: "Ideal para:",
     servicesWorksList: "Barberías · Restaurantes · Food Trucks · Contratistas · Salones",
     servicesDemo: "Probar los 5 Sistemas en Vivo →",
-    servicesDemoHref: "https://serma-rewards-hub.netlify.app/demo?lang=es",
+    servicesDemoHref: "/demo?lang=es",
     serviceCards: [
       {
         badge: "WEBSITE",

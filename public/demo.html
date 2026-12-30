@@ -1,0 +1,1329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#E8F0F8" />
+<title>Serma Interactive Demo · 5 Services</title>
+<meta name="description" content="See the 5 separate services Serma sets up and runs for your business: missed-call text-back, 5-star Google reviews, repeat-client reminders, slow-day promo blasts, and QR loyalty rewards." />
+<link rel="stylesheet" href="/fonts/demo/demo-fonts.css" />
+<style>
+  :root{
+    --bg:#E8F0F8; --bg-2:#DCE6F2; --white:#FFFFFF; --line:#CBD5E1;
+    --ink:#0B1220; --charcoal:#0F172A; --text:#1E293B; --muted:#334155;
+    --blue:#1E3A5F; --blue-hover:#162C49; --blue-soft:#E8F0F8; --sky:#7EB0DD;
+    --brass:#B4832C; --brass-ink:#7A5B1E;
+    --shadow:0 1px 2px rgba(15,23,42,.05), 0 12px 32px rgba(15,23,42,.07);
+    --sans:"Source Sans 3",ui-sans-serif,system-ui,-apple-system,sans-serif;
+    --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+    --ios:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+    font-family:var(--sans);font-weight:400;-webkit-font-smoothing:antialiased}
+  button,input,select,textarea{font-family:inherit}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  h1,h2,h3{font-family:var(--serif);color:var(--ink);font-weight:600;letter-spacing:-.02em}
+  [hidden]{display:none!important}
+  img{max-width:100%}
+  .ico{display:inline-flex;width:20px;height:20px;flex:none}
+  .ico svg{width:100%;height:100%;display:block}
+
+  .top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .top-in{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;min-width:0}
+  .brand .logo{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--blue);color:#fff;font:600 15px var(--serif)}
+  .brand .name{font:600 17px var(--serif);letter-spacing:.01em}
+  .brand .sub{font:500 13px var(--sans);color:var(--muted);padding-left:10px;border-left:1px solid var(--line)}
+  .lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--white)}
+  .lang button{background:transparent;color:var(--ink);border:0;min-width:44px;min-height:40px;padding:8px 12px;font-weight:600;font-size:13px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--blue);color:#fff}
+
+  .wrap{max-width:1120px;margin:0 auto;padding:32px 20px calc(48px + env(safe-area-inset-bottom))}
+
+  .intro{max-width:820px;margin:0 0 28px}
+  .intro h1{font-size:clamp(28px,4.2vw,40px);line-height:1.18;margin:0 0 12px}
+  .intro p{margin:0;color:var(--text);font-size:17px;line-height:1.55}
+  .intro p b{color:var(--ink);font-weight:600}
+
+  .picker{margin:0 0 28px}
+  .pl,.svc-label{margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--blue)}
+  .inds{display:flex;flex-wrap:wrap;gap:8px}
+  .ind{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--white);color:var(--ink);
+    font-weight:600;font-size:15px;cursor:pointer;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  .ind:hover{border-color:var(--blue);background:var(--blue-soft)}
+  .ind[aria-checked="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  .ind .ic{color:var(--blue)}
+  .ind[aria-checked="true"] .ic{color:#fff}
+  .bizline{margin:14px 0 0;font-size:15px;color:var(--text);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .bizline .ic{color:var(--blue)}
+  .bizline b{color:var(--ink);font-weight:600}
+
+  .svcwrap{margin:0 0 18px}
+  .svcs{display:grid;grid-template-columns:1fr;gap:8px}
+  .svc{display:flex;align-items:flex-start;gap:12px;text-align:left;min-height:64px;padding:14px 14px;border-radius:14px;border:1px solid var(--line);
+    background:var(--white);color:var(--ink);cursor:pointer;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  .svc:hover{border-color:var(--blue);background:#F8FBFE}
+  .svc-ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--bg);color:var(--blue);flex:none}
+  .svc-copy{min-width:0;display:flex;flex-direction:column;gap:2px}
+  .svc .nm{font-weight:600;font-size:16px;line-height:1.25;color:var(--ink)}
+  .svc .hk{font-size:14px;line-height:1.35;color:var(--muted);font-weight:400}
+  .svc[aria-selected="true"]{border-color:var(--blue);background:var(--blue);box-shadow:0 8px 20px rgba(30,58,95,.18)}
+  .svc[aria-selected="true"] .svc-ic{background:rgba(255,255,255,.12);color:#fff}
+  .svc[aria-selected="true"] .nm{color:#fff}
+  .svc[aria-selected="true"] .hk{color:#D6E4F2}
+
+  .panel{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:28px;scroll-margin-top:80px}
+  .svcgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);gap:36px;align-items:start}
+  .eyebrow{margin:0 0 10px;color:var(--brass-ink);font-size:13px;font-weight:600;letter-spacing:.04em}
+  .svcgrid h2{margin:0 0 10px;font-size:clamp(24px,3vw,32px);line-height:1.2}
+  .svcgrid .lead{margin:0 0 20px;font-size:16.5px;line-height:1.55;color:var(--text)}
+  .infos{display:flex;flex-direction:column;gap:10px}
+  .info{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:14px 15px;background:#F8FBFE}
+  .info .ii{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--white);border:1px solid var(--line);color:var(--blue)}
+  .info .k{display:block;font-size:12px;font-weight:600;letter-spacing:.03em;color:var(--blue);margin-bottom:3px}
+  .info p{margin:0;font-size:15.5px;line-height:1.45;color:var(--ink);font-weight:500}
+  .info.money{background:var(--blue-soft);border-color:#C9D6E5}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .replay{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;min-height:46px;padding:12px 18px;background:var(--blue);color:#fff;font-weight:600;font-size:15.5px;cursor:pointer}
+  .replay:hover{background:var(--blue-hover)}
+  .replay.alt{background:var(--white);color:var(--blue);border:1px solid var(--blue)}
+  .replay.alt:hover{background:var(--blue-soft)}
+  .replay:disabled{background:#CBD5E1;color:#1E293B;cursor:default}
+  .result{margin:14px 0 0;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:#F8F1E3;border:1px solid #E4D3AE;color:var(--brass-ink);font-weight:600;font-size:15px}
+  .liveacts{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+  .liveacts .la-t{margin:0 0 2px;font-size:13px;font-weight:600;color:var(--blue)}
+  .btn{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;border-radius:12px;min-height:46px;padding:12px 16px;font-weight:600;font-size:15px}
+  .btn.primary{background:var(--blue);color:#fff}
+  .btn.primary:hover{background:var(--blue-hover)}
+  .btn.outline{background:var(--white);color:var(--blue);border:1px solid var(--blue)}
+  .btn.outline:hover{background:var(--blue-soft)}
+  .note{margin:10px 0 0;font-size:13.5px;line-height:1.45;color:var(--text)}
+
+  .phonecol{display:flex;flex-direction:column;align-items:center}
+  .phone-label{margin:0 0 12px;font-size:13px;font-weight:600;color:var(--blue);text-align:center}
+  .ptoggle{display:inline-flex;padding:4px;border-radius:12px;background:var(--bg);border:1px solid var(--line);margin:0 0 14px;gap:4px}
+  .ptoggle button{border:0;background:transparent;color:var(--ink);font-weight:600;font-size:13.5px;min-height:40px;padding:8px 14px;border-radius:9px;cursor:pointer}
+  .ptoggle button[aria-pressed="true"]{background:var(--blue);color:#fff}
+
+  .iphone{position:relative;width:min(312px,100%);padding:11px;border-radius:46px;
+    background:linear-gradient(160deg,#3A3F47 0%,#1B1F26 22%,#0E1116 52%,#1C2027 82%,#3A3F47 100%);
+    box-shadow:0 0 0 1.5px #4B515B, 0 0 0 3px #0B0D11, 0 24px 48px rgba(11,18,32,.24)}
+  .iphone::before{content:"";position:absolute;left:-4px;top:118px;width:3px;height:28px;border-radius:3px 0 0 3px;background:#3A3F47;
+    box-shadow:0 42px 0 0 #3A3F47, 0 84px 0 0 #3A3F47}
+  .iphone::after{content:"";position:absolute;right:-4px;top:158px;width:3px;height:68px;border-radius:0 3px 3px 0;background:#3A3F47}
+  .screen{position:relative;border-radius:36px;overflow:hidden;height:min(740px, calc(100dvh - 96px));background:#fff;color:#0B1220;font-family:var(--ios);display:flex;flex-direction:column}
+  .island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:92px;height:27px;border-radius:999px;background:#000;z-index:6}
+  .iosbar{position:relative;z-index:5;flex:none;height:50px;display:flex;justify-content:space-between;align-items:center;padding:14px 26px 0;font-size:14px;font-weight:600;color:#0B1220}
+  .iosbar .r{display:flex;align-items:center;gap:6px}
+  .sig{display:inline-flex;align-items:flex-end;gap:1.5px;height:11px}
+  .sig i{display:block;width:3px;background:#0B1220;border-radius:1px}
+  .sig i:nth-child(1){height:4px}.sig i:nth-child(2){height:6px}.sig i:nth-child(3){height:8.5px}.sig i:nth-child(4){height:11px}
+  .wifi{width:15px;height:11px;display:inline-block}
+  .batt{position:relative;width:24px;height:11.5px;border:1px solid rgba(11,18,32,.4);border-radius:3.5px;padding:1.5px}
+  .batt::before{content:"";display:block;width:80%;height:100%;background:#0B1220;border-radius:1.5px}
+  .batt::after{content:"";position:absolute;right:-3.5px;top:3px;width:2px;height:4.5px;border-radius:0 1px 1px 0;background:rgba(11,18,32,.4)}
+  .homebar{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:108px;height:5px;border-radius:999px;background:#0B1220;z-index:6}
+
+  .mnav{flex:none;display:flex;align-items:center;gap:6px;padding:3px 10px 6px;background:rgba(242,242,247,.94);border-bottom:.5px solid #D1D1D6}
+  .mnav .back{color:#007AFF;font-size:26px;line-height:1;font-weight:400;margin-right:2px}
+  .mnav .who{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+  .mnav .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;letter-spacing:.02em;color:#fff;background:#8E8E93}
+  .mnav .nm{font-size:11.5px;color:#0B1220;max-width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mnav .nm::after{content:" ›";color:#8E8E93}
+  .mnav .sub{font-size:10px;color:#6B6B70;margin-top:-2px}
+  .mnav .call{color:#007AFF;width:22px;height:22px}
+  .thread{flex:1;overflow:auto;padding:8px 10px 4px;display:flex;flex-direction:column;gap:3px;background:#fff}
+  .dstamp{text-align:center;font-size:11px;color:#6B6B70;margin:2px 0 6px}
+  .dstamp b{font-weight:600;color:#6B6B70}
+  .missed{align-self:center;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#D70015;background:#FFECEC;border-radius:999px;padding:5px 11px;margin:0 0 6px}
+  .bub{position:relative;max-width:86%;padding:7px 11px;border-radius:18px;font-size:13.5px;line-height:1.28;margin-bottom:3px;word-wrap:break-word;animation:pop .28s ease both}
+  .bub.in{align-self:flex-start;background:#E9E9EB;color:#0B1220;border-bottom-left-radius:5px}
+  .bub.out{align-self:flex-end;background:#007AFF;color:#fff;border-bottom-right-radius:5px}
+  .bub.in.tail::before{content:"";position:absolute;left:-6px;bottom:0;width:16px;height:16px;background:#E9E9EB;border-bottom-right-radius:14px}
+  .bub.in.tail::after{content:"";position:absolute;left:-9px;bottom:0;width:9px;height:16px;background:#fff;border-bottom-right-radius:10px}
+  .bub.out.tail::before{content:"";position:absolute;right:-6px;bottom:0;width:16px;height:16px;background:#007AFF;border-bottom-left-radius:14px}
+  .bub.out.tail::after{content:"";position:absolute;right:-9px;bottom:0;width:9px;height:16px;background:#fff;border-bottom-left-radius:10px}
+  .bub .lnk{color:#007AFF;text-decoration:underline}
+  .bub.out .lnk{color:#fff}
+  .typing{align-self:flex-start;display:flex;gap:4px;align-items:center;background:#E9E9EB;border-radius:18px;padding:11px 13px;margin-bottom:3px}
+  .typing i{width:7px;height:7px;border-radius:50%;background:#8E8E93;animation:blink 1.2s infinite}
+  .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+  @keyframes blink{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
+  @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+  .dlvd{align-self:flex-end;font-size:10.5px;color:#6B6B70;margin:0 4px 2px 0;font-weight:600}
+  .compose{flex:none;display:flex;align-items:center;gap:8px;padding:6px 12px 18px;background:#fff}
+  .compose .plus{flex:none;width:30px;height:30px;border-radius:50%;background:#E9E9EB;color:#6B6B70;display:grid;place-items:center;font-size:20px;line-height:1}
+  .compose .field{flex:1;display:flex;align-items:center;justify-content:space-between;border:1px solid #D1D1D6;border-radius:999px;padding:6px 10px 6px 13px;color:#8E8E93;font-size:14px}
+  .compose .mic{width:16px;height:16px;color:#8E8E93}
+
+  .app{flex:1;display:flex;flex-direction:column;overflow:hidden;background:#F1F5FA}
+  .apphdr{flex:none;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 12px 9px;background:#fff;border-bottom:.5px solid #D1D1D6;font-size:12px;color:#334155;font-weight:600}
+  .apphdr .lock{width:11px;height:11px;color:#334155}
+  .appbody{flex:1;overflow:auto;padding:14px 14px 26px;display:flex;flex-direction:column;gap:10px}
+  .lcard{border-radius:16px;padding:14px;background:var(--blue);color:#fff}
+  .lcard .lt{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;font-size:14px}
+  .lcard .vip{white-space:nowrap;flex:none;font-size:10px;font-weight:700;letter-spacing:.08em;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.12);color:#F3E3BE}
+  .lgrid{display:grid;grid-template-columns:repeat(var(--cols,5),1fr);gap:7px;margin:14px 0 10px}
+  .slot{aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(255,255,255,.4);display:grid;place-items:center;color:#F3E3BE;background:rgba(255,255,255,.05)}
+  .slot svg{width:14px;height:14px}
+  .slot.on{border-style:solid;border-color:#E8D3A3;background:rgba(180,131,44,.38)}
+  .lprog{font-size:12.5px;font-weight:600;text-align:center;color:#F1F5F9}
+  .lbar{height:7px;border-radius:999px;background:rgba(255,255,255,.18);margin-top:9px;overflow:hidden}
+  .lbar i{display:block;height:100%;width:0;background:var(--brass);border-radius:999px;transition:width .4s ease}
+  .lreward{display:none;margin-top:10px;text-align:center;font-weight:600;font-size:13px;color:var(--brass-ink);background:#F8F1E3;border-radius:10px;padding:8px}
+  .lreward.show{display:block;animation:pop .3s ease}
+  .qrbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+  .qrbox img{width:150px;height:150px;display:block;margin:0 auto 6px}
+  .qrbox p{margin:0;font-size:12.5px;color:#1E293B;font-weight:600}
+  .qrbox .qn{font-weight:700;color:#0B1220;font-size:14px;margin-bottom:6px}
+  .ostats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .ostat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 6px;text-align:center}
+  .ostat b{display:block;font-size:19px;color:var(--blue);font-weight:700}
+  .ostat span{font-size:10.5px;color:#1E293B;line-height:1.2;display:block}
+  .olist{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .orow{display:flex;align-items:center;gap:9px;padding:9px 11px;border-top:1px solid #E2E8F0;font-size:13px;color:#0B1220}
+  .orow:first-child{border-top:0}
+  .orow .oa{width:28px;height:28px;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}
+  .orow .on{flex:1;font-weight:600}
+  .orow .ov{font-size:11.5px;color:#1E293B;white-space:nowrap;flex:none}
+  .orow .tag{white-space:nowrap;flex:none;font-size:10px;font-weight:700;padding:3px 7px;border-radius:999px;background:#F8F1E3;color:var(--brass-ink);border:1px solid #E4D3AE}
+  .sample{align-self:center;font-size:10.5px;color:#334155;text-align:center}
+  .qform{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+  .qform .qt{font-weight:700;color:#0B1220;font-size:15px;margin:0 0 2px}
+  .qform label{display:block;font-size:12px;font-weight:600;color:#0B1220;margin-bottom:3px}
+  .qform select,.qform input,.qform textarea{width:100%;border:1px solid #CBD5E1;border-radius:9px;padding:8px 10px;font-size:13.5px;background:#fff;color:#0B1220}
+  .qform textarea{min-height:64px;resize:none}
+  .qform button{border:0;border-radius:10px;padding:11px;background:var(--blue);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+  .qsent{display:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px;color:#0B1220;line-height:1.4}
+  .qsent.show{display:block;animation:pop .3s ease}
+
+  .svcnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}
+  .navbtn{border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:12px;min-height:46px;padding:12px 18px;font-weight:600;font-size:15px;cursor:pointer;min-width:150px}
+  .navbtn:hover{border-color:var(--blue);background:var(--blue-soft)}
+  .navbtn.next{background:var(--blue);border-color:var(--blue);color:#fff;margin-left:auto}
+  .navbtn.next:hover{background:var(--blue-hover)}
+  .navbtn[disabled]{visibility:hidden}
+
+  .take{margin-top:28px;background:var(--blue);color:#fff;border-radius:18px;padding:30px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:26px;align-items:center}
+  .take h2{color:#fff;margin:0 0 14px;font-size:clamp(22px,3vw,28px)}
+  .take ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .take li{display:flex;gap:10px;font-size:15.5px;line-height:1.45;color:#E8F0F8}
+  .take li .tn{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(126,176,221,.18);color:var(--sky);margin-top:1px}
+  .take li .tn svg{width:15px;height:15px}
+  .take li b{color:#fff;font-weight:600}
+  .take .side{display:flex;flex-direction:column;align-items:stretch;gap:10px;text-align:center}
+  .get{display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:12px;min-height:48px;padding:14px 20px;background:#fff;color:var(--blue);font-weight:600;font-size:16px}
+  .get:hover{background:#F8F1E3}
+  .get-sub{margin:0;font-size:13.5px;color:#D6E4F2;line-height:1.4}
+
+  footer{margin-top:26px;text-align:center;font-size:13.5px;color:var(--text);line-height:1.7}
+  footer a{color:var(--blue);font-weight:600}
+
+  @media (min-width:860px){
+    .svcs{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+    .svc{flex-direction:column;min-height:118px;padding:14px}
+  }
+  @media (max-width:859px){
+    .svcgrid,.take{grid-template-columns:1fr}
+    .phonecol{margin-top:8px}
+    .panel{padding:22px 16px 20px}
+    .screen{height:min(740px, calc(100dvh - 100px))}
+  }
+  @media (max-width:520px){
+    .brand .sub{display:none}
+    .wrap{padding:22px 16px 36px}
+    .navbtn{min-width:0;flex:1;padding:12px 10px}
+    .take{padding:24px 18px}
+    .iphone{width:min(300px,100%)}
+    .screen{height:min(740px, calc(100dvh - 108px))}
+  }
+  @media (max-width:360px){
+    .wrap{padding:18px 12px 32px}
+    .top-in{padding:12px}
+    .ind{font-size:14px;padding:8px 12px}
+    .svc{padding:12px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" id="brandHome" href="/"><span class="logo" aria-hidden="true">S</span><span class="name">Serma</span><span class="sub" data-t="badge">Interactive Demo</span></a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1 data-t="introH">See the 5 services Serma sets up and runs for your business — automatically.</h1>
+    <p data-t="introP">Pick your type of business, then tap each service to see <b>exactly what your customer gets on their phone</b> and <b>what it does for you</b>.</p>
+  </section>
+
+  <section class="picker" id="picker" aria-labelledby="pickTitle">
+    <p class="pl" id="pickTitle" data-t="pickL">Choose your business</p>
+    <div class="inds" id="inds" role="radiogroup" aria-labelledby="pickTitle"></div>
+    <p class="bizline"><span class="ic" id="bizIcon" aria-hidden="true"></span> <span data-t="showingFor">Showing the demo for:</span> <b id="bizName"></b></p>
+  </section>
+
+  <section class="svcwrap" aria-labelledby="svcLabel">
+    <p class="svc-label" id="svcLabel" data-t="svcL">5 separate services · tap one to see it</p>
+    <div class="svcs" role="tablist" id="svcs" aria-labelledby="svcLabel"></div>
+  </section>
+
+  <section class="panel" id="svcPanel" role="tabpanel" aria-live="polite">
+    <div class="svcgrid">
+      <div class="left">
+        <p class="eyebrow" id="svcEyebrow">Service 1 of 5</p>
+        <h2 id="svcTitle"></h2>
+        <p class="lead" id="svcLead"></p>
+        <div class="infos">
+          <div class="info"><span class="ii" id="icoWhen" aria-hidden="true"></span><div><span class="k" id="kWhen">When it sends</span><p id="iWhen"></p></div></div>
+          <div class="info money"><span class="ii" id="icoMoney" aria-hidden="true"></span><div><span class="k" data-t="kMoney">How it makes you money</span><p id="iMoney"></p></div></div>
+          <div class="info"><span class="ii" id="icoEffort" aria-hidden="true"></span><div><span class="k" data-t="kEffort">Your effort</span><p id="iEffort"></p></div></div>
+        </div>
+        <div class="actions" id="svcActions"></div>
+        <div id="svcResult" hidden><span class="result" id="svcResultTxt"></span></div>
+        <div class="liveacts" id="liveActs" hidden>
+          <p class="la-t" data-t="tryLive">Try the live version</p>
+          <a class="btn outline" id="openCard" href="/loyalty/demo-barbershop" data-t="openCard">Open the Live Customer Card →</a>
+          <a class="btn primary" id="openStaff" href="/staff/demo-barbershop" data-t="openStaff">Open the Owner Dashboard (PIN: 2468) →</a>
+          <p class="note" id="liveNote"></p>
+        </div>
+      </div>
+
+      <div class="phonecol">
+        <p class="phone-label" id="phoneLabel">What your customer sees on their phone</p>
+        <div class="ptoggle" id="pToggle" role="group" hidden>
+          <button type="button" data-view="customer" aria-pressed="true" id="tgCust">Customer Phone</button>
+          <button type="button" data-view="owner" aria-pressed="false" id="tgOwner">Owner Phone</button>
+        </div>
+
+        <div class="iphone" id="iphone">
+          <div class="screen">
+            <div class="island" aria-hidden="true"></div>
+            <div class="iosbar" aria-hidden="true">
+              <span>9:41</span>
+              <span class="r">
+                <span class="sig"><i></i><i></i><i></i><i></i></span>
+                <svg class="wifi" viewBox="0 0 16 12"><path d="M8 11.2 5.6 8.6a3.4 3.4 0 0 1 4.8 0L8 11.2Z" fill="#0B1220"/><path d="M3.6 6.5a6.3 6.3 0 0 1 8.8 0" stroke="#0B1220" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M1.2 4a9.7 9.7 0 0 1 13.6 0" stroke="#0B1220" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>
+                <span class="batt"></span>
+              </span>
+            </div>
+
+            <div class="msgscreen" id="msgScreen" style="display:contents">
+              <div class="mnav">
+                <span class="back" aria-hidden="true">‹</span>
+                <span class="who"><span class="av" id="mAv">EJ</span><span class="nm" id="mNm">Demo Cuts Barbershop</span><span class="sub" id="mSub">Text Message · SMS</span></span>
+                <svg class="call" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z" fill="#007AFF"/></svg>
+              </div>
+              <div class="thread" id="thread"></div>
+              <div class="compose" aria-hidden="true">
+                <span class="plus">+</span>
+                <span class="field"><span id="composer">Text Message</span><svg class="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/></svg></span>
+              </div>
+            </div>
+
+            <div class="app" id="appScreen" hidden>
+              <div class="apphdr"><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span id="appUrl"></span></div>
+              <div class="appbody" id="appBody"></div>
+            </div>
+
+            <div class="homebar" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="svcnav">
+    <button type="button" class="navbtn" id="prevBtn"></button>
+    <button type="button" class="navbtn next" id="nextBtn"></button>
+  </div>
+
+  <section class="take" id="s4">
+    <div>
+      <h2 data-t="s4t">Everything you get with Serma</h2>
+      <ul id="takeList"></ul>
+    </div>
+    <div class="side">
+      <a class="get" id="getCta" href="https://sermawebdesign.com/#enquire" data-t="getCta">Get this for your business →</a>
+      <p class="get-sub" data-t="getSub">Serma sets up all 5 services and runs them for you.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span data-t="foot">Built by</span> <a id="footHome" href="/">Serma Web Design</a> · sermawebdesign.com<br />
+    <a href="/rewards/privacy" data-t="privacy">Privacy</a> · <a href="/rewards/terms" data-t="terms">Terms</a>
+  </footer>
+</main>
+<script>
+(function () {
+  var UI = {
+    en: {
+      badge: "Interactive Demo",
+      introH: "See the 5 services Serma sets up and runs for your business — automatically.",
+      introP: "Pick your type of business, then tap each service to see <b>exactly what your customer gets on their phone</b> and <b>what it does for you</b>.",
+      pickL: "Choose your business", showingFor: "Showing the demo for:",
+      svcL: "5 separate services · tap one to see it",
+      kWhen: "When it sends", kRuns: "How it works", kMoney: "How it makes you money", kEffort: "Your effort",
+      phoneSees: "What your customer sees on their phone", phoneOwner: "What you see on your phone",
+      tgCust: "Customer Phone", tgOwner: "Owner Phone",
+      smsSub: "Text Message · SMS", composer: "Text Message", today: "Today",
+      missedPill: "Missed Call · Just now", delivered: "Delivered",
+      replay: "↻ Replay Live Text", replayQuote: "↻ Replay Alert",
+      prev: "← Previous Service", next: "Next Service →", nextDone: "See all 5 services ↓",
+      tryLive: "Try the live version",
+      openCard: "Open the Live Customer Card →", openStaff: "Open the Owner Dashboard (PIN: 2468) →",
+      secNoteOpen: "🔒 Every visit and reward is checked at the counter, and only your staff can redeem rewards, so screenshots never work.",
+      secNote: "🔒 A new 4-digit counter code every day stops visits from being added from home, so screenshots never work.",
+      addVisit: "＋ Add a Visit", reset: "Reset Card",
+      scanStand: "Scan at the counter to collect visits",
+      oMembers: "Customers", oVisits: "Visits this week", oRewards: "Rewards ready", oRecent: "Recent check-ins", oToday: "Today", oYest: "Yesterday", oReward: "Reward ready",
+      oSample: "Sample owner view with example customers.",
+      quoteTitle: "Request a free quote", quoteSent: "✅ Thanks! We got your request and will reach out shortly to schedule your quote.",
+      s4t: "Everything you get with Serma", getCta: "Get this for your business →", getSub: "Serma sets up all 5 services and runs them for you.",
+      foot: "Built by", privacy: "Privacy", terms: "Terms", live: "LIVE", titleBase: "Serma Interactive Demo"
+    },
+    es: {
+      badge: "Demo Interactivo",
+      introH: "Vea los 5 servicios que Serma instala y maneja para su negocio — en automático.",
+      introP: "Elija su tipo de negocio y toque cada servicio para ver <b>exactamente lo que recibe su cliente en su teléfono</b> y <b>lo que hace por usted</b>.",
+      pickL: "Elija su negocio", showingFor: "Demo para:",
+      svcL: "5 servicios separados · toque uno para verlo",
+      kWhen: "Cuándo se envía", kRuns: "Cómo funciona", kMoney: "Cómo le genera dinero", kEffort: "Su esfuerzo",
+      phoneSees: "Lo que ve su cliente en su teléfono", phoneOwner: "Lo que usted ve en su teléfono",
+      tgCust: "Teléfono del Cliente", tgOwner: "Teléfono del Dueño",
+      smsSub: "Mensaje de texto · SMS", composer: "Mensaje de texto", today: "Hoy",
+      missedPill: "Llamada perdida · Ahora", delivered: "Entregado",
+      replay: "↻ Ver Mensaje en Vivo", replayQuote: "↻ Ver Alerta en Vivo",
+      prev: "← Servicio Anterior", next: "Siguiente Servicio →", nextDone: "Vea los 5 servicios ↓",
+      tryLive: "Pruebe la versión en vivo",
+      openCard: "Abrir la Tarjeta del Cliente en Vivo →", openStaff: "Abrir el Panel del Dueño (PIN: 2468) →",
+      secNoteOpen: "🔒 Cada visita y cada premio se verifica en caja, y solo su personal puede canjear premios, así que las capturas de pantalla nunca funcionan.",
+      secNote: "🔒 Un código nuevo de 4 dígitos en caja cada día evita que se agreguen visitas desde casa, así que las capturas de pantalla nunca funcionan.",
+      addVisit: "＋ Agregar Visita", reset: "Reiniciar Tarjeta",
+      scanStand: "Escanee en caja para juntar visitas",
+      oMembers: "Clientes", oVisits: "Visitas esta semana", oRewards: "Premios listos", oRecent: "Visitas recientes", oToday: "Hoy", oYest: "Ayer", oReward: "Premio listo",
+      oSample: "Vista de ejemplo del dueño con clientes de muestra.",
+      quoteTitle: "Pida su cotización gratis", quoteSent: "✅ ¡Gracias! Recibimos su solicitud y le contactaremos pronto para agendar su cotización.",
+      s4t: "Todo lo que incluye Serma", getCta: "Quiero esto para mi negocio →", getSub: "Serma instala los 5 servicios y los maneja por usted.",
+      foot: "Hecho por", privacy: "Privacidad", terms: "Términos", live: "EN VIVO", titleBase: "Demo Interactivo de Serma"
+    }
+  };
+
+  var SVC = {
+    en: [
+      { icon: "📞", name: "Missed-Call Text-Back", hook: "Never lose a caller", title: "Never lose a customer to a missed call" },
+      { icon: "⭐", name: "5-Star Google Reviews", hook: "More reviews on Google Maps", title: "More 5-star reviews, so new customers find you on Google" },
+      { icon: "🔁", name: "Repeat-Client Reminders", hook: "Past clients come back", title: "Bring past clients back, right on schedule" },
+      { icon: "📣", name: "Slow-Day Promo Blasts", hook: "Fill your slow days", title: "Fill empty spots on your slow days" },
+      { icon: "🎁", name: "QR Loyalty Rewards", hook: "Regulars keep coming back", title: "Turn one-time customers into regulars" }
+    ],
+    es: [
+      { icon: "📞", name: "Mensaje por Llamada Perdida", hook: "No pierda ninguna llamada", title: "No pierda clientes por una llamada perdida" },
+      { icon: "⭐", name: "Reseñas de 5 Estrellas", hook: "Más reseñas en Google Maps", title: "Más reseñas de 5 estrellas para que lo encuentren en Google" },
+      { icon: "🔁", name: "Recordatorios Para Regresar", hook: "Sus clientes regresan", title: "Haga que sus clientes regresen, justo a tiempo" },
+      { icon: "📣", name: "Promos Para Días Flojos", hook: "Llene sus días flojos", title: "Llene sus espacios vacíos en los días flojos" },
+      { icon: "🎁", name: "Tarjeta de Lealtad QR", hook: "Clientes que siempre vuelven", title: "Convierta clientes de una vez en clientes frecuentes" }
+    ]
+  };
+  var SVC5Q = {
+    en: { icon: "📝", name: "Instant Quote & Owner Alert", hook: "Every quote reaches you", title: "Every quote request reaches you right away" },
+    es: { icon: "📝", name: "Cotizaciones y Alerta al Dueño", hook: "Cada cotización le llega", title: "Cada solicitud de cotización le llega al momento" }
+  };
+
+  var EFFORT = {
+    en: {
+      1: "None. The text goes out automatically every time you miss a call.",
+      2: "None. The review text goes out automatically after each visit.",
+      3: "None. Reminders go out automatically on schedule.",
+      4: "One tap to approve the offer. Serma sends it to your past clients.",
+      "4auto": "None. The promo goes out automatically on slow afternoons.",
+      5: "None at the counter. Your staff scans or taps once per visit.",
+      "5live": "None for you. Your staff adds each visit in seconds with their PIN.",
+      "5q": "None. Every quote request reaches your phone automatically."
+    },
+    es: {
+      1: "Ninguno. El mensaje sale en automático cada vez que pierde una llamada.",
+      2: "Ninguno. El mensaje de reseña sale en automático después de cada visita.",
+      3: "Ninguno. Los recordatorios salen en automático en la fecha programada.",
+      4: "Un toque para aprobar la oferta. Serma la manda a sus clientes anteriores.",
+      "4auto": "Ninguno. La promo sale en automático en las tardes flojas.",
+      5: "Ninguno en caja. Su personal escanea o toca una vez por visita.",
+      "5live": "Ninguno para usted. Su personal agrega cada visita en segundos con su PIN.",
+      "5q": "Ninguno. Cada solicitud de cotización llega a su teléfono en automático."
+    }
+  };
+  var X = {
+    "food-truck": {
+      "en": {
+        "lead1": "When you can't answer the phone, the caller gets a friendly text from your truck in seconds, so they order with you instead of the next truck.",
+        "money1": "Orders you would have lost turn into sales. In this example, one saved order is $28.",
+        "lead2": "After each visit, your customer gets a text asking for a quick 5-star Google review.",
+        "money2": "More 5-star reviews help new customers find your truck on Google Maps and choose you.",
+        "lead3": "Past customers get a friendly reminder at just the right time, so they come back for more.",
+        "money3": "Regulars come back sooner and order more often, without you reminding anyone.",
+        "lead4": "On a slow day, your regulars get a text with today's special, so the line fills up.",
+        "money4": "Slow days turn into busy days, using customers who already love your food.",
+        "lead5": "Customers scan your QR stand at the window, collect visits, and come back for their reward.",
+        "money5": "Rewards give customers a reason to come back to your truck again and again.",
+        "confirm1": "Got it! 4 birria tacos + 2 horchatas, ready in 15 min. See you soon! 🌮",
+        "revReply": "Just left you 5 stars! ⭐ Best tacos in town.",
+        "revConfirm": "Thank you so much! See you next time 🌮",
+        "backReply": "Yes! See you Friday 🌮",
+        "backConfirm": "Great! We'll have your tacos ready 🙌",
+        "blastReply": "On my way! 🙌",
+        "blastConfirm": "See you at the window! Show this text for your free drink 🥤",
+        "reward": "Free order",
+        "need": 5
+      },
+      "es": {
+        "lead1": "Cuando no puede contestar el teléfono, quien llamó recibe un mensaje amable de su food truck en segundos, así ordena con usted y no con el otro camión.",
+        "money1": "Las órdenes que habría perdido se convierten en ventas. En este ejemplo, una orden rescatada es de $28.",
+        "lead2": "Después de cada visita, su cliente recibe un mensaje pidiéndole una reseña rápida de 5 estrellas en Google.",
+        "money2": "Más reseñas de 5 estrellas ayudan a que clientes nuevos encuentren su food truck en Google Maps y lo elijan.",
+        "lead3": "Sus clientes anteriores reciben un recordatorio amable en el momento justo, para que regresen por más.",
+        "money3": "Sus clientes frecuentes regresan más pronto y ordenan más seguido, sin que usted le recuerde a nadie.",
+        "lead4": "En un día flojo, sus clientes frecuentes reciben un mensaje con el especial del día, para llenar la fila.",
+        "money4": "Los días flojos se convierten en días con ventas, usando clientes que ya conocen su comida.",
+        "lead5": "Sus clientes escanean su letrero QR en la ventanilla, juntan visitas y regresan por su premio.",
+        "money5": "Los premios les dan a sus clientes una razón para regresar a su food truck una y otra vez.",
+        "confirm1": "¡Listo! 4 tacos de birria + 2 horchatas, en 15 min. ¡Lo esperamos! 🌮",
+        "revReply": "¡Les dejé 5 estrellas! ⭐ Los mejores tacos.",
+        "revConfirm": "¡Muchas gracias! Nos vemos pronto 🌮",
+        "backReply": "¡Sí! Nos vemos el viernes 🌮",
+        "backConfirm": "¡Perfecto! Le tenemos sus tacos listos 🙌",
+        "blastReply": "¡Voy para allá! 🙌",
+        "blastConfirm": "¡Lo esperamos en la ventanilla! Muestre este mensaje para su bebida gratis 🥤",
+        "reward": "Orden gratis",
+        "need": 5
+      }
+    },
+    "restaurant": {
+      "en": {
+        "lead1": "When the host can't answer the phone, the caller gets a friendly text in seconds to book a table, instead of calling the next restaurant.",
+        "money1": "Tables you would have lost get booked. In this example, one saved table is $95.",
+        "lead2": "After dinner, your guest gets a text asking for a quick 5-star Google review.",
+        "money2": "More 5-star reviews help new diners find you on Google Maps and choose your restaurant.",
+        "lead3": "Guests who haven't visited in a while get a friendly invitation to come back.",
+        "money3": "Past guests come back for another dinner instead of forgetting about you.",
+        "lead4": "On a slow night, your past guests get a text with a special offer, so more tables fill up.",
+        "money4": "Slow nights turn into fuller tables, using guests who already know your food.",
+        "lead5": "Guests scan your QR stand at the table, collect stamps, and come back for their VIP reward.",
+        "money5": "Rewards give guests a reason to come back and dine with you again.",
+        "confirm1": "Perfect! Table for 4 this Friday at 7:30 PM is reserved. See you then! 🍽️",
+        "revReply": "Just left you 5 stars! ⭐ Great dinner.",
+        "revConfirm": "Thank you so much! See you next time 🍽️",
+        "backReply": "BOOK — table for 2 on Saturday 🍽️",
+        "backConfirm": "You're booked! Saturday, table for 2. See you then 🙌",
+        "blastReply": "BOOK — table for 4 tonight!",
+        "blastConfirm": "Reserved! Table for 4 tonight. Kids eat free 🌮"
+      },
+      "es": {
+        "lead1": "Cuando el host no puede contestar, quien llamó recibe un mensaje amable en segundos para reservar su mesa, en vez de llamar a otro restaurante.",
+        "money1": "Las mesas que habría perdido quedan reservadas. En este ejemplo, una mesa rescatada es de $95.",
+        "lead2": "Después de la cena, su cliente recibe un mensaje pidiéndole una reseña rápida de 5 estrellas en Google.",
+        "money2": "Más reseñas de 5 estrellas ayudan a que nuevos clientes lo encuentren en Google Maps y elijan su restaurante.",
+        "lead3": "Los clientes que no han venido en un tiempo reciben una invitación amable para regresar.",
+        "money3": "Sus clientes regresan a cenar otra vez, en vez de olvidarse de usted.",
+        "lead4": "En una noche floja, sus clientes reciben un mensaje con una oferta especial, para llenar más mesas.",
+        "money4": "Las noches flojas se llenan de mesas, usando clientes que ya conocen su comida.",
+        "lead5": "Sus clientes escanean su letrero QR en la mesa, juntan sellos y regresan por su premio VIP.",
+        "money5": "Los premios les dan a sus clientes una razón para regresar a comer con usted.",
+        "confirm1": "¡Perfecto! Mesa para 4 este viernes a las 7:30 PM reservada. ¡Lo esperamos! 🍽️",
+        "revReply": "¡Les dejé 5 estrellas! ⭐ Excelente cena.",
+        "revConfirm": "¡Muchas gracias! Nos vemos pronto 🍽️",
+        "backReply": "RESERVAR — mesa para 2 el sábado 🍽️",
+        "backConfirm": "¡Listo! Sábado, mesa para 2. ¡Lo esperamos! 🙌",
+        "blastReply": "RESERVAR — mesa para 4 hoy en la noche",
+        "blastConfirm": "¡Reservada! Mesa para 4 hoy. Los niños comen gratis 🌮"
+      }
+    },
+    "barbershop": {
+      "en": {
+        "lead1": "When you're mid-cut and can't pick up, the caller gets a friendly text in seconds to book, so they sit in your chair instead of the next shop's.",
+        "money1": "Cuts you would have lost get booked. In this example, one saved cut is $45.",
+        "lead2": "After each cut, your client gets a text asking for a quick 5-star Google review.",
+        "money2": "More 5-star reviews help new clients find your chair on Google Maps and book with you.",
+        "lead3": "Every 2 weeks, your regulars get an automatic reminder to book their next cut.",
+        "money3": "Regulars rebook on time, so your chairs stay full without you texting anyone.",
+        "lead4": "When chairs are open, your regulars get a text with an offer, so the empty chairs fill up.",
+        "money4": "Open chairs turn into booked cuts, using clients who already know your work.",
+        "lead5": "Clients scan your QR stand at the counter, collect visits, and come back for their free cut.",
+        "money5": "Rewards give clients a reason to keep coming back to your chair.",
+        "confirm1": "You're booked! Saturday at 11 AM for a fade. See you then 💈",
+        "revReply": "Just left you 5 stars! ⭐ Best fade in town.",
+        "revConfirm": "Thank you! See you in 2 weeks 💈",
+        "backReply": "BOOK — Saturday at 10 AM",
+        "backConfirm": "You're booked! Saturday at 10 AM. See you then 💈",
+        "blastReply": "BOOK — 3 PM today please",
+        "blastConfirm": "You're booked! 3 PM today, beard line-up on us 💈",
+        "reward": "Free cut",
+        "need": 5
+      },
+      "es": {
+        "lead1": "Cuando está a mitad de un corte y no puede contestar, quien llamó recibe un mensaje amable en segundos para reservar, así se sienta en su silla y no en la de otra barbería.",
+        "money1": "Los cortes que habría perdido quedan reservados. En este ejemplo, un corte rescatado es de $45.",
+        "lead2": "Después de cada corte, su cliente recibe un mensaje pidiéndole una reseña rápida de 5 estrellas en Google.",
+        "money2": "Más reseñas de 5 estrellas ayudan a que clientes nuevos encuentren su barbería en Google Maps y reserven con usted.",
+        "lead3": "Cada 2 semanas, sus clientes frecuentes reciben un recordatorio automático para reservar su próximo corte.",
+        "money3": "Sus clientes vuelven a reservar a tiempo, así sus sillas siguen llenas sin que usted mande mensajes.",
+        "lead4": "Cuando hay sillas libres, sus clientes frecuentes reciben un mensaje con una oferta, para llenar las sillas vacías.",
+        "money4": "Las sillas libres se convierten en cortes reservados, usando clientes que ya conocen su trabajo.",
+        "lead5": "Sus clientes escanean su letrero QR en caja, juntan visitas y regresan por su corte gratis.",
+        "money5": "Los premios les dan a sus clientes una razón para seguir regresando a su silla.",
+        "confirm1": "¡Reservado! Sábado a las 11 AM para su fade. ¡Lo esperamos! 💈",
+        "revReply": "¡Les dejé 5 estrellas! ⭐ El mejor fade.",
+        "revConfirm": "¡Gracias! Nos vemos en 2 semanas 💈",
+        "backReply": "RESERVAR — sábado a las 10 AM",
+        "backConfirm": "¡Reservado! Sábado a las 10 AM. ¡Lo esperamos! 💈",
+        "blastReply": "RESERVAR — hoy a las 3 PM por favor",
+        "blastConfirm": "¡Reservado! Hoy a las 3 PM, el perfilado de barba va por nuestra cuenta 💈",
+        "reward": "Corte gratis",
+        "need": 5
+      }
+    },
+    "nail-salon": {
+      "en": {
+        "lead1": "When you're with a client and can't pick up, the caller gets a friendly text in seconds to book, so she books with you and not another salon.",
+        "money1": "Appointments you would have lost get booked. In this example, one saved set is $75.",
+        "lead2": "After each appointment, your client gets a text asking for a quick 5-star Google review.",
+        "money2": "More 5-star reviews help new clients find your salon on Google Maps and book with you.",
+        "lead3": "About every 3 weeks, your clients get an automatic reminder to book their next fill.",
+        "money3": "Clients come back for their next fill on time, without you chasing anyone.",
+        "lead4": "On a slow day, your clients get a text about open spots, so your schedule fills up.",
+        "money4": "Open spots turn into booked appointments, using clients who already love your work.",
+        "lead5": "Clients scan your QR stand at the counter, collect stamps, and come back for a free service.",
+        "money5": "Rewards give clients a reason to keep coming back to your salon.",
+        "confirm1": "You're booked! Thursday at 3 PM for a gel fill. See you then 💅",
+        "revReply": "Just left you 5 stars! ⭐ Love my new set.",
+        "revConfirm": "Thank you! See you at your next fill 💅",
+        "backReply": "BOOK — Friday at 2 PM",
+        "backConfirm": "You're booked! Friday at 2 PM. See you then 💅",
+        "blastReply": "BOOK — Wednesday at 1 PM",
+        "blastConfirm": "You're booked! Wednesday at 1 PM, free nail art on 2 nails 💅"
+      },
+      "es": {
+        "lead1": "Cuando está con una clienta y no puede contestar, quien llamó recibe un mensaje amable en segundos para reservar, así reserva con usted y no con otro salón.",
+        "money1": "Las citas que habría perdido quedan reservadas. En este ejemplo, un set rescatado es de $75.",
+        "lead2": "Después de cada cita, su clienta recibe un mensaje pidiéndole una reseña rápida de 5 estrellas en Google.",
+        "money2": "Más reseñas de 5 estrellas ayudan a que clientas nuevas encuentren su salón en Google Maps y reserven con usted.",
+        "lead3": "Más o menos cada 3 semanas, sus clientas reciben un recordatorio automático para reservar su próximo retoque.",
+        "money3": "Sus clientas regresan a tiempo por su próximo retoque, sin que usted tenga que perseguirlas.",
+        "lead4": "En un día flojo, sus clientas reciben un mensaje con los lugares libres, para llenar su agenda.",
+        "money4": "Los lugares libres se convierten en citas reservadas, usando clientas que ya conocen su trabajo.",
+        "lead5": "Sus clientas escanean su letrero QR en caja, juntan sellos y regresan por un servicio gratis.",
+        "money5": "Los premios les dan a sus clientas una razón para seguir regresando a su salón.",
+        "confirm1": "¡Reservado! Jueves a las 3 PM para su retoque en gel. ¡La esperamos! 💅",
+        "revReply": "¡Les dejé 5 estrellas! ⭐ Me encantan mis uñas.",
+        "revConfirm": "¡Gracias! Nos vemos en su próximo retoque 💅",
+        "backReply": "RESERVAR — viernes a las 2 PM",
+        "backConfirm": "¡Reservado! Viernes a las 2 PM. ¡La esperamos! 💅",
+        "blastReply": "RESERVAR — miércoles a la 1 PM",
+        "blastConfirm": "¡Reservado! Miércoles a la 1 PM, nail art gratis en 2 uñas 💅"
+      }
+    },
+    "contractors": {
+      "en": {
+        "lead1": "When you're on a job site and can't pick up, the caller gets a text in seconds asking for job details, so they don't call the next contractor.",
+        "money1": "Quote requests you would have lost stay with you. In this example, one saved quote is $1,800.",
+        "lead2": "After each finished job, the homeowner gets a text asking for a quick 5-star Google review.",
+        "money2": "More 5-star reviews help new homeowners trust you on Google Maps and call you.",
+        "lead3": "2 days after you send an estimate, the homeowner gets a friendly follow-up automatically.",
+        "money3": "Good jobs don't slip away, because every estimate gets a follow-up without you remembering.",
+        "lead4": "Before a busy season, past customers get a text with your seasonal offer, so your schedule fills up.",
+        "money4": "Past customers book new projects with you before they call someone else.",
+        "lead5": "Homeowners send a quote request from your website or QR stand, and you get a text alert right away, even on a job site.",
+        "money5": "You answer new quote requests fast, before the homeowner calls another contractor.",
+        "confirm1": "Thanks! We'll call you today to schedule your kitchen quote 🛠️",
+        "revReply": "Just left you 5 stars! ⭐ Great work on our kitchen.",
+        "revConfirm": "Thank you! Enjoy your new kitchen 🛠️",
+        "backReply": "Yes, can we start next month?",
+        "backConfirm": "Great! We'll call you today to go over the details 🛠️",
+        "blastReply": "QUOTE — deck project please",
+        "blastConfirm": "Thanks! We'll call you today to schedule your free design consult 🛠️"
+      },
+      "es": {
+        "lead1": "Cuando está en la obra y no puede contestar, quien llamó recibe un mensaje en segundos pidiendo los detalles del trabajo, así no llama a otro contratista.",
+        "money1": "Las solicitudes de cotización que habría perdido se quedan con usted. En este ejemplo, una cotización rescatada es de $1,800.",
+        "lead2": "Después de cada trabajo terminado, el dueño de casa recibe un mensaje pidiéndole una reseña rápida de 5 estrellas en Google.",
+        "money2": "Más reseñas de 5 estrellas ayudan a que nuevos clientes confíen en usted en Google Maps y lo llamen.",
+        "lead3": "2 días después de mandar una cotización, el cliente recibe un seguimiento amable en automático.",
+        "money3": "Los buenos trabajos no se pierden, porque cada cotización recibe seguimiento sin que usted tenga que acordarse.",
+        "lead4": "Antes de una temporada fuerte, sus clientes anteriores reciben un mensaje con su oferta de temporada, para llenar su agenda.",
+        "money4": "Sus clientes anteriores reservan nuevos proyectos con usted antes de llamar a alguien más.",
+        "lead5": "Los dueños de casa mandan su solicitud de cotización desde su sitio web o letrero QR, y usted recibe un aviso por mensaje al momento, aunque esté en la obra.",
+        "money5": "Usted responde rápido a las nuevas solicitudes, antes de que el cliente llame a otro contratista.",
+        "confirm1": "¡Gracias! Le llamamos hoy para agendar su cotización de cocina 🛠️",
+        "revReply": "¡Les dejé 5 estrellas! ⭐ Excelente trabajo en nuestra cocina.",
+        "revConfirm": "¡Gracias! Que disfrute su cocina nueva 🛠️",
+        "backReply": "Sí, ¿podemos empezar el próximo mes?",
+        "backConfirm": "¡Perfecto! Le llamamos hoy para ver los detalles 🛠️",
+        "blastReply": "COTIZAR — proyecto de terraza por favor",
+        "blastConfirm": "¡Gracias! Le llamamos hoy para agendar su consulta de diseño gratis 🛠️"
+      }
+    },
+    "coffee-shop": {
+      "en": {
+        "lead1": "When the morning line is out the door and nobody can pick up, the caller gets a text in seconds, so their order stays with you.",
+        "money1": "Orders you would have lost turn into sales. In this example, one saved order is $14.",
+        "lead2": "After each visit, your customer gets a text asking for a quick 5-star Google review.",
+        "money2": "More 5-star reviews help new coffee lovers find you on Google Maps and stop in.",
+        "lead3": "Customers who haven't visited in a while get a friendly reminder to come back.",
+        "money3": "Regulars come back for their next cup instead of going to the coffee shop across the street.",
+        "lead4": "On slow afternoons, your regulars get a promo text at 2 PM, so they stop in.",
+        "money4": "Slow afternoons turn into sales, using regulars who already love your coffee.",
+        "lead5": "Customers scan your QR stand every morning, collect stamps, and come back for their free 7th coffee.",
+        "money5": "Rewards give customers a reason to buy their morning coffee from you every day.",
+        "confirm1": "Got it! 2 lattes + 1 breakfast burrito, ready at 8:15 ☕",
+        "revReply": "Just left you 5 stars! ⭐ Best latte around.",
+        "revConfirm": "Thank you! See you tomorrow morning ☕",
+        "backReply": "See you tomorrow! ☕",
+        "backConfirm": "Great! Your usual will be ready 🙌",
+        "blastReply": "On my way! ☕",
+        "blastConfirm": "See you soon! Show this text for $1 off 🙌"
+      },
+      "es": {
+        "lead1": "Cuando la fila de la mañana llega hasta la puerta y nadie puede contestar, quien llamó recibe un mensaje en segundos, así su orden se queda con usted.",
+        "money1": "Las órdenes que habría perdido se convierten en ventas. En este ejemplo, una orden rescatada es de $14.",
+        "lead2": "Después de cada visita, su cliente recibe un mensaje pidiéndole una reseña rápida de 5 estrellas en Google.",
+        "money2": "Más reseñas de 5 estrellas ayudan a que nuevos amantes del café lo encuentren en Google Maps y lo visiten.",
+        "lead3": "Los clientes que no han venido en un tiempo reciben un recordatorio amable para regresar.",
+        "money3": "Sus clientes regresan por su próxima taza, en vez de ir a la cafetería de enfrente.",
+        "lead4": "En las tardes flojas, sus clientes frecuentes reciben un mensaje con una promo a las 2 PM, para que lo visiten.",
+        "money4": "Las tardes flojas se convierten en ventas, usando clientes que ya conocen su café.",
+        "lead5": "Sus clientes escanean su letrero QR cada mañana, juntan sellos y regresan por su 7º café gratis.",
+        "money5": "Los premios les dan a sus clientes una razón para comprar su café de la mañana con usted todos los días.",
+        "confirm1": "¡Listo! 2 lattes + 1 burrito de desayuno, a las 8:15 ☕",
+        "revReply": "¡Les dejé 5 estrellas! ⭐ El mejor latte.",
+        "revConfirm": "¡Gracias! Nos vemos mañana temprano ☕",
+        "backReply": "¡Nos vemos mañana! ☕",
+        "backConfirm": "¡Perfecto! Le tenemos su café de siempre listo 🙌",
+        "blastReply": "¡Voy para allá! ☕",
+        "blastConfirm": "¡Lo esperamos! Muestre este mensaje para su $1 de descuento 🙌"
+      }
+    }
+  };
+  var ORDER = ["food-truck", "restaurant", "barbershop", "nail-salon", "contractors", "coffee-shop"];
+
+  var IND = {
+    "food-truck": {
+      icon: "🌮", live: { slug: "demo-tacos", qr: "/demo-tacos-qr.png" },
+      en: {
+        label: "Food Truck", name: "El Jefe Taco Truck", lead: "Never lose a hungry customer when your hands are busy—and turn every visitor into a regular.",
+        s1s: "When you're on the grill and can't pick up, the customer gets a friendly text in seconds—so they order with you instead of the next truck.",
+        caller: "Hungry customer", missed: "Busy cooking — call missed",
+        autoMsg: "Hi! Thanks for calling El Jefe Taco Truck 🌮 Sorry we missed you—we're busy on the grill! Text us your order or question right here and we'll get right back to you.",
+        custMsg: "Awesome! Can I order 4 birria tacos + 2 horchatas for pickup in 15 min?",
+        saved: "+$28 Order Saved", hintDone: "That's an order you would have lost to the next truck.",
+        tabs: ["5-Star Google Review", "Come-Back Reminder", "Slow-Day Fill Blast"],
+        review: { when: "2 hours after the visit", msg: "Thanks for visiting El Jefe Taco Truck! 🌮 If you enjoyed your tacos, would you leave us a quick 5-star Google review?", link: "g.page/el-jefe-tacos/review", res: "★★★★★ More 5-star reviews help new customers find you on Google Maps", cap: "Sent once per customer after they visit—happy customers leave reviews, and you show up higher on Google Maps." },
+        back: { when: "7 days after their last visit", msg: "Craving tacos? 🌮 Come back to El Jefe Taco Truck this week—you're only 2 punches away from a FREE order!", res: "🔁 Regulars come back sooner", cap: "Past customers get a friendly reminder at just the right time, so they come back to you instead of forgetting." },
+        blast: { when: "One tap on a slow Tuesday", msg: "Slow Tuesday Special: Free drink with any taco plate today at El Jefe Taco Truck! 🥤🌮 Show this text at the window.", count: "Goes to your regulars who said yes to offers", res: "📣 Your regulars hear about today's special", cap: "On a slow day, send one special offer to your regulars and fill the line—only to customers who agreed to get offers." },
+        s3t: "Live QR Loyalty Card + Staff Desk", s3s: "Customers scan, collect punches, and keep coming back for their reward. You see every customer from your phone.",
+        mA: "1 missed-call order saved", mAv: "$28", mB: "1 regular back for 1 more order", mBv: "$28",
+        mTotal: "<b>$56</b> from just 2 orders you might have missed", mNote: "Example using a $28 order. Your real numbers depend on your prices and customers."
+      },
+      es: {
+        label: "Food Truck", name: "El Jefe Taco Truck", lead: "Nunca pierda a un cliente con hambre cuando tiene las manos ocupadas—y convierta cada visita en un cliente frecuente.",
+        s1s: "Cuando está en la plancha y no puede contestar, el cliente recibe un mensaje amable en segundos—así ordena con usted y no con el otro camión.",
+        caller: "Cliente con hambre", missed: "Ocupado en la plancha — llamada perdida",
+        autoMsg: "¡Hola! Gracias por llamar a El Jefe Taco Truck 🌮 Disculpa que no contestamos—estamos ocupados en la plancha. Escríbenos tu orden aquí y te respondemos en seguida.",
+        custMsg: "¡Perfecto! ¿Me pueden preparar 4 tacos de birria + 2 horchatas para recoger en 15 min?",
+        saved: "+$28 Orden Rescatada", hintDone: "Esa es una orden que habría perdido con el otro camión.",
+        tabs: ["Reseña de 5 Estrellas", "Recordatorio Para Regresar", "Promo de Día Lento"],
+        review: { when: "2 horas después de la visita", msg: "¡Gracias por visitar El Jefe Taco Truck! 🌮 Si te gustaron nuestros tacos, ¿nos dejarías una reseña rápida de 5 estrellas en Google?", link: "g.page/el-jefe-tacos/review", res: "★★★★★ Más reseñas de 5 estrellas ayudan a que clientes nuevos lo encuentren en Google Maps", cap: "Se envía una vez por cliente después de su visita—los clientes contentos dejan reseñas y su negocio aparece más arriba en Google Maps." },
+        back: { when: "7 días después de su última visita", msg: "¿Antojo de tacos? 🌮 Regresa a El Jefe Taco Truck esta semana—¡solo te faltan 2 sellos para una orden GRATIS!", res: "🔁 Sus clientes frecuentes regresan más pronto", cap: "Sus clientes reciben un recordatorio amable en el momento justo, para que regresen con usted en vez de olvidarlo." },
+        blast: { when: "Un toque en un martes lento", msg: "Especial de Martes: ¡Bebida gratis con cualquier plato de tacos hoy en El Jefe Taco Truck! 🥤🌮 Muestra este mensaje en la ventanilla.", count: "Llega a sus clientes frecuentes que aceptaron ofertas", res: "📣 Sus clientes se enteran del especial de hoy", cap: "En un día lento, mande una oferta especial a sus clientes frecuentes y llene la fila—solo a quienes aceptaron recibir ofertas." },
+        s3t: "Tarjeta de Lealtad QR en Vivo + Panel del Dueño", s3s: "Sus clientes escanean, juntan sellos y regresan por su premio. Usted ve a cada cliente desde su celular.",
+        mA: "1 orden rescatada de una llamada perdida", mAv: "$28", mB: "1 cliente frecuente que regresa por 1 orden más", mBv: "$28",
+        mTotal: "<b>$56</b> con solo 2 órdenes que pudo haber perdido", mNote: "Ejemplo con una orden de $28. Sus números reales dependen de sus precios y clientes."
+      }
+    },
+
+    "restaurant": {
+      icon: "🍽️", punch: { need: 5, stamp: "🍽️", reward: "Free dessert", rewardEs: "Postre gratis" },
+      en: {
+        label: "Restaurant", name: "Casa Fuego Kitchen", lead: "Fill more tables, even when the phone rings during the dinner rush.",
+        s1s: "When the host is seating guests and can't pick up, the caller gets a text in seconds to book a table—instead of calling the next restaurant.",
+        caller: "Guest looking for a table", missed: "Dinner rush — call missed",
+        autoMsg: "Hi! Thanks for calling Casa Fuego Kitchen 🍽️ Sorry we missed you—we're in the middle of the dinner rush! How many guests and what time would you like? Reply here and we'll reserve your table.",
+        custMsg: "Table for 4 this Friday at 7:30 PM, please!",
+        saved: "+$95 Table Booked", hintDone: "That's a table you would have lost to the next restaurant.",
+        tabs: ["5-Star Google Review", "Come-Back Reminder", "Slow-Night Fill Blast"],
+        review: { when: "2 hours after dinner", msg: "Thank you for dining at Casa Fuego Kitchen! 🍽️ If you enjoyed your evening, would you leave us a quick 5-star Google review?", link: "g.page/casa-fuego/review", res: "★★★★★ More 5-star reviews help new diners choose you on Google Maps", cap: "Sent once per guest after their visit—happy guests leave reviews, and new diners find you faster." },
+        back: { when: "3 weeks after their last visit", msg: "We miss you at Casa Fuego Kitchen! 🍽️ Book your table this week and enjoy a free dessert for the table. Reply BOOK.", res: "🔁 Past guests come back for another dinner", cap: "Guests who haven't visited in a while get a friendly invitation, so they come back instead of forgetting." },
+        blast: { when: "One tap on a slow Monday", msg: "Monday Family Night at Casa Fuego Kitchen! 🌮 Kids eat free with every adult entrée tonight, 5–8 PM. Reply BOOK to reserve.", count: "Goes to your guests who said yes to offers", res: "📣 Past guests hear about tonight's special", cap: "On a slow night, send one special offer to your past guests and fill more tables—only to guests who agreed to get offers." },
+        s3t: "VIP Rewards Card — Tap to Try", s3s: "Guests scan your QR stand, collect a stamp each visit, and unlock a VIP reward. Tap “Add Visit” to watch it unlock.",
+        punchNote: "Preview of the VIP card your guests would carry on their phone. Every visit counts automatically when they scan.",
+        addVisit: "＋ Add Visit",
+        mA: "1 missed call turned into a table", mAv: "$95", mB: "1 past guest back for 1 more dinner", mBv: "$95",
+        mTotal: "<b>$190</b> from just 2 tables", mNote: "Example using a $95 table. Your real numbers depend on your menu and guests."
+      },
+      es: {
+        label: "Restaurante", name: "Casa Fuego Kitchen", lead: "Llene más mesas, aunque suene el teléfono en plena hora pico de la cena.",
+        s1s: "Cuando el host está acomodando clientes y no puede contestar, quien llama recibe un mensaje en segundos para reservar—en vez de llamar al otro restaurante.",
+        caller: "Cliente buscando mesa", missed: "Hora pico — llamada perdida",
+        autoMsg: "¡Hola! Gracias por llamar a Casa Fuego Kitchen 🍽️ Disculpa que no contestamos—estamos en plena hora de la cena. ¿Para cuántas personas y a qué hora te gustaría? Responde aquí y reservamos tu mesa.",
+        custMsg: "¡Mesa para 4 este viernes a las 7:30 PM, por favor!",
+        saved: "+$95 Mesa Reservada", hintDone: "Esa es una mesa que habría perdido con el otro restaurante.",
+        tabs: ["Reseña de 5 Estrellas", "Recordatorio Para Regresar", "Promo de Noche Lenta"],
+        review: { when: "2 horas después de la cena", msg: "¡Gracias por cenar en Casa Fuego Kitchen! 🍽️ Si disfrutaste tu noche, ¿nos dejarías una reseña rápida de 5 estrellas en Google?", link: "g.page/casa-fuego/review", res: "★★★★★ Más reseñas de 5 estrellas ayudan a que nuevos clientes lo elijan en Google Maps", cap: "Se envía una vez por cliente después de su visita—los clientes contentos dejan reseñas y los nuevos lo encuentran más rápido." },
+        back: { when: "3 semanas después de su última visita", msg: "¡Te extrañamos en Casa Fuego Kitchen! 🍽️ Reserva tu mesa esta semana y disfruta un postre gratis para la mesa. Responde RESERVAR.", res: "🔁 Sus clientes regresan a cenar otra vez", cap: "Los clientes que no han venido en un tiempo reciben una invitación amable, para que regresen en vez de olvidarse de usted." },
+        blast: { when: "Un toque en un lunes lento", msg: "¡Lunes Familiar en Casa Fuego Kitchen! 🌮 Los niños comen gratis con cada plato de adulto hoy de 5 a 8 PM. Responde RESERVAR.", count: "Llega a sus clientes que aceptaron ofertas", res: "📣 Sus clientes se enteran del especial de hoy", cap: "En una noche lenta, mande una oferta especial a sus clientes y llene más mesas—solo a quienes aceptaron recibir ofertas." },
+        s3t: "Tarjeta VIP de Premios — Tócala Para Probar", s3s: "Sus clientes escanean su letrero QR, juntan un sello por visita y desbloquean un premio VIP. Toque “Agregar Visita” y vea cómo se desbloquea.",
+        punchNote: "Vista previa de la tarjeta VIP que sus clientes llevarían en su celular. Cada visita cuenta automáticamente cuando escanean.",
+        addVisit: "＋ Agregar Visita",
+        mA: "1 llamada perdida convertida en mesa", mAv: "$95", mB: "1 cliente que regresa a cenar 1 vez más", mBv: "$95",
+        mTotal: "<b>$190</b> con solo 2 mesas", mNote: "Ejemplo con una mesa de $95. Sus números reales dependen de su menú y clientes."
+      }
+    },
+
+    "barbershop": {
+      icon: "💈", live: { slug: "demo-barbershop", qr: "/demo-barbershop-qr.png" },
+      en: {
+        label: "Barbershop", name: "Demo Cuts Barbershop", lead: "Keep every chair booked, even when you're mid-cut and can't pick up.",
+        s1s: "When you're mid-cut and can't pick up, the caller gets a friendly text in seconds to book—so they sit in your chair instead of the next shop's.",
+        caller: "Customer ready to book", missed: "Mid-cut — call missed",
+        autoMsg: "Hey! Thanks for calling Demo Cuts Barbershop 💈 Sorry we missed you—we're with a client in the chair! What day and time works for you? Reply here and we'll lock in your cut.",
+        custMsg: "Can I get a fade this Saturday at 11 AM?",
+        saved: "+$45 Cut Booked", hintDone: "That's a cut you would have lost to the next shop.",
+        tabs: ["5-Star Google Review", "2-Week Rebook Reminder", "Chair-Fill Blast"],
+        review: { when: "2 hours after the cut", msg: "Thanks for coming to Demo Cuts Barbershop! 💈 If you love your fresh cut, would you leave us a quick 5-star Google review?", link: "g.page/demo-cuts/review", res: "★★★★★ More 5-star reviews help new clients find your chair on Google Maps", cap: "Sent once per client after their cut—happy clients leave reviews, and new clients find you on Google Maps." },
+        back: { when: "Every 2 weeks, automatically", msg: "Time for a fresh cut? 💈 It's been 2 weeks since your last visit to Demo Cuts Barbershop. Reply BOOK and we'll save your chair.", res: "🔁 Regulars rebook without you chasing anyone", cap: "Every two weeks, regulars get an automatic reminder to book again—so your chairs stay full without you texting anyone." },
+        blast: { when: "One tap when chairs are open", msg: "Open chairs this afternoon at Demo Cuts Barbershop! 💈 Book before 5 PM and get a free beard line-up. Reply BOOK.", count: "Goes to your regulars who said yes to offers", res: "📣 Regulars hear about today's open chairs", cap: "When chairs sit empty, send one offer to your regulars and fill them—only to clients who agreed to get offers." },
+        s3t: "Live QR Loyalty Card + Staff Desk", s3s: "Clients scan, collect punches, and keep coming back for their free cut. You see every client from your phone.",
+        mA: "1 missed call turned into a cut", mAv: "$45", mB: "1 regular rebooked 1 more visit", mBv: "$45",
+        mTotal: "<b>$90</b> from just 2 cuts", mNote: "Example using a $45 cut. Your real numbers depend on your prices and clients."
+      },
+      es: {
+        label: "Barbería", name: "Demo Cuts Barbershop", lead: "Mantenga cada silla ocupada, aunque esté a mitad de un corte y no pueda contestar.",
+        s1s: "Cuando está a mitad de un corte y no puede contestar, quien llama recibe un mensaje amable en segundos para reservar—así se sienta en su silla y no en la de otra barbería.",
+        caller: "Cliente listo para reservar", missed: "A mitad de un corte — llamada perdida",
+        autoMsg: "¡Hola! Gracias por llamar a Demo Cuts Barbershop 💈 Disculpa que no contestamos—estamos con un cliente en la silla. ¿Qué día y hora te queda bien? Responde aquí y apartamos tu corte.",
+        custMsg: "¿Me pueden hacer un fade este sábado a las 11 AM?",
+        saved: "+$45 Corte Reservado", hintDone: "Ese es un corte que habría perdido con otra barbería.",
+        tabs: ["Reseña de 5 Estrellas", "Recordatorio Cada 2 Semanas", "Promo Para Llenar Sillas"],
+        review: { when: "2 horas después del corte", msg: "¡Gracias por venir a Demo Cuts Barbershop! 💈 Si te encantó tu corte, ¿nos dejarías una reseña rápida de 5 estrellas en Google?", link: "g.page/demo-cuts/review", res: "★★★★★ Más reseñas de 5 estrellas ayudan a que clientes nuevos encuentren su silla en Google Maps", cap: "Se envía una vez por cliente después de su corte—los clientes contentos dejan reseñas y los nuevos lo encuentran en Google Maps." },
+        back: { when: "Cada 2 semanas, automáticamente", msg: "¿Hora de un corte nuevo? 💈 Ya pasaron 2 semanas desde tu última visita a Demo Cuts Barbershop. Responde RESERVAR y apartamos tu silla.", res: "🔁 Sus clientes regresan sin que usted tenga que perseguirlos", cap: "Cada dos semanas, sus clientes reciben un recordatorio automático para reservar otra vez—así sus sillas siguen llenas sin que usted mande mensajes." },
+        blast: { when: "Un toque cuando hay sillas libres", msg: "¡Sillas libres esta tarde en Demo Cuts Barbershop! 💈 Reserva antes de las 5 PM y llévate el perfilado de barba gratis. Responde RESERVAR.", count: "Llega a sus clientes frecuentes que aceptaron ofertas", res: "📣 Sus clientes se enteran de las sillas libres de hoy", cap: "Cuando hay sillas vacías, mande una oferta a sus clientes y llénelas—solo a quienes aceptaron recibir ofertas." },
+        s3t: "Tarjeta de Lealtad QR en Vivo + Panel del Dueño", s3s: "Sus clientes escanean, juntan sellos y regresan por su corte gratis. Usted ve a cada cliente desde su celular.",
+        mA: "1 llamada perdida convertida en corte", mAv: "$45", mB: "1 cliente que reserva 1 visita más", mBv: "$45",
+        mTotal: "<b>$90</b> con solo 2 cortes", mNote: "Ejemplo con un corte de $45. Sus números reales dependen de sus precios y clientes."
+      }
+    },
+
+    "nail-salon": {
+      icon: "💅", punch: { need: 6, stamp: "💅", reward: "Free gel manicure", rewardEs: "Manicure en gel gratis" },
+      en: {
+        label: "Nail Salon", name: "Velvet Nails Studio", lead: "Keep every chair booked and every client coming back for her next fill.",
+        s1s: "When you're working on a set and can't pick up, the caller gets a friendly text in seconds to book—so she books with you instead of the next salon.",
+        caller: "Client ready to book", missed: "With a client — call missed",
+        autoMsg: "Hi! Thanks for calling Velvet Nails Studio 💅 Sorry we missed you—we're with a client! What service and day would you like? Reply here and we'll book you in.",
+        custMsg: "Can I book a gel fill this Thursday at 3 PM?",
+        saved: "+$75 Gel Set Booked", hintDone: "That's a booking you would have lost to the next salon.",
+        tabs: ["5-Star Google Review", "3-Week Fill Reminder", "Slow-Day Fill Blast"],
+        review: { when: "2 hours after the appointment", msg: "Thank you for visiting Velvet Nails Studio! 💅 If you love your new set, would you leave us a quick 5-star Google review?", link: "g.page/velvet-nails/review", res: "★★★★★ More 5-star reviews help new clients find your salon on Google Maps", cap: "Sent once per client after her appointment—happy clients leave reviews, and new clients find you on Google Maps." },
+        back: { when: "3 weeks after her last fill", msg: "Time for a fresh fill? 💅 It's been 3 weeks since your last visit to Velvet Nails Studio. Reply BOOK and we'll save your spot.", res: "🔁 Clients come back for their next fill on time", cap: "About every three weeks, clients get an automatic reminder to book their next fill or gel set—without you chasing anyone." },
+        blast: { when: "One tap on a slow weekday", msg: "Open spots this Wednesday at Velvet Nails Studio! 💅 Book a gel set and get free nail art on 2 nails. Reply BOOK.", count: "Goes to your clients who said yes to offers", res: "📣 Clients hear about this week's open spots", cap: "On a slow day, send one special offer to your clients and fill open spots—only to clients who agreed to get offers." },
+        s3t: "VIP Stamp Card — Tap to Try", s3s: "Clients scan your QR stand, collect a stamp each visit, and unlock a free service. Tap “Add Visit” to watch it unlock.",
+        punchNote: "Preview of the VIP stamp card your clients would carry on their phone.",
+        addVisit: "＋ Add Visit",
+        mA: "1 missed call turned into a gel set", mAv: "$75", mB: "1 client back for 1 more fill", mBv: "$75",
+        mTotal: "<b>$150</b> from just 2 appointments", mNote: "Example using a $75 gel set. Your real numbers depend on your prices and clients."
+      },
+      es: {
+        label: "Salón de Uñas", name: "Velvet Nails Studio", lead: "Mantenga cada silla ocupada y a cada clienta regresando por su próximo retoque.",
+        s1s: "Cuando está trabajando en unas uñas y no puede contestar, quien llama recibe un mensaje amable en segundos para reservar—así reserva con usted y no con otro salón.",
+        caller: "Clienta lista para reservar", missed: "Con una clienta — llamada perdida",
+        autoMsg: "¡Hola! Gracias por llamar a Velvet Nails Studio 💅 Disculpa que no contestamos—estamos con una clienta. ¿Qué servicio y qué día te gustaría? Responde aquí y te apartamos tu lugar.",
+        custMsg: "¿Puedo reservar un retoque en gel este jueves a las 3 PM?",
+        saved: "+$75 Set en Gel Reservado", hintDone: "Esa es una cita que habría perdido con otro salón.",
+        tabs: ["Reseña de 5 Estrellas", "Recordatorio a las 3 Semanas", "Promo de Día Lento"],
+        review: { when: "2 horas después de la cita", msg: "¡Gracias por visitar Velvet Nails Studio! 💅 Si te encantaron tus uñas nuevas, ¿nos dejarías una reseña rápida de 5 estrellas en Google?", link: "g.page/velvet-nails/review", res: "★★★★★ Más reseñas de 5 estrellas ayudan a que clientas nuevas encuentren su salón en Google Maps", cap: "Se envía una vez por clienta después de su cita—las clientas contentas dejan reseñas y las nuevas lo encuentran en Google Maps." },
+        back: { when: "3 semanas después de su último retoque", msg: "¿Hora de un retoque? 💅 Ya pasaron 3 semanas desde tu última visita a Velvet Nails Studio. Responde RESERVAR y apartamos tu lugar.", res: "🔁 Sus clientas regresan a tiempo por su próximo retoque", cap: "Más o menos cada tres semanas, sus clientas reciben un recordatorio automático para reservar su próximo retoque o set en gel—sin que usted tenga que perseguirlas." },
+        blast: { when: "Un toque en un día lento", msg: "¡Lugares libres este miércoles en Velvet Nails Studio! 💅 Reserva un set en gel y llévate nail art gratis en 2 uñas. Responde RESERVAR.", count: "Llega a sus clientas que aceptaron ofertas", res: "📣 Sus clientas se enteran de los lugares libres", cap: "En un día lento, mande una oferta especial a sus clientas y llene los lugares libres—solo a quienes aceptaron recibir ofertas." },
+        s3t: "Tarjeta VIP de Sellos — Tócala Para Probar", s3s: "Sus clientas escanean su letrero QR, juntan un sello por visita y desbloquean un servicio gratis. Toque “Agregar Visita” y vea cómo se desbloquea.",
+        punchNote: "Vista previa de la tarjeta VIP de sellos que sus clientas llevarían en su celular.",
+        addVisit: "＋ Agregar Visita",
+        mA: "1 llamada perdida convertida en set en gel", mAv: "$75", mB: "1 clienta que regresa por 1 retoque más", mBv: "$75",
+        mTotal: "<b>$150</b> con solo 2 citas", mNote: "Ejemplo con un set en gel de $75. Sus números reales dependen de sus precios y clientas."
+      }
+    },
+
+    "contractors": {
+      icon: "🛠️", quote: true,
+      en: {
+        label: "Contractors", name: "Apex Remodeling & Trades", lead: "Win more jobs while you're on the job site—every call and quote request gets answered.",
+        s1s: "When you're on a roof or under a sink and can't pick up, the caller gets a text in seconds asking for job details—so they don't call the next contractor.",
+        caller: "Homeowner with a project", missed: "On a job site — call missed",
+        autoMsg: "Hi! Thanks for calling Apex Remodeling & Trades 🛠️ Sorry we missed you—we're on a job site right now. What project can we help with, and what's the address or ZIP? Reply here with details or photos and we'll get you a quote fast.",
+        custMsg: "Need a quote to remodel my kitchen in 78652. Can someone come this week?",
+        saved: "+$1,800 Quote Saved", hintDone: "That's a quote request you would have lost to the next contractor.",
+        tabs: ["5-Star Google Review", "Estimate Follow-Up", "Seasonal Project Blast"],
+        review: { when: "1 day after the job is finished", msg: "Thank you for choosing Apex Remodeling & Trades! 🛠️ If you're happy with your finished project, would you leave us a quick 5-star Google review?", link: "g.page/apex-remodeling/review", res: "★★★★★ More 5-star reviews help homeowners trust you on Google Maps", cap: "Sent after each finished job—happy homeowners leave reviews, and new homeowners feel confident calling you." },
+        back: { when: "2 days after you send an estimate", msg: "Hi! Just checking in on the estimate we sent from Apex Remodeling & Trades 🛠️ Any questions? Reply here and we'll help you get started.", res: "🔁 Estimates get a friendly follow-up automatically", cap: "Homeowners who got an estimate hear from you again automatically, so good jobs don't slip away." },
+        blast: { when: "One tap before a new season", msg: "Spring is here! 🛠️ Book your deck or patio project with Apex Remodeling & Trades this month and get a free design consult. Reply QUOTE.", count: "Goes to past customers who said yes to offers", res: "📣 Past customers hear about your seasonal offer", cap: "Before a busy season, send one offer to past customers and fill your schedule—only to customers who agreed to get offers." },
+        s3t: "Instant Quote & Job-Site Lead Card", s3s: "Homeowners send a quote request from your site or QR stand, and you get a text alert right away—even while you're on a job.",
+        qTypeLbl: "Project type", qTypes: ["Kitchen remodel", "Bathroom remodel", "Roof repair", "Deck or patio"],
+        qZipLbl: "ZIP code", qDescLbl: "Project details", qDescVal: "Remodel my kitchen, about 12x14 ft. Would like a quote this week.",
+        qSend: "📩 Send Quote Request", qSendAgain: "↻ Send Another Test Request",
+        qAlert: "New quote request for {name}: {type}, ZIP {zip}. “{desc}” Reply to call the homeowner back.",
+        qReply: "✅ Homeowner gets: “Thanks! We got your request and will reach out shortly to schedule your quote.”",
+        quoteNote: "Preview: this is the text alert you'd get on your phone the moment a homeowner asks for a quote.",
+        mA: "1 missed call turned into a quote", mAv: "$1,800", mB: "1 past customer back for 1 small job", mBv: "$450",
+        mTotal: "<b>$2,250</b> from just 2 jobs", mNote: "Example using a $1,800 remodel quote and a $450 job. Your real numbers depend on your trade and jobs."
+      },
+      es: {
+        label: "Contratistas", name: "Apex Remodeling & Trades", lead: "Gane más trabajos mientras está en la obra—cada llamada y cada solicitud de cotización se contesta.",
+        s1s: "Cuando está en un techo o debajo de un lavabo y no puede contestar, quien llama recibe un mensaje en segundos pidiendo los detalles—así no llama a otro contratista.",
+        caller: "Dueño de casa con un proyecto", missed: "En la obra — llamada perdida",
+        autoMsg: "¡Hola! Gracias por llamar a Apex Remodeling & Trades 🛠️ Disculpa que no contestamos—estamos en una obra. ¿Con qué proyecto te ayudamos y cuál es la dirección o código postal? Responde aquí con detalles o fotos y te mandamos una cotización rápido.",
+        custMsg: "Necesito cotización para remodelar mi cocina en 78652. ¿Puede venir alguien esta semana?",
+        saved: "+$1,800 Cotización Rescatada", hintDone: "Esa es una cotización que habría perdido con otro contratista.",
+        tabs: ["Reseña de 5 Estrellas", "Seguimiento a Cotizaciones", "Promo de Temporada"],
+        review: { when: "1 día después de terminar el trabajo", msg: "¡Gracias por elegir a Apex Remodeling & Trades! 🛠️ Si estás contento con tu proyecto terminado, ¿nos dejarías una reseña rápida de 5 estrellas en Google?", link: "g.page/apex-remodeling/review", res: "★★★★★ Más reseñas de 5 estrellas ayudan a que los dueños de casa confíen en usted en Google Maps", cap: "Se envía después de cada trabajo terminado—los clientes contentos dejan reseñas y los nuevos se sienten seguros de llamarle." },
+        back: { when: "2 días después de mandar la cotización", msg: "¡Hola! Te escribimos para saber qué te pareció la cotización de Apex Remodeling & Trades 🛠️ ¿Tienes preguntas? Responde aquí y te ayudamos a empezar.", res: "🔁 Sus cotizaciones reciben seguimiento amable en automático", cap: "Los dueños de casa que recibieron una cotización vuelven a saber de usted automáticamente, para que no se pierdan buenos trabajos." },
+        blast: { when: "Un toque antes de una nueva temporada", msg: "¡Llegó la primavera! 🛠️ Reserva tu proyecto de terraza o patio con Apex Remodeling & Trades este mes y recibe una consulta de diseño gratis. Responde COTIZAR.", count: "Llega a clientes anteriores que aceptaron ofertas", res: "📣 Sus clientes anteriores se enteran de su oferta de temporada", cap: "Antes de una temporada fuerte, mande una oferta a sus clientes anteriores y llene su agenda—solo a quienes aceptaron recibir ofertas." },
+        s3t: "Tarjeta de Cotización Instantánea", s3s: "Los dueños de casa mandan su solicitud de cotización desde su sitio o letrero QR, y usted recibe un aviso por mensaje al momento—aunque esté en la obra.",
+        qTypeLbl: "Tipo de proyecto", qTypes: ["Remodelación de cocina", "Remodelación de baño", "Reparación de techo", "Terraza o patio"],
+        qZipLbl: "Código postal", qDescLbl: "Detalles del proyecto", qDescVal: "Quiero remodelar mi cocina, de unos 12x14 pies. Me gustaría una cotización esta semana.",
+        qSend: "📩 Enviar Solicitud de Cotización", qSendAgain: "↻ Enviar Otra Solicitud de Prueba",
+        qAlert: "Nueva solicitud de cotización para {name}: {type}, CP {zip}. “{desc}” Responde para llamar al cliente.",
+        qReply: "✅ El cliente recibe: “¡Gracias! Recibimos tu solicitud y te contactaremos pronto para agendar tu cotización.”",
+        quoteNote: "Vista previa: este es el aviso por mensaje que usted recibiría en su celular en cuanto un cliente pide una cotización.",
+        mA: "1 llamada perdida convertida en cotización", mAv: "$1,800", mB: "1 cliente anterior que regresa por 1 trabajo pequeño", mBv: "$450",
+        mTotal: "<b>$2,250</b> con solo 2 trabajos", mNote: "Ejemplo con una cotización de remodelación de $1,800 y un trabajo de $450. Sus números reales dependen de su oficio y trabajos."
+      }
+    },
+
+    "coffee-shop": {
+      icon: "☕", punch: { need: 6, stamp: "☕", reward: "7th coffee free", rewardEs: "Su 7º café gratis" },
+      en: {
+        label: "Coffee Shop", name: "Roast & Ritual Coffee", lead: "Turn morning regulars into loyal regulars—and wake up slow afternoons.",
+        s1s: "When the morning line is out the door and nobody can grab the phone, the caller gets a text in seconds—so their order stays with you.",
+        caller: "Customer calling ahead", missed: "Morning rush — call missed",
+        autoMsg: "Hi! Thanks for calling Roast & Ritual Coffee ☕ Sorry we missed you—it's the morning rush! Text your order here and we'll have it ready for pickup.",
+        custMsg: "Can I get 2 lattes and a breakfast burrito for pickup at 8:15?",
+        saved: "+$14 Morning Order", hintDone: "That's an order you would have lost during the rush.",
+        tabs: ["5-Star Google Review", "Come-Back Reminder", "2 PM Slow-Afternoon Promo"],
+        review: { when: "2 hours after the visit", msg: "Thanks for stopping by Roast & Ritual Coffee! ☕ If you loved your drink, would you leave us a quick 5-star Google review?", link: "g.page/roast-ritual/review", res: "★★★★★ More 5-star reviews help new coffee lovers find you on Google Maps", cap: "Sent once per customer after they visit—happy customers leave reviews, and new customers find you on Google Maps." },
+        back: { when: "10 days after their last visit", msg: "Missing your morning coffee? ☕ Come back to Roast & Ritual Coffee this week—you're only 2 stamps away from your FREE 7th coffee!", res: "🔁 Regulars come back for their next cup", cap: "Regulars who haven't stopped by in a while get a friendly reminder, so they come back to you instead of the café down the street." },
+        blast: { when: "Automatically at 2 PM on slow afternoons", msg: "Afternoon pick-me-up? ☕ Show this text at Roast & Ritual Coffee between 2 and 5 PM today for $1 off any drink.", count: "Goes to your regulars who said yes to offers", res: "📣 Regulars hear about the afternoon deal", cap: "On slow afternoons, a promo text goes out to your regulars to bring them in—only to customers who agreed to get offers." },
+        s3t: "Buy 6, Get the 7th Free — Tap to Try", s3s: "Customers scan your QR stand every morning, collect a stamp, and unlock their free 7th coffee. Tap “Add Visit” to watch it unlock.",
+        punchNote: "Preview of the stamp card your customers would carry on their phone.",
+        addVisit: "＋ Add Visit",
+        mA: "1 missed call turned into a morning order", mAv: "$14", mB: "1 regular back for 1 more coffee", mBv: "$6",
+        mTotal: "<b>$20</b> from just 2 orders", mNote: "Example using a $14 order and a $6 coffee. Your real numbers depend on your menu and customers."
+      },
+      es: {
+        label: "Cafetería", name: "Roast & Ritual Coffee", lead: "Convierta a sus clientes de la mañana en clientes fieles—y despierte las tardes lentas.",
+        s1s: "Cuando la fila de la mañana llega hasta la puerta y nadie puede contestar, quien llama recibe un mensaje en segundos—así su orden se queda con usted.",
+        caller: "Cliente llamando para ordenar", missed: "Hora pico de la mañana — llamada perdida",
+        autoMsg: "¡Hola! Gracias por llamar a Roast & Ritual Coffee ☕ Disculpa que no contestamos—estamos en la hora pico de la mañana. Escríbenos tu orden aquí y la tendremos lista para recoger.",
+        custMsg: "¿Me preparan 2 lattes y un burrito de desayuno para recoger a las 8:15?",
+        saved: "+$14 Orden de la Mañana", hintDone: "Esa es una orden que habría perdido en la hora pico.",
+        tabs: ["Reseña de 5 Estrellas", "Recordatorio Para Regresar", "Promo de las 2 PM"],
+        review: { when: "2 horas después de la visita", msg: "¡Gracias por visitarnos en Roast & Ritual Coffee! ☕ Si te encantó tu bebida, ¿nos dejarías una reseña rápida de 5 estrellas en Google?", link: "g.page/roast-ritual/review", res: "★★★★★ Más reseñas de 5 estrellas ayudan a que nuevos amantes del café lo encuentren en Google Maps", cap: "Se envía una vez por cliente después de su visita—los clientes contentos dejan reseñas y los nuevos lo encuentran en Google Maps." },
+        back: { when: "10 días después de su última visita", msg: "¿Extrañas tu café de la mañana? ☕ Regresa a Roast & Ritual Coffee esta semana—¡solo te faltan 2 sellos para tu 7º café GRATIS!", res: "🔁 Sus clientes regresan por su próxima taza", cap: "Los clientes que no han venido en un tiempo reciben un recordatorio amable, para que regresen con usted y no a la cafetería de enfrente." },
+        blast: { when: "Automáticamente a las 2 PM en tardes lentas", msg: "¿Un empujón para la tarde? ☕ Muestra este mensaje en Roast & Ritual Coffee hoy entre 2 y 5 PM y recibe $1 de descuento en cualquier bebida.", count: "Llega a sus clientes frecuentes que aceptaron ofertas", res: "📣 Sus clientes se enteran de la promo de la tarde", cap: "En tardes lentas, sale un mensaje con una promo para sus clientes frecuentes—solo a quienes aceptaron recibir ofertas." },
+        s3t: "Compra 6, el 7º Gratis — Tócala Para Probar", s3s: "Sus clientes escanean su letrero QR cada mañana, juntan un sello y desbloquean su 7º café gratis. Toque “Agregar Visita” y vea cómo se desbloquea.",
+        punchNote: "Vista previa de la tarjeta de sellos que sus clientes llevarían en su celular.",
+        addVisit: "＋ Agregar Visita",
+        mA: "1 llamada perdida convertida en orden de la mañana", mAv: "$14", mB: "1 cliente frecuente que regresa por 1 café más", mBv: "$6",
+        mTotal: "<b>$20</b> con solo 2 órdenes", mNote: "Ejemplo con una orden de $14 y un café de $6. Sus números reales dependen de su menú y clientes."
+      }
+    }
+  };
+
+
+  var ALIAS = { foodtruck: "food-truck", tacos: "food-truck", "food-trucks": "food-truck", restaurants: "restaurant", barber: "barbershop", barbershops: "barbershop", nails: "nail-salon", nailsalon: "nail-salon", "nail-salons": "nail-salon", contractor: "contractors", construction: "contractors", coffee: "coffee-shop", coffeeshop: "coffee-shop", "coffee-shops": "coffee-shop" };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var QR = { "restaurant": "/preview-qr-restaurant.png", "nail-salon": "/preview-qr-nail-salon.png", "coffee-shop": "/preview-qr-coffee-shop.png" };
+
+  var SVG = {
+    truck: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg>',
+    utensils: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v8a2 2 0 0 0 2 2v8"/><path d="M9 3v8"/><path d="M7 3v5"/><path d="M16 3v18"/><path d="M16 8c2.2 0 4-1.6 4-4"/></svg>',
+    scissors: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="2.4"/><circle cx="6" cy="17" r="2.4"/><path d="M8.2 8.4 20 19"/><path d="M8.2 15.6 20 5"/></svg>',
+    spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M4.9 6.5l2.8 2.8M16.3 14.7l2.8 2.8M3 12h4M17 12h4M4.9 17.5l2.8-2.8M16.3 9.3l2.8-2.8"/></svg>',
+    wrench: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.6 5.6L4 17v3h3l5.1-5.1a4 4 0 0 0 5.6-5.6l-2.5 2.5-2.1-2.1 2.6-2.4Z"/></svg>',
+    cup: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h11v7a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8Z"/><path d="M16 10h2.2A2.8 2.8 0 0 1 21 12.8 2.8 2.8 0 0 1 18.2 15.6H16"/><path d="M8 4c.4.8.4 1.6 0 2.4M12 4c.4.8.4 1.6 0 2.4"/></svg>',
+    phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h4l1.2 4.2-2.1 1.3a12 12 0 0 0 5.4 5.4l1.3-2.1L21 13v4a2 2 0 0 1-2.2 2A16 16 0 0 1 5 5.2 2 2 0 0 1 7 3Z"/><path d="M16 4h5M18.5 1.5v5"/></svg>',
+    star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.6 2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.9 7.2 18.5l.9-5.4L4.2 9.3l5.4-.8L12 3.6Z"/></svg>',
+    repeat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2v4h4"/><path d="M3 12a8 8 0 0 1 13.5-5.8L21 6"/><path d="M7 22v-4H3"/><path d="M21 12a8 8 0 0 1-13.5 5.8L3 18"/></svg>',
+    megaphone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l7 4V6L7 10H4Z"/><path d="M18 9.5a4 4 0 0 1 0 5"/><path d="M8 14v4a2 2 0 0 0 2 2h1"/></svg>',
+    gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="1.5"/><path d="M4 11h16V8H4z"/><path d="M12 8v12"/><path d="M12 8c0-2.2-1.4-4-3.2-4S6 5.6 7.4 7.2C8.4 8.3 10.2 8 12 8Z"/><path d="M12 8c0-2.2 1.4-4 3.2-4S18 5.6 16.6 7.2C15.6 8.3 13.8 8 12 8Z"/></svg>',
+    quote: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10a2 2 0 0 1 2 2v14l-4-3H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M9 9h6M9 13h4"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/></svg>',
+    money: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.4"/><path d="M7 12h.01M17 12h.01"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 9.2 17 19 7"/></svg>'
+  };
+  var IND_ICON = { "food-truck": "truck", restaurant: "utensils", barbershop: "scissors", "nail-salon": "spark", contractors: "wrench", "coffee-shop": "cup" };
+  var SVC_ICON = ["phone", "star", "repeat", "megaphone", "gift"];
+  function icon(name) { return '<span class="ico">' + (SVG[name] || "") + "</span>"; }
+  function initials(name) {
+    return String(name || "").split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w.charAt(0); }).join("").toUpperCase();
+  }
+  function stripMarks(s) {
+    return String(s || "").replace(/^[↻＋+📩✅🎉]+\s*/, "").replace(/\s*[↻]+$/, "");
+  }
+
+  var lang = "en", ind = "food-truck", svc = 1, view = "customer", punches = 2;
+  try {
+    var p = new URLSearchParams(location.search);
+    var q = p.get("lang");
+    if (q === "es" || q === "en") lang = q; else if ((navigator.language || "").toLowerCase().indexOf("es") === 0) lang = "es";
+    var qi = (p.get("industry") || "").toLowerCase().trim();
+    if (ALIAS[qi]) qi = ALIAS[qi];
+    if (ORDER.indexOf(qi) >= 0) ind = qi;
+    var qv = parseInt(p.get("service") || p.get("step") || "", 10);
+    if (qv >= 1 && qv <= 5) svc = qv;
+  } catch (e) {}
+
+  var t = function (k) { return UI[lang][k]; };
+  var d = function () { return IND[ind][lang]; };
+  var x = function () { return X[ind][lang]; };
+  var isQuote = function () { return !!IND[ind].quote; };
+  function svcInfo(n) { return (n === 5 && isQuote()) ? SVC5Q[lang] : SVC[lang][n - 1]; }
+  function svcIcon(n) { return (n === 5 && isQuote()) ? "quote" : SVC_ICON[n - 1]; }
+
+  function setUrl() {
+    try {
+      var u = new URL(location.href);
+      u.searchParams.set("industry", ind); u.searchParams.set("lang", lang);
+      if (u.searchParams.has("step")) u.searchParams.delete("step");
+      if (svc !== 1 || u.searchParams.has("service")) u.searchParams.set("service", String(svc));
+      history.replaceState(null, "", u);
+    } catch (e) {}
+  }
+
+  function buildPicker() {
+    var box = $("inds"); box.innerHTML = "";
+    ORDER.forEach(function (key) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "ind"; b.setAttribute("role", "radio"); b.dataset.ind = key;
+      b.innerHTML = '<span class="ic">' + icon(IND_ICON[key]) + '</span><span class="lb"></span>';
+      b.addEventListener("click", function () { selectIndustry(key); });
+      b.addEventListener("keydown", function (ev) {
+        var i = ORDER.indexOf(key), n = null;
+        if (ev.key === "ArrowRight" || ev.key === "ArrowDown") n = ORDER[(i + 1) % ORDER.length];
+        if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") n = ORDER[(i - 1 + ORDER.length) % ORDER.length];
+        if (n) { ev.preventDefault(); selectIndustry(n); var el = box.querySelector('[data-ind="' + n + '"]'); if (el) el.focus(); }
+      });
+      box.appendChild(b);
+    });
+  }
+  function renderPicker() {
+    $("inds").querySelectorAll(".ind").forEach(function (b) {
+      var key = b.dataset.ind, on = key === ind;
+      b.setAttribute("aria-checked", String(on));
+      b.tabIndex = on ? 0 : -1;
+      b.querySelector(".lb").textContent = IND[key][lang].label;
+    });
+  }
+  function selectIndustry(key) {
+    if (ORDER.indexOf(key) < 0) return;
+    ind = key; view = "customer"; punches = 2; quoteSent = false; quoteData = null;
+    setUrl(); renderAll(); play();
+  }
+
+  function buildServices() {
+    var box = $("svcs"); box.innerHTML = "";
+    for (var n = 1; n <= 5; n++) (function (n) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "svc"; b.setAttribute("role", "tab"); b.dataset.svc = String(n);
+      b.innerHTML = '<span class="svc-ic" aria-hidden="true"></span><span class="svc-copy"><span class="nm"></span><span class="hk"></span></span>';
+      b.addEventListener("click", function () { goService(n, false); });
+      box.appendChild(b);
+    })(n);
+  }
+  function renderServices() {
+    $("svcs").querySelectorAll(".svc").forEach(function (b) {
+      var n = Number(b.dataset.svc), s = svcInfo(n);
+      b.setAttribute("aria-selected", String(n === svc));
+      b.querySelector(".svc-ic").innerHTML = icon(svcIcon(n));
+      b.querySelector(".nm").textContent = s.name;
+      b.querySelector(".hk").textContent = s.hook;
+    });
+    $("prevBtn").disabled = svc === 1;
+    $("prevBtn").textContent = stripMarks(t("prev"));
+    $("nextBtn").textContent = svc === 5 ? t("nextDone") : t("next");
+  }
+  function goService(n, scroll) {
+    svc = Math.max(1, Math.min(5, n)); view = "customer";
+    setUrl(); renderAll(); play();
+    if (scroll) { var el = $("svcs"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  }
+
+  function effortText() {
+    var E = EFFORT[lang];
+    if (svc === 4 && ind === "coffee-shop") return E["4auto"];
+    if (svc === 5) return isQuote() ? E["5q"] : (IND[ind].live ? E["5live"] : E[5]);
+    return E[svc];
+  }
+  function whenText() {
+    var D = d();
+    if (svc === 1) return lang === "es" ? "En segundos, cada vez que no se contesta una llamada." : "Within seconds, every time a call goes unanswered.";
+    if (svc === 2) return D.review.when.charAt(0).toUpperCase() + D.review.when.slice(1) + (lang === "es" ? ", en automático." : ", automatically.");
+    if (svc === 3) return D.back.when.charAt(0).toUpperCase() + D.back.when.slice(1) + ".";
+    if (svc === 4) return D.blast.when.charAt(0).toUpperCase() + D.blast.when.slice(1) + ".";
+    if (isQuote()) return lang === "es" ? "En el momento en que un cliente manda su solicitud de cotización." : "The moment a homeowner sends a quote request.";
+    return lang === "es" ? "Cada vez que el cliente escanea su letrero QR en su negocio." : "Every time a customer scans your QR stand at your business.";
+  }
+  function renderLeft() {
+    var D = d(), Xd = x(), s = svcInfo(svc);
+    $("svcEyebrow").textContent = lang === "es" ? "Servicio " + svc + " de 5" : "Service " + svc + " of 5";
+    $("svcTitle").textContent = s.title;
+    $("svcLead").textContent = Xd["lead" + svc];
+    $("kWhen").textContent = svc === 5 ? t("kRuns") : t("kWhen");
+    $("iWhen").textContent = whenText();
+    $("iMoney").textContent = Xd["money" + svc];
+    $("iEffort").textContent = effortText();
+    $("icoWhen").innerHTML = icon("clock");
+    $("icoMoney").innerHTML = icon("money");
+    $("icoEffort").innerHTML = icon("check");
+
+    var acts = $("svcActions"); acts.innerHTML = "";
+    function btn(label, cls, fn, id) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "replay" + (cls ? " " + cls : ""); b.textContent = stripMarks(label); if (id) b.id = id;
+      b.addEventListener("click", fn); acts.appendChild(b); return b;
+    }
+    $("svcResult").hidden = true;
+    if (svc <= 4) {
+      btn(t("replay"), "", function () { play(); }, "replayBtn");
+    } else if (isQuote()) {
+      btn(t("replayQuote"), "", function () { view = "customer"; quoteSent = false; quoteData = null; renderAll(); play(); }, "replayBtn");
+    } else {
+      var need = loyaltyNeed();
+      var add = btn(t("addVisit"), "", function () { if (punches < need) punches++; view = "customer"; renderPhone(); updateLoyaltyResult(); }, "addVisit");
+      add.disabled = punches >= need;
+      btn(t("reset"), "alt", function () { punches = 0; view = "customer"; renderPhone(); updateLoyaltyResult(); }, "resetCard");
+    }
+    if (svc === 5 && IND[ind].live) {
+      $("liveActs").hidden = false;
+      $("openCard").href = "/loyalty/" + IND[ind].live.slug + "?lang=" + encodeURIComponent(lang);
+      $("openStaff").href = "/staff/" + IND[ind].live.slug + "?lang=" + encodeURIComponent(lang);
+      $("liveNote").textContent = t(ind === "barbershop" ? "secNoteOpen" : "secNote").replace(/^🔒\s*/, "");
+    } else $("liveActs").hidden = true;
+    if (svc === 5 && !isQuote()) updateLoyaltyResult();
+  }
+  function updateLoyaltyResult() {
+    var need = loyaltyNeed(), add = $("addVisit");
+    if (add) add.disabled = punches >= need;
+    if (punches >= need) {
+      $("svcResult").hidden = false;
+      $("svcResultTxt").textContent = lang === "es" ? "Premio desbloqueado: " + loyaltyReward() : "Reward unlocked: " + loyaltyReward();
+    } else $("svcResult").hidden = true;
+  }
+  function loyaltyNeed() { var P = IND[ind].punch; if (P) return P.need; return x().need || 5; }
+  function loyaltyReward() {
+    var P = IND[ind].punch;
+    if (P) return lang === "es" ? P.rewardEs : P.reward;
+    if (x().reward) return x().reward;
+    if (ind === "barbershop") return lang === "es" ? "Corte gratis" : "Free cut";
+    return lang === "es" ? "Premio gratis" : "Free reward";
+  }
+
+  var timers = [];
+  function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+
+  function linkify(msg, link) {
+    var h = esc(msg);
+    if (link) h += ' <span class="lnk">' + esc(link) + "</span>";
+    return h;
+  }
+  function bubble(kind, html, tail) {
+    return '<div class="bub ' + kind + (tail ? " tail" : "") + '">' + html + "</div>";
+  }
+  function sequence() {
+    var D = d(), Xd = x(), seq = [];
+    var stamp = '<div class="dstamp"><b>' + t("today") + "</b> " + (lang === "es" ? "2:15 p. m." : "2:15 PM") + "</div>";
+    seq.push({ html: stamp });
+    if (svc === 1) {
+      seq.push({ html: '<div class="missed">' + esc(t("missedPill")) + "</div>", typing: false });
+      seq.push({ html: bubble("in", esc(D.autoMsg), true), typing: true });
+      seq.push({ html: bubble("out", esc(D.custMsg), true) });
+      seq.push({ html: bubble("in", esc(Xd.confirm1), true), typing: true });
+    } else if (svc === 2) {
+      seq.push({ html: bubble("in", linkify(D.review.msg, D.review.link), true), typing: true });
+      seq.push({ html: bubble("out", esc(Xd.revReply), true) });
+      seq.push({ html: bubble("in", esc(Xd.revConfirm), true), typing: true });
+    } else if (svc === 3) {
+      seq.push({ html: bubble("in", esc(D.back.msg), true), typing: true });
+      seq.push({ html: bubble("out", esc(Xd.backReply), true) });
+      seq.push({ html: bubble("in", esc(Xd.backConfirm), true), typing: true });
+    } else if (svc === 4) {
+      seq.push({ html: bubble("in", esc(D.blast.msg), true), typing: true });
+      seq.push({ html: bubble("out", esc(Xd.blastReply), true) });
+      seq.push({ html: bubble("in", esc(Xd.blastConfirm), true), typing: true });
+    }
+    return seq;
+  }
+  var TYPING = '<div class="typing" id="typing"><i></i><i></i><i></i></div>';
+  function play() {
+    clearTimers();
+    if (svc === 5) { renderPhone(); if (isQuote() && view === "owner") playOwnerAlert(); return; }
+    var seq = sequence(), th = $("thread");
+    th.innerHTML = "";
+    var delay = 250;
+    seq.forEach(function (item, i) {
+      if (item.typing) {
+        later(function () { th.insertAdjacentHTML("beforeend", TYPING); scrollThread(); }, delay);
+        delay += 900;
+        later(function () { var ty = $("typing"); if (ty) ty.remove(); th.insertAdjacentHTML("beforeend", item.html); scrollThread(); }, delay);
+      } else {
+        later(function () { th.insertAdjacentHTML("beforeend", item.html); scrollThread(); }, delay);
+      }
+      delay += i === 0 ? 300 : 1100;
+    });
+    later(function () {
+      th.insertAdjacentHTML("beforeend", '<div class="dlvd">' + esc(t("delivered")) + "</div>"); scrollThread();
+      if (svc === 1) { $("svcResult").hidden = false; $("svcResultTxt").textContent = d().saved; }
+    }, delay);
+  }
+  function scrollThread() { var th = $("thread"); th.scrollTop = th.scrollHeight; }
+
+  var quoteSent = false;
+  function renderPhone() {
+    var D = d();
+    $("mAv").textContent = initials(D.name); $("mNm").textContent = D.name; $("mSub").textContent = t("smsSub");
+    $("composer").textContent = t("composer");
+    var five = svc === 5;
+    $("msgScreen").hidden = five;
+    $("appScreen").hidden = !five;
+    $("pToggle").hidden = !five;
+    $("tgCust").textContent = t("tgCust"); $("tgOwner").textContent = t("tgOwner");
+    $("tgCust").setAttribute("aria-pressed", String(view === "customer"));
+    $("tgOwner").setAttribute("aria-pressed", String(view === "owner"));
+    $("phoneLabel").textContent = (five && view === "owner") ? t("phoneOwner") : t("phoneSees");
+    if (!five) return;
+    var I = IND[ind];
+    $("appUrl").textContent = I.live ? "sermawebdesign.com/loyalty/" + I.live.slug : (isQuote() ? "apexremodeling.com/quote" : "sermawebdesign.com");
+    if (five && view === "owner" && I.live) $("appUrl").textContent = "sermawebdesign.com/staff/" + I.live.slug;
+    var body = $("appBody");
+    if (isQuote()) { body.innerHTML = view === "owner" ? ownerQuoteHtml() : quoteFormHtml(); wireQuote(); return; }
+    body.innerHTML = view === "owner" ? ownerLoyaltyHtml() : customerLoyaltyHtml();
+  }
+
+  function customerLoyaltyHtml() {
+    var D = d(), need = loyaltyNeed();
+    var qr = IND[ind].live ? IND[ind].live.qr : QR[ind];
+    var h = '<div class="lcard"><div class="lt"><span>' + esc(D.name) + '</span><span class="vip">' + (lang === "es" ? "PREMIOS" : "REWARDS") + '</span></div><div class="lgrid" style="--cols:' + (need > 6 ? 4 : need) + '">';
+    for (var i = 0; i < need; i++) {
+      var on = i < punches;
+      h += '<div class="slot' + (on ? " on" : "") + '">' + (on ? SVG.check : (i === need - 1 ? SVG.gift : "")) + "</div>";
+    }
+    var left = need - punches, done = punches >= need;
+    h += '</div><div class="lprog">' + (lang === "es"
+      ? (done ? "¡Tarjeta completa!" : punches + " de " + need + " visitas · " + (left === 1 ? "falta 1" : "faltan " + left) + " para el premio")
+      : (done ? "Card complete!" : punches + " of " + need + " visits · " + left + " more to the reward")) + '</div>';
+    h += '<div class="lbar"><i style="width:' + Math.round(Math.min(punches, need) / need * 100) + '%"></i></div>';
+    h += '<div class="lreward' + (done ? " show" : "") + '">' + (lang === "es" ? "Premio desbloqueado: " + esc(loyaltyReward()) : "Reward unlocked: " + esc(loyaltyReward())) + "</div></div>";
+    if (qr) h += '<div class="qrbox"><p class="qn">' + esc(D.name) + '</p><img src="' + qr + '" alt="QR code" width="150" height="150" /><p>' + esc(t("scanStand")) + "</p></div>";
+    return h;
+  }
+  var SAMPLE = {
+    en: [["Maria G.", "7 visits"], ["James R.", "4 visits"], ["Sofia L.", "9 visits"], ["David K.", "2 visits"]],
+    es: [["María G.", "7 visitas"], ["James R.", "4 visitas"], ["Sofía L.", "9 visitas"], ["David K.", "2 visitas"]]
+  };
+  function ownerLoyaltyHtml() {
+    var D = d();
+    var h = '<div class="lcard"><div class="lt"><span>' + esc(D.name) + '</span><span class="vip">' + (lang === "es" ? "PANEL DEL DUEÑO" : "OWNER VIEW") + "</span></div></div>";
+    h += '<div class="ostats"><div class="ostat"><b>128</b><span>' + esc(t("oMembers")) + '</span></div><div class="ostat"><b>46</b><span>' + esc(t("oVisits")) + '</span></div><div class="ostat"><b>9</b><span>' + esc(t("oRewards")) + "</span></div></div>";
+    h += '<div class="olist"><div class="orow"><span class="on" style="font-weight:700">' + esc(t("oRecent")) + "</span></div>";
+    SAMPLE[lang].forEach(function (r, i) {
+      h += '<div class="orow"><span class="oa">' + esc(r[0].charAt(0)) + '</span><span class="on">' + esc(r[0]) + '</span><span class="ov">' + esc(r[1]) + "</span>" + (i === 2 ? '<span class="tag">' + esc(t("oReward")) + "</span>" : "") + "</div>";
+    });
+    h += '</div><p class="sample">' + esc(t("oSample")) + "</p>";
+    return h;
+  }
+  function quoteFormHtml() {
+    var D = d();
+    var h = '<form class="qform" id="qForm" novalidate><p class="qt">' + esc(t("quoteTitle")) + "</p>";
+    h += '<div><label for="qType">' + esc(D.qTypeLbl) + '</label><select id="qType">' + D.qTypes.map(function (o) { return "<option>" + esc(o) + "</option>"; }).join("") + "</select></div>";
+    h += '<div><label for="qZip">' + esc(D.qZipLbl) + '</label><input id="qZip" inputmode="numeric" maxlength="5" value="78652" /></div>';
+    h += '<div><label for="qDesc">' + esc(D.qDescLbl) + '</label><textarea id="qDesc" maxlength="240">' + esc(D.qDescVal) + "</textarea></div>";
+    h += '<button type="submit" id="qSend">' + esc(stripMarks(D.qSend)) + "</button></form>";
+    h += '<div class="qsent' + (quoteSent ? " show" : "") + '" id="qSent">' + esc(t("quoteSent").replace(/^✅\s*/, "")) + "</div>";
+    return h;
+  }
+  function ownerQuoteHtml() {
+    return '<div class="dstamp"><b>' + t("today") + "</b> " + (lang === "es" ? "2:15 p. m." : "2:15 PM") + '</div><div id="ownerAlertBox"></div>';
+  }
+  function wireQuote() {
+    var f = $("qForm");
+    if (f) f.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      quoteData = { type: $("qType").value, zip: $("qZip").value, desc: $("qDesc").value };
+      quoteSent = true;
+      view = "owner"; renderPhone(); playOwnerAlert();
+    });
+  }
+  var quoteData = null;
+  function playOwnerAlert() {
+    clearTimers();
+    var D = d(), box = $("ownerAlertBox"); if (!box) return;
+    var qd = quoteData || { type: D.qTypes[0], zip: "78652", desc: D.qDescVal };
+    var txt = D.qAlert.replace("{name}", D.name).replace("{type}", qd.type).replace("{zip}", qd.zip || "—").replace("{desc}", (qd.desc || "").trim() || "—");
+    box.innerHTML = TYPING;
+    later(function () {
+      box.innerHTML = bubble("in", "<b>" + esc(lang === "es" ? "Nueva solicitud de cotización" : "New quote request") + "</b><br>" + esc(txt), true);
+    }, 1000);
+  }
+
+  function renderTake() {
+    var ul = $("takeList"); ul.innerHTML = "";
+    for (var n = 1; n <= 5; n++) {
+      var s = svcInfo(n);
+      var li = document.createElement("li");
+      li.innerHTML = '<span class="tn">' + SVG[svcIcon(n)] + '</span><span><b>' + esc(s.name) + ".</b> " + esc(s.hook) + ".</span>";
+      ul.appendChild(li);
+    }
+    $("getCta").href = "https://sermawebdesign.com/" + (lang === "es" ? "es/" : "") + "#enquire";
+    var home = lang === "es" ? "/es/" : "/";
+    $("brandHome").href = home;
+    $("footHome").href = home;
+  }
+
+  function renderAll() {
+    document.documentElement.lang = lang;
+    document.title = t("titleBase") + " · " + d().name;
+    document.querySelectorAll("[data-t]").forEach(function (el) {
+      var k = el.getAttribute("data-t"), v = t(k);
+      if (k === "introP") el.innerHTML = v; else el.textContent = v;
+    });
+    document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
+    $("bizIcon").innerHTML = icon(IND_ICON[ind]); $("bizName").textContent = d().name;
+    renderPicker(); renderServices(); renderLeft(); renderPhone(); renderTake();
+  }
+
+  buildPicker(); buildServices();
+  $("prevBtn").addEventListener("click", function () { goService(svc - 1, true); });
+  $("nextBtn").addEventListener("click", function () {
+    if (svc === 5) { $("s4").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    goService(svc + 1, true);
+  });
+  document.querySelectorAll("#pToggle button").forEach(function (b) {
+    b.addEventListener("click", function () { view = b.dataset.view; renderLeft(); renderPhone(); if (svc === 5 && isQuote() && view === "owner") playOwnerAlert(); });
+  });
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () { lang = b.dataset.lang; quoteSent = false; quoteData = null; setUrl(); renderAll(); play(); });
+  });
+  setUrl();
+  renderAll();
+  play();
+})();
+</script>
+</body>
+</html>

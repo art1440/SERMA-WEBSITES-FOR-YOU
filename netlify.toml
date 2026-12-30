@@ -1,3 +1,5 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 # Netlify: builds the site as static files and serves them with full security headers.
 # Connect this repo in Netlify (Add new site → Import from Git); these settings are picked up automatically.
 
@@ -12,8 +14,94 @@
 
 # The CRM API behind /admin (netlify/functions/crm.ts). Needs CRM_PASSWORD, CRM_SESSION_SECRET
 # and NETLIFY_API_TOKEN set under Site configuration → Environment variables (see README).
+# /api/qr-checkin and /api/staff-api are proxied by netlify/functions/rewards-proxy.ts
+# for the two public demo businesses only.
 [functions]
   directory = "netlify/functions"
+
+# Interactive 5-service demo, copied from the Rewards hub so it can live on this domain.
+# /demo and /demo/ both serve the same page and keep ?lang= / ?industry=.
+[[redirects]]
+  from = "/demo"
+  to = "/demo.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/demo/"
+  to = "/demo.html"
+  status = 200
+  force = true
+
+# Only the two public demo businesses. Real client loyalty/staff URLs stay on the hub.
+[[redirects]]
+  from = "/loyalty/demo-barbershop"
+  to = "/loyalty.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/loyalty/demo-barbershop/"
+  to = "/loyalty.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/loyalty/demo-tacos"
+  to = "/loyalty.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/loyalty/demo-tacos/"
+  to = "/loyalty.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/staff/demo-barbershop"
+  to = "/staff.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/staff/demo-barbershop/"
+  to = "/staff.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/staff/demo-tacos"
+  to = "/staff.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/staff/demo-tacos/"
+  to = "/staff.html"
+  status = 200
+  force = true
+
+# Rewards & SMS legal pages. Distinct from this site's /privacy and /terms.
+[[redirects]]
+  from = "/rewards/privacy"
+  to = "/rewards/privacy.html"
+  status = 200
+
+[[redirects]]
+  from = "/rewards/privacy/"
+  to = "/rewards/privacy.html"
+  status = 200
+
+[[redirects]]
+  from = "/rewards/terms"
+  to = "/rewards/terms.html"
+  status = 200
+
+[[redirects]]
+  from = "/rewards/terms/"
+  to = "/rewards/terms.html"
+  status = 200
 
 # Security headers for every page (CSP, HSTS, frame denial, and the rest) are NOT copied here.
 # They are generated into public/_headers from src/config/csp.ts at the start of `npm run build`,
@@ -25,6 +113,37 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "no-store"
+
+# Demo, loyalty card, staff dashboard, and Rewards legal pages stay out of search.
+[[headers]]
+  for = "/demo"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/demo/"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/demo.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/loyalty/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/staff/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/rewards/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
 
 # Videos, posters and hashed build files never change — cache for a year.
 # So never overwrite a file in /media: give a changed file a new name (e.g. -v3) and update its reference,
