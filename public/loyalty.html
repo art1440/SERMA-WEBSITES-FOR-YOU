@@ -8,72 +8,66 @@
 <link rel="stylesheet" href="/fonts/demo/demo-fonts.css" />
 <style>
   :root{
-    --navy:#0B1220; --navy-2:#111B2E; --card:#14203A;
-    --gold:#C9A24A; --gold-2:#E6C878; --gold-dim:#8C7234;
-    --text:#F4EFE3; --muted:#A9B1C3; --line:rgba(201,162,74,.28);
-    --ok:#6FCF97; --err:#F28B82;
+    --bg:#E8F0F8; --white:#FFFFFF; --line:#CBD5E1;
+    --ink:#0B1220; --text:#1E293B; --muted:#334155;
+    --blue:#1E3A5F; --blue-hover:#162C49; --sky:#7EB0DD;
+    --brass:#B4832C; --brass-ink:#7A5B1E;
+    --err:#9F2D2D; --ok:#1E3A5F;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;padding:0;background:var(--navy);color:var(--text);
-    font-family:"Satoshi",ui-sans-serif,system-ui;min-height:100dvh}
-  body{background:
-    radial-gradient(120% 60% at 50% -10%, rgba(201,162,74,.18), transparent 60%),
-    var(--navy);}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+    font-family:"Source Sans 3",ui-sans-serif,system-ui;min-height:100dvh}
   .wrap{max-width:440px;margin:0 auto;padding:20px 18px calc(28px + env(safe-area-inset-bottom))}
-  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-  .brand{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
-  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-  .lang button{background:transparent;color:var(--muted);border:0;padding:6px 12px;font:600 13px "Satoshi";cursor:pointer}
-  .lang button[aria-pressed="true"]{background:var(--gold);color:var(--navy)}
-  .card{background:linear-gradient(180deg,var(--card),var(--navy-2));border:1px solid var(--line);
-    border-radius:22px;padding:24px 20px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
-  h1{font-family:"Clash Display","Satoshi",sans-serif;font-weight:600;font-size:30px;line-height:1.1;margin:0 0 6px}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:12px}
+  .brand{font:600 15px "Source Serif 4",Georgia,serif;color:var(--blue);text-decoration:none}
+  .lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--white)}
+  .lang button{background:transparent;color:var(--ink);border:0;min-width:44px;min-height:40px;padding:8px 12px;font:600 13px "Source Sans 3";cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--blue);color:#fff}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:24px 20px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 12px 32px rgba(15,23,42,.07)}
+  h1{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:28px;line-height:1.15;margin:0 0 6px;color:var(--ink)}
   .sub{color:var(--muted);margin:0 0 20px;font-size:15px}
   .punches{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:6px 0 10px}
-  .punch{aspect-ratio:1;border-radius:50%;border:2px dashed var(--gold-dim);display:grid;place-items:center;
-    font-size:22px;color:transparent;transition:transform .25s ease, background .25s ease}
-  .punch.on{background:radial-gradient(circle at 35% 30%,var(--gold-2),var(--gold));border:2px solid var(--gold-2);
-    color:var(--navy);transform:scale(1.04);box-shadow:0 0 18px rgba(201,162,74,.45)}
+  .punch{aspect-ratio:1;border-radius:50%;border:1.5px dashed #94A3B8;display:grid;place-items:center;
+    font-size:16px;color:transparent;background:#F8FBFE}
+  .punch.on{background:var(--blue);border:1.5px solid var(--blue);color:#fff}
   .progress{font-size:14px;color:var(--muted);text-align:center;margin:4px 0 16px}
-  .reward{border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-align:center;
-    color:var(--gold-2);font-weight:600;margin-bottom:20px;background:rgba(201,162,74,.06)}
-  .reward.unlocked{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:var(--navy);border-color:transparent;
-    animation:pop .45s ease;box-shadow:0 12px 30px rgba(201,162,74,.32)}
-  .reward-title{font-size:15px;font-weight:700}
-  .claim-box{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(11,18,32,.14);border:1px dashed rgba(11,18,32,.35)}
-  .claim-label{font-size:11px;text-transform:uppercase;letter-spacing:.16em;opacity:.8}
-  .claim-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:28px;font-weight:800;letter-spacing:.12em;margin:2px 0}
-  .claim-clock{font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px;margin-top:4px;
-    padding:3px 10px;border-radius:999px;background:rgba(11,18,32,.16)}
-  .dot{width:8px;height:8px;border-radius:50%;background:#137333;display:inline-block;animation:pulse 1.2s infinite}
-  .claim-note{font-size:12px;font-weight:500;margin-top:8px;line-height:1.35;opacity:.92}
-  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.85)}}
-  @keyframes pop{0%{transform:scale(.92)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
-  label.f{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
+  .reward{border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-align:center;
+    color:var(--ink);font-weight:600;margin-bottom:20px;background:#F8FBFE}
+  .reward.unlocked{background:#F8F1E3;color:var(--brass-ink);border-color:#E4D3AE}
+  .reward-title{font-size:15px;font-weight:600}
+  .claim-box{margin-top:10px;padding:10px 12px;border-radius:12px;background:#fff;border:1px dashed var(--line)}
+  .claim-label{font-size:12px;letter-spacing:.04em;color:var(--muted);font-weight:600}
+  .claim-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:28px;font-weight:700;letter-spacing:.12em;margin:2px 0;color:var(--ink)}
+  .claim-clock{font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;margin-top:4px;
+    padding:3px 10px;border-radius:999px;background:var(--bg);color:var(--blue)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--brass);display:inline-block}
+  .claim-note{font-size:12px;font-weight:500;margin-top:8px;line-height:1.35;color:var(--text)}
+  label.f{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px;font-weight:600}
   input[type=tel],input[type=text]{width:100%;padding:14px 14px;border-radius:12px;border:1px solid var(--line);
-    background:#0C1526;color:var(--text);font:500 17px "Satoshi";outline:none}
-  input:focus{border-color:var(--gold)}
+    background:#fff;color:var(--ink);font:500 17px "Source Sans 3";outline:none}
+  input:focus{border-color:var(--blue)}
   .consent{display:flex;gap:10px;align-items:flex-start;margin:16px 0 6px;font-size:12.5px;line-height:1.45;color:var(--muted)}
-  .consent input{width:20px;height:20px;margin-top:1px;accent-color:var(--gold);flex:none}
-  .consent a{color:var(--gold-2)}
-  button.go{width:100%;margin-top:16px;padding:16px;border:0;border-radius:14px;cursor:pointer;
-    font:700 17px "Satoshi";color:var(--navy);background:linear-gradient(90deg,var(--gold),var(--gold-2))}
+  .consent input{width:20px;height:20px;margin-top:1px;accent-color:var(--blue);flex:none}
+  .consent a{color:var(--blue)}
+  button.go{width:100%;margin-top:16px;padding:16px;border:0;border-radius:12px;cursor:pointer;
+    font:600 17px "Source Sans 3";color:#fff;background:var(--blue)}
+  button.go:hover{background:var(--blue-hover)}
   button.go:disabled{opacity:.6;cursor:wait}
   .msg{min-height:20px;margin-top:12px;text-align:center;font-size:14px}
   .msg.err{color:var(--err)} .msg.ok{color:var(--ok)}
-  footer{margin-top:18px;text-align:center;font-size:11.5px;color:#6F7890}
-  footer a{color:#8E99B2;text-decoration:none}
+  footer{margin-top:18px;text-align:center;font-size:12.5px;color:var(--muted)}
+  footer a{color:var(--blue);text-decoration:none;font-weight:600}
   [hidden]{display:none!important}
   .codebox{margin:4px 0 2px}
   input.code4{text-align:center;font-size:30px!important;font-weight:700!important;letter-spacing:.45em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;padding:12px 14px!important}
   .codehint{font-size:12px;color:var(--muted);margin:6px 0 0}
-  .staffnote{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;color:var(--gold-2);text-align:center;margin:12px 0 2px;background:rgba(201,162,74,.06)}
+  .staffnote{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;color:var(--blue);text-align:center;margin:12px 0 2px;background:var(--bg)}
 </style>
 </head>
 <body>
 <main class="wrap">
   <div class="top">
-    <div class="brand">Serma Rewards</div>
+    <a class="brand" href="/demo">Serma Rewards</a>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-lang="es" aria-pressed="false">ES</button>
@@ -141,7 +135,7 @@
       },
       rewardDefault: "Collect punches and unlock your reward.",
       unlocked: function (n, text) {
-        var hdr = n > 1 ? "🎉 " + n + " Rewards Ready!" : "🎉 Reward Unlocked!";
+        var hdr = n > 1 ? n + " Rewards Ready" : "Reward Unlocked";
         return text ? hdr + " — " + text : hdr;
       },
       claimLabel: "One-Time Claim Code",
@@ -172,7 +166,7 @@
       },
       rewardDefault: "Junte sellos y desbloquee su recompensa.",
       unlocked: function (n, text) {
-        var hdr = n > 1 ? "🎉 ¡" + n + " Recompensas Listas!" : "🎉 ¡Recompensa Desbloqueada!";
+        var hdr = n > 1 ? "¡" + n + " recompensas listas!" : "¡Recompensa desbloqueada!";
         return text ? hdr + " — " + text : hdr;
       },
       claimLabel: "Código Único de Canje",
@@ -209,7 +203,7 @@
     var el = $("liveClock");
     if (!el) return;
     var now = new Date();
-    el.textContent = "LIVE · " + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    el.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
   }
   setInterval(updateClock, 1000);
 
@@ -237,7 +231,7 @@
     for (var i = 0; i < state.needed; i++) {
       var d = document.createElement("div");
       d.className = "punch" + (i < state.punches ? " on" : "");
-      d.textContent = "★";
+      d.textContent = "✓";
       box.appendChild(d);
     }
     $("progress").textContent = t.progress(state.punches, state.needed, state.available);

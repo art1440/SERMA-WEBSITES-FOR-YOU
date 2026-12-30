@@ -77,7 +77,7 @@ Then redeploy and open `https://<your-domain>/admin/`.
 - `/staff/demo-barbershop` and `/staff/demo-tacos` — owner dashboards
 - `/rewards/privacy` and `/rewards/terms` — Rewards & SMS legal pages (this site's `/privacy` and `/terms` are unchanged)
 
-The demo fonts (Clash Display and Satoshi) are self-hosted under `public/fonts/demo/` so the existing first-party CSP still holds. QR images encode `sermawebdesign.com` URLs. Check-in and staff API calls stay on this origin and are forwarded to the existing hub backend. Real client loyalty slugs are not served here.
+The demo fonts (Source Serif 4 and Source Sans 3) are self-hosted under `public/fonts/demo/` so the existing first-party CSP still holds. QR images encode `sermawebdesign.com` URLs. Check-in and staff API calls stay on this origin and are forwarded to the existing hub backend. Real client loyalty slugs are not served here.
 
 ## Demo sites
 
