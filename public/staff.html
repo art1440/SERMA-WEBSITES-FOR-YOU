@@ -295,7 +295,8 @@
   };
 
   var state = { lang: "en", token: null, data: null };
-  if (params.get("lang") === "es" || params.get("lang") === "en") state.lang = params.get("lang");
+  var langLocked = params.get("lang") === "es" || params.get("lang") === "en";
+  if (langLocked) state.lang = params.get("lang");
   var tokenKey = "serma_staff_token_" + slug;
   try { state.token = sessionStorage.getItem(tokenKey); } catch (e) {}
 
@@ -324,7 +325,7 @@
   }
 
   document.querySelectorAll(".lang button").forEach(function (b) {
-    b.addEventListener("click", function () { state.lang = b.dataset.lang; applyLang(); });
+    b.addEventListener("click", function () { langLocked = true; state.lang = b.dataset.lang; applyLang(); });
   });
 
   function authHeaders() {
@@ -557,7 +558,7 @@
         if (!x.ok) { $("pinMsg").className = "msg err"; $("pinMsg").textContent = t.badPin; return; }
         state.token = x.d.token;
         try { sessionStorage.setItem(tokenKey, state.token); } catch (e) {}
-        if (x.d.language === "es" || x.d.language === "en") state.lang = x.d.language;
+        if (!langLocked && (x.d.language === "es" || x.d.language === "en")) state.lang = x.d.language;
         applyLang();
         return loadDashboard("");
       })
