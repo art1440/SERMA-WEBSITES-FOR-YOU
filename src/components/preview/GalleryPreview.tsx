@@ -11,7 +11,7 @@ import {
   type MotionValue,
 } from "framer-motion";
 import { Fragment, useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
-import { CalendarClock, Globe, Lock, Mail, Phone, PhoneMissed, Star } from "lucide-react";
+import { CalendarClock, Globe, Lock, Mail, MessageSquare, Phone, PhoneMissed, QrCode, Search, Star } from "lucide-react";
 import { BootLoaderReady } from "@/components/layout/BootLoaderReady";
 import { ClientLoginModal } from "@/components/layout/ClientLoginModal";
 import { LanguageModal } from "@/components/layout/LanguageModal";
@@ -330,6 +330,16 @@ function liveDemoHref(base: string, industry: string, locale: Locale) {
   return url.toString();
 }
 
+const HERO_SYSTEM_ICONS = {
+  website: Globe,
+  search: Search,
+  textback: PhoneMissed,
+  reviews: Star,
+  rebook: CalendarClock,
+  offers: MessageSquare,
+  qr: QrCode,
+} as const;
+
 function Hero({ reduce }: { reduce: boolean }) {
   const { locale, c } = useCopy();
   const { pickNiche, clearNiche } = useNiche();
@@ -379,14 +389,35 @@ function Hero({ reduce }: { reduce: boolean }) {
                 </motion.span>
               </span>
             </h1>
-            <motion.p
-              className="hero-hook"
+            <motion.div
+              className="hero-systems"
               initial={still ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, ease: EASE, delay: 0.55 }}
             >
-              {c.leadBefore}
-            </motion.p>
+              <p className="hero-systems-kicker">{c.heroSystemsEyebrow}</p>
+              <p className="hero-systems-intro">{c.heroSystemsIntro}</p>
+              <ul className="hero-systems-grid">
+                {c.heroSystems.map((item) => {
+                  const Icon = HERO_SYSTEM_ICONS[item.id];
+                  return (
+                    <li key={item.id}>
+                      <span className="hero-system-icon" aria-hidden="true">
+                        <Icon size={16} strokeWidth={2.2} />
+                      </span>
+                      <span className="hero-system-copy">
+                        <strong>{item.name}</strong>
+                        <span>{item.benefit}</span>
+                        {"note" in item && item.note ? <em>{item.note}</em> : null}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+              <a className="hero-value" href={c.heroValueHref}>
+                {c.heroValueAnchor}
+              </a>
+            </motion.div>
             <motion.div
               className="ctas"
               initial={still ? false : { opacity: 0, y: 12 }}
@@ -424,7 +455,6 @@ function Hero({ reduce }: { reduce: boolean }) {
             </div>
             <div className="hero-pick-panel" aria-live="polite">
               <h2>{panel.title}</h2>
-              <p>{panel.body}</p>
               <a
                 href={liveDemoHref(c.heroDemoHref, panel.industry, locale)}
                 className="hero-pick-live"

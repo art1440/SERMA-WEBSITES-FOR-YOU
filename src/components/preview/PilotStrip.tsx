@@ -46,17 +46,17 @@ export function PilotStrip({
       <div className="pilot-copy">
         <p className="pilot-badge">{c.badge}</p>
         <h3 id={titleId} className="pilot-title">
-          {compact ? c.compactTitle : c.title}
+          {c.title}
         </h3>
-        {compact ? (
-          <p className="pilot-reassure">
-            <span aria-hidden="true">✓</span>
-            {c.compactBonus}
-          </p>
-        ) : (
-          <p className="pilot-bonus">{c.bonus}</p>
-        )}
-        {compact ? null : <p className="pilot-sub">{c.sub}</p>}
+        <p className="pilot-anchor">{c.anchor}</p>
+        <ul className="pilot-checks">
+          {c.checks.map((line) => (
+            <li key={line}>
+              <span aria-hidden="true">✓</span>
+              {line}
+            </li>
+          ))}
+        </ul>
       </div>
       <a href="#enquire" className="pill pilot-cta" onClick={goToForm}>
         {c.cta}

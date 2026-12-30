@@ -84,10 +84,16 @@ export function EnquiryForm({ prefill }: { prefill?: string } = {}) {
   // A plan picked on the Pricing tab: preselect the package and write it into
   // "What do you need?", unless the visitor already typed something of their own there.
   useEffect(() => {
-    if (!prefill) return;
+    const box = needRef.current;
+    if (!prefill) {
+      if (box && box.value === lastPrefill.current) {
+        box.value = "";
+        lastPrefill.current = "";
+      }
+      return;
+    }
     const tier = tierFromPrefill(prefill);
     if (tier) setPkg(tier.name.en);
-    const box = needRef.current;
     if (box && (box.value.trim() === "" || box.value === lastPrefill.current)) {
       box.value = prefill;
       lastPrefill.current = prefill;
