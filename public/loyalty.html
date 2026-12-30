@@ -67,7 +67,7 @@
 <body>
 <main class="wrap">
   <div class="top">
-    <a class="brand" href="/demo">Serma Rewards</a>
+    <a class="brand" id="backDemo" href="/demo">Serma Rewards</a>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-lang="es" aria-pressed="false">ES</button>
@@ -207,9 +207,18 @@
   }
   setInterval(updateClock, 1000);
 
+  function demoHref() {
+    var q = new URLSearchParams();
+    q.set("lang", state.lang);
+    if (slug === "demo-tacos") q.set("industry", "food-truck");
+    else if (slug === "demo-barbershop") q.set("industry", "barbershop");
+    return "/demo?" + q.toString();
+  }
+
   function render() {
     var t = T[state.lang];
     document.documentElement.lang = state.lang;
+    $("backDemo").href = demoHref();
     $("title").textContent = t.title;
     $("biz").textContent = t.welcome + " " + state.biz;
     $("lPhone").textContent = t.phone;

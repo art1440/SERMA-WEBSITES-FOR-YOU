@@ -295,6 +295,7 @@
   };
 
   var state = { lang: "en", token: null, data: null };
+  if (params.get("lang") === "es" || params.get("lang") === "en") state.lang = params.get("lang");
   var tokenKey = "serma_staff_token_" + slug;
   try { state.token = sessionStorage.getItem(tokenKey); } catch (e) {}
 

@@ -251,7 +251,7 @@
 <body>
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="https://sermawebdesign.com"><span class="logo" aria-hidden="true">S</span><span class="name">Serma</span><span class="sub" data-t="badge">Interactive Demo</span></a>
+    <a class="brand" id="brandHome" href="/"><span class="logo" aria-hidden="true">S</span><span class="name">Serma</span><span class="sub" data-t="badge">Interactive Demo</span></a>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-lang="es" aria-pressed="false">ES</button>
@@ -358,7 +358,7 @@
   </section>
 
   <footer>
-    <span data-t="foot">Built by</span> <a href="https://sermawebdesign.com">Serma Web Design</a> · sermawebdesign.com<br />
+    <span data-t="foot">Built by</span> <a id="footHome" href="/">Serma Web Design</a> · sermawebdesign.com<br />
     <a href="/rewards/privacy" data-t="privacy">Privacy</a> · <a href="/rewards/terms" data-t="terms">Terms</a>
   </footer>
 </main>
@@ -1106,8 +1106,8 @@
     }
     if (svc === 5 && IND[ind].live) {
       $("liveActs").hidden = false;
-      $("openCard").href = "/loyalty/" + IND[ind].live.slug;
-      $("openStaff").href = "/staff/" + IND[ind].live.slug;
+      $("openCard").href = "/loyalty/" + IND[ind].live.slug + "?lang=" + encodeURIComponent(lang);
+      $("openStaff").href = "/staff/" + IND[ind].live.slug + "?lang=" + encodeURIComponent(lang);
       $("liveNote").textContent = t(ind === "barbershop" ? "secNoteOpen" : "secNote").replace(/^🔒\s*/, "");
     } else $("liveActs").hidden = true;
     if (svc === 5 && !isQuote()) updateLoyaltyResult();
@@ -1285,6 +1285,9 @@
       ul.appendChild(li);
     }
     $("getCta").href = "https://sermawebdesign.com/" + (lang === "es" ? "es/" : "") + "#enquire";
+    var home = lang === "es" ? "/es/" : "/";
+    $("brandHome").href = home;
+    $("footHome").href = home;
   }
 
   function renderAll() {
