@@ -3961,6 +3961,36 @@ html:has(.gx) body { background: #e8f0f8; }
 .gx .pilot-strip.compact .pilot-title {
   font-size: clamp(1.2rem, 2.2vw, 1.55rem);
 }
+.gx .pilot-reassure {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 0;
+  color: #e8c57b;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.gx .pilot-reassure span {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border-radius: 50%;
+  background: #e8c57b;
+  color: #0b1220;
+  font-size: 12px;
+  font-weight: 800;
+}
+.gx .pilot-strip.compact .pilot-cta,
+.gx .pilot-strip.compact .pilot-cta:hover {
+  background: #e8c57b !important;
+  color: #0b1220 !important;
+}
+.gx .pilot-strip.compact .pilot-cta:hover {
+  background: #d4a853 !important;
+}
 .gx section.why .why-grid {
   grid-template-columns: 1fr 1fr;
 }
