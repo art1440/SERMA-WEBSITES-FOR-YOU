@@ -60,7 +60,7 @@ const PAYMENT_VALUE = "Monthly";
  */
 export function EnquiryForm({ prefill }: { prefill?: string } = {}) {
   const { t, locale } = useLanguage();
-  const { nicheId, userPicked } = useNiche();
+  const { nicheId, nicheCleared, userPicked } = useNiche();
   const pr = t.pricing.price;
   /** "Business ($149/mo)". */
   const packageLabel = (tier: Tier) =>
@@ -76,6 +76,9 @@ export function EnquiryForm({ prefill }: { prefill?: string } = {}) {
   const doneRef = useRef<HTMLDivElement>(null);
   const needRef = useRef<HTMLTextAreaElement>(null);
   const lastPrefill = useRef("");
+  const lastAutoPkg = useRef("");
+  const pkgRef = useRef(pkg);
+  pkgRef.current = pkg;
   const shownAt = useRef(0);
   useEffect(() => {
     shownAt.current = Date.now();
@@ -84,10 +87,21 @@ export function EnquiryForm({ prefill }: { prefill?: string } = {}) {
   // A plan picked on the Pricing tab: preselect the package and write it into
   // "What do you need?", unless the visitor already typed something of their own there.
   useEffect(() => {
-    if (!prefill) return;
-    const tier = tierFromPrefill(prefill);
-    if (tier) setPkg(tier.name.en);
     const box = needRef.current;
+    if (!prefill) {
+      if (box && box.value === lastPrefill.current) {
+        box.value = "";
+        lastPrefill.current = "";
+      }
+      if (lastAutoPkg.current && pkgRef.current === lastAutoPkg.current) setPkg("");
+      lastAutoPkg.current = "";
+      return;
+    }
+    const tier = tierFromPrefill(prefill);
+    if (tier) {
+      setPkg(tier.name.en);
+      lastAutoPkg.current = tier.name.en;
+    }
     if (box && (box.value.trim() === "" || box.value === lastPrefill.current)) {
       box.value = prefill;
       lastPrefill.current = prefill;
@@ -97,10 +111,14 @@ export function EnquiryForm({ prefill }: { prefill?: string } = {}) {
   // An industry the visitor picked elsewhere on the site; their own choice here wins.
   useEffect(() => {
     if (userPicked.current && !industryTouched.current) {
+      if (nicheCleared) {
+        setIndustry("");
+        return;
+      }
       const n = NICHES.find((x) => x.id === nicheId);
       if (n) setIndustry(n.label.en);
     }
-  }, [nicheId, userPicked]);
+  }, [nicheId, nicheCleared, userPicked]);
 
   /** Returns a kind message, or "" when the value is fine. Values are cleaned first. */
   function check(name: Field, raw: FormDataEntryValue | null): string {

@@ -5,7 +5,7 @@ import { dictionaries } from "@/i18n/dictionary";
 
 const TITLE = dictionaries.es.meta.title;
 const DESCRIPTION =
-  "Sitio Web Que Trae Clientes, Mensaje por Llamada Perdida, Reseñas de 5 Estrellas y seguimiento automático — todo manejado por nosotros.";
+  "Más clientes y más dinero, en automático. Sitio web, Google Maps, búsqueda con IA, mensaje por llamada perdida, reseñas de 5 estrellas y recordatorios — todo manejado por nosotros.";
 
 export const metadata: Metadata = {
   // `absolute` skips the "%s — SermaWebDesign" template: the dictionary title already carries the brand.
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     siteName: "SermaWebDesign",
     title: "Usted maneja su negocio. Nosotros manejamos sus sistemas.",
     description:
-      "Sitio Web Que Trae Clientes, Mensaje por Llamada Perdida, Reseñas de 5 Estrellas y seguimiento automático — todo manejado por nosotros.",
+      "Más clientes y más dinero, en automático. Sitio web, Google Maps, búsqueda con IA, mensaje por llamada perdida, reseñas de 5 estrellas y recordatorios — todo manejado por nosotros.",
     url: `${BASE_PATH}/es/`,
     locale: "es_US",
     alternateLocale: ["en_US"],
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Usted maneja su negocio. Nosotros manejamos sus sistemas.",
-    description: "Sitio Web Que Trae Clientes, Mensaje por Llamada Perdida, Reseñas de 5 Estrellas y seguimiento automático — todo manejado por nosotros.",
+    description: "Más clientes y más dinero, en automático. Sitio web, Google Maps, búsqueda con IA, mensaje por llamada perdida, reseñas de 5 estrellas y recordatorios — todo manejado por nosotros.",
   },
 };
 

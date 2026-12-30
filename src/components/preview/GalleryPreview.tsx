@@ -11,7 +11,7 @@ import {
   type MotionValue,
 } from "framer-motion";
 import { Fragment, useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
-import { CalendarClock, Globe, Lock, Mail, Megaphone, Phone, PhoneMissed, QrCode, Star } from "lucide-react";
+import { CalendarClock, Globe, Lock, Mail, MessageSquare, Phone, PhoneMissed, QrCode, Search, Star } from "lucide-react";
 import { BootLoaderReady } from "@/components/layout/BootLoaderReady";
 import { ClientLoginModal } from "@/components/layout/ClientLoginModal";
 import { LanguageModal } from "@/components/layout/LanguageModal";
@@ -22,10 +22,11 @@ import { PilotStrip } from "@/components/preview/PilotStrip";
 import { PlanBuilder } from "@/components/preview/PlanBuilder";
 import { ReferralBand } from "@/components/preview/ReferralBand";
 import { Wordmark } from "@/components/ui/Wordmark";
-import { GALLERY } from "@/components/preview/galleryCopy";
+import { GALLERY, type GalleryCopy } from "@/components/preview/galleryCopy";
 import { siteConfig } from "@/config/site";
 import { useLanguage } from "@/context/LanguageContext";
-import { NicheProvider } from "@/context/NicheContext";
+import { NicheProvider, useNiche } from "@/context/NicheContext";
+import type { NicheId } from "@/data/niches";
 import { DEMOS, type DemoId } from "@/data/demos";
 import { barbershop } from "@/data/demos/barbershop";
 import { beauty } from "@/data/demos/beauty";
@@ -320,12 +321,38 @@ function Nav() {
 
 /* ------------------------------------------------------------------ Hero */
 
-const LIVE_ICONS = [PhoneMissed, Star, CalendarClock] as const;
+type HeroPickId = GalleryCopy["heroPicks"][number]["id"];
+
+function liveDemoHref(base: string, industry: string, locale: Locale) {
+  const url = new URL(base);
+  if (industry) url.searchParams.set("industry", industry);
+  if (locale === "es") url.searchParams.set("lang", "es");
+  return url.toString();
+}
+
+const HERO_SYSTEM_ICONS = {
+  website: Globe,
+  search: Search,
+  textback: PhoneMissed,
+  reviews: Star,
+  rebook: CalendarClock,
+  offers: MessageSquare,
+  qr: QrCode,
+} as const;
 
 function Hero({ reduce }: { reduce: boolean }) {
   const { locale, c } = useCopy();
+  const { pickNiche, clearNiche } = useNiche();
   const still = reduce;
-  const phone = siteConfig.contactPhone;
+  const [picked, setPicked] = useState<HeroPickId>("barbershop");
+  const panel = c.heroPicks.find((item) => item.id === picked) ?? c.heroPicks[0];
+
+  const chooseBusiness = (id: HeroPickId) => {
+    setPicked(id);
+    const next = c.heroPicks.find((item) => item.id === id);
+    if (next?.niche) pickNiche(next.niche as NicheId);
+    else clearNiche();
+  };
 
   return (
     <section className={`hero${still ? " static" : ""}`} aria-labelledby="hero-title">
@@ -336,17 +363,6 @@ function Hero({ reduce }: { reduce: boolean }) {
             <style>{`.gx .hero-title .wword, .gx .hero-title .accent { transform: none !important; opacity: 1 !important; }`}</style>
           </noscript>
           <div className="hero-copy">
-            <motion.p
-              className="hero-chip"
-              initial={still ? false : { opacity: 0, y: 12, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.8, ease: EASE, delay: 0.1 }}
-            >
-              <span className="hero-chip-dot" aria-hidden="true" />
-              <strong>{c.chipStrong}</strong>
-              <span aria-hidden="true">·</span>
-              <span>{c.chipRest}</span>
-            </motion.p>
             <h1 id="hero-title" className="display hero-title">
               {c.words.map((w, i) => (
                 <Fragment key={`${locale}-${i}`}>
@@ -373,24 +389,35 @@ function Hero({ reduce }: { reduce: boolean }) {
                 </motion.span>
               </span>
             </h1>
-            <motion.p
-              className="lead hero-promise"
+            <motion.div
+              className="hero-systems"
               initial={still ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, ease: EASE, delay: 0.55 }}
             >
-              {c.leadBefore}
-            </motion.p>
-            {c.whatWeBuild ? (
-              <motion.p
-                className="hero-what"
-                initial={still ? false : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.9, ease: EASE, delay: 0.62 }}
-              >
-                {c.whatWeBuild}
-              </motion.p>
-            ) : null}
+              <p className="hero-systems-kicker">{c.heroSystemsEyebrow}</p>
+              <p className="hero-systems-intro">{c.heroSystemsIntro}</p>
+              <ul className="hero-systems-grid">
+                {c.heroSystems.map((item) => {
+                  const Icon = HERO_SYSTEM_ICONS[item.id];
+                  return (
+                    <li key={item.id}>
+                      <span className="hero-system-icon" aria-hidden="true">
+                        <Icon size={16} strokeWidth={2.2} />
+                      </span>
+                      <span className="hero-system-copy">
+                        <strong>{item.name}</strong>
+                        <span>{item.benefit}</span>
+                        {"note" in item && item.note ? <em>{item.note}</em> : null}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+              <a className="hero-value" href={c.heroValueHref}>
+                {c.heroValueAnchor}
+              </a>
+            </motion.div>
             <motion.div
               className="ctas"
               initial={still ? false : { opacity: 0, y: 12 }}
@@ -404,64 +431,42 @@ function Hero({ reduce }: { reduce: boolean }) {
           </div>
 
         <motion.div
-          className="hero-proof"
+          className="hero-pick"
           initial={still ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: EASE, delay: 0.45 }}
         >
-          <div className="hero-proof-card">
-            <div className="hero-rank">
-              <span className="hero-rank-badge">{c.heroRank}</span>
-              <div className="hero-rank-copy">
-                <strong>{c.heroBiz}</strong>
-                <span>{c.heroBizMeta}</span>
-              </div>
-              {phone ? (
-                <a className="hero-rank-call" href={`tel:${phone.e164}`}>
-                  {c.call}
-                </a>
-              ) : (
-                <span className="hero-rank-call">{c.call}</span>
-              )}
+          <div className="hero-pick-card">
+            <p className="hero-pick-label" id="hero-pick-label">
+              {c.heroPickLabel}
+            </p>
+            <div className="hero-pick-grid" role="group" aria-labelledby="hero-pick-label">
+              {c.heroPicks.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={picked === item.id ? "on" : undefined}
+                  aria-pressed={picked === item.id}
+                  onClick={() => chooseBusiness(item.id)}
+                >
+                  {item.label}
+                </button>
+              ))}
             </div>
-            <ul className="hero-live" aria-label={c.heroLiveLabel}>
-              {c.heroLive.map((item, i) => {
-                const Icon = LIVE_ICONS[i] ?? Star;
-                return (
-                  <li key={item.kicker} className="hero-live-row">
-                    <span className="hero-live-icon" aria-hidden="true">
-                      <Icon size={18} strokeWidth={2} />
-                    </span>
-                    <div>
-                      <p className="hero-live-top">
-                        <strong>{item.kicker}</strong>
-                        <span className="hero-live-time">{item.time}</span>
-                      </p>
-                      <span>{item.text}</span>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
+            <div className="hero-pick-panel" aria-live="polite">
+              <h2>{panel.title}</h2>
+              <a
+                href={liveDemoHref(c.heroDemoHref, panel.industry, locale)}
+                className="hero-pick-live"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {c.heroPickCta}
+              </a>
+            </div>
           </div>
-          <a href={c.heroDemoHref} className="hero-demo-link" target="_blank" rel="noopener noreferrer">
-            {c.heroDemoBelow}
-          </a>
         </motion.div>
         </MotionConfig>
-      </div>
-      <div className="hero-marquee" aria-label={c.marquee(c.businesses.join(", "))} role="img">
-        <div className="hero-marquee-track" aria-hidden="true">
-          {[0, 1].map((k) => (
-            <span key={k} className="hero-marquee-set">
-              {c.businesses.map((b) => (
-                <span key={b} className="hero-biz">
-                  {b}
-                </span>
-              ))}
-            </span>
-          ))}
-        </div>
       </div>
     </section>
   );
@@ -614,10 +619,10 @@ function Result({
 /* ------------------------------------------------------------------ Why */
 
 const WHY_MARKS = [
-  { Icon: PhoneMissed, tone: "gold" },
-  { Icon: CalendarClock, tone: "emerald" },
+  { Icon: Globe, tone: "gold" },
+  { Icon: PhoneMissed, tone: "emerald" },
   { Icon: Star, tone: "gold" },
-  { Icon: Globe, tone: "emerald" },
+  { Icon: CalendarClock, tone: "emerald" },
 ] as const;
 
 function highlightRoi(text: string) {
@@ -653,7 +658,7 @@ function Why() {
               const Icon = mark.Icon;
               const num = String(i + 1).padStart(2, "0");
               return (
-                <Rise key={row.leak}>
+                <Rise key={row.title}>
                   <article className="why-card">
                     <div className="why-card-top">
                       <div className="why-card-id">
@@ -664,14 +669,8 @@ function Why() {
                       </div>
                       <span className="why-tag">{row.tag}</span>
                     </div>
-                    <div className="why-leak">
-                      <p className="why-kicker">{c.whyLeak}</p>
-                      <h3>{row.leak}</h3>
-                    </div>
-                    <div className="why-fix">
-                      <p className="why-kicker fix">{c.whyFix}</p>
-                      <p className="why-fix-copy">{row.fix}</p>
-                    </div>
+                    <h3>{row.title}</h3>
+                    <p className="why-detail">{row.detail}</p>
                   </article>
                 </Rise>
               );
@@ -688,59 +687,6 @@ function Why() {
         </div>
       </section>
     </>
-  );
-}
-
-/* ------------------------------------------------------------------ Services */
-
-const SERVICE_ICONS = [Globe, PhoneMissed, Star, CalendarClock, Megaphone, QrCode] as const;
-
-function Services() {
-  const { c } = useCopy();
-  return (
-    <section id="services" className="tile services" aria-labelledby="services-title">
-      <span id="how-we-bring-clients" className="anchor-alias" aria-hidden="true" />
-      <div className="wrap">
-        <Rise className="center">
-          <p className="eyebrow">{c.servicesEyebrow}</p>
-          <h2 id="services-title" className="h2" style={{ marginTop: 10 }}>
-            {c.servicesTitle}
-          </h2>
-          <p className="lead" style={{ marginTop: 16 }}>
-            {c.servicesLead}
-          </p>
-          <p className="svc-works">
-            <strong>{c.servicesWorksFor}</strong>
-            <span>{c.servicesWorksList}</span>
-          </p>
-        </Rise>
-        <div className="svc-grid">
-          {c.serviceCards.map((item, i) => {
-            const Icon = SERVICE_ICONS[i] ?? Globe;
-            return (
-              <Rise key={item.name} delay={i * 0.05}>
-                <article className="svc-item">
-                  <div className="svc-item-top">
-                    <span className="svc-badge">{item.badge}</span>
-                    <span className="svc-icon" aria-hidden="true">
-                      <Icon size={20} strokeWidth={2} />
-                    </span>
-                  </div>
-                  <h3>{item.name}</h3>
-                  <p>{item.detail}</p>
-                  {"note" in item && item.note ? <p className="svc-note">{item.note}</p> : null}
-                </article>
-              </Rise>
-            );
-          })}
-        </div>
-        <div className="svc-cta">
-          <a href={c.servicesDemoHref} className="pill" target="_blank" rel="noopener noreferrer">
-            {c.servicesDemo}
-          </a>
-        </div>
-      </div>
-    </section>
   );
 }
 
@@ -933,7 +879,7 @@ function BuildFee() {
 /** A package picked on a card or built in the plan builder; the summary rides into the enquiry form. */
 type Pick = { tier: Tier; summary?: string };
 
-function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
+function Pricing({ onChoose, onStartPilot }: { onChoose: (pick: Pick) => void; onStartPilot: () => void }) {
   const { locale, c } = useCopy();
   const phone = usePhone();
   const reduce = useReducedMotionSafe();
@@ -987,6 +933,8 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
           </h2>
           <p className="bridge">{c.pricingLead}</p>
         </Rise>
+
+        <PilotStrip id="pilot-pricing" onStart={onStartPilot} />
 
         <CostCompare />
 
@@ -1088,8 +1036,6 @@ function Pricing({ onChoose }: { onChoose: (pick: Pick) => void }) {
 
         <p className="pricing-gain">{c.pricingGain}</p>
 
-        <PilotStrip />
-
         <ReferralBand locale={locale} />
 
         <ul className="trust-strip">
@@ -1147,11 +1093,12 @@ function Finale() {
 
 /* ------------------------------------------------------------------ Enquire */
 
-function Enquire({ pick }: { pick: Pick | null }) {
+function Enquire({ pick, pilot }: { pick: Pick | null; pilot: boolean }) {
   const plan = pick?.tier ?? null;
   const { t, locale } = useLanguage();
   const { c } = useCopy();
   const p = t.pricing;
+  const prefill = pilot ? c.pilotPrefill : pick ? (pick.summary ?? fill(p.prefill, { plan: pick.tier.name[locale] })) : undefined;
   const phone = siteConfig.contactPhone;
   return (
     <section id="enquire" className="tile enquire" aria-labelledby="enquire-title">
@@ -1181,7 +1128,18 @@ function Enquire({ pick }: { pick: Pick | null }) {
           <div className="enquire-head">
             <p className="enquire-label">{p.formLabel}</p>
             <AnimatePresence mode="popLayout" initial={false}>
-              {plan ? (
+              {pilot ? (
+                <motion.span
+                  key="pilot"
+                  className="enquire-plan"
+                  initial={{ opacity: 0, y: -10, scale: 0.9 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 8, scale: 0.92 }}
+                  transition={{ type: "spring", ...MOTION.snappy }}
+                >
+                  {c.pilot.badge}
+                </motion.span>
+              ) : plan ? (
                 <motion.span
                   key={plan.id}
                   className="enquire-plan"
@@ -1195,7 +1153,7 @@ function Enquire({ pick }: { pick: Pick | null }) {
               ) : null}
             </AnimatePresence>
           </div>
-          <EnquiryForm prefill={pick ? (pick.summary ?? fill(p.prefill, { plan: pick.tier.name[locale] })) : undefined} />
+          <EnquiryForm prefill={prefill} />
         </Rise>
       </div>
     </section>
@@ -1251,28 +1209,45 @@ function Dock() {
   const phone = siteConfig.contactPhone;
   const [show, setShow] = useState(false);
   useEffect(() => {
-    const hero = document.querySelector(".hero");
+    // The 7-system hero is taller than one phone screen, so the main button
+    // leaves view while the hero is still on screen. Show the dock then.
+    const cta = document.querySelector(".hero-cta");
     const enquire = document.getElementById("enquire");
     const pricing = document.getElementById("pricing");
     const foot = document.querySelector(".foot");
     const seen = new Set<Element>();
-    let heroVisible = true;
+    const sync = () => {
+      if (!cta) {
+        setShow(false);
+        return;
+      }
+      const rect = cta.getBoundingClientRect();
+      const ctaOnScreen = rect.bottom > 64 && rect.top < window.innerHeight - 64;
+      setShow(window.scrollY > 24 && !ctaOnScreen && seen.size === 0);
+    };
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          if (e.target === hero) heroVisible = e.isIntersecting;
-          else if (e.isIntersecting) seen.add(e.target);
+          if (e.target === cta) continue;
+          if (e.isIntersecting) seen.add(e.target);
           else seen.delete(e.target);
         }
-        setShow(!heroVisible && seen.size === 0);
+        sync();
       },
       { rootMargin: "0px 0px -12% 0px" },
     );
-    if (hero) io.observe(hero);
+    if (cta) io.observe(cta);
     if (enquire) io.observe(enquire);
     if (pricing) io.observe(pricing);
     if (foot) io.observe(foot);
-    return () => io.disconnect();
+    window.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    sync();
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", sync);
+      window.removeEventListener("resize", sync);
+    };
   }, []);
   if (!show) return null;
   return (
@@ -1295,6 +1270,26 @@ function Dock() {
 export function GalleryPreview() {
   const reduce = useReducedMotionSafe();
   const [pick, setPick] = useState<Pick | null>(null);
+  const [pilot, setPilot] = useState(false);
+  const startPilot = () => {
+    setPilot(true);
+    setPick(null);
+  };
+  const choosePlan = (next: Pick) => {
+    setPilot(false);
+    setPick(next);
+  };
+
+  useEffect(() => {
+    const onClick = (event: Event) => {
+      const link = (event.target as Element | null)?.closest?.('a[href="#enquire"]');
+      if (!(link instanceof HTMLAnchorElement)) return;
+      if (link.classList.contains("pilot-cta")) return;
+      setPilot(false);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
 
   return (
     <NicheProvider>
@@ -1304,14 +1299,16 @@ export function GalleryPreview() {
         <Nav />
         <main id="main" tabIndex={-1} style={{ outline: "none" }}>
           <Hero reduce={reduce} />
+          <div className="pilot-band wrap">
+            <PilotStrip compact onStart={startPilot} />
+          </div>
           <Statement reduce={reduce} />
           <Why />
-          <Services />
           <Work />
-          <Pricing onChoose={setPick} />
+          <Pricing onChoose={choosePlan} onStartPilot={startPilot} />
           <Finale />
           <GalleryFaq />
-          <Enquire pick={pick} />
+          <Enquire pick={pick} pilot={pilot} />
         </main>
         <Footer />
         <Dock />

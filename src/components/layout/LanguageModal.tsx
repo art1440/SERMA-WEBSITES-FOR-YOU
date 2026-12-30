@@ -51,8 +51,13 @@ export function LanguageModal() {
     }
 
     let cancelled = false;
+    let fallback = 0;
+    let observer: MutationObserver | null = null;
     const reveal = () => {
-      if (!cancelled) setOpen(true);
+      if (cancelled || readLangPref()) return;
+      observer?.disconnect();
+      window.clearTimeout(fallback);
+      setOpen(true);
     };
 
     if (bootSettled()) {
@@ -60,17 +65,14 @@ export function LanguageModal() {
       return;
     }
 
-    const observer = new MutationObserver(() => {
-      if (bootSettled()) {
-        observer.disconnect();
-        reveal();
-      }
+    observer = new MutationObserver(() => {
+      if (bootSettled()) reveal();
     });
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-    const fallback = window.setTimeout(reveal, 8000);
+    fallback = window.setTimeout(reveal, 8000);
     return () => {
       cancelled = true;
-      observer.disconnect();
+      observer?.disconnect();
       window.clearTimeout(fallback);
     };
   }, [mounted]);
