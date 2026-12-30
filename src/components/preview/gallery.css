@@ -2763,12 +2763,50 @@ html:has(.gx) body { background: #f8f7f4; }
   letter-spacing: -0.025em;
   text-wrap: pretty;
 }
+.gx .pilot-steps {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+.gx .pilot-step {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: rgba(232, 197, 123, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(232, 197, 123, 0.55);
+}
+.gx .pilot-step-label {
+  color: #e8c57b;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.gx .pilot-step strong {
+  color: #ffffff;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.gx .pilot-step-arrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: #e8c57b;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
 .gx .pilot-anchor {
-  margin: 8px 0 0;
+  margin: 10px 0 0;
   max-width: 36em;
-  color: #e7e5e0;
+  color: #ffffff;
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.4;
 }
 .gx .pilot-checks {
@@ -4080,7 +4118,9 @@ html:has(.gx) body { background: #e8f0f8; }
   .gx .pilot-band { padding: 4px 0 16px; }
   .gx .pilot-strip.compact { padding: 16px 14px; gap: 12px; }
   .gx .pilot-strip.compact .pilot-title { font-size: 1.2rem; }
-  .gx .pilot-anchor { font-size: 14px; }
+  .gx .pilot-step { padding: 8px 8px; }
+  .gx .pilot-step strong { font-size: 1.25rem; }
+  .gx .pilot-anchor { font-size: 14.5px; }
   .gx .pilot-checks { margin-top: 10px; gap: 7px; }
   .gx .pilot-checks li { font-size: 14.5px; }
   .gx section.why .why-grid { grid-template-columns: 1fr; }

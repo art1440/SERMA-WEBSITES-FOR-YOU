@@ -1216,15 +1216,23 @@ function Dock() {
     const pricing = document.getElementById("pricing");
     const foot = document.querySelector(".foot");
     const seen = new Set<Element>();
-    let ctaVisible = true;
+    const sync = () => {
+      if (!cta) {
+        setShow(false);
+        return;
+      }
+      const rect = cta.getBoundingClientRect();
+      const ctaOnScreen = rect.bottom > 64 && rect.top < window.innerHeight - 64;
+      setShow(window.scrollY > 24 && !ctaOnScreen && seen.size === 0);
+    };
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          if (e.target === cta) ctaVisible = e.isIntersecting;
-          else if (e.isIntersecting) seen.add(e.target);
+          if (e.target === cta) continue;
+          if (e.isIntersecting) seen.add(e.target);
           else seen.delete(e.target);
         }
-        setShow(!ctaVisible && seen.size === 0);
+        sync();
       },
       { rootMargin: "0px 0px -12% 0px" },
     );
@@ -1232,7 +1240,14 @@ function Dock() {
     if (enquire) io.observe(enquire);
     if (pricing) io.observe(pricing);
     if (foot) io.observe(foot);
-    return () => io.disconnect();
+    window.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    sync();
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", sync);
+      window.removeEventListener("resize", sync);
+    };
   }, []);
   if (!show) return null;
   return (

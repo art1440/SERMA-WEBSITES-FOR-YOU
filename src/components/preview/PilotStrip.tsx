@@ -63,6 +63,19 @@ export function PilotStrip({
         <h3 id={titleId} className="pilot-title">
           {c.title}
         </h3>
+        <p className="pilot-steps" aria-label={c.stepsLine}>
+          <span className="pilot-step">
+            <span className="pilot-step-label">{c.stepOneLabel}</span>
+            <strong>{c.stepOnePrice}</strong>
+          </span>
+          <span className="pilot-step-arrow" aria-hidden="true">
+            →
+          </span>
+          <span className="pilot-step">
+            <span className="pilot-step-label">{c.stepTwoLabel}</span>
+            <strong>{c.stepTwoPrice}</strong>
+          </span>
+        </p>
         <p className="pilot-anchor">{c.anchor}</p>
         <ul className="pilot-checks">
           {c.checks.map((line) => (
