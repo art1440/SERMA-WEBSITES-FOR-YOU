@@ -11,14 +11,14 @@ import {
   type MotionValue,
 } from "framer-motion";
 import { Fragment, useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
-import { CalendarClock, Globe, Lock, Mail, Megaphone, Phone, PhoneMissed, QrCode, Search, Sparkles, Star } from "lucide-react";
+import { CalendarClock, Globe, Lock, Mail, Phone, PhoneMissed, Star } from "lucide-react";
 import { BootLoaderReady } from "@/components/layout/BootLoaderReady";
 import { ClientLoginModal } from "@/components/layout/ClientLoginModal";
 import { LanguageModal } from "@/components/layout/LanguageModal";
 import { EnquiryForm } from "@/components/sections/EnquiryForm";
 import { CostCompare } from "@/components/preview/CostCompare";
 import { GalleryFaq } from "@/components/preview/GalleryFaq";
-import { PilotStrip, scrollToEnquire } from "@/components/preview/PilotStrip";
+import { PilotStrip } from "@/components/preview/PilotStrip";
 import { PlanBuilder } from "@/components/preview/PlanBuilder";
 import { ReferralBand } from "@/components/preview/ReferralBand";
 import { Wordmark } from "@/components/ui/Wordmark";
@@ -330,23 +330,18 @@ function liveDemoHref(base: string, industry: string, locale: Locale) {
   return url.toString();
 }
 
-function Hero({ reduce, onStartPilot }: { reduce: boolean; onStartPilot: () => void }) {
+function Hero({ reduce }: { reduce: boolean }) {
   const { locale, c } = useCopy();
-  const { pickNiche } = useNiche();
+  const { pickNiche, clearNiche } = useNiche();
   const still = reduce;
   const [picked, setPicked] = useState<HeroPickId>("barbershop");
   const panel = c.heroPicks.find((item) => item.id === picked) ?? c.heroPicks[0];
-
-  const startPilot = (e: MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    onStartPilot();
-    scrollToEnquire(reduce);
-  };
 
   const chooseBusiness = (id: HeroPickId) => {
     setPicked(id);
     const next = c.heroPicks.find((item) => item.id === id);
     if (next?.niche) pickNiche(next.niche as NicheId);
+    else clearNiche();
   };
 
   return (
@@ -358,17 +353,6 @@ function Hero({ reduce, onStartPilot }: { reduce: boolean; onStartPilot: () => v
             <style>{`.gx .hero-title .wword, .gx .hero-title .accent { transform: none !important; opacity: 1 !important; }`}</style>
           </noscript>
           <div className="hero-copy">
-            <motion.p
-              className="hero-chip"
-              initial={still ? false : { opacity: 0, y: 12, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.8, ease: EASE, delay: 0.1 }}
-            >
-              <span className="hero-chip-dot" aria-hidden="true" />
-              <strong>{c.chipStrong}</strong>
-              <span aria-hidden="true">·</span>
-              <span>{c.chipRest}</span>
-            </motion.p>
             <h1 id="hero-title" className="display hero-title">
               {c.words.map((w, i) => (
                 <Fragment key={`${locale}-${i}`}>
@@ -403,27 +387,6 @@ function Hero({ reduce, onStartPilot }: { reduce: boolean; onStartPilot: () => v
             >
               {c.leadBefore}
             </motion.p>
-            <motion.ul
-              className="hero-services"
-              aria-label={c.heroServicesLabel}
-              initial={still ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, ease: EASE, delay: 0.6 }}
-            >
-              {c.heroServices.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </motion.ul>
-            {c.whatWeBuild ? (
-              <motion.p
-                className="hero-what"
-                initial={still ? false : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.9, ease: EASE, delay: 0.62 }}
-              >
-                {c.whatWeBuild}
-              </motion.p>
-            ) : null}
             <motion.div
               className="ctas"
               initial={still ? false : { opacity: 0, y: 12 }}
@@ -433,18 +396,7 @@ function Hero({ reduce, onStartPilot }: { reduce: boolean; onStartPilot: () => v
               <a href={PREVIEW_CTA} className="pill hero-cta">
                 {c.cta} <span aria-hidden="true">→</span>
               </a>
-              <a href="#enquire" className="hero-pilot-cta" onClick={startPilot}>
-                {c.heroPilotCta}
-              </a>
             </motion.div>
-            <motion.p
-              className="hero-pilot-note"
-              initial={still ? false : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, ease: EASE, delay: 0.76 }}
-            >
-              {c.heroPilotNote}
-            </motion.p>
           </div>
 
         <motion.div
@@ -457,7 +409,6 @@ function Hero({ reduce, onStartPilot }: { reduce: boolean; onStartPilot: () => v
             <p className="hero-pick-label" id="hero-pick-label">
               {c.heroPickLabel}
             </p>
-            <p className="hero-pick-hint">{c.heroPickHint}</p>
             <div className="hero-pick-grid" role="group" aria-labelledby="hero-pick-label">
               {c.heroPicks.map((item) => (
                 <button
@@ -476,7 +427,7 @@ function Hero({ reduce, onStartPilot }: { reduce: boolean; onStartPilot: () => v
               <p>{panel.body}</p>
               <a
                 href={liveDemoHref(c.heroDemoHref, panel.industry, locale)}
-                className="hero-demo-link"
+                className="hero-pick-live"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -486,19 +437,6 @@ function Hero({ reduce, onStartPilot }: { reduce: boolean; onStartPilot: () => v
           </div>
         </motion.div>
         </MotionConfig>
-      </div>
-      <div className="hero-marquee" aria-label={c.marquee(c.businesses.join(", "))} role="img">
-        <div className="hero-marquee-track" aria-hidden="true">
-          {[0, 1].map((k) => (
-            <span key={k} className="hero-marquee-set">
-              {c.businesses.map((b) => (
-                <span key={b} className="hero-biz">
-                  {b}
-                </span>
-              ))}
-            </span>
-          ))}
-        </div>
       </div>
     </section>
   );
@@ -652,8 +590,6 @@ function Result({
 
 const WHY_MARKS = [
   { Icon: Globe, tone: "gold" },
-  { Icon: Sparkles, tone: "emerald" },
-  { Icon: Search, tone: "gold" },
   { Icon: PhoneMissed, tone: "emerald" },
   { Icon: Star, tone: "gold" },
   { Icon: CalendarClock, tone: "emerald" },
@@ -721,59 +657,6 @@ function Why() {
         </div>
       </section>
     </>
-  );
-}
-
-/* ------------------------------------------------------------------ Services */
-
-const SERVICE_ICONS = [Globe, PhoneMissed, Star, CalendarClock, Megaphone, QrCode] as const;
-
-function Services() {
-  const { c } = useCopy();
-  return (
-    <section id="services" className="tile services" aria-labelledby="services-title">
-      <span id="how-we-bring-clients" className="anchor-alias" aria-hidden="true" />
-      <div className="wrap">
-        <Rise className="center">
-          <p className="eyebrow">{c.servicesEyebrow}</p>
-          <h2 id="services-title" className="h2" style={{ marginTop: 10 }}>
-            {c.servicesTitle}
-          </h2>
-          <p className="lead" style={{ marginTop: 16 }}>
-            {c.servicesLead}
-          </p>
-          <p className="svc-works">
-            <strong>{c.servicesWorksFor}</strong>
-            <span>{c.servicesWorksList}</span>
-          </p>
-        </Rise>
-        <div className="svc-grid">
-          {c.serviceCards.map((item, i) => {
-            const Icon = SERVICE_ICONS[i] ?? Globe;
-            return (
-              <Rise key={item.name} delay={i * 0.05}>
-                <article className="svc-item">
-                  <div className="svc-item-top">
-                    <span className="svc-badge">{item.badge}</span>
-                    <span className="svc-icon" aria-hidden="true">
-                      <Icon size={20} strokeWidth={2} />
-                    </span>
-                  </div>
-                  <h3>{item.name}</h3>
-                  <p>{item.detail}</p>
-                  {"note" in item && item.note ? <p className="svc-note">{item.note}</p> : null}
-                </article>
-              </Rise>
-            );
-          })}
-        </div>
-        <div className="svc-cta">
-          <a href={c.servicesDemoHref} className="pill" target="_blank" rel="noopener noreferrer">
-            {c.servicesDemo}
-          </a>
-        </div>
-      </div>
-    </section>
   );
 }
 
@@ -1350,6 +1233,17 @@ export function GalleryPreview() {
     setPick(next);
   };
 
+  useEffect(() => {
+    const onClick = (event: Event) => {
+      const link = (event.target as Element | null)?.closest?.('a[href="#enquire"]');
+      if (!(link instanceof HTMLAnchorElement)) return;
+      if (link.classList.contains("pilot-cta")) return;
+      setPilot(false);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
   return (
     <NicheProvider>
       <div className="gx" id="top">
@@ -1357,13 +1251,12 @@ export function GalleryPreview() {
         <LanguageModal />
         <Nav />
         <main id="main" tabIndex={-1} style={{ outline: "none" }}>
-          <Hero reduce={reduce} onStartPilot={startPilot} />
+          <Hero reduce={reduce} />
           <div className="pilot-band wrap">
             <PilotStrip compact onStart={startPilot} />
           </div>
           <Statement reduce={reduce} />
           <Why />
-          <Services />
           <Work />
           <Pricing onChoose={choosePlan} onStartPilot={startPilot} />
           <Finale />

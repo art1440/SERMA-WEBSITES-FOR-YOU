@@ -46,9 +46,9 @@ export function PilotStrip({
       <div className="pilot-copy">
         <p className="pilot-badge">{c.badge}</p>
         <h3 id={titleId} className="pilot-title">
-          {c.title}
+          {compact ? c.compactTitle : c.title}
         </h3>
-        <p className="pilot-bonus">{c.bonus}</p>
+        <p className="pilot-bonus">{compact ? c.compactBonus : c.bonus}</p>
         {compact ? null : <p className="pilot-sub">{c.sub}</p>}
       </div>
       <a href="#enquire" className="pill pilot-cta" onClick={goToForm}>

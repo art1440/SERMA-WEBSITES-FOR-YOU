@@ -3820,12 +3820,6 @@ html:has(.gx) body { background: #e8f0f8; }
   text-transform: uppercase;
   color: #1e3a5f;
 }
-.gx .hero-pick-hint {
-  margin: 6px 0 0;
-  font-size: 16px;
-  font-weight: 700;
-  color: #0b1220;
-}
 .gx .hero-pick-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -3872,13 +3866,23 @@ html:has(.gx) body { background: #e8f0f8; }
   font-weight: 600;
   color: #1e293b;
 }
-.gx .hero-pick-panel .hero-demo-link {
+.gx .hero-pick-live {
   display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   margin-top: 16px;
-  min-height: 56px;
-  font-size: 18px;
+  min-height: 48px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #1e3a5f;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1.5px #1e3a5f;
+  text-decoration: none;
 }
+.gx .hero-pick-live:hover { background: #e8f0f8; color: #162c49; }
 @media (max-width: 760px) {
   .gx .hero-pick-card { border-radius: 18px; padding: 16px 14px 14px; }
   .gx .hero-pick-grid { gap: 8px; }
@@ -3958,7 +3962,7 @@ html:has(.gx) body { background: #e8f0f8; }
   font-size: clamp(1.2rem, 2.2vw, 1.55rem);
 }
 .gx section.why .why-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 1fr 1fr;
 }
 .gx section.why .why-card h3 {
   margin: 0;
@@ -3973,15 +3977,21 @@ html:has(.gx) body { background: #e8f0f8; }
 .gx .pricing-x .pilot-strip {
   margin: 28px 0 8px;
 }
-@media (max-width: 980px) {
-  .gx section.why .why-grid { grid-template-columns: 1fr 1fr; }
-}
 @media (max-width: 760px) {
-  .gx .hero-hook { margin-top: 12px; font-size: 20px; max-width: 16em; }
-  .gx .hero-services { margin-top: 12px; gap: 6px; }
-  .gx .hero-services li { font-size: 12px; padding: 5px 9px; }
-  .gx .hero .hero-pilot-cta { width: 100%; justify-content: center; }
-  .gx .hero-pilot-note { font-size: 12.5px; }
-  .gx .pilot-band { padding: 4px 0 20px; }
+  .gx .hero-hook { margin-top: 10px; font-size: 20px; max-width: 16em; }
+  .gx .hero-copy .ctas { margin-top: 14px; }
+  .gx .hero-pick-card { padding: 14px 12px 12px; }
+  .gx .hero-pick-grid { margin-top: 10px; gap: 8px; }
+  .gx .hero-pick-grid button { min-height: 48px; font-size: 14px; }
+  .gx .hero-pick-panel { margin-top: 12px; padding-top: 12px; }
+  .gx .hero-pick-panel h2 { font-size: 18px; }
+  .gx .hero-pick-panel p { font-size: 14.5px; }
+  .gx .hero-pick-live { min-height: 44px; font-size: 15px; margin-top: 12px; }
+  .gx .pilot-band { padding: 4px 0 16px; }
+  .gx .pilot-strip.compact { padding: 16px 14px; }
+  .gx .pilot-strip.compact .pilot-title { font-size: 1.2rem; }
   .gx section.why .why-grid { grid-template-columns: 1fr; }
+  .gx section.why { padding-top: 72px; padding-bottom: 64px; }
+  .gx section.why .why-card { padding: 16px 16px 14px; }
+  .gx section.why .why-card-top { margin-bottom: 10px; }
 }
