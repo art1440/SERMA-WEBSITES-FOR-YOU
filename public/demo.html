@@ -114,7 +114,7 @@
   .iphone::before{content:"";position:absolute;left:-4px;top:118px;width:3px;height:28px;border-radius:3px 0 0 3px;background:#3A3F47;
     box-shadow:0 42px 0 0 #3A3F47, 0 84px 0 0 #3A3F47}
   .iphone::after{content:"";position:absolute;right:-4px;top:158px;width:3px;height:68px;border-radius:0 3px 3px 0;background:#3A3F47}
-  .screen{position:relative;border-radius:36px;overflow:hidden;height:560px;background:#fff;color:#0B1220;font-family:var(--ios);display:flex;flex-direction:column}
+  .screen{position:relative;border-radius:36px;overflow:hidden;height:740px;background:#fff;color:#0B1220;font-family:var(--ios);display:flex;flex-direction:column}
   .island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:92px;height:27px;border-radius:999px;background:#000;z-index:6}
   .iosbar{position:relative;z-index:5;flex:none;height:50px;display:flex;justify-content:space-between;align-items:center;padding:14px 26px 0;font-size:14px;font-weight:600;color:#0B1220}
   .iosbar .r{display:flex;align-items:center;gap:6px}
@@ -237,7 +237,7 @@
     .navbtn{min-width:0;flex:1;padding:12px 10px}
     .take{padding:24px 18px}
     .iphone{width:min(300px,100%)}
-    .screen{height:540px}
+    .screen{height:740px}
   }
   @media (max-width:360px){
     .wrap{padding:18px 12px 32px}
@@ -395,7 +395,7 @@
       introH: "Vea los 5 servicios que Serma instala y maneja para su negocio — en automático.",
       introP: "Elija su tipo de negocio y toque cada servicio para ver <b>exactamente lo que recibe su cliente en su teléfono</b> y <b>lo que hace por usted</b>.",
       pickL: "Elija su negocio", showingFor: "Demo para:",
-      svcL: "5 servicios por separado · toque uno para verlo",
+      svcL: "5 servicios separados · toque uno para verlo",
       kWhen: "Cuándo se envía", kRuns: "Cómo funciona", kMoney: "Cómo le genera dinero", kEffort: "Su esfuerzo",
       phoneSees: "Lo que ve su cliente en su teléfono", phoneOwner: "Lo que usted ve en su teléfono",
       tgCust: "Teléfono del Cliente", tgOwner: "Teléfono del Dueño",
@@ -739,7 +739,7 @@
         blast: { when: "Un toque en un martes lento", msg: "Especial de Martes: ¡Bebida gratis con cualquier plato de tacos hoy en El Jefe Taco Truck! 🥤🌮 Muestra este mensaje en la ventanilla.", count: "Llega a sus clientes frecuentes que aceptaron ofertas", res: "📣 Sus clientes se enteran del especial de hoy", cap: "En un día lento, mande una oferta especial a sus clientes frecuentes y llene la fila—solo a quienes aceptaron recibir ofertas." },
         s3t: "Tarjeta de Lealtad QR en Vivo + Panel del Dueño", s3s: "Sus clientes escanean, juntan sellos y regresan por su premio. Usted ve a cada cliente desde su celular.",
         mA: "1 orden rescatada de una llamada perdida", mAv: "$28", mB: "1 cliente frecuente que regresa por 1 orden más", mBv: "$28",
-        mTotal: "<b>$56</b> con solo 2 órdenes que pudiste haber perdido", mNote: "Ejemplo con una orden de $28. Tus números reales dependen de tus precios y clientes."
+        mTotal: "<b>$56</b> con solo 2 órdenes que pudo haber perdido", mNote: "Ejemplo con una orden de $28. Sus números reales dependen de sus precios y clientes."
       }
     },
 
@@ -763,7 +763,7 @@
         mTotal: "<b>$190</b> from just 2 tables", mNote: "Example using a $95 table. Your real numbers depend on your menu and guests."
       },
       es: {
-        label: "Restaurante", name: "Casa Fuego Kitchen", lead: "Llena más mesas, aunque suene el teléfono en plena hora pico de la cena.",
+        label: "Restaurante", name: "Casa Fuego Kitchen", lead: "Llene más mesas, aunque suene el teléfono en plena hora pico de la cena.",
         s1s: "Cuando el host está acomodando clientes y no puede contestar, quien llama recibe un mensaje en segundos para reservar—en vez de llamar al otro restaurante.",
         caller: "Cliente buscando mesa", missed: "Hora pico — llamada perdida",
         autoMsg: "¡Hola! Gracias por llamar a Casa Fuego Kitchen 🍽️ Disculpa que no contestamos—estamos en plena hora de la cena. ¿Para cuántas personas y a qué hora te gustaría? Responde aquí y reservamos tu mesa.",
@@ -771,13 +771,13 @@
         saved: "+$95 Mesa Reservada", hintDone: "Esa es una mesa que habría perdido con el otro restaurante.",
         tabs: ["Reseña de 5 Estrellas", "Recordatorio Para Regresar", "Promo de Noche Lenta"],
         review: { when: "2 horas después de la cena", msg: "¡Gracias por cenar en Casa Fuego Kitchen! 🍽️ Si disfrutaste tu noche, ¿nos dejarías una reseña rápida de 5 estrellas en Google?", link: "g.page/casa-fuego/review", res: "★★★★★ Más reseñas de 5 estrellas ayudan a que nuevos clientes lo elijan en Google Maps", cap: "Se envía una vez por cliente después de su visita—los clientes contentos dejan reseñas y los nuevos lo encuentran más rápido." },
-        back: { when: "3 semanas después de su última visita", msg: "¡Te extrañamos en Casa Fuego Kitchen! 🍽️ Reserva tu mesa esta semana y disfruta un postre gratis para la mesa. Responde RESERVAR.", res: "🔁 Sus clientes regresan a cenar otra vez", cap: "Los clientes que no han venido en un tiempo reciben una invitación amable, para que regresen en vez de olvidarte." },
+        back: { when: "3 semanas después de su última visita", msg: "¡Te extrañamos en Casa Fuego Kitchen! 🍽️ Reserva tu mesa esta semana y disfruta un postre gratis para la mesa. Responde RESERVAR.", res: "🔁 Sus clientes regresan a cenar otra vez", cap: "Los clientes que no han venido en un tiempo reciben una invitación amable, para que regresen en vez de olvidarse de usted." },
         blast: { when: "Un toque en un lunes lento", msg: "¡Lunes Familiar en Casa Fuego Kitchen! 🌮 Los niños comen gratis con cada plato de adulto hoy de 5 a 8 PM. Responde RESERVAR.", count: "Llega a sus clientes que aceptaron ofertas", res: "📣 Sus clientes se enteran del especial de hoy", cap: "En una noche lenta, mande una oferta especial a sus clientes y llene más mesas—solo a quienes aceptaron recibir ofertas." },
         s3t: "Tarjeta VIP de Premios — Tócala Para Probar", s3s: "Sus clientes escanean su letrero QR, juntan un sello por visita y desbloquean un premio VIP. Toque “Agregar Visita” y vea cómo se desbloquea.",
         punchNote: "Vista previa de la tarjeta VIP que sus clientes llevarían en su celular. Cada visita cuenta automáticamente cuando escanean.",
         addVisit: "＋ Agregar Visita",
         mA: "1 llamada perdida convertida en mesa", mAv: "$95", mB: "1 cliente que regresa a cenar 1 vez más", mBv: "$95",
-        mTotal: "<b>$190</b> con solo 2 mesas", mNote: "Ejemplo con una mesa de $95. Tus números reales dependen de tu menú y clientes."
+        mTotal: "<b>$190</b> con solo 2 mesas", mNote: "Ejemplo con una mesa de $95. Sus números reales dependen de su menú y clientes."
       }
     },
 
@@ -811,7 +811,7 @@
         blast: { when: "Un toque cuando hay sillas libres", msg: "¡Sillas libres esta tarde en Demo Cuts Barbershop! 💈 Reserva antes de las 5 PM y llévate el perfilado de barba gratis. Responde RESERVAR.", count: "Llega a sus clientes frecuentes que aceptaron ofertas", res: "📣 Sus clientes se enteran de las sillas libres de hoy", cap: "Cuando hay sillas vacías, mande una oferta a sus clientes y llénelas—solo a quienes aceptaron recibir ofertas." },
         s3t: "Tarjeta de Lealtad QR en Vivo + Panel del Dueño", s3s: "Sus clientes escanean, juntan sellos y regresan por su corte gratis. Usted ve a cada cliente desde su celular.",
         mA: "1 llamada perdida convertida en corte", mAv: "$45", mB: "1 cliente que reserva 1 visita más", mBv: "$45",
-        mTotal: "<b>$90</b> con solo 2 cortes", mNote: "Ejemplo con un corte de $45. Tus números reales dependen de tus precios y clientes."
+        mTotal: "<b>$90</b> con solo 2 cortes", mNote: "Ejemplo con un corte de $45. Sus números reales dependen de sus precios y clientes."
       }
     },
 
@@ -835,7 +835,7 @@
         mTotal: "<b>$150</b> from just 2 appointments", mNote: "Example using a $75 gel set. Your real numbers depend on your prices and clients."
       },
       es: {
-        label: "Salón de Uñas", name: "Velvet Nails Studio", lead: "Mantén cada silla ocupada y a cada clienta regresando por su próximo retoque.",
+        label: "Salón de Uñas", name: "Velvet Nails Studio", lead: "Mantenga cada silla ocupada y a cada clienta regresando por su próximo retoque.",
         s1s: "Cuando está trabajando en unas uñas y no puede contestar, quien llama recibe un mensaje amable en segundos para reservar—así reserva con usted y no con otro salón.",
         caller: "Clienta lista para reservar", missed: "Con una clienta — llamada perdida",
         autoMsg: "¡Hola! Gracias por llamar a Velvet Nails Studio 💅 Disculpa que no contestamos—estamos con una clienta. ¿Qué servicio y qué día te gustaría? Responde aquí y te apartamos tu lugar.",
@@ -849,7 +849,7 @@
         punchNote: "Vista previa de la tarjeta VIP de sellos que sus clientas llevarían en su celular.",
         addVisit: "＋ Agregar Visita",
         mA: "1 llamada perdida convertida en set en gel", mAv: "$75", mB: "1 clienta que regresa por 1 retoque más", mBv: "$75",
-        mTotal: "<b>$150</b> con solo 2 citas", mNote: "Ejemplo con un set en gel de $75. Tus números reales dependen de tus precios y clientas."
+        mTotal: "<b>$150</b> con solo 2 citas", mNote: "Ejemplo con un set en gel de $75. Sus números reales dependen de sus precios y clientas."
       }
     },
 
@@ -884,8 +884,8 @@
         custMsg: "Necesito cotización para remodelar mi cocina en 78652. ¿Puede venir alguien esta semana?",
         saved: "+$1,800 Cotización Rescatada", hintDone: "Esa es una cotización que habría perdido con otro contratista.",
         tabs: ["Reseña de 5 Estrellas", "Seguimiento a Cotizaciones", "Promo de Temporada"],
-        review: { when: "1 día después de terminar el trabajo", msg: "¡Gracias por elegir a Apex Remodeling & Trades! 🛠️ Si estás contento con tu proyecto terminado, ¿nos dejarías una reseña rápida de 5 estrellas en Google?", link: "g.page/apex-remodeling/review", res: "★★★★★ Más reseñas de 5 estrellas ayudan a que los dueños de casa confíen en ti en Google Maps", cap: "Se envía después de cada trabajo terminado—los clientes contentos dejan reseñas y los nuevos se sienten seguros de llamarte." },
-        back: { when: "2 días después de mandar la cotización", msg: "¡Hola! Te escribimos para saber qué te pareció la cotización de Apex Remodeling & Trades 🛠️ ¿Tienes preguntas? Responde aquí y te ayudamos a empezar.", res: "🔁 Sus cotizaciones reciben seguimiento amable en automático", cap: "Los dueños de casa que recibieron una cotización vuelven a saber de ti automáticamente, para que no se pierdan buenos trabajos." },
+        review: { when: "1 día después de terminar el trabajo", msg: "¡Gracias por elegir a Apex Remodeling & Trades! 🛠️ Si estás contento con tu proyecto terminado, ¿nos dejarías una reseña rápida de 5 estrellas en Google?", link: "g.page/apex-remodeling/review", res: "★★★★★ Más reseñas de 5 estrellas ayudan a que los dueños de casa confíen en usted en Google Maps", cap: "Se envía después de cada trabajo terminado—los clientes contentos dejan reseñas y los nuevos se sienten seguros de llamarle." },
+        back: { when: "2 días después de mandar la cotización", msg: "¡Hola! Te escribimos para saber qué te pareció la cotización de Apex Remodeling & Trades 🛠️ ¿Tienes preguntas? Responde aquí y te ayudamos a empezar.", res: "🔁 Sus cotizaciones reciben seguimiento amable en automático", cap: "Los dueños de casa que recibieron una cotización vuelven a saber de usted automáticamente, para que no se pierdan buenos trabajos." },
         blast: { when: "Un toque antes de una nueva temporada", msg: "¡Llegó la primavera! 🛠️ Reserva tu proyecto de terraza o patio con Apex Remodeling & Trades este mes y recibe una consulta de diseño gratis. Responde COTIZAR.", count: "Llega a clientes anteriores que aceptaron ofertas", res: "📣 Sus clientes anteriores se enteran de su oferta de temporada", cap: "Antes de una temporada fuerte, mande una oferta a sus clientes anteriores y llene su agenda—solo a quienes aceptaron recibir ofertas." },
         s3t: "Tarjeta de Cotización Instantánea", s3s: "Los dueños de casa mandan su solicitud de cotización desde su sitio o letrero QR, y usted recibe un aviso por mensaje al momento—aunque esté en la obra.",
         qTypeLbl: "Tipo de proyecto", qTypes: ["Remodelación de cocina", "Remodelación de baño", "Reparación de techo", "Terraza o patio"],
@@ -895,7 +895,7 @@
         qReply: "✅ El cliente recibe: “¡Gracias! Recibimos tu solicitud y te contactaremos pronto para agendar tu cotización.”",
         quoteNote: "Vista previa: este es el aviso por mensaje que usted recibiría en su celular en cuanto un cliente pide una cotización.",
         mA: "1 llamada perdida convertida en cotización", mAv: "$1,800", mB: "1 cliente anterior que regresa por 1 trabajo pequeño", mBv: "$450",
-        mTotal: "<b>$2,250</b> con solo 2 trabajos", mNote: "Ejemplo con una cotización de remodelación de $1,800 y un trabajo de $450. Tus números reales dependen de tu oficio y trabajos."
+        mTotal: "<b>$2,250</b> con solo 2 trabajos", mNote: "Ejemplo con una cotización de remodelación de $1,800 y un trabajo de $450. Sus números reales dependen de su oficio y trabajos."
       }
     },
 
@@ -920,20 +920,20 @@
       },
       es: {
         label: "Cafetería", name: "Roast & Ritual Coffee", lead: "Convierta a sus clientes de la mañana en clientes fieles—y despierte las tardes lentas.",
-        s1s: "Cuando la fila de la mañana llega hasta la puerta y nadie puede contestar, quien llama recibe un mensaje en segundos—así su orden se queda contigo.",
+        s1s: "Cuando la fila de la mañana llega hasta la puerta y nadie puede contestar, quien llama recibe un mensaje en segundos—así su orden se queda con usted.",
         caller: "Cliente llamando para ordenar", missed: "Hora pico de la mañana — llamada perdida",
         autoMsg: "¡Hola! Gracias por llamar a Roast & Ritual Coffee ☕ Disculpa que no contestamos—estamos en la hora pico de la mañana. Escríbenos tu orden aquí y la tendremos lista para recoger.",
         custMsg: "¿Me preparan 2 lattes y un burrito de desayuno para recoger a las 8:15?",
         saved: "+$14 Orden de la Mañana", hintDone: "Esa es una orden que habría perdido en la hora pico.",
         tabs: ["Reseña de 5 Estrellas", "Recordatorio Para Regresar", "Promo de las 2 PM"],
         review: { when: "2 horas después de la visita", msg: "¡Gracias por visitarnos en Roast & Ritual Coffee! ☕ Si te encantó tu bebida, ¿nos dejarías una reseña rápida de 5 estrellas en Google?", link: "g.page/roast-ritual/review", res: "★★★★★ Más reseñas de 5 estrellas ayudan a que nuevos amantes del café lo encuentren en Google Maps", cap: "Se envía una vez por cliente después de su visita—los clientes contentos dejan reseñas y los nuevos lo encuentran en Google Maps." },
-        back: { when: "10 días después de su última visita", msg: "¿Extrañas tu café de la mañana? ☕ Regresa a Roast & Ritual Coffee esta semana—¡solo te faltan 2 sellos para tu 7º café GRATIS!", res: "🔁 Sus clientes regresan por su próxima taza", cap: "Los clientes que no han venido en un tiempo reciben un recordatorio amable, para que regresen contigo y no a la cafetería de enfrente." },
+        back: { when: "10 días después de su última visita", msg: "¿Extrañas tu café de la mañana? ☕ Regresa a Roast & Ritual Coffee esta semana—¡solo te faltan 2 sellos para tu 7º café GRATIS!", res: "🔁 Sus clientes regresan por su próxima taza", cap: "Los clientes que no han venido en un tiempo reciben un recordatorio amable, para que regresen con usted y no a la cafetería de enfrente." },
         blast: { when: "Automáticamente a las 2 PM en tardes lentas", msg: "¿Un empujón para la tarde? ☕ Muestra este mensaje en Roast & Ritual Coffee hoy entre 2 y 5 PM y recibe $1 de descuento en cualquier bebida.", count: "Llega a sus clientes frecuentes que aceptaron ofertas", res: "📣 Sus clientes se enteran de la promo de la tarde", cap: "En tardes lentas, sale un mensaje con una promo para sus clientes frecuentes—solo a quienes aceptaron recibir ofertas." },
         s3t: "Compra 6, el 7º Gratis — Tócala Para Probar", s3s: "Sus clientes escanean su letrero QR cada mañana, juntan un sello y desbloquean su 7º café gratis. Toque “Agregar Visita” y vea cómo se desbloquea.",
         punchNote: "Vista previa de la tarjeta de sellos que sus clientes llevarían en su celular.",
         addVisit: "＋ Agregar Visita",
         mA: "1 llamada perdida convertida en orden de la mañana", mAv: "$14", mB: "1 cliente frecuente que regresa por 1 café más", mBv: "$6",
-        mTotal: "<b>$20</b> con solo 2 órdenes", mNote: "Ejemplo con una orden de $14 y un café de $6. Tus números reales dependen de tu menú y clientes."
+        mTotal: "<b>$20</b> con solo 2 órdenes", mNote: "Ejemplo con una orden de $14 y un café de $6. Sus números reales dependen de su menú y clientes."
       }
     }
   };
