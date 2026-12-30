@@ -76,6 +76,9 @@ export function EnquiryForm({ prefill }: { prefill?: string } = {}) {
   const doneRef = useRef<HTMLDivElement>(null);
   const needRef = useRef<HTMLTextAreaElement>(null);
   const lastPrefill = useRef("");
+  const lastAutoPkg = useRef("");
+  const pkgRef = useRef(pkg);
+  pkgRef.current = pkg;
   const shownAt = useRef(0);
   useEffect(() => {
     shownAt.current = Date.now();
@@ -90,10 +93,15 @@ export function EnquiryForm({ prefill }: { prefill?: string } = {}) {
         box.value = "";
         lastPrefill.current = "";
       }
+      if (lastAutoPkg.current && pkgRef.current === lastAutoPkg.current) setPkg("");
+      lastAutoPkg.current = "";
       return;
     }
     const tier = tierFromPrefill(prefill);
-    if (tier) setPkg(tier.name.en);
+    if (tier) {
+      setPkg(tier.name.en);
+      lastAutoPkg.current = tier.name.en;
+    }
     if (box && (box.value.trim() === "" || box.value === lastPrefill.current)) {
       box.value = prefill;
       lastPrefill.current = prefill;

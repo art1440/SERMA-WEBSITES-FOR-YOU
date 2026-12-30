@@ -1209,24 +1209,26 @@ function Dock() {
   const phone = siteConfig.contactPhone;
   const [show, setShow] = useState(false);
   useEffect(() => {
-    const hero = document.querySelector(".hero");
+    // The 7-system hero is taller than one phone screen, so the main button
+    // leaves view while the hero is still on screen. Show the dock then.
+    const cta = document.querySelector(".hero-cta");
     const enquire = document.getElementById("enquire");
     const pricing = document.getElementById("pricing");
     const foot = document.querySelector(".foot");
     const seen = new Set<Element>();
-    let heroVisible = true;
+    let ctaVisible = true;
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          if (e.target === hero) heroVisible = e.isIntersecting;
+          if (e.target === cta) ctaVisible = e.isIntersecting;
           else if (e.isIntersecting) seen.add(e.target);
           else seen.delete(e.target);
         }
-        setShow(!heroVisible && seen.size === 0);
+        setShow(!ctaVisible && seen.size === 0);
       },
       { rootMargin: "0px 0px -12% 0px" },
     );
-    if (hero) io.observe(hero);
+    if (cta) io.observe(cta);
     if (enquire) io.observe(enquire);
     if (pricing) io.observe(pricing);
     if (foot) io.observe(foot);

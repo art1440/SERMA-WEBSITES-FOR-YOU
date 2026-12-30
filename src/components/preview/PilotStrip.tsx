@@ -15,6 +15,21 @@ export function scrollToEnquire(reduce: boolean) {
   window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
 }
 
+const KEEP_TOGETHER = ["No lock-in.", "Sin contratos."] as const;
+
+/** Keep the cancel reassurance from breaking across lines, including the hyphen in lock-in. */
+function PilotCheck({ line }: { line: string }) {
+  const phrase = KEEP_TOGETHER.find((item) => line.endsWith(item));
+  if (!phrase) return line;
+  const lead = line.slice(0, -phrase.length);
+  return (
+    <>
+      {lead}
+      <span className="pilot-nowrap">{phrase.replace("-", "\u2011")}</span>
+    </>
+  );
+}
+
 /** 30-day paid pilot offer. Compact sits right after the hero; full stays in Pricing. */
 export function PilotStrip({
   compact = false,
@@ -53,7 +68,9 @@ export function PilotStrip({
           {c.checks.map((line) => (
             <li key={line}>
               <span aria-hidden="true">✓</span>
-              {line}
+              <span>
+                <PilotCheck line={line} />
+              </span>
             </li>
           ))}
         </ul>
