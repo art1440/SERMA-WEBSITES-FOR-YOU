@@ -158,7 +158,7 @@
       viewCard: "View My Card", joined: "You're on the list! Show your phone number to staff at checkout to earn today's punch."
     },
     es: {
-      title: "Su Tarjeta de Lealtad", welcome: "Bienvenido a", phone: "Número de celular", name: "Nombre (opcional)",
+      title: "Su Tarjeta de Lealtad", welcome: "Le damos la bienvenida a", phone: "Número de celular", name: "Nombre (opcional)",
       go: "Registrar visita",
       progress: function (a, b, avail) {
         if (avail > 0 && a < b) return avail + (avail === 1 ? " premio listo" : " premios listos") + " • " + a + " de " + b + " para el siguiente";
@@ -207,6 +207,16 @@
   }
   setInterval(updateClock, 1000);
 
+  var DEMO_REWARD = {
+    "demo-barbershop": { en: "Every 5th haircut is FREE", es: "Cada 5.º corte es GRATIS" },
+    "demo-tacos": { en: "On your 5th visit, a taco order is FREE", es: "En su 5.ª visita, una orden de tacos GRATIS" }
+  };
+  function rewardLabel() {
+    var demo = DEMO_REWARD[slug];
+    if (demo) return demo[state.lang] || demo.en;
+    return state.reward;
+  }
+
   function demoHref() {
     var q = new URLSearchParams();
     q.set("lang", state.lang);
@@ -247,7 +257,7 @@
     var rb = $("rewardBox");
     var unlocked = state.available > 0;
     rb.classList.toggle("unlocked", unlocked);
-    $("rewardText").textContent = unlocked ? t.unlocked(state.available, state.reward) : (state.reward || t.rewardDefault);
+    $("rewardText").textContent = unlocked ? t.unlocked(state.available, rewardLabel()) : (rewardLabel() || t.rewardDefault);
     $("claimBox").hidden = !(unlocked && state.claimCode);
     if (unlocked && state.claimCode) {
       $("claimLabel").textContent = t.claimLabel;

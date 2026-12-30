@@ -310,6 +310,7 @@
 
   function applyLang() {
     var t = T[state.lang];
+    document.documentElement.lang = state.lang;
     document.querySelectorAll(".lang button").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang));
     });

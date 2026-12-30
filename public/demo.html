@@ -481,7 +481,7 @@
         "blastReply": "On my way! 🙌",
         "blastConfirm": "See you at the window! Show this text for your free drink 🥤",
         "reward": "Free order",
-        "need": 8
+        "need": 5
       },
       "es": {
         "lead1": "Cuando no puede contestar el teléfono, quien llamó recibe un mensaje amable de su food truck en segundos, así ordena con usted y no con el otro camión.",
@@ -502,7 +502,7 @@
         "blastReply": "¡Voy para allá! 🙌",
         "blastConfirm": "¡Lo esperamos en la ventanilla! Muestre este mensaje para su bebida gratis 🥤",
         "reward": "Orden gratis",
-        "need": 8
+        "need": 5
       }
     },
     "restaurant": {
@@ -563,7 +563,9 @@
         "backReply": "BOOK — Saturday at 10 AM",
         "backConfirm": "You're booked! Saturday at 10 AM. See you then 💈",
         "blastReply": "BOOK — 3 PM today please",
-        "blastConfirm": "You're booked! 3 PM today, beard line-up on us 💈"
+        "blastConfirm": "You're booked! 3 PM today, beard line-up on us 💈",
+        "reward": "Free cut",
+        "need": 5
       },
       "es": {
         "lead1": "Cuando está a mitad de un corte y no puede contestar, quien llamó recibe un mensaje amable en segundos para reservar, así se sienta en su silla y no en la de otra barbería.",
@@ -582,7 +584,9 @@
         "backReply": "RESERVAR — sábado a las 10 AM",
         "backConfirm": "¡Reservado! Sábado a las 10 AM. ¡Lo esperamos! 💈",
         "blastReply": "RESERVAR — hoy a las 3 PM por favor",
-        "blastConfirm": "¡Reservado! Hoy a las 3 PM, el perfilado de barba va por nuestra cuenta 💈"
+        "blastConfirm": "¡Reservado! Hoy a las 3 PM, el perfilado de barba va por nuestra cuenta 💈",
+        "reward": "Corte gratis",
+        "need": 5
       }
     },
     "nail-salon": {
@@ -900,7 +904,7 @@
     },
 
     "coffee-shop": {
-      icon: "☕", punch: { need: 6, stamp: "☕", reward: "7th coffee free", rewardEs: "Tu 7º café gratis" },
+      icon: "☕", punch: { need: 6, stamp: "☕", reward: "7th coffee free", rewardEs: "Su 7º café gratis" },
       en: {
         label: "Coffee Shop", name: "Roast & Ritual Coffee", lead: "Turn morning regulars into loyal regulars—and wake up slow afternoons.",
         s1s: "When the morning line is out the door and nobody can grab the phone, the caller gets a text in seconds—so their order stays with you.",
@@ -1120,12 +1124,13 @@
       $("svcResultTxt").textContent = lang === "es" ? "Premio desbloqueado: " + loyaltyReward() : "Reward unlocked: " + loyaltyReward();
     } else $("svcResult").hidden = true;
   }
-  function loyaltyNeed() { var P = IND[ind].punch; if (P) return P.need; return x().need || 8; }
+  function loyaltyNeed() { var P = IND[ind].punch; if (P) return P.need; return x().need || 5; }
   function loyaltyReward() {
     var P = IND[ind].punch;
     if (P) return lang === "es" ? P.rewardEs : P.reward;
+    if (x().reward) return x().reward;
     if (ind === "barbershop") return lang === "es" ? "Corte gratis" : "Free cut";
-    return x().reward || (lang === "es" ? "Premio gratis" : "Free reward");
+    return lang === "es" ? "Premio gratis" : "Free reward";
   }
 
   var timers = [];
