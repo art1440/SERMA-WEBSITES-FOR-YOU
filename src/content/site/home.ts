@@ -97,8 +97,8 @@ export const HOME = {
   about: {
     title: { en: "Big chains have a marketing department. You have Serma.", es: "Las cadenas grandes tienen un departamento de mercadotecnia. Usted tiene a Serma." },
     body: {
-      en: "Serma is owned and run by its two founders, Sergio Zuñiga and Armando. It gives local businesses the same kind of systems the big names use, run by one team.",
-      es: "Serma es de sus dos fundadores, Sergio Zuñiga y Armando, y ellos la dirigen. Les da a los negocios locales el tipo de sistemas que usan las marcas grandes, a cargo de un solo equipo.",
+      en: "Serma is owned and run by its two founders, Sergio Zuñiga and Armando Pineda. It gives local businesses the same kind of systems the big names use, run by one team.",
+      es: "Serma es de sus dos fundadores, Sergio Zuñiga y Armando Pineda, y ellos la dirigen. Les da a los negocios locales el tipo de sistemas que usan las marcas grandes, a cargo de un solo equipo.",
     },
     link: { en: "About Serma", es: "Sobre Serma" },
   },

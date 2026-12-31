@@ -30,7 +30,7 @@ const jsonLd = (locale: Locale) => ({
   ...(siteConfig.contactPhone ? { telephone: siteConfig.contactPhone.e164 } : {}),
   founder: [
     { "@type": "Person", name: "Sergio Zuñiga" },
-    { "@type": "Person", name: "Armando" },
+    { "@type": "Person", name: "Armando Pineda" },
   ],
   areaServed: { "@type": "Country", name: "US" },
   availableLanguage: ["en", "es"],

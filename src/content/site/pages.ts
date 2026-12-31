@@ -162,7 +162,7 @@ export const ABOUT_PAGE = {
     title: { en: "Run by its founders", es: "Dirigida por sus fundadores" },
     people: [
       { name: "Sergio Zuñiga", role: { en: "Co-founder", es: "Cofundador" } },
-      { name: "Armando", role: { en: "Co-founder", es: "Cofundador" } },
+      { name: "Armando Pineda", role: { en: "Co-founder", es: "Cofundador" } },
     ],
     body: {
       en: "Serma is owned by the two people who run it. The ones deciding how your site and your systems work are the owners of the company.",
