@@ -1108,6 +1108,7 @@ textarea {
   color: var(--ink);
 }
 .phone-screen {
+  container: phone / inline-size;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -1189,6 +1190,34 @@ textarea {
   padding: 0.85rem 0.75rem;
   font-size: 0.875rem;
   line-height: 1.36;
+}
+@container phone (max-width: 15.6rem) {
+  .phone-status {
+    height: 2.1rem;
+    padding: 0.2rem 1rem 0 1.25rem;
+    font-size: 0.75rem;
+  }
+  .phone-status svg {
+    transform: scale(0.85);
+    transform-origin: 100% 50%;
+  }
+  .phone-island {
+    top: 0.45rem;
+    width: 3.5rem;
+    height: 1.05rem;
+  }
+  .thread-head {
+    padding-block: 0.15rem 0.45rem;
+  }
+  .thread-av {
+    width: 1.9rem;
+    height: 1.9rem;
+    font-size: 0.75rem;
+  }
+  .thread-body {
+    padding: 0.7rem 0.6rem;
+    font-size: 0.8125rem;
+  }
 }
 .t-line {
   display: grid;
