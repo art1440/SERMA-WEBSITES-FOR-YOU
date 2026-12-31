@@ -13,7 +13,7 @@ type Props = {
 export function DemoReviewCard({ quote, name, meta, starsLabel, className, starClassName }: Props) {
   return (
     <figure className={className}>
-      <p className={`flex gap-0.5 ${starClassName ?? ""}`} aria-label={starsLabel}>
+      <p role="img" className={`flex gap-0.5 ${starClassName ?? ""}`} aria-label={starsLabel}>
         {Array.from({ length: 5 }, (_, i) => (
           <span key={i} aria-hidden="true">
             ★
@@ -25,7 +25,7 @@ export function DemoReviewCard({ quote, name, meta, starsLabel, className, starC
       </blockquote>
       <figcaption className="mt-3 text-[0.875rem] font-semibold">
         {name}
-        {meta ? <span className="font-normal opacity-80"> · {meta}</span> : null}
+        {meta ? <span className="font-normal"> · {meta}</span> : null}
       </figcaption>
     </figure>
   );

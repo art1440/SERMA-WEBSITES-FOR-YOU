@@ -10,10 +10,10 @@ import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
 // Playwright is installed globally in this environment, not in package.json.
-const { chromium, devices } = require("playwright");
+const { chromium } = require("playwright");
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const PORT = 3123;
+const PORT = Number(process.env.VERIFY_PORT ?? 3123);
 const BASE = `http://localhost:${PORT}`;
 const CSP_PREFIX = "[CSP-VIOLATION]";
 
@@ -23,7 +23,7 @@ let registry = [];
 
 /**
  * opts: { width=1280, height=800, reducedMotion=false, device }
- * `device` is a Playwright device descriptor (e.g. devices["iPhone 13"]);
+ * `device` is a Playwright device descriptor;
  * it is spread into newContext, then width/height (if given explicitly) override the viewport.
  */
 async function openPage(browser, url, opts = {}) {
@@ -64,7 +64,7 @@ async function runAxe(page, opts = {}) {
   const results = await page.evaluate(([ctx, c]) => window.axe.run(ctx ?? document, c), [context, config]);
   if (results.violations.length) {
     const msg = results.violations
-      .map((v) => `${v.id} (${v.nodes.length}): ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(", ")}`)
+      .map((v) => `${v.id} (${v.nodes.length}): ${v.nodes.slice(0, 3).map((n) => `${n.target.join(" ")}${v.id === "color-contrast" ? ` ${n.any[0]?.message ?? ""}` : ""}`).join(", ")}`)
       .join("; ");
     throw new Error(`axe violations: ${msg}`);
   }
@@ -398,705 +398,240 @@ async function serviceSliderAtRest(page) {
   if (!/inset\(0(px|%)? 50%/.test(r.clip ?? "")) throw new Error(`reduced motion: after-image clip is ${r.clip}`);
 }
 
+/* ---- The main site ---- */
 
-/** translateY (px) of a card's screenshot image, from its computed transform. */
-async function shotY(card) {
-  return card.locator("[data-work-shot]").evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m42);
+/** Every public page, from the sitemap, as paths on the local server. */
+async function sitePaths(base) {
+  const xml = await (await fetch(`${base}/sitemap.xml`)).text();
+  return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
 }
 
-/** Opens /#work at 1280x900 and waits for the six cards. */
-async function openGallery(browser, base, opts = {}) {
-  const { page, errors } = await openPage(browser, `${base}/#work`, { width: 1280, height: 900, ...opts });
-  await page.locator("#work").scrollIntoViewIfNeeded();
-  const cards = page.locator("[data-work-card]");
-  await cards.first().waitFor({ state: "visible", timeout: 5000 });
-  const n = await cards.count();
-  if (n !== 6) throw new Error(`expected 6 [data-work-card], found ${n}`);
-  await page.waitForTimeout(300);
-  return { page, errors, cards };
+/** Runs `job` over `items`, `size` at a time, and reports every failure instead of only the first. */
+async function pool(items, size, job) {
+  const queue = [...items];
+  const failures = [];
+  await Promise.all(
+    Array.from({ length: size }, async () => {
+      while (queue.length) {
+        const item = queue.shift();
+        await job(item).catch((e) => failures.push(e.message));
+      }
+    }),
+  );
+  if (failures.length) throw new Error(failures.join("\n  "));
 }
 
-/**
- * Page Y that puts phone card i in the middle of its hold in the pinned row. Mirrors holdOf() in
- * WorkGallery.tsx (six cards, HOLD 0.5): the stage pins when the runway's top reaches the stage's sticky top,
- * then the spacer's height is the row's scroll room.
- */
-async function phoneCardY(page, i) {
-  return page.evaluate((i) => {
-    const N = 6;
-    const HOLD = 0.5;
-    const UNITS = N * HOLD + (N - 1);
-    const run = document.querySelector("[data-work-runway]");
-    const stage = document.querySelector("[data-work-stage]");
-    const spacer = document.querySelector("[data-work-spacer]");
-    const start = window.scrollY + run.getBoundingClientRect().top - parseFloat(getComputedStyle(stage).top);
-    return Math.round(start + ((i * (HOLD + 1) + HOLD / 2) / UNITS) * spacer.offsetHeight);
-  }, i);
-}
-
-/**
- * Phone: brings card i to the centre and lets the row settle. Pinned row: scrolls straight to its hold.
- * Unpinned (this visit already scrolled past all six): centres the stage on screen and taps its dot.
- */
-async function showPhoneCard(page, i) {
-  if (await phonePinned(page)) {
-    const y = await phoneCardY(page, i);
-    await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), y);
-  } else {
-    await page.locator("[data-work-stage]").evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
-    await page.locator("#work [data-work-dot]").nth(i).evaluate((el) => el.click());
-  }
-  await page.waitForTimeout(900);
-}
-
-/** Whether the phone row is pinned (else the cards stack: reduced motion, or a short landscape screen). */
-async function phonePinned(page) {
-  return page.locator("[data-work-stage]").evaluate((el) => getComputedStyle(el).position === "sticky");
-}
-
-/** Horizontal offset (px) of a card's centre from the viewport's centre. */
-async function offCentre(card) {
-  return card.evaluate((el) => {
-    const r = el.getBoundingClientRect();
-    return Math.abs(r.left + r.width / 2 - window.innerWidth / 2);
+/** Scrolls to the end so everything that appears on scroll has appeared, then lets it settle. */
+async function readThrough(page) {
+  await page.evaluate(async () => {
+    for (let y = 0; y <= document.documentElement.scrollHeight; y += innerHeight * 0.6) {
+      scrollTo({ top: y, behavior: "instant" });
+      await new Promise((r) => setTimeout(r, 60));
+    }
   });
+  await page.waitForTimeout(1100);
 }
 
-/**
- * Opens /#work as an iPhone 13 (touch, DPR 3) and waits for the six cards. Pinned row: lands on the first
- * card's hold. Stacked cards: the first card in the middle of the screen.
- */
-async function openPhoneGallery(browser, base, opts = {}) {
-  const { page, errors } = await openPage(browser, `${base}/#work`, { device: devices["iPhone 13"], ...opts });
-  const row = page.locator("[data-work-row]");
-  await row.waitFor({ state: "visible", timeout: 5000 });
-  const cards = page.locator("[data-work-card]");
-  const n = await cards.count();
-  if (n !== 6) throw new Error(`expected 6 [data-work-card], found ${n}`);
-  if (await phonePinned(page)) await showPhoneCard(page, 0);
-  else {
-    await cards.first().evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
-    await page.waitForTimeout(500);
-  }
-  return { page, errors, cards, row };
-}
-
-/**
- * Phone preview -> "Visit the full demo": the demo opens at its top (the body pin must not hand the
- * home page's scroll offset to the demo), with its h1 on screen.
- */
-async function phoneVisitLandsAtTop(browser, base, { reducedMotion }) {
-  const where = reducedMotion ? "phone visit (reduced motion)" : "phone visit";
-  const { page, errors, cards } = await openPhoneGallery(browser, base, { reducedMotion });
-  const yHome = await page.evaluate(() => scrollY);
-  if (!(yHome > 400)) throw new Error(`${where}: gallery is at scrollY ${yHome}, too close to the top to tell`);
-  const c = await cards.nth(0).locator("[data-work-viewport]").boundingBox();
-  await page.touchscreen.tap(c.x + c.width / 2, c.y + c.height / 2);
-  const dialog = page.getByRole("dialog", { name: "Trueframe Builders", exact: true });
-  await dialog.waitFor({ state: "visible", timeout: 5000 });
-  await page.waitForTimeout(900);
-  if ((await page.evaluate(() => getComputedStyle(document.body).position)) !== "fixed") throw new Error(`${where}: body not pinned before Visit`);
-  await dialog.getByRole("link", { name: "Visit the full demo" }).tap();
-  await page.waitForURL(/\/work\/contractor\/?$/, { timeout: 10000 });
-  await page.locator("[data-demo] h1").waitFor({ state: "visible", timeout: 10000 });
-  await page.waitForTimeout(800);
-  const m = await page.evaluate(() => {
-    const r = document.querySelector("[data-demo] h1").getBoundingClientRect();
-    return { y: scrollY, top: r.top, bottom: r.bottom, vh: innerHeight, pos: getComputedStyle(document.body).position, bodyTop: document.body.style.top };
-  });
-  if (m.y !== 0) throw new Error(`${where}: demo opened at scrollY ${m.y}, expected 0`);
-  if (!(m.top >= 0 && m.bottom <= m.vh)) throw new Error(`${where}: h1 not in the viewport (${m.top}..${m.bottom}, vh ${m.vh})`);
-  if (m.pos !== "static" || m.bodyTop) throw new Error(`${where}: body still pinned on the demo (${m.pos}, top ${m.bodyTop})`);
-  assertNoErrors(errors);
-}
-
-/** A real touch drag (CDP touch events: pointer events + native scrolling), in small steps. */
-async function touchDrag(page, from, to, steps = 12) {
-  const cdp = await page.context().newCDPSession(page);
-  const pt = (x, y) => [{ x: Math.round(x), y: Math.round(y), id: 1 }];
-  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: pt(from.x, from.y) });
-  for (let i = 1; i <= steps; i++) {
-    const k = i / steps;
-    await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: pt(from.x + (to.x - from.x) * k, from.y + (to.y - from.y) * k) });
-    await page.waitForTimeout(16);
-  }
-  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
-  await cdp.detach();
-}
-
-async function hoverViewport(page, card) {
-  const box = await card.locator("[data-work-viewport]").boundingBox();
-  if (!box) throw new Error("card viewport has no box");
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 4 });
-}
+/** Text a visitor could never read: still hidden after the page has settled. */
+const hiddenText = (page) =>
+  page.evaluate(() =>
+    [...document.querySelectorAll("main h1, main h2, main h3, main p, main li, main a, main dd, main td")]
+      .filter((el) => el.textContent.trim() && el.getClientRects().length && !el.closest("[inert],[hidden],[aria-hidden='true'],dialog"))
+      .filter((el) => {
+        for (let n = el; n && n !== document.body; n = n.parentElement) {
+          const c = getComputedStyle(n);
+          if (Number(c.opacity) < 0.5 || c.visibility === "hidden") return true;
+        }
+        return false;
+      })
+      .map((el) => el.textContent.trim().slice(0, 40)),
+  );
 
 const CHECKS = {
-  "home-smoke": async ({ browser, base }) => {
-    const { page } = await openPage(browser, `${base}/`);
-    await runAxe(page);
+  // ---- The main site ----
+  // Every page in both languages, on a laptop and a small phone.
+  "site-pages": async ({ browser, base }) => {
+    const paths = await sitePaths(base);
+    if (paths.length < 40) throw new Error(`only ${paths.length} pages in the sitemap`);
+    const jobs = paths.flatMap((path) => [1280, 360].map((width) => ({ path, width })));
+    const titles = new Map();
+    await pool(jobs, 4, async ({ path, width }) => {
+      const where = `${path} at ${width}px`;
+      const { page } = await openPage(browser, base + path, { width, height: width > 600 ? 800 : 740 });
+      const got = await page.evaluate(() => ({
+        lang: document.documentElement.lang,
+        h1: document.querySelectorAll("h1").length,
+        title: document.title,
+        description: document.querySelector('meta[name="description"]')?.content ?? "",
+        canonical: new URL(document.querySelector('link[rel="canonical"]').href).pathname,
+        alternates: document.querySelectorAll('link[rel="alternate"][hreflang]').length,
+        wide: document.documentElement.scrollWidth - innerWidth,
+      }));
+      const lang = path.startsWith("/es/") ? "es" : "en";
+      if (got.lang !== lang) throw new Error(`${where}: html lang is ${got.lang}`);
+      if (got.h1 !== 1) throw new Error(`${where}: ${got.h1} h1 headings`);
+      if (got.canonical !== path) throw new Error(`${where}: canonical is ${got.canonical}`);
+      if (got.alternates !== 3) throw new Error(`${where}: ${got.alternates} hreflang links, expected en, es and x-default`);
+      if (got.description.length < 50 || got.description.length > 175) throw new Error(`${where}: description is ${got.description.length} characters`);
+      if (got.wide > 0) throw new Error(`${where}: page is ${got.wide}px wider than the screen`);
+      if ((titles.get(got.title) ?? path) !== path) throw new Error(`${where}: same title as ${titles.get(got.title)}`);
+      titles.set(got.title, path);
+      await page.context().close();
+    });
   },
-  // ---- Home page wiring (Task 14) ----
-  "home-wiring": async ({ browser, base }) => {
-    const { page, errors } = await openPage(browser, `${base}/`);
-    // On the home page the nav is the tab bar (buttons); the plain links list is used on pages
-    // without it (legal pages), checked below; the mobile menu holds anchors (checked at 390px).
-    if (!(await page.locator('header nav [data-tab="work"]').count())) throw new Error("home: no work tab in the nav tab bar");
-    // Visible section numbers run (01)…(03) in DOM order, no gaps, no duplicates.
-    const numbers = await page.evaluate(() => [...document.querySelectorAll("main [data-section-index]")].map((el) => el.textContent.trim()));
-    const expected = ["01", "02", "03"];
-    if (numbers.join(",") !== expected.join(",")) throw new Error(`home: section numbers are [${numbers.join(", ")}], expected [${expected.join(", ")}]`);
-    // Legal pages (no tab bar) list /#work in the primary nav links.
-    const { page: legal } = await openPage(browser, `${base}/privacy/`, { width: 1440, height: 800 });
-    if (!(await legal.locator('header nav a[href="/#work"]').count())) throw new Error("/privacy/: no nav link to /#work");
-    const order = await page.evaluate(() => {
-      const ids = ["included", "work", "compare"].map((id) => document.getElementById(id));
-      if (ids.some((el) => !el)) return "missing";
-      const before = (a, b) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
-      return before(ids[0], ids[1]) && before(ids[1], ids[2]) ? "ok" : "wrong";
+  // Every page scrolled to the end, no axe rule disabled.
+  "site-axe": async ({ browser, base }) => {
+    const paths = await sitePaths(base);
+    await pool(paths, 4, async (path) => {
+      // Alternate the two sizes so both layouts are covered without running every page twice.
+      const phone = paths.indexOf(path) % 4 > 1;
+      const { page } = await openPage(browser, base + path, phone ? { width: 390, height: 844 } : { width: 1280, height: 800 });
+      await readThrough(page);
+      await runAxe(page).catch((e) => {
+        throw new Error(`${path} (${phone ? "phone" : "laptop"}): ${e.message}`);
+      });
+      await page.context().close();
     });
-    if (order !== "ok") throw new Error(`home: #included < #work < #compare DOM order is ${order}`);
-    // Mobile menu (narrow viewport) lists the section as an anchor to #work.
-    const { page: m } = await openPage(browser, `${base}/`, { width: 390, height: 844 });
-    await m.getByRole("button", { name: "Open menu" }).click();
-    const menuLink = m.locator('#mobile-menu a[href="#work"]');
-    await menuLink.waitFor({ state: "visible", timeout: 3000 });
-    if ((await menuLink.innerText()).trim().split("\n")[0] !== "Our work") throw new Error("mobile menu: #work link label is not \"Our work\"");
-    // Clicking the tab scrolls to the section and the scroll spy settles on it.
-    await page.locator('[data-tab="work"]').click();
-    await page.waitForFunction(() => document.querySelector('[data-tab="work"]')?.getAttribute("aria-current") === "location", null, { timeout: 4000 });
-    await page.waitForTimeout(1600);
-    const cur = await page.locator('[data-tab][aria-current="location"]').getAttribute("data-tab");
-    if (cur !== "work") throw new Error(`scroll spy: after picking work the current tab is ${cur}`);
-    // Laptop width (rail under the capsule): keyboard focus in Compare lands below the rail
-    // (WCAG 2.4.11). (a) Tab forward into the section; (b) a control already on screen but
-    // parked under the rail gets nudged clear when it takes keyboard focus.
-    const { page: lap } = await openPage(browser, `${base}/`, { width: 1100, height: 800 });
-    const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])';
-    const settle = () =>
-      lap.evaluate(async () => {
-        let last = -1;
-        for (let i = 0; i < 20 && scrollY !== last; i++) {
-          last = scrollY;
-          await new Promise((r) => setTimeout(r, 150));
-        }
-      });
-    const focusState = () =>
-      lap.evaluate(() => {
-        const el = document.activeElement;
-        const box = el.getBoundingClientRect();
-        const rail = document.querySelector("[data-nav-rail]").getBoundingClientRect().bottom;
-        return { inDash: !!el.closest("#compare"), top: box.top, rail, label: (el.getAttribute("aria-label") || el.textContent || el.tagName).trim().slice(0, 30) };
-      });
-    await lap.evaluate((sel) => {
-      const all = [...document.querySelectorAll(sel)];
-      // Start from the nearest control before the section that actually takes focus.
-      for (let i = all.findIndex((el) => el.closest("#compare")) - 1; i >= 0; i--) {
-        all[i].focus();
-        if (document.activeElement === all[i]) break;
+  },
+  // Reduced motion, then no scripts at all: nothing on the page may stay hidden.
+  "site-still": async ({ browser, base }) => {
+    const paths = (await sitePaths(base)).filter((p) => !p.startsWith("/es/solutions/") && !p.startsWith("/es/who-we-serve/"));
+    await pool(paths, 4, async (path) => {
+      const { page } = await openPage(browser, base + path, { reducedMotion: true });
+      const still = await hiddenText(page);
+      if (still.length) throw new Error(`${path}, reduced motion: hidden text: ${still.slice(0, 4).join(" / ")}`);
+      const running = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running" && a.timeline === document.timeline).length);
+      if (running) throw new Error(`${path}, reduced motion: ${running} animations running`);
+      await page.context().close();
+      const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1280, height: 800 } });
+      const bare = await context.newPage();
+      await bare.goto(base + path, { waitUntil: "load" });
+      const gone = await bare.locator("main [data-reveal]").evaluateAll((els) => els.filter((el) => Number(getComputedStyle(el).opacity) < 1).length).catch(() => 0);
+      await context.close();
+      if (gone) throw new Error(`${path}, no scripts: ${gone} hidden blocks`);
+    });
+  },
+  // Every internal link leads to a page that exists, and every #anchor to a place on it.
+  "site-links": async ({ base }) => {
+    const paths = await sitePaths(base);
+    const targets = new Map();
+    const ids = new Map();
+    await pool(paths, 6, async (path) => {
+      const html = await (await fetch(base + path)).text();
+      ids.set(path, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])));
+      for (const [, href] of html.matchAll(/<a\s[^>]*?href="([^"]+)"/g)) {
+        const u = new URL(href.replaceAll("&amp;", "&"), base + path);
+        if (u.origin === base) targets.set(u.pathname + u.search + u.hash, path);
       }
-    }, FOCUSABLE);
-    await settle();
-    let tabbed = 0;
-    for (let n = 0; n < 6; n++) {
-      await lap.keyboard.press("Tab");
-      await settle();
-      const r = await focusState();
-      if (!r.inDash) break;
-      tabbed++;
-      if (r.top < r.rail) throw new Error(`1100px: Tab ${n + 1}: "${r.label}" top ${Math.round(r.top)} is under the nav rail (bottom ${Math.round(r.rail)})`);
+    });
+    await pool([...targets], 6, async ([href, from]) => {
+      const u = new URL(href, base);
+      const r = await fetch(u, { redirect: "follow" });
+      if (r.status !== 200) throw new Error(`${from} links to ${href}: ${r.status}`);
+      const known = ids.get(u.pathname) ?? ids.get(`${u.pathname}/`);
+      if (u.hash && known && !known.has(u.hash.slice(1))) throw new Error(`${from} links to ${href}: no such place on that page`);
+    });
+  },
+  // Addresses already out in texts, on the demo and in the example sites keep working.
+  "site-old-links": async ({ browser, base }) => {
+    const cases = [
+      ["/#work", "/", "work"],
+      ["/es/#pricing", "/es/", "pricing"],
+      ["/#enquire", "/", "enquire"],
+      ["/#compare", "/", "compare"],
+      ["/?fee=1500#build", "/pricing/", "build"],
+      ["/es/#build", "/es/pricing/", "build"],
+      ["/?lang=es", "/es/", null],
+      ["/privacy/?lang=es", "/es/privacy/", null],
+    ];
+    await pool(cases, 4, async ([from, path, id]) => {
+      const { page } = await openPage(browser, base + from);
+      await page.waitForTimeout(900);
+      const at = await page.evaluate((i) => ({ path: location.pathname.replace(/\/?$/, "/"), top: i ? document.getElementById(i)?.getBoundingClientRect().top : 0 }), id);
+      if (at.path !== path) throw new Error(`${from} ends at ${at.path}, expected ${path}`);
+      if (at.top === undefined) throw new Error(`${from}: no #${id} on ${path}`);
+      if (id && Math.abs(at.top) > 400) throw new Error(`${from}: #${id} is ${Math.round(at.top)}px from the top of the screen`);
+    });
+  },
+  // Main menu with a keyboard on a laptop, and the full-screen menu on a phone.
+  "site-menu": async ({ browser, base }) => {
+    const { page } = await openPage(browser, `${base}/`, { width: 1366, height: 768 });
+    const trigger = page.locator('[data-menu="solutions"]');
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    if ((await trigger.getAttribute("aria-expanded")) !== "true") throw new Error("Enter does not open the Solutions menu");
+    await page.keyboard.press("Escape");
+    if ((await trigger.getAttribute("aria-expanded")) !== "false") throw new Error("Esc does not close the menu");
+    if (!(await trigger.evaluate((el) => el === document.activeElement))) throw new Error("Esc does not return focus to the button");
+    await page.keyboard.press("ArrowDown");
+    await page.waitForTimeout(100);
+    if (!(await page.evaluate(() => !!document.activeElement.closest('[data-pane="solutions"]')))) throw new Error("Arrow down does not move into the menu");
+    await runAxe(page);
+    await page.keyboard.press("Enter");
+    await page.waitForURL(/\/solutions\/website\/?$/);
+
+    const { page: phone } = await openPage(browser, `${base}/es/`, { width: 360, height: 740 });
+    const burger = phone.locator("header .head-burger");
+    await burger.click();
+    const menu = phone.locator("#mobile-menu");
+    await menu.waitFor({ state: "visible" });
+    await menu.locator("summary").first().click();
+    await runAxe(phone);
+    for (let i = 0; i < 25; i++) {
+      await phone.keyboard.press("Tab");
+      const inside = await phone.evaluate(() => document.activeElement === document.body || !!document.activeElement.closest("#mobile-menu"));
+      if (!inside) throw new Error(`phone menu: focus left it after ${i + 1} tabs`);
     }
-    if (tabbed < 1) throw new Error(`1100px: no Compare control reached by Tab`);
-    await lap.evaluate((sel) => {
-      const all = [...document.querySelectorAll(sel)];
-      const i = all.findIndex((el) => el.closest("#compare"));
-      window.scrollBy({ top: all[i].getBoundingClientRect().top - 60, behavior: "instant" });
-      for (let j = i - 1; j >= 0; j--) {
-        all[j].focus({ preventScroll: true });
-        if (document.activeElement === all[j]) break;
-      }
-    }, FOCUSABLE);
-    await lap.waitForTimeout(300);
-    await lap.keyboard.press("Tab");
-    await settle();
-    const parked = await focusState();
-    if (!parked.inDash) throw new Error(`1100px: parked Tab landed outside Compare ("${parked.label}")`);
-    if (parked.top < parked.rail) throw new Error(`1100px: parked "${parked.label}" top ${Math.round(parked.top)} is under the nav rail (bottom ${Math.round(parked.rail)})`);
-    // Dialogs opened from the keyboard never move the page behind them (1100px, rail under the capsule).
-    const keepsScroll = async (what, opener) => {
-      const { page: dp } = await openPage(browser, `${base}/`, { width: 1100, height: 800 });
-      // Late layout (lazy chapters, media) can still shift scrollY after a jump: wait until it has
-      // held still for ~1 s before taking the baseline.
-      const settleDp = () =>
-        dp.evaluate(async () => {
-          let last = scrollY;
-          let still = 0;
-          for (let i = 0; i < 60 && still < 7; i++) {
-            await new Promise((r) => setTimeout(r, 150));
-            still = scrollY === last ? still + 1 : 0;
-            last = scrollY;
-          }
-        });
-      const trigger = await opener(dp);
-      await trigger.focus();
-      await settleDp();
-      const before = await dp.evaluate(() => scrollY);
-      await dp.keyboard.press("Enter");
-      const dialog = dp.locator('[role="dialog"][aria-modal="true"]');
-      await dialog.first().waitFor({ state: "visible", timeout: 5000 });
-      await dp.waitForTimeout(700);
-      for (let n = 0; n < 10; n++) {
-        await dp.keyboard.press("Tab");
-        await dp.waitForTimeout(120);
-      }
-      await dp.keyboard.press("Escape");
-      await dialog.first().waitFor({ state: "detached", timeout: 5000 }).catch(() => {});
-      await dp.waitForTimeout(800);
-      await settleDp();
-      const after = await dp.evaluate(() => scrollY);
-      if (Math.abs(after - before) > 1) throw new Error(`1100px ${what}: page scrolled behind the dialog (${before} -> ${after})`);
-      if (await dialog.count()) throw new Error(`1100px ${what}: dialog still open after Esc`);
-    };
-    await keepsScroll("mockup modal", async (dp) => {
-      await dp.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight / 2, behavior: "instant" }));
-      await dp.waitForTimeout(500);
-      return dp.locator('header a[aria-haspopup="dialog"], header button[aria-haspopup="dialog"]').first();
+    await phone.keyboard.press("Escape");
+    await menu.waitFor({ state: "hidden" });
+    if (!(await burger.evaluate((el) => el === document.activeElement))) throw new Error("phone menu: focus did not return to the button");
+  },
+  // The form: kind errors, links that fill it in, and exactly what Netlify receives (the post is stopped here, never sent).
+  "site-form": async ({ browser, base }) => {
+    const { page } = await openPage(browser, `${base}/contact/?plan=partner&trade=auto-shops`);
+    const form = page.locator("#enquiry-form");
+    const sent = [];
+    await page.route("**/__forms.html", (r) => {
+      sent.push(new URLSearchParams(r.request().postData()));
+      return r.fulfill({ status: 200, body: "" });
     });
-    await keepsScroll("gallery preview", async (dp) => dp.locator("[data-work-card]").nth(1));
-    // Spanish.
-    const { page: es } = await openPage(browser, `${base}/es/`);
-    const label = (await es.locator('[data-tab="work"]').innerText()).trim();
-    if (label !== "Nuestro trabajo") throw new Error(`es: work tab label is ${JSON.stringify(label)}`);
-    const srcs = await es.evaluate(() =>
-      [...document.querySelectorAll("#work img")].map((i) => i.getAttribute("src") || "").filter((s) => s.includes("/media/work/")),
-    );
-    if (!srcs.length) throw new Error("es: no gallery images under #work");
-    const wrong = srcs.filter((s) => /shot-/.test(s) && !/shot-es-v\d+/.test(decodeURIComponent(s)));
-    if (wrong.length) throw new Error(`es: gallery shots not Spanish: ${wrong.slice(0, 3).join(", ")}`);
-    if (!srcs.some((s) => /shot-es-v\d+/.test(decodeURIComponent(s)))) throw new Error(`es: no shot-es-v<n> image in #work (${srcs.slice(0, 3).join(", ")})`);
-    assertNoErrors(errors);
+    await form.locator('button[type="submit"]').click();
+    if ((await form.locator('[aria-invalid="true"]').count()) !== 4) throw new Error("an empty form does not flag its four required boxes");
+    if ((await page.evaluate(() => document.activeElement.getAttribute("name"))) !== "name") throw new Error("focus is not on the first box to fix");
+    await runAxe(page);
+    await form.locator('[name="name"]').fill("Test Person");
+    await form.locator('[name="business"]').fill("Test Shop");
+    await form.locator('[name="phone"]').fill("(312) 555-0142");
+    await form.locator("#enquiry-consent").check();
+    await page.waitForTimeout(3100); // anything faster than three seconds is treated as a bot
+    await form.locator('button[type="submit"]').click();
+    await form.locator(".form-done").waitFor({ state: "visible", timeout: 5000 });
+    if (sent.length !== 1) throw new Error(`${sent.length} submissions, expected 1`);
+    const html = await (await fetch(`${base}/__forms.html`)).text();
+    const known = new Set([...html.matchAll(/name="([^"]+)"/g)].map((m) => m[1]));
+    const extra = [...sent[0].keys()].filter((k) => !known.has(k));
+    if (extra.length) throw new Error(`Netlify's form has no field called ${extra.join(", ")}`);
+    if (!sent[0].get("package") || !sent[0].get("industry") || !sent[0].get("need")) throw new Error("the plan and trade in the link did not reach the form");
+  },
+  // First visit: the language choice appears, works, and never comes back.
+  "site-language": async ({ browser, base }) => {
+    const { page } = await openPage(browser, `${base}/`);
+    const dock = page.locator(".dock-lang");
+    await dock.waitFor({ state: "visible", timeout: 5000 });
+    await runAxe(page);
+    await dock.getByRole("button", { name: "Español" }).click();
+    await page.waitForURL(/\/es\/?$/);
+    await page.goto(`${base}/`, { waitUntil: "load" });
+    await page.waitForURL(/\/es\/?$/, { timeout: 5000 });
+    await page.waitForTimeout(2000);
+    if (await dock.count()) throw new Error("the language choice came back after an answer");
   },
   "sitemap-clean": async ({ base }) => {
     const r = await fetch(`${base}/sitemap.xml`);
     if (r.status !== 200) throw new Error(`/sitemap.xml returned ${r.status}`);
     const xml = await r.text();
     if (!xml.includes("<urlset")) throw new Error("/sitemap.xml is not a urlset");
-    if (xml.includes("/work/")) throw new Error("/sitemap.xml lists a /work/ URL");
-  },
-  // The whole home page, scrolled through so reveal-on-scroll content is visible, in both schemes,
-  // with no axe rule disabled (home-smoke never scrolls).
-  "home-axe-full": async ({ browser, base }) => {
-    for (const lang of ["", "es/"]) {
-      for (const colorScheme of ["light", "dark"]) {
-        const where = `/${lang} ${colorScheme}`;
-        const { page } = await openPage(browser, `${base}/${lang}`, { width: 1280, height: 800, colorScheme });
-        const total = await page.evaluate(() => document.documentElement.scrollHeight);
-        for (let y = 0; y <= total; y += 400) {
-          await page.evaluate((v) => window.scrollTo(0, v), y);
-          await page.waitForTimeout(120);
-        }
-        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-        await page.waitForTimeout(1200);
-        try {
-          await runAxe(page);
-        } catch (e) {
-          throw new Error(`${where}: ${e.message}`);
-        }
-      }
-    }
-  },
-  // ---- "Our work" gallery on the home page (Task 12) ----
-  "gallery-desktop": async ({ browser, base }) => {
-    const { page, errors, cards } = await openGallery(browser, base);
-    const first = cards.nth(0);
-    const second = cards.nth(1);
-    await hoverViewport(page, first);
-    await page.waitForTimeout(1500);
-    const yLive = await shotY(first);
-    if (!(yLive < -1)) throw new Error(`hover: first card's image translateY is ${yLive}, expected negative`);
-    await page.mouse.move(4, 450, { steps: 4 });
-    await page.waitForTimeout(1200);
-    const yBack = await shotY(first);
-    if (Math.abs(yBack) > 1) throw new Error(`leave: translateY is ${yBack} after 1200 ms, expected 0 ± 1`);
-
-    await hoverViewport(page, second);
-    await page.waitForTimeout(800);
-    await second.click();
-    const dialog = page.getByRole("dialog", { name: "Brightline Home", exact: true });
-    await dialog.waitFor({ state: "visible", timeout: 5000 });
-    const inside = () => dialog.evaluate((el) => el.contains(document.activeElement));
-    if (!(await inside())) throw new Error("focus is not inside the preview on open");
-    for (let i = 0; i < 15; i++) {
-      await page.keyboard.press("Tab");
-      if (!(await inside())) throw new Error(`focus left the preview after Tab ${i + 1}`);
-    }
-    await page.keyboard.press("Escape");
-    await dialog.waitFor({ state: "hidden", timeout: 5000 });
-    const back = await second.evaluate((el) => el === document.activeElement);
-    if (!back) throw new Error("focus did not return to the second card after Esc");
-
-    await second.click();
-    await dialog.waitFor({ state: "visible", timeout: 5000 });
-    await page.waitForTimeout(700);
-    await page.mouse.click(8, 8);
-    await dialog.waitFor({ state: "hidden", timeout: 5000 });
-
-    // Closing with the mouse over the card's slot: no tilt and no glide may start during the shrink.
-    await page.waitForTimeout(800);
-    const slot = await second.locator("[data-work-viewport]").boundingBox();
-    await second.click();
-    await dialog.waitFor({ state: "visible", timeout: 5000 });
-    await page.waitForTimeout(700);
-    await page.mouse.move(slot.x + slot.width * 0.8, slot.y + slot.height * 0.2);
-    await page.evaluate(() => {
-      window.__settle = [];
-      const card = document.querySelector('[data-work-card="salon"]');
-      const tilt = card.querySelector("[data-work-tilt]");
-      const shot = card.querySelector("[data-work-shot]");
-      const t0 = performance.now();
-      const tick = () => {
-        window.__settle.push({ t: performance.now() - t0, tilt: getComputedStyle(tilt).transform, y: new DOMMatrix(getComputedStyle(shot).transform).m42 });
-        if (performance.now() - t0 < 330) requestAnimationFrame(tick);
-      };
-      document.addEventListener("keydown", () => requestAnimationFrame(tick), { once: true, capture: true });
-    });
-    await page.keyboard.press("Escape");
-    for (let i = 0; i < 8; i++) {
-      await page.mouse.move(slot.x + slot.width * (0.2 + (i % 4) * 0.2), slot.y + slot.height * (0.25 + (i % 2) * 0.5), { steps: 2 });
-    }
-    await page.waitForTimeout(400);
-    const settle = await page.evaluate(() => window.__settle);
-    if (settle.length < 2) throw new Error(`settle: only ${settle.length} samples`);
-    const tilted = settle.filter((s) => s.tilt !== "none" && !/^matrix\(1, 0, 0, 1, 0, 0\)$/.test(s.tilt));
-    if (tilted.length) throw new Error(`settle: card tilted during the shrink (${tilted[0].tilt} at ${Math.round(tilted[0].t)} ms)`);
-    const moved = settle.filter((s) => Math.abs(s.y - settle[0].y) > 1);
-    if (moved.length) throw new Error(`settle: card image moved during the shrink (${settle[0].y} -> ${moved[0].y} at ${Math.round(moved[0].t)} ms)`);
-    assertNoErrors(errors);
-
-    // "Visit the full demo" from the desktop preview opens the demo at its top.
-    {
-      const v = await openGallery(browser, base);
-      await v.page.waitForTimeout(800);
-      if (!((await v.page.evaluate(() => scrollY)) > 400)) throw new Error("desktop visit: gallery too close to the top to tell");
-      await v.cards.nth(1).click();
-      const d = v.page.getByRole("dialog", { name: "Brightline Home", exact: true });
-      await d.waitFor({ state: "visible", timeout: 5000 });
-      await v.page.waitForTimeout(700);
-      await d.getByRole("link", { name: "Visit the full demo" }).click();
-      await v.page.waitForURL(/\/work\/service\/?$/, { timeout: 10000 });
-      await v.page.locator("[data-demo] h1").waitFor({ state: "visible", timeout: 10000 });
-      await v.page.waitForTimeout(800);
-      const y = await v.page.evaluate(() => scrollY);
-      if (y !== 0) throw new Error(`desktop visit: demo opened at scrollY ${y}, expected 0`);
-      assertNoErrors(v.errors);
-    }
-
-    for (const colorScheme of ["light", "dark"]) {
-      const g = await openGallery(browser, base, { colorScheme });
-      await g.cards.nth(1).click();
-      await g.page.getByRole("dialog", { name: "Brightline Home", exact: true }).waitFor({ state: "visible", timeout: 5000 });
-      await g.page.waitForTimeout(900);
-      try {
-        // Scoped to the gallery + its dialog: the page around it has its own checks (home-smoke).
-        await runAxe(g.page, { include: ["#work", '[role="dialog"]'] });
-      } catch (e) {
-        throw new Error(`${colorScheme}, preview open: ${e.message}`);
-      }
-    }
-  },
-  "gallery-reduced": async ({ browser, base }) => {
-    const { page, errors, cards } = await openGallery(browser, base, { reducedMotion: true });
-    const first = cards.nth(0);
-    await hoverViewport(page, first);
-    await page.waitForTimeout(1500);
-    const y = await shotY(first);
-    if (Math.abs(y) > 0.5) throw new Error(`reduced motion: translateY is ${y} while hovered, expected 0`);
-    await first.click();
-    const dialog = page.getByRole("dialog", { name: "Trueframe Builders", exact: true });
-    await dialog.waitFor({ state: "visible", timeout: 5000 });
-    await page.keyboard.press("Escape");
-    await dialog.waitFor({ state: "hidden", timeout: 5000 });
-    assertNoErrors(errors);
-
-    for (const colorScheme of ["light", "dark"]) {
-      const g = await openGallery(browser, base, { reducedMotion: true, colorScheme });
-      await g.cards.nth(0).click();
-      await g.page.getByRole("dialog", { name: "Trueframe Builders", exact: true }).waitFor({ state: "visible", timeout: 5000 });
-      await g.page.waitForTimeout(500);
-      try {
-        await runAxe(g.page, { include: ["#work", '[role="dialog"]'] });
-      } catch (e) {
-        throw new Error(`reduced ${colorScheme}, preview open: ${e.message}`);
-      }
-    }
-  },
-  // ---- "Our work" gallery on phones (Task 13) ----
-  "gallery-phone": async ({ browser, base }) => {
-    const { page, errors, cards, row } = await openPhoneGallery(browser, base);
-    if (!(await phonePinned(page))) throw new Error("phone: the row's stage is not sticky");
-    // Layout boxes (offsetTop): the off-centre slots are scaled down, which moves their rendered tops.
-    const m = await row.evaluate((el) => ({
-      h: el.getBoundingClientRect().height,
-      w: window.innerWidth,
-      tops: [...el.children].map((li) => li.offsetTop),
-    }));
-    if (!(m.h <= 1.4 * m.w)) throw new Error(`row height ${m.h} > 1.4 × innerWidth (${m.w})`);
-    if (new Set(m.tops).size !== 1) throw new Error(`cards are not on one row: tops ${m.tops.join(", ")}`);
-    const dots = page.locator("#work [data-work-dot]");
-    if ((await dots.count()) !== 6) throw new Error(`expected 6 dots, found ${await dots.count()}`);
-    if ((await dots.nth(0).getAttribute("aria-current")) !== "true") throw new Error("first dot is not aria-current on load");
-    const lit = await page.locator('#work [data-work-dot][aria-current="true"]').count();
-    if (lit !== 1) throw new Error(`${lit} dots are aria-current on load, expected 1`);
-    const early = await page.evaluate(() => performance.getEntriesByType("resource").filter((r) => r.name.includes("-mobile-")).map((r) => r.name));
-    if (early.length) throw new Error(`phone shots requested before any preview opened: ${early.join(", ")}`);
-    if ((await dots.nth(0).getAttribute("aria-label")) !== "Show Trueframe Builders") throw new Error(`dot label is ${await dots.nth(0).getAttribute("aria-label")}`);
-    const dotBox = await dots.nth(0).boundingBox();
-    if (dotBox.width < 24 || dotBox.height < 24) throw new Error(`dot hit area ${dotBox.width}×${dotBox.height} < 24×24`);
-
-    // The active card auto-scrolls while the section is on screen.
-    await page.waitForTimeout(3000);
-    const yAuto = await shotY(cards.nth(0));
-    if (!(yAuto < -1)) throw new Error(`auto: active card translateY is ${yAuto}, expected negative`);
-    if (Math.abs(await shotY(cards.nth(1))) > 0.5) throw new Error("auto: an inactive card is scrolling");
-
-    // Horizontal swipe: never opens, scrolls the page on to the second card.
-    const rb = await row.boundingBox();
-    const sy = rb.y + Math.min(rb.height / 2, 120);
-    await touchDrag(page, { x: 320, y: sy }, { x: 70, y: sy });
-    await page.waitForTimeout(1200);
-    if (await page.getByRole("dialog").count()) throw new Error("swipe opened the preview");
-    if ((await dots.nth(1).getAttribute("aria-current")) !== "true") throw new Error("after swipe the second dot is not aria-current");
-    await page.waitForTimeout(1200);
-    if (Math.abs(await shotY(cards.nth(0))) > 1) throw new Error(`swiped-away card did not rest: ${await shotY(cards.nth(0))}`);
-
-    // Vertical drag over the row still scrolls the page.
-    const before = await page.evaluate(() => window.scrollY);
-    await touchDrag(page, { x: rb.x + rb.width / 2, y: sy + 60 }, { x: rb.x + rb.width / 2, y: sy - 140 });
-    await page.waitForTimeout(600);
-    const after = await page.evaluate(() => window.scrollY);
-    if (!(after > before + 40)) throw new Error(`vertical drag over the row did not scroll the page (${before} -> ${after})`);
-    if (await page.getByRole("dialog").count()) throw new Error("vertical drag opened the preview");
-    await showPhoneCard(page, 1);
-
-    // Tap the centred card: full-screen preview with the CTA on screen.
-    const second = cards.nth(1);
-    const cb = await second.locator("[data-work-viewport]").boundingBox();
-    const yBeforeOpen = await page.evaluate(() => window.scrollY);
-    await page.touchscreen.tap(cb.x + cb.width / 2, cb.y + cb.height / 2);
-    const dialog = page.getByRole("dialog", { name: "Brightline Home", exact: true });
-    await dialog.waitFor({ state: "visible", timeout: 5000 });
-    await page.waitForTimeout(700);
-    const full = await dialog.evaluate((el) => {
-      const r = el.getBoundingClientRect();
-      return { x: r.x, y: r.y, w: r.width, h: r.height, vw: window.innerWidth, vh: window.innerHeight, lock: getComputedStyle(document.body).overflow, pin: getComputedStyle(document.body).position };
-    });
-    if (Math.abs(full.x) > 1 || Math.abs(full.y) > 1 || Math.abs(full.w - full.vw) > 1 || Math.abs(full.h - full.vh) > 1)
-      throw new Error(`preview is not full-screen: ${JSON.stringify(full)}`);
-    if (full.lock !== "hidden") throw new Error(`body scroll not locked (overflow ${full.lock})`);
-    if (full.pin !== "fixed") throw new Error(`body not pinned for iOS (position ${full.pin})`);
-    const shotInfo = await dialog.locator('[role="region"] img').evaluate(async (img) => {
-      await img.decode().catch(() => null);
-      return { src: img.currentSrc || img.src, nw: img.naturalWidth, w: img.getBoundingClientRect().width, vw: window.innerWidth };
-    });
-    if (!/shot-en-mobile-v\d+\.jpg$/.test(shotInfo.src)) throw new Error(`phone preview shows ${shotInfo.src}, expected the mobile shot`);
-    if (shotInfo.nw !== 780 || Math.abs(shotInfo.w - shotInfo.vw) > 1) throw new Error(`phone shot ${shotInfo.nw}px natural, ${shotInfo.w}px shown (viewport ${shotInfo.vw})`);
-    const visit = dialog.getByRole("link", { name: "Visit the full demo" });
-    const vb = await visit.boundingBox();
-    if (!vb || vb.y < 0 || vb.y + vb.height > full.vh) throw new Error(`"Visit the full demo" is not on screen: ${JSON.stringify(vb)}`);
-    await dialog.getByRole("button", { name: "Close preview" }).click();
-    await dialog.waitFor({ state: "hidden", timeout: 5000 });
-    const yAfterClose = await page.evaluate(() => window.scrollY);
-    if (Math.abs(yAfterClose - yBeforeOpen) > 1) throw new Error(`page scroll not restored after close (${yBeforeOpen} -> ${yAfterClose})`);
-    if (await page.evaluate(() => getComputedStyle(document.body).position) !== "static") throw new Error("body still pinned after close");
-
-    // Dots scroll the page to their card's hold: the row brings it to the centre.
-    await dots.nth(3).click();
-    await page.waitForTimeout(1800);
-    if ((await dots.nth(3).getAttribute("aria-current")) !== "true") throw new Error("tapping dot 4 did not make it current");
-    const centred = await offCentre(cards.nth(3));
-    if (centred > 2) throw new Error(`dot 4: card is ${centred}px off centre`);
-
-    // Keyboard still opens the focused card.
-    await cards.nth(3).focus();
-    await page.keyboard.press("Enter");
-    const kd = page.getByRole("dialog", { name: "Ironside Barber Co.", exact: true });
-    await kd.waitFor({ state: "visible", timeout: 5000 });
-    await page.keyboard.press("Escape");
-    await kd.waitFor({ state: "hidden", timeout: 5000 });
-
-    // Leaving the section stops the loop and rests the card.
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await page.waitForTimeout(1200);
-    if (Math.abs(await shotY(cards.nth(3))) > 1) throw new Error(`off screen: active card translateY ${await shotY(cards.nth(3))}`);
-    assertNoErrors(errors);
-
-    // Scrolling down walks the pinned row through every card, in order, while the stage holds still on
-    // screen (clear of the nav, nothing cut off at the bottom); then the page carries on past it.
-    {
-      const w = await openPhoneGallery(browser, base);
-      const nav = await w.page.evaluate(() => {
-        const rail = document.querySelector("[data-nav-rail]");
-        const el = rail && rail.offsetParent !== null ? rail : document.querySelector("header");
-        return el.getBoundingClientRect().bottom;
-      });
-      const stageBox = () =>
-        w.page.locator("[data-work-stage]").evaluate((el) => {
-          const r = el.getBoundingClientRect();
-          return { top: Math.round(r.top), bottom: Math.round(r.bottom), vh: window.innerHeight };
-        });
-      const first = await stageBox();
-      if (first.top < nav - 1 || first.bottom > first.vh + 1) throw new Error(`pinned stage ${first.top}..${first.bottom} not on screen under the nav (${nav}..${first.vh})`);
-      const wdots = w.page.locator("#work [data-work-dot]");
-      for (let i = 0; i < 6; i++) {
-        // Halfway into the glide before card i, then its hold.
-        if (i > 0) {
-          const from = await phoneCardY(w.page, i - 1);
-          const to = await phoneCardY(w.page, i);
-          await w.page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), Math.round((from + to) / 2));
-          await w.page.waitForTimeout(700);
-          const mid = await stageBox();
-          if (mid.top !== first.top) throw new Error(`between cards ${i} and ${i + 1}: stage moved (${first.top} -> ${mid.top})`);
-          const gap = await offCentre(w.cards.nth(i));
-          if (!(gap > 20)) throw new Error(`between cards ${i} and ${i + 1}: card ${i + 1} already centred (glide has no travel)`);
-        }
-        await showPhoneCard(w.page, i);
-        const at = await stageBox();
-        // ±1 px: reaching the last card unpins the row at rest, and the scroll that keeps it in place rounds.
-        if (Math.abs(at.top - first.top) > 1) throw new Error(`card ${i + 1}: stage moved (${first.top} -> ${at.top})`);
-        const off = await offCentre(w.cards.nth(i));
-        if (off > 2) throw new Error(`card ${i + 1}: ${off}px off centre at its hold`);
-        if ((await wdots.nth(i).getAttribute("aria-current")) !== "true") throw new Error(`card ${i + 1}: its dot is not aria-current`);
-      }
-
-      // Seen all six: at rest, the row unpins for the rest of the visit. Nothing on screen moved (checked
-      // above), and going back up is just the section again, not another walk through the runway.
-      const un = await w.page.evaluate(() => {
-        const stage = document.querySelector("[data-work-stage]");
-        return {
-          seen: document.documentElement.hasAttribute("data-work-seen"),
-          stored: sessionStorage.getItem("serma-work-seen"),
-          pos: getComputedStyle(stage).position,
-          spacer: getComputedStyle(document.querySelector("[data-work-spacer]")).display,
-          back: window.scrollY - (document.getElementById("work").getBoundingClientRect().top + window.scrollY),
-          vh: window.innerHeight,
-        };
-      });
-      if (!un.seen || un.stored !== "1") throw new Error(`last card: row not marked seen (attr ${un.seen}, stored ${un.stored})`);
-      if (un.pos === "sticky" || un.spacer !== "none") throw new Error(`last card: row still pinned (${un.pos}, spacer ${un.spacer})`);
-      if (!(un.back < un.vh)) throw new Error(`last card: ${un.back}px of scroll back to the section top, expected under one screen (${un.vh})`);
-
-      // Unpinned, a sideways swipe or a dot steps the row itself; the page stays put.
-      const yFree = await w.page.evaluate(() => window.scrollY);
-      const wb = await w.row.boundingBox();
-      const wy = wb.y + Math.min(wb.height / 2, 120);
-      await touchDrag(w.page, { x: 70, y: wy }, { x: 320, y: wy });
-      await w.page.waitForTimeout(1000);
-      if ((await wdots.nth(4).getAttribute("aria-current")) !== "true") throw new Error("unpinned: swipe right from the last card did not step back to card 5");
-      await wdots.nth(1).evaluate((el) => el.click());
-      await w.page.waitForTimeout(1000);
-      if ((await wdots.nth(1).getAttribute("aria-current")) !== "true") throw new Error("unpinned: dot 2 did not make it current");
-      if ((await offCentre(w.cards.nth(1))) > 2) throw new Error("unpinned: dot 2 did not centre card 2");
-      const yAfter = await w.page.evaluate(() => window.scrollY);
-      if (Math.abs(yAfter - yFree) > 1) throw new Error(`unpinned: stepping the row scrolled the page (${yFree} -> ${yAfter})`);
-
-      // A reload in the same visit lays the row out unpinned before any script of ours runs.
-      await w.page.reload({ waitUntil: "domcontentloaded" });
-      const early = await w.page.evaluate(() => ({
-        seen: document.documentElement.hasAttribute("data-work-seen"),
-        pos: getComputedStyle(document.querySelector("[data-work-stage]")).position,
-      }));
-      if (!early.seen || early.pos === "sticky") throw new Error(`reload: row pinned again (attr ${early.seen}, ${early.pos})`);
-      assertNoErrors(w.errors);
-    }
-
-    // Scrolling straight past (a fling, or a nav jump) counts too; the row then waits on the first site.
-    {
-      const f = await openPhoneGallery(browser, base);
-      const past = (await phoneCardY(f.page, 5)) + 900;
-      await f.page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), past);
-      await f.page.waitForTimeout(80);
-      const anchor = () => f.page.evaluate(() => Math.round(document.getElementById("compare").getBoundingClientRect().top));
-      const before = await anchor();
-      await f.page.waitForTimeout(700);
-      if (!(await f.page.evaluate(() => document.documentElement.hasAttribute("data-work-seen")))) throw new Error("scrolled past: row not marked seen");
-      const after = await anchor();
-      if (Math.abs(after - before) > 1) throw new Error(`scrolled past: the page jumped when the row unpinned (${before} -> ${after})`);
-      await f.cards.nth(0).evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
-      await f.page.waitForTimeout(500);
-      if ((await offCentre(f.cards.nth(0))) > 2) throw new Error("scrolled past: back at the gallery, card 1 is not centred");
-      assertNoErrors(f.errors);
-    }
-
-    await phoneVisitLandsAtTop(browser, base, { reducedMotion: false });
-    await phoneVisitLandsAtTop(browser, base, { reducedMotion: true });
-
-    for (const width of [360, 390, 430]) {
-      const g = await openPhoneGallery(browser, base, { width, height: 800 });
-      const o = await g.page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }));
-      if (o.sw > o.iw) throw new Error(`${width}px: page overflows horizontally (scrollWidth ${o.sw} > ${o.iw})`);
-    }
-    for (const colorScheme of ["light", "dark"]) {
-      const g = await openPhoneGallery(browser, base, { colorScheme });
-      try {
-        await runAxe(g.page, { include: ["#work"] });
-      } catch (e) {
-        throw new Error(`phone ${colorScheme}: ${e.message}`);
-      }
-      const c = await g.cards.nth(0).locator("[data-work-viewport]").boundingBox();
-      await g.page.touchscreen.tap(c.x + c.width / 2, c.y + c.height / 2);
-      await g.page.getByRole("dialog", { name: "Trueframe Builders", exact: true }).waitFor({ state: "visible", timeout: 5000 });
-      await g.page.waitForTimeout(900);
-      try {
-        await runAxe(g.page, { include: ["#work", '[role="dialog"]'] });
-      } catch (e) {
-        throw new Error(`phone ${colorScheme}, preview open: ${e.message}`);
-      }
-    }
-  },
-  "gallery-phone-paused": async ({ browser, base }) => {
-    const { page, errors, cards } = await openPhoneGallery(browser, base);
-    await page.waitForTimeout(3000);
-    if (!(await shotY(cards.nth(0)) < -1)) throw new Error("auto-scroll was not running before Pause");
-    const pause = page.getByRole("button", { name: "Pause animations", exact: true });
-    await pause.click();
-    const yNow = await shotY(cards.nth(0));
-    if (Math.abs(yNow) > 0.5) throw new Error(`Pause: translateY ${yNow} right after pausing, expected 0`);
-    await page.locator("#work").scrollIntoViewIfNeeded();
-    await page.waitForTimeout(3000);
-    const y = await shotY(cards.nth(0));
-    if (Math.abs(y) > 0.5) throw new Error(`paused: active card translateY is ${y} after 3 s, expected 0`);
-    await page.getByRole("button", { name: "Play animations", exact: true }).click();
-    await showPhoneCard(page, 0);
-    await page.waitForTimeout(2100);
-    if (!(await shotY(cards.nth(0)) < -1)) throw new Error("auto-scroll did not resume after unpausing");
-    assertNoErrors(errors);
-  },
-  // Phones that can't pin the row (reduced motion; a short landscape screen) stack all six cards instead.
-  "gallery-phone-stacked": async ({ browser, base }) => {
-    for (const [where, opts] of [
-      ["reduced motion", { reducedMotion: true }],
-      ["landscape 667x375", { width: 667, height: 375 }],
-    ]) {
-      const { page, errors, cards, row } = await openPhoneGallery(browser, base, opts);
-      if (await phonePinned(page)) throw new Error(`${where}: the row is pinned`);
-      const m = await row.evaluate((el) => ({
-        tops: [...el.children].map((li) => li.offsetTop),
-        spacer: getComputedStyle(document.querySelector("[data-work-spacer]")).display,
-        dots: getComputedStyle(document.querySelector("#work [data-work-dot]").parentElement).display,
-        sw: document.documentElement.scrollWidth,
-        iw: window.innerWidth,
-      }));
-      if (!m.tops.every((t, i) => i === 0 || t > m.tops[i - 1])) throw new Error(`${where}: cards are not stacked (tops ${m.tops.join(", ")})`);
-      if (m.spacer !== "none") throw new Error(`${where}: the pin's spacer is displayed`);
-      if (m.dots !== "none") throw new Error(`${where}: the dots are displayed`);
-      if (m.sw > m.iw) throw new Error(`${where}: page overflows horizontally (${m.sw} > ${m.iw})`);
-      for (let i = 0; i < 6; i++) {
-        if ((await offCentre(cards.nth(i))) > 2) throw new Error(`${where}: card ${i + 1} is not centred`);
-      }
-      await page.waitForTimeout(2500);
-      if (Math.abs(await shotY(cards.nth(0))) > 0.5) throw new Error(`${where}: a stacked card auto-scrolls`);
-      await runAxe(page, { include: ["#work"] });
-      assertNoErrors(errors);
-    }
+    if (/\/work\/[a-z]/.test(xml)) throw new Error("/sitemap.xml lists an example site");
   },
   "demo:barbershop": ({ browser, base }) => demoCheck(browser, base, "barbershop"),
   "demo:beauty": ({ browser, base }) => demoCheck(browser, base, "beauty", { restCheck: beautyWindowsOpen }),
@@ -1149,7 +684,7 @@ const CHECKS = {
     const book = page.locator("[data-book]").first();
     await book.scrollIntoViewIfNeeded();
     await book.click();
-    const dialog = page.getByRole("dialog", { name: "This is a demo" });
+    const dialog = page.getByRole("dialog", { name: "Book a chair" });
     await dialog.waitFor({ state: "visible", timeout: 5000 });
     const inside = () => dialog.evaluate((el) => el.contains(document.activeElement));
     if (!(await inside())) throw new Error("focus is not inside the dialog on open");
@@ -1166,7 +701,7 @@ const CHECKS = {
     for (const colorScheme of ["light", "dark"]) {
       const { page: p } = await openPage(browser, `${base}/work/barbershop/`, { colorScheme });
       await p.locator("[data-book]").first().click();
-      await p.getByRole("dialog", { name: "This is a demo" }).waitFor({ state: "visible", timeout: 5000 });
+      await p.getByRole("dialog", { name: "Book a chair" }).waitFor({ state: "visible", timeout: 5000 });
       await p.waitForTimeout(400);
       await runAxe(p, { disableRules: ["region"] });
     }

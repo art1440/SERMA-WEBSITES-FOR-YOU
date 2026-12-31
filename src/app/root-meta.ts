@@ -3,17 +3,21 @@ import { BASE_PATH } from "@/lib/asset";
 
 const siteUrl = process.env.SITE_URL ?? "https://sermawebdesign.com";
 
+const HEADLINE = "You run the business. We build the site & run the systems.";
 const SITE_DESCRIPTION =
-  "More customers and more money on autopilot. Website, Google Maps, AI search, missed-call text-back, 5-star reviews, and repeat-client reminders — handled for you.";
+  "You run the business. We build the site and run the systems: Google Maps, missed-call texts, reviews, reminders, offers and rewards.";
+
+/** Made by scripts/make-site-share.mjs. */
+const SHARE = `${BASE_PATH}/media/site/share-en-v1.jpg`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "SermaWebDesign — You manage the business. We manage the systems.",
-    template: "%s — SermaWebDesign",
+    default: `Serma: ${HEADLINE}`,
+    template: "%s | Serma",
   },
   description: SITE_DESCRIPTION,
-  // Home page defaults; /es sets its own, and the legal pages override with their canonical only.
+  // Defaults for the example sites and /admin, which set their own title and noindex. The main site uses lib/site/meta.ts.
   alternates: {
     canonical: `${BASE_PATH}/`,
     languages: {
@@ -25,20 +29,17 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "SermaWebDesign",
-    title: "You manage the business. We manage the systems.",
-    description:
-      "More customers and more money on autopilot. Website, Google Maps, AI search, missed-call text-back, 5-star reviews, and repeat-client reminders — handled for you.",
-    // Stable URL. The generator lives in src/app/og-image.tsx; the static build also
-    // copies its output to /opengraph-image (see scripts/stabilize-og.mjs).
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SERMA — You manage the business. We manage the systems." }],
+    title: HEADLINE,
+    description: SITE_DESCRIPTION,
+    images: [{ url: SHARE, width: 1200, height: 630, alt: `Serma. ${HEADLINE}` }],
     locale: "en_US",
     alternateLocale: ["es_US"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "You manage the business. We manage the systems.",
-    description: "More customers and more money on autopilot. Website, Google Maps, AI search, missed-call text-back, 5-star reviews, and repeat-client reminders — handled for you.",
-    images: ["/opengraph-image"],
+    title: HEADLINE,
+    description: SITE_DESCRIPTION,
+    images: [SHARE],
   },
   robots: { index: true, follow: true },
   referrer: "strict-origin-when-cross-origin",
