@@ -2,19 +2,24 @@
 
 import { X } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { LANG_DOCK, UI } from "@/content/site/common";
 import type { Locale } from "@/i18n/types";
 import { asset } from "@/lib/asset";
 import { readLangPref, writeLangPref } from "@/lib/langPref";
-import { mirror } from "@/lib/site/routes";
+import { carried, mirror } from "@/lib/site/routes";
 
-/** Opens this page in the other language and remembers the choice on this device. */
+/** Opens this page in the other language, with its plan, fee or section, and remembers the choice on this device. */
 export function LanguageLink({ locale, href, className }: { locale: Locale; href: string; className?: string }) {
   const other: Locale = locale === "es" ? "en" : "es";
+  const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    writeLangPref(other);
+    // Read at the click: the query and hash are not in the static HTML and can change without a render.
+    e.currentTarget.href = asset(href) + carried(window.location);
+  };
   return (
     // A plain <a>: the two languages have separate document shells, so this is always a full page load.
-    <a href={asset(href)} hrefLang={other} lang={other} aria-label={UI.switchAria[locale]} className={className} onClick={() => writeLangPref(other)}>
+    <a href={asset(href)} hrefLang={other} lang={other} aria-label={UI.switchAria[locale]} className={className} onClick={onClick}>
       {UI.switchTo[locale]}
     </a>
   );
@@ -37,7 +42,7 @@ export function LanguageDock({ locale }: { locale: Locale }) {
   const pick = (l: Locale) => {
     writeLangPref(l);
     if (l !== locale) {
-      window.location.assign(asset(mirror(pathname)));
+      window.location.assign(asset(mirror(pathname)) + carried(window.location));
       return;
     }
     setState("out");

@@ -15,6 +15,17 @@ export function mirror(pathname: string): string {
   return p === "/" ? "/es/" : `/es${p}/`;
 }
 
+/**
+ * What the current address carries after its path: a quoted fee, a plan, a section. Added when the
+ * language changes. `lang` is dropped, or the new page would send the visitor straight back.
+ */
+export function carried({ search, hash }: { search: string; hash: string }): string {
+  const q = new URLSearchParams(search);
+  q.delete("lang");
+  const s = q.toString();
+  return `${s ? `?${s}` : ""}${hash}`;
+}
+
 /** Path without the language prefix or trailing slash: "/es/pricing/" → "/pricing". */
 export function neutral(pathname: string): string {
   const p = pathname.replace(/\/+$/, "") || "/";

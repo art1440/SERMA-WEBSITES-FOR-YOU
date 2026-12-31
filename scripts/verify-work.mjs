@@ -612,6 +612,33 @@ const CHECKS = {
     const extra = [...sent[0].keys()].filter((k) => !known.has(k));
     if (extra.length) throw new Error(`Netlify's form has no field called ${extra.join(", ")}`);
     if (!sent[0].get("package") || !sent[0].get("industry") || !sent[0].get("need")) throw new Error("the plan and trade in the link did not reach the form");
+
+    // The longest plan the builder can make (Spanish, every extra, six sites, two years paid yearly, a quoted fee) arrives whole.
+    const { page: big } = await openPage(browser, `${base}/es/pricing/?fee=50000#build`);
+    let got = null;
+    await big.route("**/__forms.html", (r) => {
+      got = new URLSearchParams(r.request().postData());
+      return r.fulfill({ status: 200, body: "" });
+    });
+    const build = big.locator("#build");
+    for (const box of await build.locator(".picks input:not(:disabled)").all()) await box.check({ force: true });
+    const add = build.getByRole("button", { name: "Agregar un sitio" });
+    while (await add.isEnabled()) await add.click();
+    for (const site of await build.locator('.build-sites ~ .seg input[value="partner"]').all()) await site.check({ force: true });
+    await build.locator('input[value="24"]').check({ force: true });
+    await build.locator('.pick:not(.picks .pick) input').check({ force: true });
+    await build.locator('a[href="#enquiry-form"]').click();
+    const f = big.locator("#enquiry-form");
+    const typed = await f.locator('[name="need"]').inputValue();
+    if (typed.length < 1040 || !/Total del primer año: [^ ]+\.$/.test(typed)) throw new Error(`the builder wrote an unexpected summary: ${typed.slice(-80)}`);
+    await f.locator('[name="name"]').fill("Persona Prueba");
+    await f.locator('[name="business"]').fill("Taller Prueba");
+    await f.locator('[name="phone"]').fill("(312) 555-0142");
+    await f.locator("#enquiry-consent").check();
+    await big.waitForTimeout(3100);
+    await f.locator('button[type="submit"]').click();
+    await f.locator(".form-done").waitFor({ state: "visible", timeout: 5000 });
+    if (got?.get("need") !== typed) throw new Error(`the plan summary was cut from ${typed.length} to ${got?.get("need")?.length} characters`);
   },
   // First visit: the language choice appears, works, and never comes back.
   "site-language": async ({ browser, base }) => {
@@ -625,6 +652,18 @@ const CHECKS = {
     await page.waitForURL(/\/es\/?$/, { timeout: 5000 });
     await page.waitForTimeout(2000);
     if (await dock.count()) throw new Error("the language choice came back after an answer");
+
+    // Switching keeps what the link carried: a quoted fee, a plan, a section.
+    const at = (p) => p.evaluate(() => location.pathname.replace(/\/$/, "") + location.search + location.hash);
+    const { page: quoted } = await openPage(browser, `${base}/pricing/?fee=1500#build`);
+    await quoted.locator("header .head-side a[hreflang]").click();
+    await quoted.waitForURL(/\/es\/pricing/);
+    if ((await at(quoted)) !== "/es/pricing?fee=1500#build") throw new Error(`the language link opened ${await at(quoted)}`);
+
+    const { page: planned } = await openPage(browser, `${base}/contact/?plan=partner&trade=auto-shops`);
+    await planned.locator(".dock-lang").getByRole("button", { name: "Español" }).click();
+    await planned.waitForURL(/\/es\/contact/);
+    if ((await at(planned)) !== "/es/contact?plan=partner&trade=auto-shops") throw new Error(`the first-visit choice opened ${await at(planned)}`);
   },
   "sitemap-clean": async ({ base }) => {
     const r = await fetch(`${base}/sitemap.xml`);

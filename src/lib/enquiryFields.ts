@@ -1,5 +1,8 @@
-/** Field limits (also enforced in the browser with maxLength). */
-export const MAX = { name: 80, business: 120, phone: 25, need: 1000 } as const;
+/**
+ * Field limits (also enforced in the browser with maxLength). `need` has to hold the longest plan the
+ * builder can write (about 1,050 characters in Spanish) plus whatever the visitor adds to it.
+ */
+export const MAX = { name: 80, business: 120, phone: 25, need: 2000 } as const;
 /** A real person takes longer than this to fill the boxes; faster submissions are bots. */
 export const MIN_FILL_MS = 3000;
 
