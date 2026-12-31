@@ -664,6 +664,39 @@ const CHECKS = {
     await planned.locator(".dock-lang").getByRole("button", { name: "Español" }).click();
     await planned.waitForURL(/\/es\/contact/);
     if ((await at(planned)) !== "/es/contact?plan=partner&trade=auto-shops") throw new Error(`the first-visit choice opened ${await at(planned)}`);
+
+    // The same in a new tab, and the home page does not send that tab back to the old language.
+    for (const [from, want] of [["/pricing/?fee=1500#build", "/es/pricing?fee=1500#build"], ["/?lang=en", "/es"]]) {
+      const { page: tabbed } = await openPage(browser, `${base}${from}`);
+      const [tab] = await Promise.all([tabbed.context().waitForEvent("page"), tabbed.locator("header .head-side a[hreflang]").click({ button: "middle" })]);
+      await tab.waitForLoadState("load");
+      if ((await at(tab)) !== want) throw new Error(`the language link opened ${await at(tab)} in a new tab, expected ${want}`);
+    }
+
+    // A crafted address must not turn the language change into a way off this site. Next's own server tidies
+    // double slashes, so the not-found page is served here the way a static host would serve it.
+    const lost = await (await fetch(`${base}/es/nope/`)).text();
+    const ctx = await browser.newContext();
+    const trap = await ctx.newPage();
+    const left = [];
+    await trap.route("**/*", (r) => {
+      const u = new URL(r.request().url());
+      if (u.origin !== new URL(base).origin) {
+        left.push(u.href);
+        return r.abort();
+      }
+      return u.pathname.startsWith("/es//") ? r.fulfill({ status: 404, contentType: "text/html", body: lost }) : r.continue();
+    });
+    await trap.goto(`${base}/es//example.com/?lang=en`, { waitUntil: "load" }).catch(() => {});
+    await trap.waitForTimeout(500);
+    if (left.length) throw new Error(`a crafted link leaves the site for ${left[0]}`);
+    await trap.goto(`${base}/es//example.com/`, { waitUntil: "load" });
+    const link = trap.locator("header .head-side a[hreflang]");
+    if (await link.count()) {
+      const host = await link.evaluate((a) => a.host);
+      if (host !== new URL(base).host) throw new Error(`the language link on a crafted address points at ${host}`);
+    }
+    await ctx.close();
   },
   "sitemap-clean": async ({ base }) => {
     const r = await fetch(`${base}/sitemap.xml`);

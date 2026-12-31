@@ -11,7 +11,8 @@ export function to(locale: Locale, path: string): string {
 export function mirror(pathname: string): string {
   const p = pathname.replace(/\/+$/, "") || "/";
   if (p === "/es") return "/";
-  if (p.startsWith("/es/")) return `${p.slice(3)}/`;
+  // One leading slash only: "//other.site/" would be an address on another site.
+  if (p.startsWith("/es/")) return `${p.slice(3).replace(/^\/+/, "/")}/`;
   return p === "/" ? "/es/" : `/es${p}/`;
 }
 

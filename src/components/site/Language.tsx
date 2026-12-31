@@ -2,7 +2,7 @@
 
 import { X } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type MouseEvent } from "react";
+import { useEffect, useState, type SyntheticEvent } from "react";
 import { LANG_DOCK, UI } from "@/content/site/common";
 import type { Locale } from "@/i18n/types";
 import { asset } from "@/lib/asset";
@@ -12,14 +12,29 @@ import { carried, mirror } from "@/lib/site/routes";
 /** Opens this page in the other language, with its plan, fee or section, and remembers the choice on this device. */
 export function LanguageLink({ locale, href, className }: { locale: Locale; href: string; className?: string }) {
   const other: Locale = locale === "es" ? "en" : "es";
-  const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
-    writeLangPref(other);
-    // Read at the click: the query and hash are not in the static HTML and can change without a render.
+  // Read when the link is used: the query and hash are not in the static HTML and can change without a render.
+  const aim = (e: SyntheticEvent<HTMLAnchorElement>) => {
     e.currentTarget.href = asset(href) + carried(window.location);
   };
   return (
     // A plain <a>: the two languages have separate document shells, so this is always a full page load.
-    <a href={asset(href)} hrefLang={other} lang={other} aria-label={UI.switchAria[locale]} className={className} onClick={onClick}>
+    <a
+      href={asset(href)}
+      hrefLang={other}
+      lang={other}
+      aria-label={UI.switchAria[locale]}
+      className={className}
+      onPointerDown={aim}
+      onFocus={aim}
+      onClick={(e) => {
+        aim(e);
+        writeLangPref(other);
+      }}
+      // Middle click: the new tab reads the stored choice, so it has to be stored first.
+      onAuxClick={(e) => {
+        if (e.button === 1) writeLangPref(other);
+      }}
+    >
       {UI.switchTo[locale]}
     </a>
   );
