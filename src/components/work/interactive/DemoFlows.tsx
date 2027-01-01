@@ -190,15 +190,21 @@ function RestaurantFlow() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [done, setDone] = useState(false);
+  const [cook, setCook] = useState<string | null>(null);
   const dish = items.find((i) => i.id === picked) ?? items[0];
+  const cooked = dish?.id === "ribeye" ? restaurant.doneness.levels.find((l) => l.id === cook) : undefined;
 
   useEffect(() => {
     if (!bookingOpen) return;
-    const next = bookingIntent === "table" || bookingIntent === "catering" || bookingIntent === "pickup" ? bookingIntent : "pickup";
+    // "table", "room", "catering", "pickup", or a dish already chosen on the page: "dish=ribeye&cook=rare".
+    const want = new URLSearchParams(bookingIntent ?? "");
+    const next = bookingIntent === "room" ? "table" : bookingIntent === "table" || bookingIntent === "catering" ? bookingIntent : "pickup";
     setMode(next);
     setDone(false);
+    setParty(bookingIntent === "room" ? "16" : "2");
+    setCook(want.get("cook"));
     const list = next === "catering" ? cateringItems : pickupItems;
-    setPicked(list[0]?.id ?? "");
+    setPicked(list.find((i) => i.id === want.get("dish"))?.id ?? list[0]?.id ?? "");
   }, [bookingOpen, bookingIntent, cateringItems, pickupItems]);
 
   const resetClose = () => {
@@ -222,7 +228,7 @@ function RestaurantFlow() {
               ? locale === "es"
                 ? `Mesa para ${party}`
                 : `Table for ${party}`
-              : `${mode === "catering" ? (locale === "es" ? "Catering" : "Catering") : locale === "es" ? "Para recoger" : "Pickup"} · ${dish ? L(dish.name) : ""}`,
+              : `${mode === "catering" ? (locale === "es" ? "Catering" : "Catering") : locale === "es" ? "Para recoger" : "Pickup"} · ${dish ? L(dish.name) : ""}${cooked ? `, ${L(cooked.name).toLowerCase()}` : ""}`,
             name || (locale === "es" ? "Sin nombre" : "No name given"),
             phone || restaurant.phone,
           ]}
@@ -255,7 +261,7 @@ function RestaurantFlow() {
           {mode === "table" ? (
             <Field theme={theme} label={locale === "es" ? "Personas" : "Party size"}>
               <select className={fieldClass(theme)} value={party} onChange={(e) => setParty(e.target.value)}>
-                {["2", "3", "4", "5", "6", "8"].map((n) => (
+                {["2", "3", "4", "5", "6", "8", "10", "16", "24"].map((n) => (
                   <option key={n} value={n}>
                     {n}
                   </option>
@@ -268,7 +274,7 @@ function RestaurantFlow() {
               {items.map((item) => (
                 <Choice key={item.id} theme={theme} selected={picked === item.id} onClick={() => setPicked(item.id)}>
                   <span className="flex justify-between gap-3 font-semibold">
-                    <span>{L(item.name)}</span>
+                    <span>{`${L(item.name)}${cooked && item.id === picked ? `, ${L(cooked.name).toLowerCase()}` : ""}`}</span>
                     <span>${item.price}</span>
                   </span>
                 </Choice>
@@ -302,11 +308,17 @@ function QuoteFlow({
   sentTitle: string;
 }) {
   const { locale } = useLanguage();
-  const { bookingOpen, closeBooking } = useDemoBookingState();
+  const { bookingOpen, bookingIntent, closeBooking } = useDemoBookingState();
   const [step, setStep] = useState(0);
   const [type, setType] = useState(types[0]?.id ?? "");
   const [place, setPlace] = useState("");
   const [phone, setPhone] = useState("");
+  // "type=baths": the job the visitor already picked on the page.
+  const ids = types.map((t) => t.id).join();
+  useEffect(() => {
+    const want = new URLSearchParams(bookingIntent ?? "").get("type");
+    if (bookingOpen && want && ids.split(",").includes(want)) setType(want);
+  }, [bookingOpen, bookingIntent, ids]);
   const chosen = types.find((t) => t.id === type)?.label ?? "";
 
   const resetClose = () => {
@@ -351,22 +363,22 @@ function QuoteFlow({
 
 const STICKY: Record<DemoId, string> = {
   barbershop: "border-[#F3EBDE]/15 bg-[#14110F] text-[#F3EBDE]",
-  salon: "border-[#3B1F2B]/10 bg-[#F6E9EA] text-[#3B1F2B]",
-  beauty: "border-[#E8EFE9]/10 bg-[#1E2A24] text-[#E8EFE9]",
-  restaurant: "border-[#F7E4CF]/10 bg-[#2A0F0C] text-[#F7E4CF]",
-  contractor: "border-[#9BB8E0]/25 bg-[#0F2440] text-[#E9F0FA]",
-  service: "border-[#0C3A36]/10 bg-[#EAF6F4] text-[#0C3A36]",
+  salon: "border-[#1C1413]/15 bg-[#E9E5E0] text-[#1C1413]",
+  beauty: "border-[#FBEEE2]/15 bg-[#07160F] text-[#FBEEE2]",
+  restaurant: "border-[#F7EBDD]/15 bg-[#0D0908] text-[#F7EBDD]",
+  contractor: "border-white/15 bg-[#14241C] text-[#F8F6F1]",
+  service: "border-white/15 bg-[#071519] text-[#F2F6F6]",
   foodtruck: "border-[#1C0D12]/15 bg-[#FFF1D8] text-[#1C0D12]",
   auto: "border-white/15 bg-[#15171A] text-[#FBFBFA]",
 };
 
 const STICKY_PRIMARY: Record<DemoId, string> = {
   barbershop: "bg-[#FFD59A] text-[#14110F]",
-  salon: "bg-[#9B4A6B] text-[#F6E9EA]",
-  beauty: "bg-[#9CC5A6] text-[#1E2A24]",
-  restaurant: "bg-[#E0902F] text-[#2A0F0C]",
-  contractor: "bg-[#FF7A1A] text-[#0F2440]",
-  service: "bg-[#FFD23F] text-[#0C3A36]",
+  salon: "bg-[#1C1413] text-[#E9E5E0]",
+  beauty: "bg-[#EFCDB4] text-[#07160F]",
+  restaurant: "bg-[#FF6A2B] text-[#120B09]",
+  contractor: "bg-[#F1571F] text-[#1E211E]",
+  service: "bg-[#FFC34D] text-[#0B1F24]",
   foodtruck: "bg-[#1C0D12] text-[#FFF1D8]",
   auto: "bg-[#CF1F1A] text-white",
 };

@@ -1,0 +1,593 @@
+/* Brightline Home. Dusk blue, one light bulb, and a page that is dark until the power is on. */
+[data-demo="service"] {
+  --night: #0b1f24;
+  --night-2: #071519;
+  --bulb: #ffc34d;
+  --day: #e9eff0;
+  --out: cubic-bezier(0.22, 1, 0.36, 1);
+  --inout: cubic-bezier(0.65, 0, 0.2, 1);
+  --gut: clamp(1rem, 4vw, 3.5rem);
+  background: var(--night-2);
+}
+html:has([data-demo="service"]) {
+  background: #071519;
+}
+[data-demo="service"] ::selection {
+  background: var(--bulb);
+  color: var(--night);
+}
+.bl {
+  --bg: var(--night);
+  --fg: #f2f6f6;
+  --fg-2: #a9bec3;
+  --line: rgb(242 246 246 / 0.2);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color-scheme: dark;
+  transition: background-color 500ms ease, color 300ms ease;
+}
+.bl[data-power="true"] {
+  --bg: var(--day);
+  --fg: var(--night);
+  --fg-2: #43595f;
+  --line: rgb(11 31 36 / 0.22);
+  color-scheme: light;
+}
+.bl :is(a, button):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.bl-wrap {
+  width: 100%;
+  max-width: 94rem;
+  margin-inline: auto;
+  padding-inline: var(--gut);
+}
+.bl-d {
+  font-family: var(--demo-display);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.bl-h2 {
+  font-size: clamp(2.9rem, 7.4vw, 7.5rem);
+}
+.bl-lead {
+  max-width: 36ch;
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+.bl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding-inline: 1.7rem;
+  border-radius: 0.6rem;
+  background: var(--bulb);
+  color: var(--night);
+  font-weight: 700;
+  transition: background-color 180ms ease, transform 160ms var(--out);
+}
+.bl-btn:active {
+  transform: scale(0.97);
+}
+
+/* ---------------------------------------------------------------- Header */
+.bl-nav {
+  position: sticky;
+  z-index: 40;
+  top: var(--demo-ribbon);
+  height: 64px;
+  background: var(--night);
+  color: #f2f6f6;
+}
+.bl-nav > div {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.bl-mark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1.6rem;
+}
+.bl-nav ul {
+  display: none;
+}
+.bl-nav li a,
+.bl-call {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 500;
+}
+.bl-call {
+  color: var(--bulb);
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+@media (min-width: 900px) {
+  .bl-nav ul {
+    display: flex;
+    gap: 2rem;
+  }
+}
+
+/* ---------------------------------------------------------------- The house */
+.bl-hero {
+  position: relative;
+  min-height: calc(100svh - var(--demo-ribbon) - 64px);
+  overflow: clip;
+  display: grid;
+  align-items: end;
+  background: var(--night-2);
+  color: #f2f6f6;
+}
+.bl-house,
+.bl-house img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.bl-house {
+  height: 62%;
+}
+.bl-house img {
+  object-fit: cover;
+  object-position: 47% 60%;
+}
+.bl-house img + img {
+  opacity: 0;
+}
+.bl[data-power="true"] .bl-house img + img {
+  opacity: 1;
+}
+.bl-hero::after {
+  content: "";
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(transparent, var(--night-2) 36%);
+}
+.bl-hero > .bl-wrap {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1.25rem;
+  padding-bottom: 6rem;
+}
+.bl-hero h1 {
+  font-size: clamp(3.1rem, 9.6vw, 10rem);
+  line-height: 0.9;
+}
+.bl-hero .bl-lead {
+  margin: 1rem 0 1.25rem;
+}
+
+/* A rocker switch in its plate. Light falls on the half that is pressed out. */
+.bl-switch {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+}
+.bl-switch button {
+  width: 4.5rem;
+  height: 7rem;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background: #d9dedd;
+  box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.5), inset 0 -2px 0 #a8b2b3, inset 0 2px 0 #fff;
+}
+.bl-switch i {
+  position: relative;
+  display: block;
+  height: 100%;
+  border-radius: 0.3rem;
+  overflow: hidden;
+  background: #f5f7f6;
+  box-shadow: 0 0 0 2px #97a3a5;
+}
+.bl-switch i::before,
+.bl-switch i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#8f9da0, #c9d0d0 46%, #fff 50%, #eef1f0);
+  transition: opacity 110ms linear;
+}
+.bl-switch i::after {
+  background: linear-gradient(#f0f3f2, #fff 50%, #c9d0d0 54%, #8f9da0);
+  opacity: 0;
+}
+.bl[data-power="true"] .bl-switch i::after {
+  opacity: 1;
+}
+.bl-switch p {
+  font-weight: 600;
+  text-align: center;
+}
+@media (min-width: 900px) {
+  .bl-house {
+    height: 100%;
+  }
+  .bl-house img {
+    object-position: 50% 62%;
+  }
+  .bl-hero::after {
+    inset: 0;
+    background: linear-gradient(transparent 62%, rgb(7 21 25 / 0.94) 88%);
+  }
+  /* One low line of words, so the porch and every window stay in view. */
+  .bl-hero > .bl-wrap {
+    padding-bottom: clamp(1.75rem, 4.5vh, 3.5rem);
+    gap: clamp(2rem, 4vw, 4.5rem);
+  }
+  .bl-hero > .bl-wrap > div:first-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-items: end;
+    column-gap: clamp(1.5rem, 3.5vw, 4rem);
+  }
+  .bl-hero h1 {
+    grid-row: 1 / 3;
+    font-size: clamp(3.75rem, 6.7vw, 8rem);
+  }
+  .bl-hero .bl-lead {
+    max-width: 24ch;
+    margin: 0 0 1rem;
+    font-size: 1.125rem;
+  }
+  .bl-hero .bl-btn {
+    justify-self: start;
+  }
+  .bl-switch button {
+    width: 6.25rem;
+    height: 9.75rem;
+    padding: 1.35rem;
+  }
+}
+
+/* ---------------------------------------------------------------- What broke */
+.bl-broken {
+  padding-block: clamp(4rem, 9vw, 8rem);
+}
+.bl-broken > .bl-wrap {
+  display: grid;
+  gap: 2.5rem clamp(2rem, 6vw, 6rem);
+}
+.bl-ask .bl-lead {
+  margin: 1.25rem 0 2rem;
+  color: var(--fg-2);
+}
+.bl-picks {
+  display: grid;
+}
+.bl-picks button {
+  position: relative;
+  isolation: isolate;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--line);
+  font-size: clamp(1.6rem, 2.35vw, 2.5rem);
+  text-align: left;
+  color: var(--fg-2);
+  transition: color 180ms ease;
+}
+.bl-picks button::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(var(--gut) * -0.4);
+  border-radius: 0.6rem;
+  background: var(--bulb);
+  clip-path: inset(0 100% 0 0 round 0.6rem);
+  transition: clip-path 420ms var(--out);
+  z-index: -1;
+}
+.bl-picks button[aria-pressed="true"] {
+  color: var(--night);
+}
+.bl-picks button[aria-pressed="true"]::before {
+  clip-path: inset(0 round 0.6rem);
+}
+.bl-answer {
+  display: grid;
+  gap: 1.75rem clamp(1.5rem, 3vw, 2.5rem);
+}
+.bl-techs {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 0.6rem;
+  overflow: hidden;
+  background: var(--night-2);
+}
+.bl-techs img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 320ms ease, transform 800ms var(--out);
+}
+.bl-techs img[data-on="true"] {
+  opacity: 1;
+  transform: none;
+}
+.bl-now {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.bl-price ul {
+  margin: 1.25rem 0;
+}
+.bl-price li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+.bl-price li b {
+  white-space: nowrap;
+}
+.bl-price > p {
+  margin-bottom: 1.25rem;
+  color: var(--fg-2);
+}
+@media (min-width: 1000px) {
+  .bl-broken > .bl-wrap {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.3fr);
+    align-items: center;
+  }
+  .bl-answer {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: end;
+  }
+}
+
+/* ---------------------------------------------------------------- One morning */
+.bl-job {
+  padding-bottom: clamp(4rem, 9vw, 8rem);
+}
+.bl-job > .bl-wrap > div {
+  margin-top: clamp(1.75rem, 4vw, 3.5rem);
+  display: grid;
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+}
+.bl-job figure {
+  --ba-ink: var(--night);
+  --ba-pop: var(--bulb);
+  --ba-note: var(--fg-2);
+}
+.bl-job dl > div {
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+.bl-job dt {
+  font-size: clamp(1.75rem, 2.6vw, 2.6rem);
+}
+.bl-job dd {
+  margin-top: 0.3rem;
+}
+@media (min-width: 1000px) {
+  .bl-job > .bl-wrap > div {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* ---------------------------------------------------------------- Our word */
+.bl-word {
+  background: var(--night);
+  color: #f2f6f6;
+  padding-block: clamp(5rem, 12vw, 11rem);
+}
+.bl-word .bl-wrap {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+}
+.bl-word p {
+  max-width: 17ch;
+  font-size: clamp(2.75rem, 7.6vw, 7.75rem);
+}
+.bl-word p:nth-child(2) {
+  justify-self: end;
+}
+
+/* ---------------------------------------------------------------- Reviews */
+.bl-said {
+  padding-block: clamp(4rem, 9vw, 8rem);
+}
+.bl-said h2 {
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+}
+.bl-said ul {
+  margin-top: 2.25rem;
+  display: grid;
+  gap: 2.75rem clamp(2rem, 5vw, 5rem);
+}
+.bl-said blockquote {
+  font-size: clamp(1.75rem, 2.7vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+.bl-said li p {
+  margin-top: 1rem;
+  color: var(--fg-2);
+}
+.bl-said li b {
+  margin-right: 0.5em;
+  color: var(--fg);
+}
+@media (min-width: 900px) {
+  .bl-said ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------------------------------------------------------------- Call */
+.bl-visit {
+  background: var(--bulb);
+  color: var(--night);
+  padding-block: clamp(4rem, 9vw, 8rem);
+}
+.bl-visit h2 {
+  font-size: clamp(3rem, 7.4vw, 7.5rem);
+}
+.bl-big {
+  display: inline-block;
+  margin-top: 0.1em;
+  font-size: clamp(2.9rem, 13.2vw, 14rem);
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+.bl-visit-foot {
+  margin-top: clamp(2rem, 5vw, 4rem);
+  display: grid;
+  gap: 2.5rem clamp(2rem, 6vw, 7rem);
+}
+.bl-visit dl {
+  margin-bottom: 1.25rem;
+}
+.bl-visit dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 0.9rem;
+  border-top: 2px solid var(--night);
+}
+.bl-visit dd {
+  font-weight: 700;
+}
+.bl-visit-foot > div:last-child p {
+  max-width: 46ch;
+  margin-bottom: 1rem;
+}
+.bl-visit .bl-btn {
+  margin-top: 0.5rem;
+  background: var(--night);
+  color: #f2f6f6;
+}
+@media (min-width: 900px) {
+  .bl-visit-foot {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------------------------------------------------------------- Footer */
+.bl-foot {
+  padding-block: 2.25rem 6.5rem;
+  background: var(--night-2);
+  color: #a9bec3;
+}
+.bl-foot > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+}
+.bl-foot a {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* ---------------------------------------------------------------- Motion */
+@media (hover: hover) and (pointer: fine) {
+  .bl-btn:hover {
+    background: #ffd680;
+  }
+  .bl-visit .bl-btn:hover {
+    background: #17363d;
+  }
+  .bl-picks button:not([aria-pressed="true"]):hover {
+    color: var(--fg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* A tired bulb: it catches, drops, then holds. */
+  .bl[data-power="true"]:not([data-still="true"]) .bl-house img + img {
+    animation: bl-strike 900ms linear both;
+  }
+  .bl-price > div {
+    animation: bl-up 420ms var(--out) both;
+  }
+  @supports (animation-timeline: view()) {
+    .bl:not([data-still="true"]) .bl-word p {
+      animation: bl-lit linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 42%;
+    }
+  }
+}
+@keyframes bl-strike {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  26% {
+    opacity: 0.12;
+  }
+  55% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes bl-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.8rem);
+  }
+}
+@keyframes bl-lit {
+  from {
+    color: #33505a;
+  }
+  to {
+    color: var(--bulb);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bl *,
+  .bl,
+  .bl *::before,
+  .bl *::after {
+    transition-duration: 1ms !important;
+  }
+}
+
+/* ---------------------------------------------------------------- Narrow phones: names and buttons stay on one line */
+.bl-nav :is(.bl-mark, .bl-btn) {
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .bl-nav .bl-btn {
+    padding-inline: 1rem;
+  }
+  .bl-nav > div {
+    gap: 0.75rem;
+  }
+}
+@media (max-width: 420px) {
+  .bl-hero .bl-btn {
+    padding-inline: 1.1rem;
+    white-space: nowrap;
+  }
+}

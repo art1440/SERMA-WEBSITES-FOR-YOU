@@ -32,10 +32,7 @@ export const barberBody = localFont({
 // Garamond, whose grave accent is drawn as a near-vertical tick that made
 // "Lumière" read like a typo)
 export const salonDisplay = localFont({
-  src: [
-    { path: "./fonts/BodoniModa-latin.woff2", weight: "400 900", style: "normal" },
-    { path: "./fonts/BodoniModa-Italic-latin.woff2", weight: "400 900", style: "italic" },
-  ],
+  src: [{ path: "./fonts/BodoniModa-latin.woff2", weight: "400 900", style: "normal" }],
   variable: "--demo-display",
   display: "swap",
   preload: false,
@@ -50,9 +47,9 @@ export const salonBody = localFont({
   fallback: ["system-ui", "Helvetica Neue", "Arial", "sans-serif"],
 });
 
-// Velvet Room (variable axes: opsz 9..144, wght 300..700, SOFT 0..100)
+// Velvet Room (Gloock: heavy, soft serif; Hanken Grotesk for reading)
 export const beautyDisplay = localFont({
-  src: [{ path: "./fonts/Fraunces-latin.woff2", weight: "300 700", style: "normal" }],
+  src: [{ path: "./fonts/Gloock-latin.woff2", weight: "400", style: "normal" }],
   variable: "--demo-display",
   display: "swap",
   preload: false,
@@ -60,7 +57,7 @@ export const beautyDisplay = localFont({
 });
 
 export const beautyBody = localFont({
-  src: [{ path: "./fonts/Karla-latin.woff2", weight: "300 700", style: "normal" }],
+  src: [{ path: "./fonts/HankenGrotesk-latin.woff2", weight: "100 900", style: "normal" }],
   variable: "--demo-body",
   display: "swap",
   preload: false,
@@ -77,47 +74,43 @@ export const restaurantDisplay = localFont({
 });
 
 export const restaurantBody = localFont({
-  src: [{ path: "./fonts/InstrumentSans-latin.woff2", weight: "400 700", style: "normal" }],
+  src: [{ path: "./fonts/SchibstedGrotesk-latin.woff2", weight: "400 900", style: "normal" }],
   variable: "--demo-body",
   display: "swap",
   preload: false,
   fallback: ["system-ui", "Helvetica Neue", "Arial", "sans-serif"],
 });
 
-// Trueframe Builders
+// Trueframe Builders (Saira, variable axes: wdth 50..125, wght 100..900; one file for both roles)
 export const contractorDisplay = localFont({
-  src: [
-    { path: "./fonts/BarlowCondensed-normal-600-latin.woff2", weight: "600", style: "normal" },
-    { path: "./fonts/BarlowCondensed-normal-800-latin.woff2", weight: "800", style: "normal" },
-  ],
+  src: [{ path: "./fonts/Saira-latin.woff2", weight: "100 900", style: "normal" }],
   variable: "--demo-display",
   display: "swap",
   preload: false,
+  declarations: [{ prop: "font-stretch", value: "50% 125%" }],
   fallback: ["Arial Narrow", "Helvetica Neue", "Arial", "sans-serif"],
 });
 
 export const contractorBody = localFont({
-  src: [
-    { path: "./fonts/Barlow-normal-400-latin.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/Barlow-normal-500-latin.woff2", weight: "500", style: "normal" },
-  ],
+  src: [{ path: "./fonts/Saira-latin.woff2", weight: "100 900", style: "normal" }],
   variable: "--demo-body",
   display: "swap",
   preload: false,
+  declarations: [{ prop: "font-stretch", value: "50% 125%" }],
   fallback: ["system-ui", "Helvetica Neue", "Arial", "sans-serif"],
 });
 
-// Brightline Home (variable axes: opsz, wght)
+// Brightline Home (Familjen Grotesk, variable wght 400..700; one file for both roles)
 export const serviceDisplay = localFont({
-  src: [{ path: "./fonts/Bricolage-latin.woff2", weight: "200 800", style: "normal" }],
+  src: [{ path: "./fonts/FamiljenGrotesk-latin.woff2", weight: "400 700", style: "normal" }],
   variable: "--demo-display",
   display: "swap",
   preload: false,
-  fallback: ["system-ui", "Helvetica Neue", "Arial", "sans-serif"],
+  fallback: ["Helvetica Neue", "Arial", "sans-serif"],
 });
 
 export const serviceBody = localFont({
-  src: [{ path: "./fonts/Figtree-latin.woff2", weight: "300 700", style: "normal" }],
+  src: [{ path: "./fonts/FamiljenGrotesk-latin.woff2", weight: "400 700", style: "normal" }],
   variable: "--demo-body",
   display: "swap",
   preload: false,

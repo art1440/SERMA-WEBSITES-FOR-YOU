@@ -18,3 +18,4 @@ export { SmoothScroll } from "./SmoothScroll";
 export { StickyStory, StoryFrame, type StoryStep } from "./StickyStory";
 export { TextReveal } from "./TextReveal";
 export { useFinePointer, useIsDesktop, useMediaQuery, waveDelay } from "./hooks";
+export { useStage } from "./useStage";

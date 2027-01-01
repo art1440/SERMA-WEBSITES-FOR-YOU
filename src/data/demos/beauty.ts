@@ -1,372 +1,91 @@
 import type { L10n } from "@/i18n/types";
-import { demoImage, heroImage, type DemoContent, type DemoImage } from "./index";
+import { demoImage, heroImage } from "./index";
 
 /**
- * Velvet Room (fictional lash, brow and skin studio). Every user-facing string
- * on /work/beauty/ lives here, in English and in formal ("usted") Spanish.
- * Prices in USD.
+ * Velvet Room (fictional lash, brow and skin studio). Every user-facing string on /work/beauty/
+ * lives here, in English and in formal ("usted") Spanish. Prices in USD. Photos are AI-generated
+ * (see README).
  */
 
-export type BeautyTreatment = {
-  name: L10n;
-  minutes: number;
-  amount: number;
-  detail: L10n;
-  /** One concrete aftercare rule, shown under the detail. */
-  aftercare: L10n;
-  image: DemoImage;
-};
+const eye = (id: string, en: string, es: string) => demoImage("beauty", `eye-${id}`, { en, es }, 1600, 1062);
 
-export type BeautyStep = { when: L10n; title: L10n; body: L10n; image: DemoImage };
+export type BeautyTreatment = { name: L10n; minutes: number; amount: number; detail: L10n; after: L10n };
 
-/** One photo in "The room" strip, with its short caption. */
-export type BeautyTexture = { image: DemoImage; caption: L10n };
-
-/** A review with the treatment it was written about. */
-export type BeautyReview = DemoContent["reviews"][number] & { treatment: L10n };
-
-export type BeautyContent = Omit<DemoContent, "reviews"> & {
-  reviews: BeautyReview[];
-  nav: { treatments: L10n; visit: L10n; reviews: L10n; hours: L10n; book: L10n; home: L10n; primary: L10n };
-  hero: {
-    /** Names the hero section for assistive tech; the headline says it on screen. */
-    kicker: L10n;
-    headline: [L10n, L10n, L10n];
-    intro: L10n;
-    cta: L10n;
-    link: L10n;
-    /** One quiet line under the call to action. */
-    note: L10n;
-    /** The full-width photo behind the headline (heroImage: 640 / 1600 / 2560 px files). */
-    image: DemoImage;
-  };
-  treatments: { title: L10n; intro: L10n; label: L10n; minutes: L10n; aftercareLabel: L10n; items: BeautyTreatment[] };
-  room: { title: L10n; intro: L10n; items: BeautyTexture[] };
-  steps: { kicker: L10n; title: L10n; intro: L10n; items: BeautyStep[] };
-  reviewsTitle: L10n;
-  visit: {
-    kicker: L10n;
-    title: L10n;
-    body: L10n;
-    cta: L10n;
-    policy: L10n;
-    call: L10n;
-    hoursLabel: L10n;
-    closed: L10n;
-    findUs: L10n;
-    directions: L10n;
-    image: DemoImage;
-  };
-  footer: { tagline: L10n; credit: L10n };
-};
-
-export const beauty: BeautyContent = {
-  id: "beauty",
+export const beauty = {
+  id: "beauty" as const,
   business: "Velvet Room",
   phone: "(555) 555-0158",
   address: "9 Willow Court",
-  photoCredits: [
-    "Fernanda Arias",
-    "Mathilde Langevin",
-    "Anna Keibalo",
-    "Daria Glakteeva",
-    "Kateryna Hliznitsova",
-    "Paulina S.",
-    "engin akyurt",
-    "Sanket Khatua",
-    "Shutter Speed",
-    "madelief went",
-  ],
   hours: [
     { days: { en: "Tuesday – Thursday", es: "Martes a jueves" }, time: { en: "10am – 7pm", es: "10:00 – 19:00" } },
     { days: { en: "Friday", es: "Viernes" }, time: { en: "10am – 6pm", es: "10:00 – 18:00" } },
     { days: { en: "Saturday", es: "Sábado" }, time: { en: "9am – 4pm", es: "9:00 – 16:00" } },
   ],
   nav: {
-    treatments: { en: "Treatments", es: "Tratamientos" },
-    visit: { en: "Your visit", es: "Su visita" },
-    reviews: { en: "Reviews", es: "Reseñas" },
-    hours: { en: "Hours", es: "Horario" },
+    lashes: { en: "Lashes", es: "Pestañas" },
+    brows: { en: "Brows", es: "Cejas" },
+    prices: { en: "Treatments", es: "Tratamientos" },
+    visit: { en: "Visit", es: "Visítenos" },
     book: { en: "Book", es: "Reservar" },
     home: { en: "Velvet Room, top of page", es: "Velvet Room, inicio de la página" },
     primary: { en: "Main", es: "Principal" },
   },
   hero: {
-    kicker: { en: "Lash, brow & skin studio", es: "Estudio de pestañas, cejas y piel" },
-    // One line each; the h1 reads as "Lashes, brows, skin."
-    headline: [
-      { en: "Lashes,", es: "Pestañas," },
-      { en: "brows,", es: "cejas," },
-      { en: "skin.", es: "piel." },
+    title: { en: "Step behind the curtain.", es: "Pase detrás de la cortina." },
+    intro: { en: "Lashes, brows and skin. One person, one room, no phone.", es: "Pestañas, cejas y piel. Una persona, un salón, sin teléfono." },
+    cta: { en: "Book an hour", es: "Reserve una hora" },
+    curtain: heroImage("beauty", "curtain", { en: "", es: "" }, 1600, 900),
+    room: demoImage("beauty", "quiet-room", { en: "A treatment room hung with green velvet, a made-up bed under a small brass lamp", es: "Un salón con cortinas de terciopelo verde y una camilla vestida bajo una lámpara de latón" }, 1600, 900),
+  },
+  lashes: {
+    title: { en: "How much lash?", es: "¿Cuánta pestaña?" },
+    label: { en: "Lash set", es: "Juego de pestañas" },
+    cta: { en: "Book this set", es: "Reservar este juego" },
+    levels: [
+      { id: "bare", name: { en: "Yours", es: "Las suyas" }, say: { en: "Nothing on. Some people only come for the facial.", es: "Sin nada. Hay quien viene solo por el facial." }, price: null, image: eye("bare", "A closed eye with short natural lashes", "Un ojo cerrado con pestañas cortas naturales") },
+      { id: "classic", name: { en: "Classic", es: "Clásicas" }, say: { en: "One extension on each lash. Like mascara you never put on.", es: "Una extensión por pestaña. Como un rímel que nunca se puso." }, price: 160, image: eye("classic", "The same eye with a longer, curled classic lash set", "El mismo ojo con extensiones clásicas más largas y curvadas") },
+      { id: "volume", name: { en: "Soft volume", es: "Volumen suave" }, say: { en: "Small fans, four to a lash. Full, and still light enough to forget.", es: "Abanicos de cuatro por pestaña. Densas, y tan ligeras que se olvidan." }, price: 160, image: eye("volume", "The same eye with a full, dark volume lash set", "El mismo ojo con un juego de volumen denso y oscuro") },
     ],
-    intro: {
-      en: "Three treatment beds, low light and appointments with fifteen spare minutes built in, so nobody is ever rushed off the table. Most clients fall asleep.",
-      es: "Tres camillas, luz tenue y citas con quince minutos de margen, para que nadie tenga que levantarse con prisa. La mayoría de nuestras clientas se queda dormida.",
-    },
-    cta: { en: "Book a treatment", es: "Reserve un tratamiento" },
-    link: { en: "See treatments", es: "Ver tratamientos" },
-    note: { en: "Three beds · Tuesday to Saturday · 9\u00a0Willow\u00a0Court", es: "Tres camillas · de martes a sábado · 9\u00a0Willow\u00a0Court" },
-    image: heroImage(
-      "beauty",
-      "hero-wide",
-      {
-        en: "A sprig of garden sage in low evening light, its soft grey-green leaves against deep green shadow.",
-        es: "Una rama de salvia del jardín con la luz tenue de la tarde, sus hojas suaves de verde grisáceo sobre una sombra verde profunda.",
-      },
-      1600,
-      1066,
-    ),
+  },
+  brows: {
+    title: { en: "Brows that stay where you put them.", es: "Cejas que se quedan donde las deja." },
+    body: { en: "Lifted, tinted to your hair and tidied by hand. They hold for six to eight weeks.", es: "Levantadas, teñidas a juego con su cabello y perfiladas a mano. Duran de seis a ocho semanas." },
+    before: demoImage("beauty", "brow-before", { en: "A sparse, flat natural eyebrow above a green eye", es: "Una ceja natural, plana y poco poblada sobre un ojo verde" }, 1600, 1067),
+    after: demoImage("beauty", "brow-after", { en: "The same eyebrow brushed up, fuller and tinted", es: "La misma ceja peinada hacia arriba, más poblada y teñida" }, 1600, 1067),
+    labels: { before: { en: "Walked in", es: "Al llegar" }, after: { en: "45 minutes later", es: "45 minutos después" } },
+    sliderName: { en: "Compare the brow before and after", es: "Comparar la ceja antes y después" },
+    valueText: { en: "{n}% after", es: "{n}% después" },
+    hint: { en: "Drag across the brow", es: "Arrastre sobre la ceja" },
+  },
+  face: {
+    title: { en: "Sixty minutes. Nobody asks you anything.", es: "Sesenta minutos. Nadie le pregunta nada." },
+    body: { en: "A double cleanse, an enzyme peel and a slow massage along the jaw. No shelf of products waiting at the till.", es: "Doble limpieza, peeling enzimático y un masaje lento por la mandíbula. Sin una estantería de productos esperando en la caja." },
+    image: demoImage("beauty", "face", { en: "A woman with a white headband, eyes closed, as two hands rest along her jaw", es: "Una mujer con cinta blanca y ojos cerrados mientras dos manos descansan en su mandíbula" }, 1200, 1500),
   },
   treatments: {
-    title: { en: "Three things, done slowly.", es: "Tres tratamientos, sin prisa." },
-    intro: {
-      en: "One therapist stays with you from consultation to aftercare. Prices include everything listed; nothing is added at the till.",
-      es: "La misma especialista le acompaña desde la consulta hasta los cuidados posteriores. Los precios lo incluyen todo; no se añade nada al pagar.",
-    },
-    label: { en: "Treatments, with duration and price", es: "Tratamientos, con duración y precio" },
-    minutes: { en: "min", es: "min" },
-    aftercareLabel: { en: "Aftercare", es: "Cuidados" },
+    title: { en: "Three things, done slowly", es: "Tres cosas, sin prisa" },
+    minutes: { en: "minutes", es: "minutos" },
     items: [
-      {
-        name: { en: "Lash extensions", es: "Extensiones de pestañas" },
-        minutes: 120,
-        amount: 160,
-        detail: {
-          en: "Classic or soft-volume sets, mapped to your eye shape and applied one lash at a time while you rest with your eyes closed. Refills from three weeks.",
-          es: "Juegos clásicos o de volumen suave, diseñados según la forma de sus ojos y aplicados pestaña a pestaña mientras usted descansa con los ojos cerrados. Retoques a partir de las tres semanas.",
-        },
-        aftercare: {
-          en: "Keep them dry for 24 hours, then cleanse daily with an oil-free foam.",
-          es: "No las moje durante 24 horas; después, límpielas a diario con una espuma sin aceites.",
-        },
-        image: demoImage(
-          "beauty",
-          "lashes",
-          {
-            en: "Close-up of a closed eye with a full, soft set of lash extensions, the client resting on a sage-green towel.",
-            es: "Primer plano de un ojo cerrado con un juego de extensiones de pestañas suave y completo; la clienta descansa sobre una toalla verde salvia.",
-          },
-          896,
-          1120,
-        ),
-      },
-      {
-        name: { en: "Brow lamination", es: "Laminado de cejas" },
-        minutes: 45,
-        amount: 70,
-        detail: {
-          en: "Brows set upward and in place for six to eight weeks, then tinted to match your hair and tidied by hand. Needs a patch test 48 hours before.",
-          es: "Cejas fijadas hacia arriba durante seis a ocho semanas, teñidas a juego con su cabello y perfiladas a mano. Requiere una prueba de sensibilidad 48 horas antes.",
-        },
-        aftercare: {
-          en: "No water, steam or makeup on the brows for 24 hours.",
-          es: "Evite el agua, el vapor y el maquillaje en las cejas durante 24 horas.",
-        },
-        image: demoImage(
-          "beauty",
-          "brows",
-          {
-            en: "A green eye under a freshly laminated brow, every hair brushed upward and set, a sage towel wrapped around the head.",
-            es: "Un ojo verde bajo una ceja recién laminada, con cada vello peinado hacia arriba y fijado, y una toalla salvia alrededor de la cabeza.",
-          },
-          896,
-          1120,
-        ),
-      },
-      {
-        name: { en: "Signature facial", es: "Facial de la casa" },
-        minutes: 60,
-        amount: 95,
-        detail: {
-          en: "Double cleanse, enzyme peel, gentle extractions and a slow lymphatic massage, finished with SPF. Adjusted to how your skin is on the day.",
-          es: "Doble limpieza, peeling enzimático, extracciones suaves y un masaje linfático lento, con protección solar al final. Se adapta a cómo esté su piel ese día.",
-        },
-        aftercare: {
-          en: "Skip retinol and exfoliants for 48 hours; we write down what we used.",
-          es: "Evite el retinol y los exfoliantes durante 48 horas; le anotamos lo que hemos usado.",
-        },
-        image: demoImage(
-          "beauty",
-          "facial",
-          {
-            en: "A therapist in gloves brushes a clear mask onto a relaxed client's cheek; she lies under a sage blanket by a bright window.",
-            es: "Una especialista con guantes aplica con brocha una mascarilla transparente en la mejilla de una clienta relajada, tumbada bajo una manta salvia junto a una ventana luminosa.",
-          },
-          896,
-          1120,
-        ),
-      },
-    ],
+      { name: { en: "Lash extensions", es: "Extensiones de pestañas" }, minutes: 120, amount: 160, detail: { en: "Classic or soft volume, mapped to your eye.", es: "Clásicas o de volumen suave, a la medida de su ojo." }, after: { en: "Keep them dry for a day.", es: "No las moje durante un día." } },
+      { name: { en: "Brow lamination", es: "Laminado de cejas" }, minutes: 45, amount: 70, detail: { en: "Lifted, tinted and tidied by hand.", es: "Levantadas, teñidas y perfiladas a mano." }, after: { en: "No steam or makeup on them until tomorrow.", es: "Sin vapor ni maquillaje hasta mañana." } },
+      { name: { en: "Signature facial", es: "Facial de la casa" }, minutes: 60, amount: 95, detail: { en: "Adjusted to how your skin is that day.", es: "Según cómo esté su piel ese día." }, after: { en: "Skip retinol for two days.", es: "Evite el retinol dos días." } },
+    ] as BeautyTreatment[],
+    patch: { en: "First time? We do a patch test two days before, and it is free.", es: "¿Primera vez? Hacemos una prueba de sensibilidad dos días antes, sin costo." },
+    tray: demoImage("beauty", "tray", { en: "Fine tweezers, a lash strip on a jade stone and a black brush on green velvet", es: "Pinzas finas, una tira de pestañas sobre jade y un cepillo negro en terciopelo verde" }, 1600, 1067),
   },
-  room: {
-    title: { en: "The room, up close.", es: "La sala, de cerca." },
-    intro: {
-      en: "Unscented linen, towels from the warming cabinet, sage on the windowsill. Nothing in here beeps, and the music stays low enough to sleep through.",
-      es: "Lino sin perfume, toallas recién salidas del calentador, salvia en el alféizar. Aquí nada pita, y la música está lo bastante baja como para dormirse.",
-    },
-    items: [
-      {
-        caption: { en: "Unscented linen", es: "Lino sin perfume" },
-        image: demoImage("beauty", "room-linen", { en: "Unbleached linen lying in soft folds.", es: "Lino crudo en pliegues suaves." }, 750, 1000),
-      },
-      {
-        caption: { en: "Sage on stone", es: "Salvia sobre piedra" },
-        image: demoImage("beauty", "room-sage", { en: "A sprig of sage on pale grey stone.", es: "Una ramita de salvia sobre piedra gris clara." }, 1000, 750),
-      },
-      {
-        caption: { en: "One drop at a time", es: "Gota a gota" },
-        image: demoImage(
-          "beauty",
-          "room-serum",
-          { en: "A glass dropper holding one clear drop above a small bottle.", es: "Un cuentagotas de cristal con una gota transparente sobre un frasco pequeño." },
-          750,
-          1000,
-        ),
-      },
-      {
-        caption: { en: "Towels, warmed", es: "Toallas templadas" },
-        image: demoImage("beauty", "room-towels", { en: "Cream towels rolled tight and stacked.", es: "Toallas de color crema bien enrolladas y apiladas." }, 1000, 750),
-      },
-      {
-        caption: { en: "From the window box", es: "De la jardinera" },
-        image: demoImage("beauty", "room-leaves", { en: "Dusty sage leaves seen from above.", es: "Hojas de salvia empolvadas vistas desde arriba." }, 749, 1000),
-      },
-      {
-        caption: { en: "Lashes, close up", es: "Pestañas, de cerca" },
-        image: demoImage(
-          "beauty",
-          "room-lashes",
-          { en: "Macro of a closed eye and its fine lashes in soft light.", es: "Macro de un ojo cerrado y sus pestañas finas con luz suave." },
-          1000,
-          750,
-        ),
-      },
-    ],
-  },
-  steps: {
-    kicker: { en: "Your visit", es: "Su visita" },
-    title: { en: "How a visit works", es: "Cómo es una visita" },
-    intro: {
-      en: "The same three steps for every treatment, whether it is your first time or your fortieth.",
-      es: "Los mismos tres pasos para cada tratamiento, tanto si es su primera visita como la número cuarenta.",
-    },
-    items: [
-      {
-        when: { en: "48 hours before", es: "48 horas antes" },
-        title: { en: "A two-minute patch test", es: "Una prueba de dos minutos" },
-        body: {
-          en: "For lashes and any tint we dab a little adhesive or dye behind your ear. Drop in any time we are open, no appointment needed. If nothing itches after two days, you are set.",
-          es: "Para pestañas y cualquier tinte, aplicamos un poco de adhesivo o tinte detrás de la oreja. Puede pasar cuando estemos abiertos, sin cita. Si en dos días no nota picor, todo está listo.",
-        },
-        image: demoImage(
-          "beauty",
-          "step-patch",
-          {
-            en: "A therapist's hands lift a single drop from a small glass bottle, a linen cloth draped below.",
-            es: "Las manos de una especialista toman una sola gota de un pequeño frasco de cristal, con un paño de lino debajo.",
-          },
-          1120,
-          1400,
-        ),
-      },
-      {
-        when: { en: "On the day", es: "El día de la cita" },
-        title: { en: "Come in, lie back", es: "Llegue y recuéstese" },
-        body: {
-          en: "Arrive with clean skin and no eye makeup. We talk through the look you want, then you settle under a warm blanket. Conversation is optional; we will not mind if you doze.",
-          es: "Venga con la piel limpia y sin maquillaje en los ojos. Hablamos del resultado que desea y luego se acomoda bajo una manta templada. Conversar es opcional; no nos importa que se duerma.",
-        },
-        image: demoImage(
-          "beauty",
-          "step-rest",
-          {
-            en: "A client lies back with her eyes closed, her head on a rolled towel, as a therapist's fingertips rest at her temples.",
-            es: "Una clienta recostada con los ojos cerrados y la cabeza sobre una toalla enrollada, mientras la especialista apoya las yemas de los dedos en sus sienes.",
-          },
-          1120,
-          1400,
-        ),
-      },
-      {
-        when: { en: "The next 48 hours", es: "Las 48 horas siguientes" },
-        title: { en: "Aftercare, written down", es: "Cuidados, por escrito" },
-        body: {
-          en: "You leave with a printed aftercare card and a clean spoolie. Two days later we text to see how things have settled, and book your refill or next facial only if you want one.",
-          es: "Se lleva una tarjeta impresa con los cuidados y un cepillo limpio. Dos días después le escribimos para saber cómo va y reservamos su retoque o su próximo facial solo si usted lo desea.",
-        },
-        image: demoImage(
-          "beauty",
-          "step-card",
-          {
-            en: "By candlelight, a therapist writes notes by hand in a small notebook.",
-            es: "A la luz de una vela, una especialista anota a mano en una pequeña libreta.",
-          },
-          1120,
-          1400,
-        ),
-      },
-    ],
-  },
-  reviewsTitle: { en: "Said on the way out", es: "Lo que dicen al salir" },
+  reviewsTitle: { en: "What clients say", es: "Lo que dicen las clientas" },
   reviews: [
-    {
-      quote: {
-        en: "I fell asleep during my lash set and woke up looking like I’d had eight hours. Three weeks on, they still look neat.",
-        es: "Me quedé dormida durante las extensiones y me desperté como si hubiera descansado ocho horas. Tres semanas después siguen impecables.",
-      },
-      name: "Maya R.",
-      treatment: { en: "Lash extensions", es: "Extensiones de pestañas" },
-    },
-    {
-      quote: {
-        en: "They did a patch test first and talked me out of tinting too dark. My brows finally look like mine.",
-        es: "Primero me hicieron la prueba y me convencieron de no teñir demasiado oscuro. Por fin mis cejas parecen mías.",
-      },
-      name: "Daniela C.",
-      treatment: { en: "Brow lamination", es: "Laminado de cejas" },
-    },
-    {
-      quote: {
-        en: "An hour of real quiet. My skin was calmer for a week, and nobody tried to sell me a shelf of products.",
-        es: "Una hora de verdadera calma. Mi piel estuvo más tranquila toda la semana y nadie intentó venderme una estantería de productos.",
-      },
-      name: "Jordan T.",
-      treatment: { en: "Signature facial", es: "Facial de la casa" },
-    },
+    { quote: { en: "I fell asleep during my lashes and woke up looking like I’d had eight hours.", es: "Me dormí durante las pestañas y desperté como si hubiera descansado ocho horas." }, name: "Maya R." },
+    { quote: { en: "They talked me out of tinting too dark. My brows finally look like mine.", es: "Me convencieron de no teñir demasiado oscuro. Por fin mis cejas parecen mías." }, name: "Daniela C." },
+    { quote: { en: "An hour of real quiet.", es: "Una hora de verdadera calma." }, name: "Jordan T." },
   ],
   visit: {
-    kicker: { en: "Book", es: "Reservas" },
-    title: { en: "Your hour starts here.", es: "Su hora empieza aquí." },
-    body: {
-      en: "New to Velvet Room? Book any treatment and we will message you to arrange the patch test first. Online booking shows every free slot for the next six weeks.",
-      es: "¿Es su primera vez en Velvet Room? Reserve cualquier tratamiento y le escribiremos para concertar antes la prueba de sensibilidad. La reserva en línea muestra todos los huecos libres de las próximas seis semanas.",
-    },
-    cta: { en: "Book a treatment", es: "Reserve un tratamiento" },
-    policy: {
-      en: "Free to cancel or move up to 24 hours before.",
-      es: "Puede cancelar o cambiar su cita sin coste hasta 24 horas antes.",
-    },
-    call: { en: "Or call", es: "O llame al" },
-    hoursLabel: { en: "Hours", es: "Horario" },
-    closed: { en: "Closed Sunday and Monday", es: "Cerrado domingo y lunes" },
-    findUs: { en: "Find us", es: "Dónde estamos" },
-    directions: {
-      en: "Ground floor, the green door just past the bakery. Two-hour parking on Willow Court.",
-      es: "Planta baja, la puerta verde justo después de la panadería. Estacionamiento de dos horas en Willow Court.",
-    },
-    image: demoImage(
-      "beauty",
-      "studio",
-      {
-        en: "Two soft grey towels rolled on a dark shelf, with two tea lights glowing in glass beside them.",
-        es: "Dos toallas grises y suaves enrolladas sobre un estante oscuro, con dos velas encendidas en vasos de cristal a su lado.",
-      },
-      1200,
-      1200,
-    ),
+    title: { en: "We’ll keep it closed for you.", es: "La tendremos cerrada para usted." },
+    cta: { en: "Book an hour", es: "Reserve una hora" },
+    body: { en: "The green door just past the bakery. Closed Sunday and Monday. Move or cancel free until the day before.", es: "La puerta verde justo después de la panadería. Cerrado domingo y lunes. Cambie o cancele gratis hasta el día anterior." },
   },
   footer: {
-    tagline: { en: "Lashes, brows and skin, done slowly.", es: "Pestañas, cejas y piel, sin prisa." },
-    credit: { en: "Demo design by Serma", es: "Diseño de demostración por Serma" },
+    tagline: { en: "Lashes, brows and skin.", es: "Pestañas, cejas y piel." },
+    credit: { en: "Example site by Serma", es: "Sitio de ejemplo de Serma" },
   },
 };
