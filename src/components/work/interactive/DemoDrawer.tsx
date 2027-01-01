@@ -23,13 +23,13 @@ type Theme = {
 export const DRAWER_THEMES = {
   barbershop: {
     overlay: "bg-black/70",
-    panel: "bg-[#151413]",
-    text: "text-[#EFE6D6]",
-    muted: "text-[#A8A091]",
-    accent: "bg-[#C9A45C]",
-    accentText: "text-[#0E0E0E]",
-    line: "border-[#EFE6D6]/15",
-    field: "border-[#EFE6D6]/25 bg-[#0E0E0E] text-[#EFE6D6]",
+    panel: "bg-[#1E1916]",
+    text: "text-[#F3EBDE]",
+    muted: "text-[#B9AC9B]",
+    accent: "bg-[#FFD59A]",
+    accentText: "text-[#14110F]",
+    line: "border-[#F3EBDE]/15",
+    field: "border-[#F3EBDE]/25 bg-[#14110F] text-[#F3EBDE]",
   },
   salon: {
     overlay: "bg-[#3B1F2B]/55",
@@ -80,6 +80,26 @@ export const DRAWER_THEMES = {
     accentText: "text-[#0C3A36]",
     line: "border-[#0C3A36]/15",
     field: "border-[#0C3A36]/20 bg-[#EAF6F4] text-[#0C3A36]",
+  },
+  foodtruck: {
+    overlay: "bg-[#1C0D12]/70",
+    panel: "bg-[#FFF1D8]",
+    text: "text-[#1C0D12]",
+    muted: "text-[#6B4A52]",
+    accent: "bg-[#1C0D12]",
+    accentText: "text-[#FFF1D8]",
+    line: "border-[#1C0D12]/20",
+    field: "border-[#1C0D12]/25 bg-white text-[#1C0D12]",
+  },
+  auto: {
+    overlay: "bg-black/75",
+    panel: "bg-[#1F2226]",
+    text: "text-[#FBFBFA]",
+    muted: "text-[#A9AFB6]",
+    accent: "bg-[#CF1F1A]",
+    accentText: "text-white",
+    line: "border-white/15",
+    field: "border-white/25 bg-[#15171A] text-[#FBFBFA]",
   },
 } as const satisfies Record<string, Theme>;
 

@@ -13,7 +13,7 @@ import localFont from "next/font/local";
 
 // Ironside Barber Co.
 export const barberDisplay = localFont({
-  src: [{ path: "./fonts/ArchivoBlack-latin.woff2", weight: "400", style: "normal" }],
+  src: [{ path: "./fonts/BigShouldersDisplay-latin.woff2", weight: "100 900", style: "normal" }],
   variable: "--demo-display",
   display: "swap",
   preload: false,
@@ -21,7 +21,7 @@ export const barberDisplay = localFont({
 });
 
 export const barberBody = localFont({
-  src: [{ path: "./fonts/Archivo-latin.woff2", weight: "400 600", style: "normal" }],
+  src: [{ path: "./fonts/HankenGrotesk-latin.woff2", weight: "100 900", style: "normal" }],
   variable: "--demo-body",
   display: "swap",
   preload: false,
@@ -121,5 +121,41 @@ export const serviceBody = localFont({
   variable: "--demo-body",
   display: "swap",
   preload: false,
+  fallback: ["system-ui", "Helvetica Neue", "Arial", "sans-serif"],
+});
+
+// El Jefe Taco Truck (Bowlby One: wood type, close to the lettering painted on the truck)
+export const truckDisplay = localFont({
+  src: [{ path: "./fonts/BowlbyOne-latin.woff2", weight: "400", style: "normal" }],
+  variable: "--demo-display",
+  display: "swap",
+  preload: false,
+  fallback: ["Impact", "Arial Black", "sans-serif"],
+});
+
+export const truckBody = localFont({
+  src: [{ path: "./fonts/Onest-latin.woff2", weight: "100 900", style: "normal" }],
+  variable: "--demo-body",
+  display: "swap",
+  preload: false,
+  fallback: ["system-ui", "Helvetica Neue", "Arial", "sans-serif"],
+});
+
+// Northgate Auto Repair (Archivo, variable axes: wdth 62..125, wght 100..900; one file for both roles)
+export const autoDisplay = localFont({
+  src: [{ path: "./fonts/ArchivoWide-latin.woff2", weight: "100 900", style: "normal" }],
+  variable: "--demo-display",
+  display: "swap",
+  preload: false,
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+  fallback: ["Arial Black", "Helvetica Neue", "Arial", "sans-serif"],
+});
+
+export const autoBody = localFont({
+  src: [{ path: "./fonts/ArchivoWide-latin.woff2", weight: "100 900", style: "normal" }],
+  variable: "--demo-body",
+  display: "swap",
+  preload: false,
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
   fallback: ["system-ui", "Helvetica Neue", "Arial", "sans-serif"],
 });

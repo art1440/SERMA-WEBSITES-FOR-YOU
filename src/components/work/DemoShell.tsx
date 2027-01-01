@@ -89,7 +89,7 @@ export function DemoShell({ id, className, children }: { id: DemoId; className?:
                 </span>
               </span>
               <Link
-                href={locale === "es" ? "/es/#work" : "/#work"}
+                href={locale === "es" ? "/es/work/" : "/work/"}
                 aria-label={d.back}
                 className="inline-flex shrink-0 items-center text-white/80 underline-offset-4 hover:underline"
               >
@@ -112,7 +112,7 @@ export function DemoShell({ id, className, children }: { id: DemoId; className?:
                 ))}
               </div>
               <a
-                href={locale === "es" ? "/es/#pricing" : "/#pricing"}
+                href={locale === "es" ? "/es/contact/" : "/contact/"}
                 className="shrink-0 rounded-full bg-[#1E63D8] px-3 py-1 text-[0.75rem] font-semibold text-white"
               >
                 {d.cta}
@@ -143,9 +143,11 @@ export function DemoShell({ id, className, children }: { id: DemoId; className?:
             {children}
           </main>
           <DemoFlows id={id} />
-          <aside aria-label="Serma">
-            <DemoSalesPill />
-          </aside>
+          {dismissed ? (
+            <aside aria-label="Serma">
+              <DemoSalesPill />
+            </aside>
+          ) : null}
           <SmoothScroll />
         </div>
       </DemoCaptureContext.Provider>

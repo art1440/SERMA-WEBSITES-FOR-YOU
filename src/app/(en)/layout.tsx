@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { RootDocument } from "@/components/layout/RootDocument";
 import "../globals.css";
 import "../motion.css";
-import "../boot-loader.css";
 
 export { metadata, viewport } from "../root-meta";
 

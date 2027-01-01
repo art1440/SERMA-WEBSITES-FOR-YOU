@@ -1,0 +1,834 @@
+/* El Jefe Taco Truck. The truck's own pink, an evening sky, masa paper and the black of its lettering. */
+[data-demo="foodtruck"] {
+  --sky: #ff9f2e;
+  --pink: #f4628f;
+  --pink-deep: #b81c52;
+  --ink: #1c0d12;
+  --ink-2: #2b161d;
+  --masa: #fff1d8;
+  --out: cubic-bezier(0.22, 1, 0.36, 1);
+  --inout: cubic-bezier(0.65, 0, 0.25, 1);
+  --gut: clamp(1rem, 4vw, 3.5rem);
+  background: var(--masa);
+  color: var(--ink);
+  color-scheme: light;
+}
+html:has([data-demo="foodtruck"]) {
+  background: #1c0d12;
+}
+[data-demo="foodtruck"] ::selection {
+  background: var(--ink);
+  color: var(--sky);
+}
+.ej {
+  overflow-x: clip;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+.ej :is(a, button):focus-visible,
+.ej-pick button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.ej-wrap {
+  width: 100%;
+  max-width: 94rem;
+  margin-inline: auto;
+  padding-inline: var(--gut);
+}
+.ej-d {
+  font-family: var(--demo-display);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.ej-h2 {
+  font-size: clamp(2.6rem, 6.4vw, 6.25rem);
+}
+.ej-lead {
+  max-width: 36ch;
+  font-size: 1.1875rem;
+}
+.ej-head {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+.ej-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding-inline: 1.6rem;
+  border-radius: 1rem;
+  background: var(--ink);
+  color: var(--masa);
+  font-weight: 700;
+  transition: background-color 180ms ease, color 180ms ease, transform 160ms var(--out);
+}
+.ej-btn:active,
+.ej-add:active,
+.ej-step button:active {
+  transform: scale(0.96);
+}
+.ej-text {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.35em;
+}
+.ej-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+/* ---------------------------------------------------------------- Header */
+.ej-nav {
+  position: sticky;
+  z-index: 40;
+  top: var(--demo-ribbon);
+  height: 64px;
+  background: var(--sky);
+}
+.ej-nav > div {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.ej-mark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1.5rem;
+}
+.ej-nav ul {
+  display: none;
+}
+.ej-nav li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.9rem;
+  font-weight: 600;
+}
+.ej-nav .ej-btn {
+  min-height: 2.75rem;
+  padding-inline: 1.2rem;
+  border-radius: 0.8rem;
+}
+
+/* ---------------------------------------------------------------- The truck */
+.ej-truck {
+  position: relative;
+  width: 100%;
+}
+.ej-truck img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ej-wheel {
+  position: absolute;
+  width: 10.43%;
+  aspect-ratio: 1;
+  background: var(--wheel) center / 100% 100%;
+}
+.ej-wheel-1 {
+  left: 25.04%;
+  top: 72.63%;
+}
+.ej-wheel-2 {
+  left: 79.91%;
+  top: 72.1%;
+}
+.ej-window {
+  position: absolute;
+  left: 50.4%;
+  top: 11.9%;
+  width: 31.1%;
+  height: 40.9%;
+  overflow: hidden;
+}
+/* Rolled steel. It sits up out of sight unless the truck is arriving. */
+.ej-shutter {
+  position: absolute;
+  inset: 0;
+  transform: translateY(-101%);
+  background:
+    linear-gradient(transparent 94%, #6d6a68 94%, #4a4746),
+    linear-gradient(90deg, rgb(28 13 18 / 0.35), transparent 8% 92%, rgb(28 13 18 / 0.4)),
+    repeating-linear-gradient(#d9d6d2 0 5%, #aaa6a2 7%, #85817e 8.6%, #c3bfbb 9.1%);
+}
+
+/* ---------------------------------------------------------------- Hero */
+.ej-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--sky);
+  overflow: hidden;
+}
+.ej-hero-type {
+  padding-top: 1.25rem;
+}
+.ej-hero h1 {
+  font-size: clamp(3.1rem, 14.6vw, 6.5rem);
+  line-height: 0.94;
+}
+.ej-hero h1 span {
+  display: block;
+}
+.ej-hero-side {
+  margin-top: 1.1rem;
+  font-size: 1.125rem;
+}
+.ej-hero-side > p:first-child {
+  max-width: 34ch;
+  font-weight: 500;
+}
+.ej-hero-side .ej-row {
+  margin-top: 1.1rem;
+}
+.ej-today {
+  margin-top: 1rem;
+  font-size: 1rem;
+}
+.ej-today strong {
+  display: block;
+}
+.ej-street {
+  position: relative;
+  margin-top: 1.25rem;
+  padding-bottom: 1.1rem;
+}
+.ej-street::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3.1rem;
+  background: var(--ink);
+}
+.ej-away {
+  position: relative;
+  width: 172vw;
+  margin-left: -76vw;
+}
+
+@media (min-width: 900px) {
+  .ej-nav ul {
+    display: flex;
+    margin-left: auto;
+  }
+  .ej-hero {
+    min-height: min(62rem, calc(100svh - var(--demo-ribbon) - 64px));
+    --truck: min(69vw, calc((100svh - var(--demo-ribbon) - 64px) * 1.5), 82rem);
+  }
+  .ej-hero-type {
+    display: contents;
+  }
+  .ej-hero h1 {
+    padding: 0.16em var(--gut) 0 max(var(--gut), calc((100vw - 94rem) / 2 + var(--gut)));
+    font-size: min(9.1vw, 17.5svh, 12rem);
+  }
+  .ej-hero-side {
+    position: absolute;
+    z-index: 2;
+    left: max(var(--gut), calc((100vw - 94rem) / 2 + var(--gut)));
+    bottom: 7.25rem;
+    width: calc(100vw - var(--truck) - var(--gut) * 1.6 - max(0px, (100vw - 94rem) / 2));
+    margin: 0;
+  }
+  .ej-street {
+    margin-top: auto;
+    padding-bottom: 2.2rem;
+  }
+  .ej-street::before {
+    height: 5rem;
+  }
+  .ej-away {
+    width: var(--truck);
+    margin-left: auto;
+    margin-right: max(-1.5vw, calc((100vw - 94rem) / 2 - 1.5vw));
+  }
+}
+
+/* Lane markings on the road the truck stands on. */
+.ej-street::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0.85rem;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--sky) 0 2.5rem, transparent 2.5rem 4.25rem);
+}
+
+/* ---------------------------------------------------------------- Menu */
+.ej-menu {
+  background: var(--pink);
+  padding-block: clamp(4rem, 8vw, 7.5rem);
+}
+.ej-dishes {
+  display: grid;
+  gap: 2.5rem 1.25rem;
+}
+.ej-dish-pic {
+  aspect-ratio: 1;
+  border-radius: 1.25rem;
+  background: #e5407e;
+}
+.ej-dish-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.ej-dish-top :is(h3, p) {
+  font-size: clamp(1.5rem, 2.1vw, 2.1rem);
+}
+.ej-dish-foot {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+}
+.ej-dish-foot p {
+  max-width: 30ch;
+  font-weight: 500;
+}
+.ej-add,
+.ej-step {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 8rem;
+  height: 3rem;
+  border-radius: 0.9rem;
+  background: var(--masa);
+  color: var(--ink);
+  font-weight: 700;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--out);
+}
+.ej-step {
+  justify-content: space-between;
+  background: var(--ink);
+  color: var(--masa);
+}
+.ej-step button {
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 3rem;
+  transition: transform 160ms var(--out);
+}
+.ej-step svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.ej-step b {
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+.ej .ej-step button:focus-visible {
+  outline-color: var(--sky);
+  outline-offset: -5px;
+}
+.ej-ticket {
+  margin-top: 3rem;
+  padding: 1.75rem 1.5rem 2.75rem;
+  background: var(--masa);
+  font-variant-numeric: tabular-nums;
+  /* torn along the bottom, the way it leaves the printer */
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 18px 100%;
+}
+.ej-ticket h3 {
+  font-size: 1.75rem;
+}
+.ej-ticket ul {
+  margin-top: 1.25rem;
+}
+.ej-ticket li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.6rem;
+  border-bottom: 1px dashed rgb(28 13 18 / 0.4);
+  font-weight: 600;
+}
+.ej-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-block: 1rem 1.25rem;
+}
+.ej-total strong {
+  font-size: 2.5rem;
+}
+.ej-ticket .ej-btn {
+  width: 100%;
+}
+.ej-small {
+  margin-top: 0.9rem;
+  font-size: 0.9375rem;
+}
+.ej-empty {
+  margin-top: 1rem;
+}
+.ej-pick li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.5rem;
+  border-bottom: 1px dashed rgb(28 13 18 / 0.35);
+}
+.ej-pick .ej-add {
+  background: var(--pink);
+}
+@media (min-width: 640px) {
+  .ej-dishes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .ej-head {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 3rem;
+  }
+  .ej-head .ej-lead {
+    justify-self: end;
+  }
+  .ej-counter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 21rem;
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+  .ej-ticket {
+    position: sticky;
+    top: calc(var(--demo-ribbon) + 64px + 2rem);
+    margin-top: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- Where */
+.ej-where {
+  background: var(--ink);
+  color: var(--masa);
+  padding-block: clamp(4rem, 8vw, 7.5rem);
+  overflow: hidden;
+}
+.ej-where :is(a, button):focus-visible {
+  outline-color: var(--sky);
+}
+.ej-route {
+  --truck-w: clamp(11rem, 27vw, 27rem);
+  position: relative;
+  max-width: 94rem;
+  margin-inline: auto;
+  padding-inline: var(--gut);
+}
+.ej-runner {
+  /* five equal stops; the truck parks over the middle of the chosen one */
+  position: relative;
+  width: 20%;
+  transform: translateX(calc(var(--at) * 100%));
+  transition: transform 1100ms var(--inout);
+}
+.ej-runner .ej-truck {
+  left: 50%;
+  width: var(--truck-w);
+  transform: translateX(-50%);
+}
+.ej-runner .ej-wheel {
+  rotate: calc(var(--at) * 1.35turn);
+  transition: rotate 1100ms var(--inout);
+}
+.ej-line {
+  position: relative;
+  z-index: 1;
+  height: 6px;
+  margin-top: -2px;
+  margin-inline: calc(var(--gut) * -4);
+  background: repeating-linear-gradient(90deg, var(--masa) 0 3rem, transparent 3rem 4.5rem);
+}
+.ej-days {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: 0.75rem;
+}
+.ej-days button {
+  min-height: 3.25rem;
+  border-radius: 0.9rem;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  transition: background-color 200ms ease, color 200ms ease, transform 160ms var(--out);
+}
+.ej-days button:active {
+  transform: scale(0.96);
+}
+.ej-days button[aria-pressed="true"] {
+  background: var(--sky);
+  color: var(--ink);
+}
+.ej-stop {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: clamp(1.75rem, 4vw, 3rem);
+}
+.ej-stop .ej-d {
+  font-size: clamp(2.25rem, 7vw, 6.5rem);
+  color: var(--pink);
+}
+.ej-stop .ej-d + p {
+  margin-top: 0.9rem;
+  font-size: 1.1875rem;
+}
+.ej-stop .ej-btn {
+  justify-self: start;
+  background: var(--sky);
+  color: var(--ink);
+}
+@media (min-width: 900px) {
+  .ej-stop {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+}
+
+/* ---------------------------------------------------------------- Al pastor */
+.ej-pastor {
+  background: var(--masa);
+  padding-block: clamp(4rem, 9vw, 9rem);
+}
+.ej-trompo {
+  aspect-ratio: 4 / 5;
+  border-radius: 1.25rem;
+}
+.ej-pastor-text > p {
+  max-width: 42ch;
+  margin-top: 1.5rem;
+  font-size: 1.1875rem;
+}
+.ej-pastor-text {
+  margin-top: 2.5rem;
+}
+.ej-handoff {
+  width: 62%;
+  margin: 2.5rem 0 0 auto;
+  aspect-ratio: 4 / 5;
+  border-radius: 1.25rem;
+}
+@media (min-width: 900px) {
+  .ej-pastor .ej-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: start;
+  }
+  .ej-pastor-text {
+    margin-top: clamp(1rem, 5vw, 5rem);
+  }
+  .ej-handoff {
+    width: 58%;
+    margin-top: 4rem;
+  }
+}
+
+/* ---------------------------------------------------------------- Reviews, clipped to the ticket rail */
+.ej-rail-sec {
+  background: var(--pink);
+  padding-block: clamp(4rem, 8vw, 7rem) clamp(4.5rem, 9vw, 8rem);
+}
+.ej-rail {
+  position: relative;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+.ej-rail::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  height: 1.5rem;
+  background: linear-gradient(#f2f0ee, #b9b5b1 40%, #827e7b 88%, #55504e);
+}
+.ej-rail ul {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 94rem;
+  margin-inline: auto;
+  padding-inline: var(--gut);
+}
+.ej-rail li {
+  padding: 3rem 1.5rem 2.5rem;
+  background: var(--masa);
+  transform-origin: 50% 0.75rem;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 18px 100%;
+}
+.ej-rail blockquote {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  font-weight: 500;
+}
+.ej-rail li p {
+  margin-top: 1.25rem;
+  font-weight: 700;
+}
+@media (min-width: 800px) {
+  .ej-rail ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: clamp(1.5rem, 3vw, 3rem);
+  }
+}
+
+/* ---------------------------------------------------------------- Catering and footer */
+.ej-catering {
+  background: var(--sky);
+  padding-block: clamp(4rem, 9vw, 9rem);
+}
+.ej-catering .ej-lead {
+  margin-top: 1.5rem;
+  max-width: 42ch;
+}
+.ej-catering dl {
+  margin-block: 2rem;
+  max-width: 28rem;
+}
+.ej-catering dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.8rem;
+  border-top: 2px solid var(--ink);
+}
+.ej-catering dd {
+  font-weight: 700;
+  text-align: end;
+}
+.ej-friends {
+  margin-top: 2.5rem;
+  aspect-ratio: 3 / 2;
+  border-radius: 1.25rem;
+}
+@media (min-width: 900px) {
+  .ej-catering .ej-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: center;
+  }
+  .ej-friends {
+    margin-top: 0;
+    aspect-ratio: 5 / 4;
+  }
+}
+.ej-foot {
+  background: var(--ink);
+  color: var(--masa);
+  overflow: hidden;
+}
+.ej-foot .ej-d {
+  font-size: min(23vw, 24rem);
+  line-height: 0.8;
+  color: var(--pink);
+  white-space: nowrap;
+  padding-top: 0.22em;
+}
+.ej-foot .ej-wrap > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-block: 2.5rem;
+  font-size: 0.9375rem;
+}
+.ej-foot a {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.ej-foot a:focus-visible {
+  outline-color: var(--sky);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ej-btn:hover {
+    background: var(--pink-deep);
+    color: #fff;
+  }
+  .ej-add:hover {
+    background: var(--ink);
+    color: var(--masa);
+  }
+  .ej-days button[aria-pressed="false"]:hover {
+    background: var(--ink-2);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Arrival: in from the left, a dip as it brakes, then the window rolls up. Wheel turns match the distance. */
+  .ej-street:not([data-still="true"]) .ej-in {
+    animation: ej-drive 2.1s cubic-bezier(0.16, 0.84, 0.3, 1) both;
+  }
+  .ej-street:not([data-still="true"]) .ej-wheel::before {
+    animation: ej-turn 2.1s cubic-bezier(0.16, 0.84, 0.3, 1) both;
+  }
+  .ej-street:not([data-still="true"]) .ej-truck img {
+    animation: ej-brake 0.7s 1.25s ease-in-out both;
+    transform-origin: 84% 100%;
+  }
+  .ej-street:not([data-still="true"]) .ej-shutter {
+    animation: ej-roll-up 0.95s 1.95s cubic-bezier(0.5, 0, 0.2, 1) both;
+  }
+  .ej-street:not([data-still="true"]) .ej-wheel {
+    background: none;
+  }
+  .ej-wheel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--wheel) center / 100% 100%;
+  }
+  @keyframes ej-drive {
+    from {
+      transform: translateX(-118%);
+    }
+  }
+  @keyframes ej-turn {
+    from {
+      transform: rotate(-1296deg);
+    }
+  }
+  @keyframes ej-brake {
+    40% {
+      transform: rotate(0.45deg);
+    }
+    75% {
+      transform: rotate(-0.15deg);
+    }
+  }
+  @keyframes ej-roll-up {
+    from {
+      transform: none;
+    }
+    to {
+      transform: translateY(-101%);
+    }
+  }
+  @media (min-width: 900px) {
+    /* The truck crosses this corner on its way in, so the words wait for it to pass. */
+    .ej-hero:not([data-still="true"]) .ej-hero-side {
+      animation: ej-arrive 420ms 1.05s var(--out) both;
+    }
+  }
+  /* Ticket lines print; numbers tick over. */
+  .ej-ticket li {
+    animation: ej-print 320ms var(--out) both;
+  }
+  @keyframes ej-print {
+    from {
+      clip-path: inset(0 0 100% 0);
+      transform: translateY(-0.6rem);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  .ej-total strong,
+  .ej-step b {
+    animation: ej-tick 220ms var(--out);
+  }
+  @keyframes ej-tick {
+    from {
+      transform: translateY(-35%);
+      opacity: 0;
+    }
+  }
+  .ej-stop > div {
+    animation: ej-arrive 480ms 380ms var(--out) both;
+  }
+  @keyframes ej-arrive {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
+  }
+  @supports (animation-timeline: view()) {
+    /* Scroll on and the truck pulls away. */
+    .ej-street:not([data-still="true"]) .ej-away {
+      animation: ej-leave linear both;
+      animation-timeline: scroll(root);
+      animation-range: 12vh 105vh;
+    }
+    .ej-street:not([data-still="true"]) .ej-wheel {
+      animation: ej-leave-turn linear both;
+      animation-timeline: scroll(root);
+      animation-range: 12vh 105vh;
+    }
+    /* Tickets swing on the rail as they pass. */
+    .ej-rail:not([data-still="true"]) li {
+      animation: ej-swing linear both;
+      animation-timeline: view();
+    }
+    .ej-rail:not([data-still="true"]) li:nth-child(2) {
+      animation-name: ej-swing-b;
+    }
+  }
+  @keyframes ej-leave {
+    to {
+      transform: translateX(68%);
+    }
+  }
+  @keyframes ej-leave-turn {
+    to {
+      transform: rotate(747deg);
+    }
+  }
+  @keyframes ej-swing {
+    from {
+      transform: rotate(-4.5deg);
+    }
+    55%,
+    to {
+      transform: rotate(0.8deg);
+    }
+  }
+  @keyframes ej-swing-b {
+    from {
+      transform: rotate(4deg);
+    }
+    60%,
+    to {
+      transform: rotate(-1deg);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ej-btn,
+  .ej-add,
+  .ej-step button,
+  .ej-days button,
+  .ej-runner,
+  .ej-runner .ej-wheel {
+    transition: none;
+  }
+}
+.ej-route[data-still="true"] :is(.ej-runner, .ej-wheel) {
+  transition: none;
+}

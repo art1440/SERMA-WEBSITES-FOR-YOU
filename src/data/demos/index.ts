@@ -5,7 +5,7 @@ import type { DemoCard, DemoId, DemoImage } from "./types";
 export type { DemoCard, DemoContent, DemoId, DemoImage } from "./types";
 
 /**
- * Gallery-facing records for the six demo websites at /work/<niche>/.
+ * Gallery-facing records for the demo websites at /work/<niche>/.
  * Every business here is fictional; the domains are pitch ideas, not real sites.
  */
 
@@ -46,9 +46,21 @@ const RECORDS: Record<DemoId, Omit<DemoCard, "id" | "href" | "shots">> = {
     tag: { en: "Home services", es: "Servicios del hogar" },
     accent: "#0F8F80",
   },
+  foodtruck: {
+    business: "El Jefe Taco Truck",
+    pitchDomain: "eljefetacotruck.com",
+    tag: { en: "Food truck", es: "Camión de comida" },
+    accent: "#F4628F",
+  },
+  auto: {
+    business: "Northgate Auto Repair",
+    pitchDomain: "northgateautorepair.com",
+    tag: { en: "Auto shop", es: "Taller mecánico" },
+    accent: "#CF1F1A",
+  },
 };
 
-const ORDER: DemoId[] = ["contractor", "service", "restaurant", "barbershop", "salon", "beauty"];
+const ORDER: DemoId[] = ["barbershop", "foodtruck", "auto", "restaurant", "contractor", "service", "salon", "beauty"];
 
 /** Pixel height of each full shot (all are 1280 wide), read from the files. Re-read after a re-capture. */
 const SHOT_HEIGHT: Record<DemoId, Record<"en" | "es", number>> = {
@@ -58,6 +70,8 @@ const SHOT_HEIGHT: Record<DemoId, Record<"en" | "es", number>> = {
   restaurant: { en: 7858, es: 8023 },
   contractor: { en: 6808, es: 6959 },
   service: { en: 9449, es: 9545 },
+  foodtruck: { en: 9000, es: 9000 },
+  auto: { en: 9000, es: 9000 },
 };
 
 /** Pixel height of each phone shot (all are 780 wide: 390 CSS px at 2×), read from the files. */
@@ -68,6 +82,8 @@ const MOBILE_HEIGHT: Record<DemoId, Record<"en" | "es", number>> = {
   restaurant: { en: 18426, es: 19178 },
   contractor: { en: 18820, es: 19298 },
   service: { en: 27398, es: 28206 },
+  foodtruck: { en: 20000, es: 20000 },
+  auto: { en: 20000, es: 20000 },
 };
 
 const shot = (id: DemoId, locale: "en" | "es") => ({

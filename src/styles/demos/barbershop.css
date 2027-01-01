@@ -1,0 +1,723 @@
+/* Ironside Barber Co. The room: charcoal, oak, plaster and the warm light around the mirrors. */
+[data-demo="barbershop"] {
+  --ink: #14110f;
+  --ink-2: #1e1916;
+  --bone: #f3ebde;
+  --soft: #b9ac9b;
+  --oak: #c9935a;
+  --led: #ffd59a;
+  --plaster: #d8c9b3;
+  --plaster-soft: #4b4034;
+  --rule: rgb(243 235 222 / 0.18);
+  --out: cubic-bezier(0.22, 1, 0.36, 1);
+  --inout: cubic-bezier(0.76, 0, 0.24, 1);
+  --gut: clamp(1rem, 4vw, 3.5rem);
+  background: var(--ink);
+  color: var(--bone);
+  color-scheme: dark;
+}
+html:has([data-demo="barbershop"]) {
+  background: #14110f;
+}
+[data-demo="barbershop"] ::selection {
+  background: var(--led);
+  color: var(--ink);
+}
+.ib {
+  overflow-x: clip;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.ib :is(a, button):focus-visible {
+  outline: 2px solid var(--led);
+  outline-offset: 4px;
+}
+.ib .ib-wrap {
+  max-width: 92rem;
+  margin-inline: auto;
+  padding-inline: var(--gut);
+}
+.ib .ib-d {
+  font-family: var(--demo-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.88;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.ib .ib-h2 {
+  font-size: clamp(3.25rem, 7.4vw, 7.5rem);
+}
+.ib .ib-lead {
+  max-width: 38ch;
+  color: var(--soft);
+  font-size: 1.125rem;
+}
+.ib-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding-inline: 1.75rem;
+  border-radius: 3px;
+  background: var(--led);
+  color: var(--ink);
+  font-weight: 700;
+  transition: background-color 180ms ease, transform 160ms var(--out);
+}
+.ib-btn:active {
+  transform: scale(0.97);
+}
+.ib-text {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--oak);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+/* ---------------------------------------------------------------- Header */
+.ib-nav {
+  position: sticky;
+  z-index: 40;
+  top: var(--demo-ribbon);
+  height: 64px;
+  background: var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+.ib-nav > div {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.ib-mark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-family: var(--demo-display);
+  font-weight: 800;
+  font-size: 1.75rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.ib-nav ul {
+  display: none;
+}
+.ib-nav li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.9rem;
+  font-weight: 500;
+  font-size: 1rem;
+}
+.ib-nav .ib-btn {
+  min-height: 2.75rem;
+  padding-inline: 1.15rem;
+  font-size: 0.9375rem;
+}
+
+/* ---------------------------------------------------------------- The room */
+.ib-hero {
+  position: relative;
+  display: grid;
+}
+.ib-hero-type {
+  position: relative;
+  z-index: 1;
+  margin-top: -0.42em;
+  padding-inline: var(--gut);
+  font-size: clamp(4.5rem, 21.5vw, 9rem);
+  pointer-events: none;
+}
+.ib-hero h1 {
+  font-size: 1em;
+}
+.ib-hero h1 span {
+  display: block;
+}
+.ib-hero-foot {
+  padding: 1.1rem var(--gut) 1.5rem;
+}
+.ib-hero-foot p {
+  max-width: 40ch;
+  font-size: 1.125rem;
+}
+.ib-hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+  margin-top: 1.5rem;
+}
+.ib-pill {
+  margin-top: 1.5rem;
+  font-size: 0.9375rem;
+  color: var(--soft);
+}
+.ib-room {
+  position: relative;
+  aspect-ratio: 1 / 0.98;
+}
+.ib-room-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0b0a09;
+}
+.ib-room-push,
+.ib-room-push > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ib-room-push {
+  transform-origin: 46% 42%;
+}
+.ib-room img {
+  object-fit: cover;
+  object-position: 30% 62%;
+}
+/* Phones: the headline stands on the floor of the shop, so the floor goes dark under it. */
+.ib-room-clip::after {
+  content: "";
+  position: absolute;
+  inset: 62% 0 0;
+  background: linear-gradient(transparent, rgb(20 17 15 / 0.82) 55%, var(--ink));
+}
+.ib-dark {
+  background: #0b0a09;
+  opacity: 0;
+}
+.ib-light {
+  opacity: 0;
+}
+/* One copy of the photo per lamp, masked to the patch of room that lamp lights. */
+.ib-light:nth-child(3) {
+  mask-image: radial-gradient(26% 24% at 39% 38%, #000 30%, transparent 100%);
+}
+.ib-light:nth-child(4) {
+  mask-image: radial-gradient(20% 34% at 69% 36%, #000 30%, transparent 100%);
+}
+.ib-light:nth-child(5) {
+  mask-image: radial-gradient(30% 46% at 84% 38%, #000 35%, transparent 100%);
+}
+.ib-room[data-lights="off"] .ib-dark {
+  opacity: 0.9;
+  transition: opacity 90ms linear;
+}
+.ib-switch {
+  position: absolute;
+  z-index: 2;
+  right: 1rem;
+  top: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0.4rem 0.9rem 0.4rem 0.45rem;
+  border-radius: 4px;
+  background: var(--bone);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow: 0 10px 28px -12px rgb(0 0 0 / 0.8);
+}
+.ib-switch i {
+  position: relative;
+  width: 1.5rem;
+  height: 2.25rem;
+  border-radius: 3px;
+  background: #cfc3b1;
+  box-shadow: inset 0 0 0 1px rgb(20 17 15 / 0.25);
+}
+.ib-switch i::after {
+  content: "";
+  position: absolute;
+  inset: 3px 3px 50%;
+  border-radius: 2px;
+  background: #fffaf1;
+  box-shadow: 0 2px 3px rgb(20 17 15 / 0.35);
+  transition: transform 110ms var(--out);
+}
+.ib-switch[aria-checked="false"] i::after {
+  transform: translateY(100%);
+}
+
+/* ---------------------------------------------------------------- Cuts */
+.ib-sec {
+  padding-block: clamp(4rem, 8.5vw, 8rem);
+}
+.ib-head {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+.ib-cuts {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(82%, 24rem);
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin-inline: calc(var(--gut) * -1);
+  padding-inline: var(--gut);
+  scroll-padding-inline: var(--gut);
+  scrollbar-width: none;
+}
+.ib-cuts > li {
+  scroll-snap-align: start;
+}
+.ib-cut-pic {
+  aspect-ratio: 4 / 5;
+  background: var(--ink-2);
+}
+.ib-cut-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.15rem;
+}
+.ib-cut-top :is(h3, p) {
+  font-size: clamp(1.9rem, 2.7vw, 2.75rem);
+  line-height: 0.95;
+}
+.ib-cut-top p {
+  color: var(--led);
+}
+.ib-cuts li > p {
+  margin-top: 0.6rem;
+  max-width: 36ch;
+  color: var(--soft);
+}
+
+/* ---------------------------------------------------------------- Price board */
+.ib-board {
+  background: var(--plaster);
+  color: var(--ink);
+}
+.ib-board :is(a, button):focus-visible {
+  outline-color: var(--ink);
+}
+.ib-board .ib-lead {
+  color: var(--plaster-soft);
+}
+.ib-board ul {
+  border-top: 2px solid var(--ink);
+}
+.ib-row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.15rem 1.5rem;
+  width: 100%;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid rgb(20 17 15 / 0.35);
+  text-align: start;
+}
+.ib-row::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -1rem;
+  background: var(--ink);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 260ms var(--out);
+}
+.ib-row .ib-d {
+  font-size: clamp(1.9rem, 3.4vw, 3.25rem);
+  line-height: 0.95;
+}
+.ib-row small {
+  grid-column: 1;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--plaster-soft);
+  max-width: 52ch;
+}
+.ib-row em {
+  font-style: normal;
+  font-size: 1rem;
+  color: var(--plaster-soft);
+  text-align: end;
+  white-space: nowrap;
+}
+.ib-note {
+  margin-top: 1.5rem;
+  color: var(--plaster-soft);
+}
+
+/* ---------------------------------------------------------------- In the chair */
+.ib-chair {
+  display: grid;
+  gap: 2.5rem;
+}
+.ib-chair-pics {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1rem;
+  align-items: end;
+}
+.ib-chair-pics > :first-child {
+  aspect-ratio: 4 / 5;
+}
+.ib-chair-pics > :last-child {
+  aspect-ratio: 3 / 4;
+}
+.ib-steps {
+  position: relative;
+  margin-top: 2.5rem;
+  padding-left: 1.75rem;
+}
+.ib-steps::before,
+.ib-steps::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  width: 3px;
+  background: var(--rule);
+}
+.ib-steps::after {
+  background: var(--led);
+  transform-origin: top;
+}
+.ib-steps li + li {
+  margin-top: 1.75rem;
+}
+.ib-steps h3 {
+  font-size: 2rem;
+  line-height: 1;
+}
+.ib-steps p {
+  margin-top: 0.35rem;
+  color: var(--soft);
+  max-width: 44ch;
+}
+
+/* ---------------------------------------------------------------- Barbers */
+.ib-free {
+  background: var(--ink-2);
+}
+.ib-free li {
+  display: grid;
+  gap: 1rem;
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--rule);
+}
+.ib-free li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+.ib-free h3 {
+  font-size: clamp(3rem, 6vw, 5.5rem);
+}
+.ib-free li p {
+  color: var(--soft);
+  max-width: 42ch;
+}
+.ib-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.ib-slots button {
+  min-height: 3rem;
+  min-width: 5rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--oak);
+  border-radius: 3px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--out);
+}
+.ib-slots button:active {
+  transform: scale(0.96);
+}
+
+/* ---------------------------------------------------------------- Reviews */
+.ib-said ul {
+  display: grid;
+  gap: 2.5rem;
+}
+.ib-said blockquote {
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  line-height: 1.42;
+}
+.ib-said li {
+  padding-top: 1.25rem;
+  border-top: 3px solid var(--oak);
+}
+.ib-said li > p {
+  margin-top: 1rem;
+  color: var(--soft);
+}
+
+/* ---------------------------------------------------------------- Visit */
+.ib-visit {
+  display: grid;
+  background: var(--led);
+  color: var(--ink);
+}
+.ib-visit :is(a, button):focus-visible {
+  outline-color: var(--ink);
+}
+.ib-visit-text {
+  padding: clamp(3.5rem, 7vw, 7rem) var(--gut);
+}
+.ib-visit h2 {
+  font-size: clamp(4.25rem, 10.5vw, 11rem);
+}
+.ib-visit .ib-btn {
+  background: var(--ink);
+  color: var(--led);
+}
+.ib-visit dl {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 2.5rem;
+  max-width: 26rem;
+}
+.ib-visit dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid rgb(20 17 15 / 0.3);
+}
+.ib-visit dt {
+  font-weight: 600;
+}
+.ib-visit-pic {
+  position: relative;
+  min-height: 18rem;
+  overflow: hidden;
+}
+.ib-visit-pic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ib-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-block: 2.5rem;
+  font-size: 0.9375rem;
+  color: var(--soft);
+}
+.ib-foot a {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (min-width: 700px) {
+  .ib-cuts {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+  .ib-said ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 3rem);
+  }
+}
+@media (min-width: 1000px) {
+  .ib-nav ul {
+    display: flex;
+    margin-left: auto;
+  }
+  .ib-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    grid-template-rows: 1fr auto;
+    min-height: min(60rem, calc(100svh - var(--demo-ribbon) - 64px));
+  }
+  .ib-hero-type {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    margin-top: 0;
+    padding: 0.14em 2rem 0 max(var(--gut), calc((100vw - 92rem) / 2 + var(--gut)));
+    font-size: min(11.6vw, 15.4svh, 13rem);
+  }
+  .ib-hero h1 {
+    line-height: 0.84;
+  }
+  .ib-hero h1 span {
+    width: min-content;
+  }
+  .ib-hero-foot {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 1rem 2rem 1.75rem max(var(--gut), calc((100vw - 92rem) / 2 + var(--gut)));
+  }
+  .ib-room-clip::after {
+    display: none;
+  }
+  .ib-room {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    aspect-ratio: auto;
+  }
+  .ib-switch {
+    top: auto;
+    right: 1.5rem;
+    bottom: 1.5rem;
+  }
+  .ib-head {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 3rem;
+  }
+  .ib-head .ib-lead {
+    justify-self: end;
+  }
+  .ib-board .ib-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    gap: 4rem;
+  }
+  .ib-board-head {
+    position: sticky;
+    top: calc(var(--demo-ribbon) + 64px + 3rem);
+    align-self: start;
+  }
+  .ib-chair {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(3rem, 7vw, 7rem);
+    align-items: center;
+  }
+  .ib-free li {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) 17rem;
+    align-items: center;
+    gap: 2rem;
+  }
+  .ib-visit {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .ib-visit-text {
+    padding-left: max(var(--gut), calc((100vw - 92rem) / 2 + var(--gut)));
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .ib-btn:hover {
+    background: var(--bone);
+  }
+  .ib-visit .ib-btn:hover {
+    background: #3a2f26;
+  }
+  .ib-row:hover::before {
+    transform: none;
+  }
+  .ib-row:hover,
+  .ib-row:hover :is(small, em) {
+    color: var(--bone);
+  }
+  .ib-row:hover .ib-price {
+    color: var(--led);
+  }
+  .ib-slots button:hover {
+    background: var(--led);
+    color: var(--ink);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Opening up: the back lamp, one mirror, the next, then the whole room. */
+  .ib-room[data-lights="on"]:not([data-still="true"]) .ib-dark {
+    animation: ib-open 1.75s linear both;
+  }
+  .ib-room[data-lights="on"]:not([data-still="true"]) .ib-light {
+    animation: ib-lamp 1.9s linear both;
+  }
+  .ib-room[data-lights="on"]:not([data-still="true"]) .ib-light:nth-child(4) {
+    animation-delay: 0.3s;
+  }
+  .ib-room[data-lights="on"]:not([data-still="true"]) .ib-light:nth-child(5) {
+    animation-delay: 0.6s;
+  }
+  @keyframes ib-open {
+    0%,
+    68% {
+      opacity: 0.9;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes ib-lamp {
+    0%,
+    12% {
+      opacity: 0;
+    }
+    16% {
+      opacity: 0.75;
+    }
+    20% {
+      opacity: 0.35;
+    }
+    27%,
+    100% {
+      opacity: 1;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    /* Scrolling walks you into the shop. */
+    .ib-room:not([data-still="true"]) .ib-room-push {
+      animation: ib-walk linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90vh;
+    }
+    .ib-steps:not([data-still="true"])::after {
+      animation: ib-fill linear both;
+      animation-timeline: view();
+      animation-range: cover 22% cover 68%;
+    }
+    .ib-visit-pic:not([data-still="true"]) img {
+      animation: ib-drift linear both;
+      animation-timeline: view();
+    }
+  }
+  @keyframes ib-walk {
+    to {
+      transform: scale(1.16);
+    }
+  }
+  @keyframes ib-fill {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  @keyframes ib-drift {
+    from {
+      transform: scale(1.18) translateY(-5%);
+    }
+    to {
+      transform: scale(1.18) translateY(5%);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ib-btn,
+  .ib-row::before,
+  .ib-switch i::after,
+  .ib-slots button {
+    transition: none;
+  }
+}

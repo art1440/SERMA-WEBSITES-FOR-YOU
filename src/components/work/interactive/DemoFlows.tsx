@@ -1,19 +1,23 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
+import { auto } from "@/data/demos/auto";
 import { barbershop } from "@/data/demos/barbershop";
 import { beauty } from "@/data/demos/beauty";
 import { contractor } from "@/data/demos/contractor";
+import { foodtruck } from "@/data/demos/foodtruck";
 import { restaurant } from "@/data/demos/restaurant";
 import { salon } from "@/data/demos/salon";
 import { service } from "@/data/demos/service";
 import type { DemoId } from "@/data/demos";
 import type { L10n } from "@/i18n/types";
+import { OrderFlow } from "../demos/foodtruck/OrderFlow";
 import { useDemoBookingState } from "../DemoShell";
 import { demoFlowCopy } from "./copy";
 import { Choice, DemoDrawer, DRAWER_THEMES, Field, fieldClass, type DrawerThemeId } from "./DemoDrawer";
 import { DemoStickyBar } from "./DemoStickyBar";
+import { Confirm, Ghost, Primary } from "./FlowParts";
 import { TIME_SLOTS, upcomingDays } from "./hours";
 
 const PHONES: Record<DemoId, string> = {
@@ -23,6 +27,8 @@ const PHONES: Record<DemoId, string> = {
   restaurant: restaurant.phone,
   contractor: contractor.phone,
   service: service.phone,
+  foodtruck: foodtruck.phone,
+  auto: auto.phone,
 };
 
 const ADDRESSES: Record<DemoId, string> = {
@@ -32,6 +38,8 @@ const ADDRESSES: Record<DemoId, string> = {
   restaurant: restaurant.address,
   contractor: contractor.address,
   service: service.address,
+  foodtruck: foodtruck.address,
+  auto: auto.address,
 };
 
 function telHref(phone: string) {
@@ -44,68 +52,6 @@ function mapsHref(address: string) {
 
 function formatDay(d: Date, locale: "en" | "es") {
   return d.toLocaleDateString(locale === "es" ? "es-US" : "en-US", { weekday: "short", month: "short", day: "numeric" });
-}
-
-function Primary({
-  theme,
-  children,
-  onClick,
-  disabled,
-}: {
-  theme: DrawerThemeId;
-  children: ReactNode;
-  onClick: () => void;
-  disabled?: boolean;
-}) {
-  const t = DRAWER_THEMES[theme];
-  return (
-    <button
-      type="button"
-      disabled={disabled}
-      onClick={onClick}
-      className={`mt-5 inline-flex h-12 w-full items-center justify-center rounded-full text-[0.9375rem] font-semibold disabled:opacity-40 ${t.accent} ${t.accentText}`}
-    >
-      {children}
-    </button>
-  );
-}
-
-function Ghost({ theme, children, onClick }: { theme: DrawerThemeId; children: ReactNode; onClick: () => void }) {
-  const t = DRAWER_THEMES[theme];
-  return (
-    <button type="button" onClick={onClick} className={`mt-3 inline-flex h-11 w-full items-center justify-center text-[0.9375rem] font-semibold ${t.muted}`}>
-      {children}
-    </button>
-  );
-}
-
-function Confirm({
-  theme,
-  title,
-  lines,
-  onClose,
-}: {
-  theme: DrawerThemeId;
-  title: string;
-  lines: string[];
-  onClose: () => void;
-}) {
-  const { locale } = useLanguage();
-  const t = DRAWER_THEMES[theme];
-  return (
-    <div>
-      <p className={`text-[0.75rem] font-semibold uppercase tracking-[0.16em] ${t.muted}`}>{title}</p>
-      <ul className="mt-4 space-y-2 text-[1.0625rem] leading-snug">
-        {lines.map((line) => (
-          <li key={line}>{line}</li>
-        ))}
-      </ul>
-      <p className={`mt-5 text-[0.875rem] leading-relaxed ${t.muted}`}>{demoFlowCopy.sampleNote[locale]}</p>
-      <Primary theme={theme} onClick={onClose}>
-        {demoFlowCopy.close[locale]}
-      </Primary>
-    </div>
-  );
 }
 
 function AppointmentFlow({
@@ -124,7 +70,7 @@ function AppointmentFlow({
   confirmTitle: string;
 }) {
   const { locale } = useLanguage();
-  const { bookingOpen, closeBooking } = useDemoBookingState();
+  const { bookingOpen, bookingIntent, closeBooking } = useDemoBookingState();
   const days = useMemo(() => upcomingDays(6), []);
   const [step, setStep] = useState(0);
   const [serviceId, setServiceId] = useState(services[0]?.id ?? "");
@@ -134,6 +80,23 @@ function AppointmentFlow({
   const [time, setTime] = useState(TIME_SLOTS[2]);
   const t = DRAWER_THEMES[theme];
   const service = services.find((s) => s.id === serviceId) ?? services[0];
+
+  // "service=skin-fade" or "person=Dre&time=2:30": whatever the visitor already picked on the page is filled in.
+  const ids = services.map((s) => s.id).join();
+  const names = people.join();
+  useEffect(() => {
+    if (!bookingOpen || !bookingIntent) return;
+    const want = new URLSearchParams(bookingIntent);
+    const wanted = want.get("service");
+    const who = names.split(",").indexOf(want.get("person") ?? "");
+    const when = want.get("time");
+    if (wanted && ids.split(",").includes(wanted)) {
+      setServiceId(wanted);
+      setStep(1);
+    }
+    if (who >= 0) setPersonIndex(who);
+    if (when && TIME_SLOTS.includes(when)) setTime(when);
+  }, [bookingOpen, bookingIntent, ids, names]);
 
   const resetClose = () => {
     setStep(0);
@@ -387,21 +350,25 @@ function QuoteFlow({
 }
 
 const STICKY: Record<DemoId, string> = {
-  barbershop: "border-[#EFE6D6]/10 bg-[#0E0E0E] text-[#EFE6D6]",
+  barbershop: "border-[#F3EBDE]/15 bg-[#14110F] text-[#F3EBDE]",
   salon: "border-[#3B1F2B]/10 bg-[#F6E9EA] text-[#3B1F2B]",
   beauty: "border-[#E8EFE9]/10 bg-[#1E2A24] text-[#E8EFE9]",
   restaurant: "border-[#F7E4CF]/10 bg-[#2A0F0C] text-[#F7E4CF]",
   contractor: "border-[#9BB8E0]/25 bg-[#0F2440] text-[#E9F0FA]",
   service: "border-[#0C3A36]/10 bg-[#EAF6F4] text-[#0C3A36]",
+  foodtruck: "border-[#1C0D12]/15 bg-[#FFF1D8] text-[#1C0D12]",
+  auto: "border-white/15 bg-[#15171A] text-[#FBFBFA]",
 };
 
 const STICKY_PRIMARY: Record<DemoId, string> = {
-  barbershop: "bg-[#C9A45C] text-[#0E0E0E]",
+  barbershop: "bg-[#FFD59A] text-[#14110F]",
   salon: "bg-[#9B4A6B] text-[#F6E9EA]",
   beauty: "bg-[#9CC5A6] text-[#1E2A24]",
   restaurant: "bg-[#E0902F] text-[#2A0F0C]",
   contractor: "bg-[#FF7A1A] text-[#0F2440]",
   service: "bg-[#FFD23F] text-[#0C3A36]",
+  foodtruck: "bg-[#1C0D12] text-[#FFF1D8]",
+  auto: "bg-[#CF1F1A] text-white",
 };
 
 export function DemoFlows({ id }: { id: DemoId }) {
@@ -412,7 +379,7 @@ export function DemoFlows({ id }: { id: DemoId }) {
   const address = ADDRESSES[id];
 
   const bookLabel =
-    id === "restaurant"
+    id === "restaurant" || id === "foodtruck"
       ? locale === "es"
         ? "Pedir"
         : "Order"
@@ -425,7 +392,11 @@ export function DemoFlows({ id }: { id: DemoId }) {
           : "Book";
 
   const secondary =
-    id === "restaurant" ? (
+    id === "foodtruck" ? (
+      <a href="#where" className="inline-flex h-12 flex-1 items-center justify-center rounded-full border-2 border-current text-[0.9375rem] font-semibold">
+        {L(foodtruck.nav.where)}
+      </a>
+    ) : id === "restaurant" ? (
       <a
         href={mapsHref(address)}
         target="_blank"
@@ -461,7 +432,7 @@ export function DemoFlows({ id }: { id: DemoId }) {
           confirmTitle={locale === "es" ? "Silla reservada" : "Chair booked"}
           peopleLabel={locale === "es" ? "Barbero" : "Barber"}
           people={[locale === "es" ? "Primera silla libre" : "First free chair", ...barbershop.barbers.items.map((b) => b.name)]}
-          services={barbershop.services.items.map((s) => ({ id: s.name.en, label: L(s.name), price: `$${s.price}` }))}
+          services={barbershop.services.items.map((s) => ({ id: s.id, label: L(s.name), price: `$${s.price}` }))}
         />
       )}
       {id === "salon" && (
@@ -489,6 +460,17 @@ export function DemoFlows({ id }: { id: DemoId }) {
         />
       )}
       {id === "restaurant" && <RestaurantFlow />}
+      {id === "foodtruck" && <OrderFlow />}
+      {id === "auto" && (
+        <AppointmentFlow
+          theme="auto"
+          title={L(auto.flow.title)}
+          confirmTitle={L(auto.flow.sent)}
+          peopleLabel={L(auto.flow.how)}
+          people={auto.flow.ways.map(L)}
+          services={auto.prices.items.map((s) => ({ id: s.id, label: L(s.name), price: `${s.from ? `${L(auto.prices.from)} ` : ""}$${s.price}` }))}
+        />
+      )}
       {id === "contractor" && (
         <QuoteFlow
           theme="contractor"
