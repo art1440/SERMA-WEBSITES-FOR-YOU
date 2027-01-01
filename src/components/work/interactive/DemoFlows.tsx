@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { auto } from "@/data/demos/auto";
 import { barbershop } from "@/data/demos/barbershop";
@@ -82,9 +82,10 @@ function AppointmentFlow({
   const service = services.find((s) => s.id === serviceId) ?? services[0];
 
   // "service=skin-fade" or "person=Dre&time=2:30": whatever the visitor already picked on the page is filled in.
+  // In a layout effect, so the sheet never shows its first step for a frame before moving on.
   const ids = services.map((s) => s.id).join();
   const names = people.join();
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!bookingOpen || !bookingIntent) return;
     const want = new URLSearchParams(bookingIntent);
     const wanted = want.get("service");
@@ -98,8 +99,13 @@ function AppointmentFlow({
     if (when && TIME_SLOTS.includes(when)) setTime(when);
   }, [bookingOpen, bookingIntent, ids, names]);
 
+  // The next booking starts clean: nothing picked in this one carries over.
   const resetClose = () => {
     setStep(0);
+    setServiceId(services[0]?.id ?? "");
+    setPersonIndex(0);
+    setDay(0);
+    setTime(TIME_SLOTS[2]);
     closeBooking();
   };
 
@@ -194,7 +200,7 @@ function RestaurantFlow() {
   const dish = items.find((i) => i.id === picked) ?? items[0];
   const cooked = dish?.id === "ribeye" ? restaurant.doneness.levels.find((l) => l.id === cook) : undefined;
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!bookingOpen) return;
     // "table", "room", "catering", "pickup", or a dish already chosen on the page: "dish=ribeye&cook=rare".
     const want = new URLSearchParams(bookingIntent ?? "");
@@ -315,7 +321,7 @@ function QuoteFlow({
   const [phone, setPhone] = useState("");
   // "type=baths": the job the visitor already picked on the page.
   const ids = types.map((t) => t.id).join();
-  useEffect(() => {
+  useLayoutEffect(() => {
     const want = new URLSearchParams(bookingIntent ?? "").get("type");
     if (bookingOpen && want && ids.split(",").includes(want)) setType(want);
   }, [bookingOpen, bookingIntent, ids]);
@@ -323,6 +329,7 @@ function QuoteFlow({
 
   const resetClose = () => {
     setStep(0);
+    setType(types[0]?.id ?? "");
     closeBooking();
   };
 

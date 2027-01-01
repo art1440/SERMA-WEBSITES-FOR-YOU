@@ -152,11 +152,11 @@ Image provenance: see [Media provenance](#media-provenance) below.
 npm run verify:work <check...>
 ```
 
-Main site: `site-pages` (every page in both languages at 1280 and 360 px: language, one h1, canonical, titles, no sideways scroll), `site-axe` (every page scrolled to the end, no rule disabled), `site-still` (reduced motion and no JavaScript), `site-links`, `site-old-links`, `site-menu`, `site-form`, `site-language`, `sitemap-clean`. Example sites: `demo:<id>` for the eight, `shell-lang`, `shell-booking`, `shell-capture`, `shell-noindex`. Full run:
+Main site: `site-pages` (every page in both languages at 1280 and 360 px: language, one h1, canonical, titles, no sideways scroll), `site-axe` (every page scrolled to the end, no rule disabled), `site-still` (reduced motion and no JavaScript), `site-links`, `site-old-links`, `site-menu`, `site-form`, `site-language`, `sitemap-clean`. Example sites: `demo:<id>` for the eight, `shell-lang`, `shell-booking`, `shell-booking-fresh` (a closed booking leaves nothing behind), `shell-capture`, `shell-noindex`. Full run:
 
 ```bash
 npm run lint && npm run typecheck && npm run build && npm run verify:work site-pages site-axe site-still site-links \
-  site-old-links site-menu site-form site-language sitemap-clean shell-lang shell-booking shell-capture shell-noindex \
+  site-old-links site-menu site-form site-language sitemap-clean shell-lang shell-booking shell-booking-fresh shell-capture shell-noindex \
   demo:barbershop demo:foodtruck demo:auto demo:restaurant demo:contractor demo:service demo:salon demo:beauty
 ```
 

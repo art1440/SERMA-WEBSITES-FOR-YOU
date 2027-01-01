@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { foodtruck as c } from "@/data/demos/foodtruck";
 import type { L10n } from "@/i18n/types";
@@ -29,7 +29,7 @@ export function OrderFlow() {
   const t = DRAWER_THEMES[theme];
   const days = upcomingDays(4).map((d) => d.toLocaleDateString(locale === "es" ? "es-US" : "en-US", { weekday: "short", month: "short", day: "numeric" }));
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (bookingOpen) setSent(null);
   }, [bookingOpen]);
 

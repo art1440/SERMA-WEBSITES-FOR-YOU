@@ -726,6 +726,53 @@ const CHECKS = {
       await runAxe(p, { disableRules: ["region"] });
     }
   },
+  // Choices from a booking that was closed never turn up in the next one.
+  "shell-booking-fresh": async ({ browser, base }) => {
+    const { page, errors } = await openPage(browser, `${base}/work/barbershop/`);
+    const dialog = page.getByRole("dialog", { name: "Book a chair" });
+    const shut = async () => {
+      await page.keyboard.press("Escape");
+      await dialog.waitFor({ state: "hidden", timeout: 5000 });
+    };
+    const chosen = () => dialog.locator('[aria-pressed="true"]').allInnerTexts();
+    const next = () => dialog.getByRole("button", { name: "Continue" }).click();
+    const walk = async () => {
+      const seen = await chosen();
+      await next();
+      return [...seen, ...(await chosen())].join(" | ");
+    };
+    const cut = page.locator("#cuts li button").first();
+    await cut.click();
+    const first = await walk();
+    await dialog.getByRole("button", { name: "Back" }).click();
+    await dialog.locator("[aria-pressed]").last().click();
+    await next();
+    await dialog.locator("[aria-pressed]").nth(3).click();
+    await dialog.locator("[aria-pressed]").last().click();
+    const picked = (await chosen()).join(" | ");
+    if (first.includes(picked)) throw new Error("the check did not change the day and time");
+    await shut();
+    await cut.click();
+    const again = await walk();
+    if (again !== first) throw new Error(`a cut booked after a closed booking starts on "${again}", not "${first}"`);
+    await shut();
+    await page.locator("[data-book]").first().click();
+    const service = (await chosen()).join();
+    const top = (await dialog.locator("[aria-pressed]").first().innerText()).trim();
+    if (service.trim() !== top) throw new Error(`"Book a chair" starts on "${service}", not "${top}"`);
+    assertNoErrors(errors);
+
+    const quote = await openPage(browser, `${base}/work/contractor/`);
+    const sheet = quote.page.getByRole("dialog").last();
+    const open = quote.page.locator("[data-book]").first();
+    await open.click();
+    await sheet.locator("[aria-pressed]").last().click();
+    await quote.page.keyboard.press("Escape");
+    await sheet.waitFor({ state: "hidden", timeout: 5000 });
+    await open.click();
+    if ((await sheet.locator("[aria-pressed]").first().getAttribute("aria-pressed")) !== "true") throw new Error("the quote form kept the job from a closed request");
+    assertNoErrors(quote.errors);
+  },
   "shell-capture": async ({ browser, base }) => {
     const { page, errors } = await openPage(browser, `${base}/work/barbershop/?capture=1`);
     const visible = await page.getByRole("region", { name: /Demo site by Serma|Sitio de demostración por Serma/ }).isVisible();
