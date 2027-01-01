@@ -27,11 +27,11 @@ export function demoMetadata(id: DemoId): Metadata {
     openGraph: {
       type: "website",
       siteName: "SermaWebDesign",
-      title: `${business} · Live demo`,
+      title: `${business}, a live demo`,
       description,
       url: `${BASE_PATH}/work/${id}/`,
       images: [image],
     },
-    twitter: { card: "summary_large_image", title: `${business} · Live demo`, description, images: [image.url] },
+    twitter: { card: "summary_large_image", title: `${business}, a live demo`, description, images: [image.url] },
   };
 }

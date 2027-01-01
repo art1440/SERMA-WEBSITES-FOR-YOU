@@ -44,7 +44,7 @@ export function CtaDock({ locale }: { locale: Locale }) {
   const [see, demo] = UI.demoDock[locale];
   if (here === "/contact") return null;
   return (
-    <div className={`dock${show ? " is-on" : ""}`} inert={!show}>
+    <nav className={`dock${show ? " is-on" : ""}`} inert={!show} aria-label={UI.dock[locale]}>
       <a className="btn btn-line" href={asset(demoHref(locale))}>
         <span className="dock-demo">
           <span className="dock-see">{see}</span>
@@ -53,6 +53,6 @@ export function CtaDock({ locale }: { locale: Locale }) {
       </a>
       <Link className="btn btn-solid" href={to(locale, "/contact")}>{UI.previewShort[locale]}</Link>
       <a className="btn btn-line" href={mailPreviewHref(locale)}>{UI.contact[locale]}</a>
-    </div>
+    </nav>
   );
 }

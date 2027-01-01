@@ -10,8 +10,8 @@ export const demoFlowCopy = {
     es: "Este es un sitio de muestra, así que no se envía nada. En su sitio real, esta solicitud llegaría al negocio.",
   } satisfies L10n,
   sales: {
-    en: "Built by Serma · Want this for your business?",
-    es: "Hecho por Serma · ¿Lo quiere para su negocio?",
+    en: "Built by Serma. Want this for your business?",
+    es: "Hecho por Serma. ¿Lo quiere para su negocio?",
   } satisfies L10n,
   stars: { en: "5 out of 5 stars", es: "5 de 5 estrellas" } satisfies L10n,
   call: { en: "Call", es: "Llamar" } satisfies L10n,

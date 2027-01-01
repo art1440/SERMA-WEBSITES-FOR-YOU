@@ -167,7 +167,7 @@ function AppointmentFlow({
         <Confirm
           theme={theme}
           title={confirmTitle}
-          lines={[service?.label ?? "", person, `${formatDay(days[day], locale)} · ${time}`]}
+          lines={[service?.label ?? "", person, `${formatDay(days[day], locale)}, ${time}`]}
           onClose={resetClose}
         />
       )}
@@ -228,7 +228,7 @@ function RestaurantFlow() {
               ? locale === "es"
                 ? `Mesa para ${party}`
                 : `Table for ${party}`
-              : `${mode === "catering" ? (locale === "es" ? "Catering" : "Catering") : locale === "es" ? "Para recoger" : "Pickup"} · ${dish ? L(dish.name) : ""}${cooked ? `, ${L(cooked.name).toLowerCase()}` : ""}`,
+              : `${mode === "catering" ? (locale === "es" ? "Catering" : "Catering") : locale === "es" ? "Para recoger" : "Pickup"}: ${dish ? L(dish.name) : ""}${cooked ? `, ${L(cooked.name).toLowerCase()}` : ""}`,
             name || (locale === "es" ? "Sin nombre" : "No name given"),
             phone || restaurant.phone,
           ]}

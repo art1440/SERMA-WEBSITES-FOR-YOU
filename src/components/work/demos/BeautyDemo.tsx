@@ -155,7 +155,7 @@ export function BeautyDemo() {
           <ul>
             {t.items.map((x) => (
               <li key={x.name.en}>
-                <BookButton intent={`service=${x.name.en}`}>
+                <BookButton intent={`service=${encodeURIComponent(x.name.en)}`}>
                   <span className="vr-d">{L(x.name)}</span>
                   <span className="vr-d">{`$${x.amount}`}</span>
                   <span>{`${L(x.detail)} ${x.minutes} ${L(t.minutes)}.`}</span>

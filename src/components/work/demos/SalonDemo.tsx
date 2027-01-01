@@ -111,7 +111,7 @@ export function SalonDemo() {
           <div className="ml-note" aria-live={touched ? "polite" : "off"}>
             <p>{L(on.note)}</p>
             <p>{L(on.how)}</p>
-            <BookButton className="ml-btn" intent={`service=${on.service}`}>
+            <BookButton className="ml-btn" intent={`service=${encodeURIComponent(on.service)}`}>
               {L(c.hero.cta)}
               <span className="sr-only">{`: ${L(on.name)}`}</span>
             </BookButton>
@@ -127,7 +127,7 @@ export function SalonDemo() {
           <ul>
             {c.services.items.map((s) => (
               <li key={s.name.en}>
-                <BookButton intent={`service=${s.name.en}`}>
+                <BookButton intent={`service=${encodeURIComponent(s.name.en)}`}>
                   <span className="ml-d">{L(s.name)}</span>
                   <span className="ml-d">
                     {s.from ? <small>{L(c.services.from)}</small> : null}

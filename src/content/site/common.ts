@@ -6,8 +6,9 @@ export const UI = {
   previewShort: { en: "Free preview", es: "Vista previa" },
   demo: { en: "See the live demo", es: "Ver la demostración" },
   /** The same button in the phone bar. The first part drops away on the narrowest screens. */
-  demoDock: { en: ["See the ", "live demo"], es: ["Ver ", "la demo"] },
+  demoDock: { en: ["See the ", "live demo"], es: ["", "Ver la demo"] },
   contact: { en: "Contact us", es: "Contáctenos" },
+  dock: { en: "Quick links", es: "Accesos rápidos" },
   call: { en: "Call", es: "Llamar" },
   text: { en: "Text", es: "Mensaje" },
   login: { en: "Client login", es: "Clientes" },

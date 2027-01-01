@@ -191,6 +191,11 @@ const USE = {
     await page.waitForFunction(() => document.documentElement.lang === "es");
     await page.waitForTimeout(4500); // longer than the automatic tour's first step
     expect((await read()) === 1, "the colour the visitor picked did not last");
+    // A service with "&" in its name must arrive in the booking as itself.
+    await page.locator(".ml-prices [data-book]").first().click();
+    const drawer = page.getByRole("dialog");
+    await drawer.getByRole("button", { name: "Atrás" }).click();
+    expect((await drawer.locator('[aria-pressed="true"]').first().innerText()).includes("Corte y peinado"), "booking Cut & style opens another service");
   },
   beauty: async (page) => {
     await page.waitForTimeout(3400);
