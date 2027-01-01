@@ -1,5 +1,5 @@
 // Captures full-page gallery screenshots of every demo.
-//   npm run capture:work [-- --version v2] [-- --overwrite] [-- --only desktop|mobile|share|story]   (or SHOT_VERSION=v2)
+//   npm run capture:work [-- --version v2] [-- --overwrite] [-- --only desktop|mobile|share|story] [-- --id barbershop]   (or SHOT_VERSION=v2)
 // Two sets per demo and locale, and one link-preview picture per demo:
 //   desktop: 1280×800 viewport, DPR 1 -> shot-<locale>-<v>.webp (+ a 640 px WebP copy, the gallery cards)
 //   mobile:  390×844 viewport, DPR 2  -> shot-<locale>-mobile-<v>.jpg (780 px wide, the phone preview)
@@ -28,7 +28,7 @@ const { chromium } = require("playwright");
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PORT = 3124;
 const BASE = `http://localhost:${PORT}`;
-const IDS = ["barbershop", "foodtruck", "auto", "restaurant", "contractor", "service", "salon", "beauty"];
+const ALL = ["barbershop", "foodtruck", "auto", "restaurant", "contractor", "service", "salon", "beauty"];
 const LOCALES = ["en", "es"];
 const argv = process.argv.slice(2);
 const OVERWRITE = argv.includes("--overwrite");
@@ -38,8 +38,15 @@ if (ONLY && !["desktop", "mobile", "share", "story"].includes(ONLY)) {
   console.error(`invalid --only "${ONLY}" (expected desktop, mobile, share or story)`);
   process.exit(1);
 }
+// --id limits the run, and the overwrite guard, to one demo.
+const ii = argv.indexOf("--id");
+const IDS = ii >= 0 ? ALL.filter((id) => id === argv[ii + 1]) : ALL;
+if (!IDS.length) {
+  console.error(`invalid --id "${argv[ii + 1]}" (expected one of ${ALL.join(", ")})`);
+  process.exit(1);
+}
 const SETS = ONLY ? [ONLY] : ["desktop", "mobile", "share", "story"];
-const idsFor = (set) => (set === "story" ? ["barbershop"] : IDS);
+const idsFor = (set) => (set === "story" ? IDS.filter((id) => id === "barbershop") : IDS);
 /** A Thursday in business hours for each, so no example is pictured with its doors closed. */
 const EVENING = new Set(["foodtruck", "restaurant"]);
 const clockFor = (id) => new Date(`2027-01-07T${EVENING.has(id) ? "18:15" : "14:11"}:00-06:00`);

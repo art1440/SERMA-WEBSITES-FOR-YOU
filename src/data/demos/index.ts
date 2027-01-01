@@ -67,7 +67,7 @@ export const SHOT_VERSION = "v5";
 
 /** Pixel height of each full shot (all are 1280 wide), read from the files. Re-read after a re-capture. */
 const SHOT_HEIGHT: Record<DemoId, Record<"en" | "es", number>> = {
-  barbershop: { en: 5551, es: 5748 },
+  barbershop: { en: 5427, es: 5593 },
   foodtruck: { en: 6585, es: 6852 },
   auto: { en: 5957, es: 5982 },
   restaurant: { en: 7495, es: 7615 },
@@ -79,7 +79,7 @@ const SHOT_HEIGHT: Record<DemoId, Record<"en" | "es", number>> = {
 
 /** Pixel height of each phone shot (all are 780 wide: 390 CSS px at 2×), read from the files. */
 const MOBILE_HEIGHT: Record<DemoId, Record<"en" | "es", number>> = {
-  barbershop: { en: 12716, es: 13414 },
+  barbershop: { en: 12662, es: 13360 },
   foodtruck: { en: 16742, es: 16962 },
   auto: { en: 13046, es: 13300 },
   restaurant: { en: 17304, es: 17864 },

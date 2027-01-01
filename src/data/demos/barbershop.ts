@@ -5,8 +5,7 @@ import { demoImage, type DemoContent, type DemoImage } from "./index";
  * Ironside Barber Co. (fictional). Every user-facing string on /work/barbershop/
  * lives here, in English and in formal ("usted") Spanish. Prices in USD.
  *
- * Photos: room and the three cuts were supplied by the owner of Serma (the back door in `room` is
- * retouched shut). fade / razor are the original generated pair; clippers is from Unsplash.
+ * Photos: original generated pictures of fictional people and a fictional shop; clippers is from Unsplash.
  */
 
 export type BarberService = { id: string; name: L10n; detail: L10n; minutes: number; price: number };
@@ -58,11 +57,11 @@ export const barbershop: BarberContent = {
     prices: { en: "See prices", es: "Ver precios" },
     lights: { en: "Shop lights", es: "Luces del local" },
     image: img(
-      "room",
-      "Inside the shop: black leather barber chairs facing mirrors framed in warm light, an oak counter and a long sofa.",
-      "El interior del local: sillones de barbero de cuero negro frente a espejos con luz cálida, un mostrador de roble y un sofá largo.",
-      1200,
-      1280,
+      "shop",
+      "Inside the shop: a row of black leather and chrome barber chairs facing mirrors edged in warm light, a walnut counter, a long leather bench and the name Ironside painted on the wall.",
+      "El interior del local: una fila de sillones de barbero de cuero negro y cromo frente a espejos con luz cálida, un mostrador de nogal, un banco largo de cuero y el nombre Ironside pintado en la pared.",
+      1600,
+      1600,
     ),
   },
   cuts: {
@@ -74,13 +73,25 @@ export const barbershop: BarberContent = {
     book: { en: "Book this cut", es: "Reservar este corte" },
     items: [
       {
-        service: "skin-fade",
-        name: { en: "Mid fade, waves on top", es: "Degradado medio con ondas" },
-        ask: { en: "Skin at the sides, length and movement left up top.", es: "A piel en los lados, con largo y movimiento arriba." },
+        service: "low-taper",
+        name: { en: "Taper fade", es: "Taper fade" },
+        ask: { en: "Skin only at the sideburn and the neck. Everything else stays full.", es: "A piel solo en la patilla y la nuca. El resto queda con volumen." },
         image: img(
-          "cut-wavy",
-          "Side view of a client in the chair: a clean mid skin fade with loose, wavy hair left long on top.",
-          "Perfil de un cliente en el sillón: degradado medio a piel con el pelo ondulado y largo arriba.",
+          "cut-taper",
+          "Side view of a taper fade: skin at the sideburn and the neckline, full dark curls everywhere else.",
+          "Perfil de un taper fade: a piel en la patilla y la nuca, con rizos oscuros y abundantes en el resto.",
+          1200,
+          1500,
+        ),
+      },
+      {
+        service: "skin-fade",
+        name: { en: "Mid fade", es: "Degradado medio" },
+        ask: { en: "Skin at the ear, blended up to the temple, waves on top.", es: "A piel en la oreja, difuminado hasta la sien, con ondas arriba." },
+        image: img(
+          "cut-mid",
+          "Side view of a mid fade with brushed waves on top, a squared hairline and a short beard.",
+          "Perfil de un degradado medio con ondas marcadas arriba, línea frontal recta y barba corta.",
           1200,
           1500,
         ),
@@ -88,25 +99,25 @@ export const barbershop: BarberContent = {
       {
         service: "low-taper",
         name: { en: "Low drop fade", es: "Degradado bajo" },
-        ask: { en: "Drops behind the ear and keeps the weight at the back.", es: "Baja detrás de la oreja y conserva el volumen atrás." },
+        ask: { en: "Curves down behind the ear and keeps the weight at the back.", es: "Baja en curva detrás de la oreja y conserva el volumen atrás." },
         image: img(
-          "cut-low",
-          "Back three-quarter view of a low drop fade curving behind the ear, with full textured hair above it.",
-          "Vista trasera de un degradado bajo que baja detrás de la oreja, con pelo texturizado y abundante arriba.",
-          1080,
-          1350,
+          "cut-drop",
+          "Back three-quarter view of a low drop fade curving down behind the ear, with thick textured hair above it.",
+          "Vista trasera de un degradado bajo que baja en curva detrás de la oreja, con pelo abundante y texturizado arriba.",
+          1200,
+          1500,
         ),
       },
       {
         service: "cut-beard",
-        name: { en: "Short crop and beard", es: "Corte corto y barba" },
-        ask: { en: "Tight sides, spiked front, beard faded into the jaw.", es: "Lados cortos, frente en punta y barba difuminada a la mandíbula." },
+        name: { en: "High fade", es: "Degradado alto" },
+        ask: { en: "Tight sides, short on top. The price includes the beard.", es: "Lados cortos y poco largo arriba. El precio incluye la barba." },
         image: img(
-          "cut-short",
-          "Side view of a client with a short spiked cut, skin-faded sides and a lined-up beard.",
-          "Perfil de un cliente con corte corto en punta, lados a piel y barba perfilada.",
-          650,
-          812,
+          "cut-high",
+          "Side view of a high fade with a short textured top and a beard lined up along the cheek.",
+          "Perfil de un degradado alto con el pelo corto y texturizado arriba y la barba perfilada en la mejilla.",
+          1200,
+          1500,
         ),
       },
     ],
@@ -135,7 +146,7 @@ export const barbershop: BarberContent = {
       },
       {
         id: "low-taper",
-        name: { en: "Low drop fade", es: "Degradado bajo" },
+        name: { en: "Taper or low fade", es: "Taper o degradado bajo" },
         detail: { en: "Short at the neckline, full everywhere else.", es: "Corto en la nuca, con volumen en el resto." },
         minutes: 40,
         price: 38,

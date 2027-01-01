@@ -183,7 +183,7 @@ html:has([data-demo="barbershop"]) {
 }
 .ib-room img {
   object-fit: cover;
-  object-position: 30% 62%;
+  object-position: 62% 60%;
 }
 /* Phones: the headline stands on the floor of the shop, so the floor goes dark under it. */
 .ib-room-clip::after {
@@ -201,13 +201,13 @@ html:has([data-demo="barbershop"]) {
 }
 /* One copy of the photo per lamp, masked to the patch of room that lamp lights. */
 .ib-light:nth-child(3) {
-  mask-image: radial-gradient(26% 24% at 39% 38%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(19% 26% at 41% 38%, #000 30%, transparent 100%);
 }
 .ib-light:nth-child(4) {
-  mask-image: radial-gradient(20% 34% at 69% 36%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(15% 30% at 71% 36%, #000 30%, transparent 100%);
 }
 .ib-light:nth-child(5) {
-  mask-image: radial-gradient(30% 46% at 84% 38%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(24% 46% at 87% 38%, #000 35%, transparent 100%);
 }
 .ib-room[data-lights="off"] .ib-dark {
   opacity: 0.9;
@@ -529,7 +529,8 @@ html:has([data-demo="barbershop"]) {
   .ib-cuts {
     grid-auto-flow: row;
     grid-auto-columns: auto;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 1rem;
     overflow: visible;
     margin-inline: 0;
     padding-inline: 0;
@@ -588,6 +589,9 @@ html:has([data-demo="barbershop"]) {
   }
   .ib-head .ib-lead {
     justify-self: end;
+  }
+  .ib-cuts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .ib-board .ib-wrap {
     display: grid;

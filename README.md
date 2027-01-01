@@ -166,7 +166,7 @@ npm run lint && npm run typecheck && npm run build && npm run verify:work site-p
 
 All video loops in `public/media/` were generated with Higgsfield (Kling 3.0 Pro, silent, 1080p source) for this project, then re-encoded as seamless WebM + MP4 loops with posters (~7 MB total). They are illustrative renderings; they do not depict real client businesses (also stated on `/disclaimer`).
 
-The example-site photos in `public/media/work/` come from two places. Most are AI-generated (Higgsfield) for this project and show no real business, client or employee. The barbershop's opening room and its `cut-*` photos were supplied by the owner; `cut-low` shows real people, so keep it only with their permission. Four come from [Unsplash](https://unsplash.com/) (Unsplash License): barbershop `clippers`; restaurant `chocolate`, `negroni`, `wine`. Opening photos are served at 640, 1600 and 2560 px (`heroImage`).
+The example-site photos in `public/media/work/` come from two places. Most are AI-generated (Higgsfield) for this project and show no real business, client or employee; that includes the barbershop's `shop` and `cut-*` photos. Four come from [Unsplash](https://unsplash.com/) (Unsplash License): barbershop `clippers`; restaurant `chocolate`, `negroni`, `wine`. Opening photos are served at 640, 1600 and 2560 px (`heroImage`).
 
 To add another photo: download it into its own scratch folder, then
 

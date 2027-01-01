@@ -11,7 +11,7 @@ import { HoursPill } from "../interactive/HoursPill";
 import { useDemoStill } from "../useDemoStill";
 
 const HEAD = { scrollMarginTop: "calc(var(--demo-ribbon) + 64px)" };
-const THIRD = "(min-width: 1480px) 440px, (min-width: 700px) 31vw, 82vw";
+const CUT = "(min-width: 1480px) 340px, (min-width: 1000px) 23vw, (min-width: 700px) 46vw, 82vw";
 
 /**
  * Ironside Barber Co. The page opens the way the shop does: dark, then the lamp at the back, one mirror,
@@ -109,9 +109,9 @@ export function BarbershopDemo() {
         </div>
         <ul className="ib-cuts">
           {c.cuts.items.map((cut, i) => (
-            <li key={cut.service} className="group">
+            <li key={cut.image.src} className="group">
               {/* The reveal runs up the head, the way the clipper does. */}
-              <RevealImage image={cut.image} alt={L(cut.image.alt)} sizes={THIRD} fill from="bottom" parallax={0} zoom={1.08} delay={waveDelay(i, 3, 0.3)} className="ib-cut-pic" imgClassName="demo-zoom" />
+              <RevealImage image={cut.image} alt={L(cut.image.alt)} sizes={CUT} fill from="bottom" parallax={0} zoom={1.08} delay={waveDelay(i, 4, 0.3)} className="ib-cut-pic" imgClassName="demo-zoom" />
               <div className="ib-cut-top">
                 <h3 className="ib-d">{L(cut.name)}</h3>
                 <p className="ib-d">{`$${price(cut.service)}`}</p>
