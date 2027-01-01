@@ -1,0 +1,526 @@
+/* Maison Lumière. Plaster, black type, and whichever colour the visitor is wearing. */
+[data-demo="salon"] {
+  --plaster: #e9e5e0;
+  --ink: #1c1413;
+  --ink-2: #5d5250;
+  --red: #7d1f23;
+  --out: cubic-bezier(0.22, 1, 0.36, 1);
+  --inout: cubic-bezier(0.65, 0, 0.2, 1);
+  --gut: clamp(1rem, 4vw, 3.5rem);
+  background: var(--ink);
+  color: var(--ink);
+  color-scheme: light;
+}
+html:has([data-demo="salon"]) {
+  background: #1c1413;
+}
+[data-demo="salon"] ::selection {
+  background: var(--ink);
+  color: var(--plaster);
+}
+.ml {
+  background: var(--plaster);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+.ml :is(a, button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.ml-wrap {
+  width: 100%;
+  max-width: 94rem;
+  margin-inline: auto;
+  padding-inline: var(--gut);
+}
+.ml-d {
+  font-family: var(--demo-display);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.ml-h2 {
+  font-size: clamp(2.9rem, 6.4vw, 6.75rem);
+}
+.ml-lead {
+  max-width: 38ch;
+  font-size: 1.3125rem;
+  line-height: 1.45;
+}
+.ml-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding-inline: 1.9rem;
+  border-radius: 1.75rem;
+  background: var(--ink);
+  color: var(--plaster);
+  font-weight: 500;
+  transition: background-color 240ms ease, color 240ms ease, transform 160ms var(--out);
+}
+.ml-btn:active {
+  transform: scale(0.97);
+}
+.ml-text {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+.ml-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+/* ---------------------------------------------------------------- Header */
+.ml-nav {
+  position: sticky;
+  z-index: 40;
+  top: var(--demo-ribbon);
+  height: 64px;
+  background: var(--plaster);
+}
+.ml-nav > div {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.ml-mark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+.ml-nav ul {
+  display: none;
+}
+.ml-nav li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.ml-nav .ml-btn {
+  min-height: 2.75rem;
+  padding-inline: 1.35rem;
+}
+@media (min-width: 900px) {
+  .ml-nav ul {
+    display: flex;
+    gap: 2.25rem;
+  }
+}
+
+/* ---------------------------------------------------------------- Try it on */
+.ml-hero {
+  position: relative;
+  overflow: clip;
+  color: var(--on-shade);
+  display: grid;
+  transition: color 140ms 60ms linear;
+}
+.ml-flood {
+  position: absolute;
+  inset: 0;
+  background: var(--shade);
+}
+.ml-hair {
+  position: relative;
+  height: 39svh;
+  overflow: clip;
+}
+.ml-hair img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+}
+.ml-try {
+  position: relative;
+  padding: 1.5rem var(--gut) 6rem;
+}
+.ml-hero h1 {
+  font-size: clamp(3rem, 7.6vw, 8rem);
+}
+.ml-shades {
+  margin-top: 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+.ml-shades button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.9rem;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  transition: transform 420ms var(--out);
+}
+.ml-shades i {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px currentColor;
+  transition: transform 420ms var(--out);
+}
+.ml-shades button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0.3rem;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 420ms var(--out);
+}
+.ml-shades button[aria-pressed="true"]::after {
+  transform: none;
+}
+.ml-shades button[aria-pressed="true"] i {
+  transform: scale(0.6);
+}
+.ml-note {
+  margin-top: 1rem;
+  min-height: 9.5rem;
+}
+.ml-note .ml-btn {
+  margin-top: 1rem;
+  background: var(--on-shade);
+  color: var(--shade);
+}
+@media (min-width: 900px) {
+  .ml-hero {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    min-height: calc(100svh - var(--demo-ribbon) - 64px);
+  }
+  .ml-hair {
+    order: 2;
+    height: auto;
+  }
+  .ml-hair img {
+    object-position: 50% 30%;
+  }
+  .ml-hero h1 {
+    font-size: clamp(3rem, min(6vw, 10.5svh), 7.5rem);
+  }
+  .ml-try {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: clamp(1.75rem, 5vh, 4rem);
+  }
+  .ml-shades {
+    margin: 0;
+    display: grid;
+    justify-items: start;
+  }
+  .ml-shades button {
+    min-height: 0;
+    padding-block: 0.1em;
+    font-size: clamp(1.9rem, min(3.7vw, 6.1svh), 4.5rem);
+    gap: 0.4em;
+  }
+  .ml-shades i {
+    width: 0.55em;
+    height: 0.55em;
+  }
+  .ml-shades button::after {
+    bottom: 0;
+  }
+  .ml-note {
+    margin: 0;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1.5rem;
+  }
+  .ml-note .ml-btn {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: center;
+    margin: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- Prices */
+.ml-prices {
+  padding-block: clamp(4rem, 9vw, 8rem);
+}
+.ml-prices h2 {
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+}
+.ml-prices ul {
+  margin-top: 1.75rem;
+  border-bottom: 1px solid var(--ink);
+}
+.ml-prices button {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.35rem 1.25rem;
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--ink);
+  text-align: left;
+  transition: color 200ms ease;
+}
+.ml-prices button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(var(--gut) * -1);
+  background: var(--shade);
+  clip-path: inset(0 0 100%);
+  transition: clip-path 420ms var(--out);
+}
+.ml-prices button > .ml-d {
+  font-size: clamp(2.1rem, 5.6vw, 6rem);
+}
+.ml-prices button > .ml-d + .ml-d {
+  font-size: clamp(1.5rem, 3.2vw, 3.25rem);
+}
+.ml-prices small {
+  margin-right: 0.45em;
+  font-family: var(--demo-body);
+  font-size: 1.0625rem;
+  letter-spacing: 0;
+}
+.ml-prices button > span:last-child {
+  grid-column: 1 / -1;
+}
+.ml-prices .ml-wrap > p {
+  margin-top: 1.25rem;
+  color: var(--ink-2);
+}
+
+/* ---------------------------------------------------------------- The formula card */
+.ml-formula {
+  background: var(--ink);
+  color: var(--plaster);
+  display: grid;
+}
+.ml-formula-pic {
+  aspect-ratio: 1;
+}
+.ml-formula > div:last-child {
+  padding: 2.5rem var(--gut) 4.5rem;
+}
+.ml-formula .ml-lead {
+  margin-top: 1.5rem;
+}
+@media (min-width: 900px) {
+  .ml-formula {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+  .ml-formula-pic {
+    aspect-ratio: auto;
+    height: min(calc(100svh - var(--demo-ribbon) - 64px), 62rem);
+  }
+  .ml-formula > div:last-child {
+    padding: 3rem var(--gut) 3rem clamp(2rem, 6vw, 7rem);
+  }
+}
+
+/* ---------------------------------------------------------------- Two heads */
+.ml-looks {
+  padding-block: clamp(4rem, 10vw, 10rem);
+}
+.ml-looks .ml-wrap {
+  display: grid;
+  gap: 3.5rem clamp(1.5rem, 6vw, 7rem);
+}
+.ml-look-pic {
+  aspect-ratio: 4 / 5;
+}
+.ml-looks figcaption {
+  max-width: 16ch;
+  margin-top: 1.1rem;
+  font-size: clamp(1.75rem, 3vw, 3rem);
+}
+@media (min-width: 900px) {
+  .ml-looks .ml-wrap {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+  .ml-looks figure + figure {
+    margin-top: clamp(6rem, 18vw, 18rem);
+  }
+}
+
+/* ---------------------------------------------------------------- The studio */
+.ml-studio-pic {
+  height: clamp(20rem, 86svh, 58rem);
+}
+.ml-studio > .ml-wrap {
+  padding-block: clamp(2rem, 4vw, 4rem) 0;
+  display: grid;
+  gap: 1.5rem clamp(2rem, 6vw, 7rem);
+}
+.ml-studio ul {
+  padding-bottom: clamp(4rem, 9vw, 8rem);
+  display: grid;
+  gap: 2.5rem clamp(2rem, 5vw, 5rem);
+}
+.ml-studio blockquote {
+  font-size: clamp(1.75rem, 2.8vw, 2.9rem);
+  line-height: 1.1;
+}
+.ml-studio li p {
+  margin-top: 0.9rem;
+  color: var(--ink-2);
+}
+@media (min-width: 900px) {
+  .ml-studio > .ml-wrap:nth-child(2) {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: end;
+  }
+  .ml-studio ul {
+    padding-top: clamp(2rem, 4vw, 4rem);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------------------------------------------------------------- Visit: in the colour you chose */
+.ml-visit {
+  background: var(--shade);
+  color: var(--on-shade);
+  padding-block: clamp(4rem, 9vw, 8rem);
+  transition: background-color 500ms ease, color 300ms ease;
+}
+.ml-visit h2 {
+  font-size: clamp(3.4rem, 11.4vw, 12rem);
+  line-height: 0.9;
+}
+.ml-visit-foot {
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+  display: grid;
+  gap: 2.5rem clamp(2rem, 6vw, 7rem);
+}
+.ml-visit .ml-lead {
+  margin-bottom: 1.5rem;
+}
+.ml-visit .ml-btn {
+  background: var(--on-shade);
+  color: var(--shade);
+}
+.ml-visit dl {
+  margin-bottom: 1.25rem;
+}
+.ml-visit dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 0.85rem;
+  border-top: 1px solid currentColor;
+}
+.ml-visit-foot p + p {
+  margin-top: 0.75rem;
+}
+@media (min-width: 900px) {
+  .ml-visit-foot {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------------------------------------------------------------- Footer */
+.ml-foot {
+  padding-block: 2.25rem 6.5rem;
+  background: var(--ink);
+  color: #c9bfbb;
+}
+.ml-foot > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+}
+.ml-foot a {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* ---------------------------------------------------------------- Motion */
+@media (hover: hover) and (pointer: fine) {
+  .ml-nav .ml-btn:hover {
+    background: var(--red);
+  }
+  .ml-prices button:hover {
+    color: var(--on-shade);
+  }
+  .ml-prices button:hover::before {
+    clip-path: inset(0);
+  }
+  .ml-shades button:hover {
+    transform: translateX(0.25em);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The colour runs out from the name you pressed; the hair takes it from the root down. */
+  .ml-hero:not([data-still="true"]) .ml-flood {
+    animation: ml-flood 1100ms var(--out) both;
+  }
+  .ml-hero:not([data-still="true"]) .ml-dye {
+    animation: ml-dye 1100ms 120ms var(--inout) both;
+  }
+}
+@keyframes ml-flood {
+  from {
+    clip-path: circle(0 at var(--x) var(--y));
+  }
+  to {
+    clip-path: circle(150% at var(--x) var(--y));
+  }
+}
+@keyframes ml-dye {
+  from {
+    clip-path: polygon(0 -20%, 100% -20%, 100% -12%, 62% -2%, 34% -14%, 0 -4%);
+  }
+  to {
+    clip-path: polygon(0 -20%, 100% -20%, 100% 112%, 62% 122%, 34% 108%, 0 118%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ml *,
+  .ml *::before,
+  .ml *::after {
+    transition-duration: 1ms !important;
+  }
+}
+
+/* ---------------------------------------------------------------- Narrow phones: names and buttons stay on one line */
+.ml-nav :is(.ml-mark, .ml-btn) {
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .ml-nav .ml-btn {
+    padding-inline: 1rem;
+  }
+  .ml-nav > div {
+    gap: 0.75rem;
+  }
+}
+@media (max-width: 420px) {
+  .ml-mark {
+    font-size: 1.3rem;
+  }
+}
+/* Past the page width, the words line up with the header again. */
+@media (min-width: 94rem) {
+  .ml-try {
+    padding-left: calc((100vw - 94rem) / 2 + var(--gut));
+  }
+}

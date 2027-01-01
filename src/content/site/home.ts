@@ -84,7 +84,7 @@ export const HOME = {
   },
   work: {
     title: { en: "Open one. Use it. Picture your name on it.", es: "Abra uno. Úselo. Imagínelo con su nombre." },
-    lead: { en: "Six example sites for fictional businesses, built the way we'd build yours.", es: "Seis sitios de ejemplo para negocios ficticios, hechos como haríamos el suyo." },
+    lead: { en: "Eight example sites for fictional businesses, built the way we'd build yours.", es: "Ocho sitios de ejemplo para negocios ficticios, hechos como haríamos el suyo." },
     open: { en: "Open the example", es: "Abrir el ejemplo" },
     all: { en: "See all our work", es: "Ver todo nuestro trabajo" },
     prev: { en: "Previous example", es: "Ejemplo anterior" },

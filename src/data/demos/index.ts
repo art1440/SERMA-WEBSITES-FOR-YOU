@@ -5,7 +5,7 @@ import type { DemoCard, DemoId, DemoImage } from "./types";
 export type { DemoCard, DemoContent, DemoId, DemoImage } from "./types";
 
 /**
- * Gallery-facing records for the six demo websites at /work/<niche>/.
+ * Gallery-facing records for the demo websites at /work/<niche>/.
  * Every business here is fictional; the domains are pitch ideas, not real sites.
  */
 
@@ -20,63 +20,82 @@ const RECORDS: Record<DemoId, Omit<DemoCard, "id" | "href" | "shots">> = {
     business: "Maison Lumière",
     pitchDomain: "maisonlumiere.com",
     tag: { en: "Hair salon", es: "Salón de belleza" },
-    accent: "#9B4A6B",
+    accent: "#7D1F23",
   },
   beauty: {
     business: "Velvet Room",
     pitchDomain: "velvetroomstudio.com",
     tag: { en: "Beauty studio", es: "Estudio de belleza" },
-    accent: "#9CC5A6",
+    accent: "#EFCDB4",
   },
   restaurant: {
     business: "Ember & Oak",
     pitchDomain: "emberandoak.com",
     tag: { en: "Restaurant", es: "Restaurante" },
-    accent: "#E0902F",
+    accent: "#FF6A2B",
   },
   contractor: {
     business: "Trueframe Builders",
     pitchDomain: "trueframebuilders.com",
     tag: { en: "Contractor", es: "Contratista" },
-    accent: "#FF7A1A",
+    accent: "#F1571F",
   },
   service: {
     business: "Brightline Home",
     pitchDomain: "brightlinehome.com",
     tag: { en: "Home services", es: "Servicios del hogar" },
-    accent: "#0F8F80",
+    accent: "#FFC34D",
+  },
+  foodtruck: {
+    business: "El Jefe Taco Truck",
+    pitchDomain: "eljefetacotruck.com",
+    tag: { en: "Food truck", es: "Camión de comida" },
+    accent: "#F4628F",
+  },
+  auto: {
+    business: "Northgate Auto Repair",
+    pitchDomain: "northgateautorepair.com",
+    tag: { en: "Auto shop", es: "Taller mecánico" },
+    accent: "#CF1F1A",
   },
 };
 
-const ORDER: DemoId[] = ["contractor", "service", "restaurant", "barbershop", "salon", "beauty"];
+const ORDER: DemoId[] = ["barbershop", "foodtruck", "auto", "restaurant", "contractor", "service", "salon", "beauty"];
+
+/** The captures in use (npm run capture:work -- --version v<next>). Also names the link-preview pictures. */
+export const SHOT_VERSION = "v5";
 
 /** Pixel height of each full shot (all are 1280 wide), read from the files. Re-read after a re-capture. */
 const SHOT_HEIGHT: Record<DemoId, Record<"en" | "es", number>> = {
-  barbershop: { en: 10401, es: 10615 },
-  salon: { en: 8885, es: 9162 },
-  beauty: { en: 8599, es: 8820 },
-  restaurant: { en: 7858, es: 8023 },
-  contractor: { en: 6808, es: 6959 },
-  service: { en: 9449, es: 9545 },
+  barbershop: { en: 5427, es: 5593 },
+  foodtruck: { en: 6585, es: 6852 },
+  auto: { en: 5957, es: 5982 },
+  restaurant: { en: 7495, es: 7615 },
+  contractor: { en: 5995, es: 6033 },
+  service: { en: 4807, es: 4902 },
+  salon: { en: 6082, es: 6055 },
+  beauty: { en: 5794, es: 5945 },
 };
 
 /** Pixel height of each phone shot (all are 780 wide: 390 CSS px at 2×), read from the files. */
 const MOBILE_HEIGHT: Record<DemoId, Record<"en" | "es", number>> = {
-  barbershop: { en: 22248, es: 22712 },
-  salon: { en: 20096, es: 20840 },
-  beauty: { en: 19592, es: 20180 },
-  restaurant: { en: 18426, es: 19178 },
-  contractor: { en: 18820, es: 19298 },
-  service: { en: 27398, es: 28206 },
+  barbershop: { en: 12662, es: 13360 },
+  foodtruck: { en: 16742, es: 16962 },
+  auto: { en: 13046, es: 13300 },
+  restaurant: { en: 17304, es: 17864 },
+  contractor: { en: 12904, es: 13100 },
+  service: { en: 10496, es: 10958 },
+  salon: { en: 12366, es: 12696 },
+  beauty: { en: 11166, es: 11784 },
 };
 
 const shot = (id: DemoId, locale: "en" | "es") => ({
-  full: asset(`/media/work/${id}/shot-${locale}-v4.webp`),
-  small: asset(`/media/work/${id}/shot-${locale}-v4-640.webp`),
+  full: asset(`/media/work/${id}/shot-${locale}-${SHOT_VERSION}.webp`),
+  small: asset(`/media/work/${id}/shot-${locale}-${SHOT_VERSION}-640.webp`),
   width: 1280,
   height: SHOT_HEIGHT[id][locale],
   mobile: {
-    src: asset(`/media/work/${id}/shot-${locale}-mobile-v4.jpg`),
+    src: asset(`/media/work/${id}/shot-${locale}-mobile-${SHOT_VERSION}.jpg`),
     width: 780,
     height: MOBILE_HEIGHT[id][locale],
   },

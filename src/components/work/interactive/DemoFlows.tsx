@@ -1,19 +1,23 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useLayoutEffect, useMemo, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
+import { auto } from "@/data/demos/auto";
 import { barbershop } from "@/data/demos/barbershop";
 import { beauty } from "@/data/demos/beauty";
 import { contractor } from "@/data/demos/contractor";
+import { foodtruck } from "@/data/demos/foodtruck";
 import { restaurant } from "@/data/demos/restaurant";
 import { salon } from "@/data/demos/salon";
 import { service } from "@/data/demos/service";
 import type { DemoId } from "@/data/demos";
 import type { L10n } from "@/i18n/types";
+import { OrderFlow } from "../demos/foodtruck/OrderFlow";
 import { useDemoBookingState } from "../DemoShell";
 import { demoFlowCopy } from "./copy";
 import { Choice, DemoDrawer, DRAWER_THEMES, Field, fieldClass, type DrawerThemeId } from "./DemoDrawer";
 import { DemoStickyBar } from "./DemoStickyBar";
+import { Confirm, Ghost, Primary } from "./FlowParts";
 import { TIME_SLOTS, upcomingDays } from "./hours";
 
 const PHONES: Record<DemoId, string> = {
@@ -23,6 +27,8 @@ const PHONES: Record<DemoId, string> = {
   restaurant: restaurant.phone,
   contractor: contractor.phone,
   service: service.phone,
+  foodtruck: foodtruck.phone,
+  auto: auto.phone,
 };
 
 const ADDRESSES: Record<DemoId, string> = {
@@ -32,6 +38,8 @@ const ADDRESSES: Record<DemoId, string> = {
   restaurant: restaurant.address,
   contractor: contractor.address,
   service: service.address,
+  foodtruck: foodtruck.address,
+  auto: auto.address,
 };
 
 function telHref(phone: string) {
@@ -44,68 +52,6 @@ function mapsHref(address: string) {
 
 function formatDay(d: Date, locale: "en" | "es") {
   return d.toLocaleDateString(locale === "es" ? "es-US" : "en-US", { weekday: "short", month: "short", day: "numeric" });
-}
-
-function Primary({
-  theme,
-  children,
-  onClick,
-  disabled,
-}: {
-  theme: DrawerThemeId;
-  children: ReactNode;
-  onClick: () => void;
-  disabled?: boolean;
-}) {
-  const t = DRAWER_THEMES[theme];
-  return (
-    <button
-      type="button"
-      disabled={disabled}
-      onClick={onClick}
-      className={`mt-5 inline-flex h-12 w-full items-center justify-center rounded-full text-[0.9375rem] font-semibold disabled:opacity-40 ${t.accent} ${t.accentText}`}
-    >
-      {children}
-    </button>
-  );
-}
-
-function Ghost({ theme, children, onClick }: { theme: DrawerThemeId; children: ReactNode; onClick: () => void }) {
-  const t = DRAWER_THEMES[theme];
-  return (
-    <button type="button" onClick={onClick} className={`mt-3 inline-flex h-11 w-full items-center justify-center text-[0.9375rem] font-semibold ${t.muted}`}>
-      {children}
-    </button>
-  );
-}
-
-function Confirm({
-  theme,
-  title,
-  lines,
-  onClose,
-}: {
-  theme: DrawerThemeId;
-  title: string;
-  lines: string[];
-  onClose: () => void;
-}) {
-  const { locale } = useLanguage();
-  const t = DRAWER_THEMES[theme];
-  return (
-    <div>
-      <p className={`text-[0.75rem] font-semibold uppercase tracking-[0.16em] ${t.muted}`}>{title}</p>
-      <ul className="mt-4 space-y-2 text-[1.0625rem] leading-snug">
-        {lines.map((line) => (
-          <li key={line}>{line}</li>
-        ))}
-      </ul>
-      <p className={`mt-5 text-[0.875rem] leading-relaxed ${t.muted}`}>{demoFlowCopy.sampleNote[locale]}</p>
-      <Primary theme={theme} onClick={onClose}>
-        {demoFlowCopy.close[locale]}
-      </Primary>
-    </div>
-  );
 }
 
 function AppointmentFlow({
@@ -124,7 +70,7 @@ function AppointmentFlow({
   confirmTitle: string;
 }) {
   const { locale } = useLanguage();
-  const { bookingOpen, closeBooking } = useDemoBookingState();
+  const { bookingOpen, bookingIntent, closeBooking } = useDemoBookingState();
   const days = useMemo(() => upcomingDays(6), []);
   const [step, setStep] = useState(0);
   const [serviceId, setServiceId] = useState(services[0]?.id ?? "");
@@ -135,8 +81,31 @@ function AppointmentFlow({
   const t = DRAWER_THEMES[theme];
   const service = services.find((s) => s.id === serviceId) ?? services[0];
 
+  // "service=skin-fade" or "person=Dre&time=2:30": whatever the visitor already picked on the page is filled in.
+  // In a layout effect, so the sheet never shows its first step for a frame before moving on.
+  const ids = services.map((s) => s.id).join();
+  const names = people.join();
+  useLayoutEffect(() => {
+    if (!bookingOpen || !bookingIntent) return;
+    const want = new URLSearchParams(bookingIntent);
+    const wanted = want.get("service");
+    const who = names.split(",").indexOf(want.get("person") ?? "");
+    const when = want.get("time");
+    if (wanted && ids.split(",").includes(wanted)) {
+      setServiceId(wanted);
+      setStep(1);
+    }
+    if (who >= 0) setPersonIndex(who);
+    if (when && TIME_SLOTS.includes(when)) setTime(when);
+  }, [bookingOpen, bookingIntent, ids, names]);
+
+  // The next booking starts clean: nothing picked in this one carries over.
   const resetClose = () => {
     setStep(0);
+    setServiceId(services[0]?.id ?? "");
+    setPersonIndex(0);
+    setDay(0);
+    setTime(TIME_SLOTS[2]);
     closeBooking();
   };
 
@@ -204,7 +173,7 @@ function AppointmentFlow({
         <Confirm
           theme={theme}
           title={confirmTitle}
-          lines={[service?.label ?? "", person, `${formatDay(days[day], locale)} · ${time}`]}
+          lines={[service?.label ?? "", person, `${formatDay(days[day], locale)}, ${time}`]}
           onClose={resetClose}
         />
       )}
@@ -227,15 +196,21 @@ function RestaurantFlow() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [done, setDone] = useState(false);
+  const [cook, setCook] = useState<string | null>(null);
   const dish = items.find((i) => i.id === picked) ?? items[0];
+  const cooked = dish?.id === "ribeye" ? restaurant.doneness.levels.find((l) => l.id === cook) : undefined;
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!bookingOpen) return;
-    const next = bookingIntent === "table" || bookingIntent === "catering" || bookingIntent === "pickup" ? bookingIntent : "pickup";
+    // "table", "room", "catering", "pickup", or a dish already chosen on the page: "dish=ribeye&cook=rare".
+    const want = new URLSearchParams(bookingIntent ?? "");
+    const next = bookingIntent === "room" ? "table" : bookingIntent === "table" || bookingIntent === "catering" ? bookingIntent : "pickup";
     setMode(next);
     setDone(false);
+    setParty(bookingIntent === "room" ? "16" : "2");
+    setCook(want.get("cook"));
     const list = next === "catering" ? cateringItems : pickupItems;
-    setPicked(list[0]?.id ?? "");
+    setPicked(list.find((i) => i.id === want.get("dish"))?.id ?? list[0]?.id ?? "");
   }, [bookingOpen, bookingIntent, cateringItems, pickupItems]);
 
   const resetClose = () => {
@@ -259,7 +234,7 @@ function RestaurantFlow() {
               ? locale === "es"
                 ? `Mesa para ${party}`
                 : `Table for ${party}`
-              : `${mode === "catering" ? (locale === "es" ? "Catering" : "Catering") : locale === "es" ? "Para recoger" : "Pickup"} · ${dish ? L(dish.name) : ""}`,
+              : `${mode === "catering" ? (locale === "es" ? "Catering" : "Catering") : locale === "es" ? "Para recoger" : "Pickup"}: ${dish ? L(dish.name) : ""}${cooked ? `, ${L(cooked.name).toLowerCase()}` : ""}`,
             name || (locale === "es" ? "Sin nombre" : "No name given"),
             phone || restaurant.phone,
           ]}
@@ -292,7 +267,7 @@ function RestaurantFlow() {
           {mode === "table" ? (
             <Field theme={theme} label={locale === "es" ? "Personas" : "Party size"}>
               <select className={fieldClass(theme)} value={party} onChange={(e) => setParty(e.target.value)}>
-                {["2", "3", "4", "5", "6", "8"].map((n) => (
+                {["2", "3", "4", "5", "6", "8", "10", "16", "24"].map((n) => (
                   <option key={n} value={n}>
                     {n}
                   </option>
@@ -305,7 +280,7 @@ function RestaurantFlow() {
               {items.map((item) => (
                 <Choice key={item.id} theme={theme} selected={picked === item.id} onClick={() => setPicked(item.id)}>
                   <span className="flex justify-between gap-3 font-semibold">
-                    <span>{L(item.name)}</span>
+                    <span>{`${L(item.name)}${cooked && item.id === picked ? `, ${L(cooked.name).toLowerCase()}` : ""}`}</span>
                     <span>${item.price}</span>
                   </span>
                 </Choice>
@@ -339,15 +314,22 @@ function QuoteFlow({
   sentTitle: string;
 }) {
   const { locale } = useLanguage();
-  const { bookingOpen, closeBooking } = useDemoBookingState();
+  const { bookingOpen, bookingIntent, closeBooking } = useDemoBookingState();
   const [step, setStep] = useState(0);
   const [type, setType] = useState(types[0]?.id ?? "");
   const [place, setPlace] = useState("");
   const [phone, setPhone] = useState("");
+  // "type=baths": the job the visitor already picked on the page.
+  const ids = types.map((t) => t.id).join();
+  useLayoutEffect(() => {
+    const want = new URLSearchParams(bookingIntent ?? "").get("type");
+    if (bookingOpen && want && ids.split(",").includes(want)) setType(want);
+  }, [bookingOpen, bookingIntent, ids]);
   const chosen = types.find((t) => t.id === type)?.label ?? "";
 
   const resetClose = () => {
     setStep(0);
+    setType(types[0]?.id ?? "");
     closeBooking();
   };
 
@@ -387,21 +369,25 @@ function QuoteFlow({
 }
 
 const STICKY: Record<DemoId, string> = {
-  barbershop: "border-[#EFE6D6]/10 bg-[#0E0E0E] text-[#EFE6D6]",
-  salon: "border-[#3B1F2B]/10 bg-[#F6E9EA] text-[#3B1F2B]",
-  beauty: "border-[#E8EFE9]/10 bg-[#1E2A24] text-[#E8EFE9]",
-  restaurant: "border-[#F7E4CF]/10 bg-[#2A0F0C] text-[#F7E4CF]",
-  contractor: "border-[#9BB8E0]/25 bg-[#0F2440] text-[#E9F0FA]",
-  service: "border-[#0C3A36]/10 bg-[#EAF6F4] text-[#0C3A36]",
+  barbershop: "border-[#F3EBDE]/15 bg-[#14110F] text-[#F3EBDE]",
+  salon: "border-[#1C1413]/15 bg-[#E9E5E0] text-[#1C1413]",
+  beauty: "border-[#FBEEE2]/15 bg-[#07160F] text-[#FBEEE2]",
+  restaurant: "border-[#F7EBDD]/15 bg-[#0D0908] text-[#F7EBDD]",
+  contractor: "border-white/15 bg-[#14241C] text-[#F8F6F1]",
+  service: "border-white/15 bg-[#071519] text-[#F2F6F6]",
+  foodtruck: "border-[#1C0D12]/15 bg-[#FFF1D8] text-[#1C0D12]",
+  auto: "border-white/15 bg-[#15171A] text-[#FBFBFA]",
 };
 
 const STICKY_PRIMARY: Record<DemoId, string> = {
-  barbershop: "bg-[#C9A45C] text-[#0E0E0E]",
-  salon: "bg-[#9B4A6B] text-[#F6E9EA]",
-  beauty: "bg-[#9CC5A6] text-[#1E2A24]",
-  restaurant: "bg-[#E0902F] text-[#2A0F0C]",
-  contractor: "bg-[#FF7A1A] text-[#0F2440]",
-  service: "bg-[#FFD23F] text-[#0C3A36]",
+  barbershop: "bg-[#FFD59A] text-[#14110F]",
+  salon: "bg-[#1C1413] text-[#E9E5E0]",
+  beauty: "bg-[#EFCDB4] text-[#07160F]",
+  restaurant: "bg-[#FF6A2B] text-[#120B09]",
+  contractor: "bg-[#F1571F] text-[#1E211E]",
+  service: "bg-[#FFC34D] text-[#0B1F24]",
+  foodtruck: "bg-[#1C0D12] text-[#FFF1D8]",
+  auto: "bg-[#CF1F1A] text-white",
 };
 
 export function DemoFlows({ id }: { id: DemoId }) {
@@ -412,7 +398,7 @@ export function DemoFlows({ id }: { id: DemoId }) {
   const address = ADDRESSES[id];
 
   const bookLabel =
-    id === "restaurant"
+    id === "restaurant" || id === "foodtruck"
       ? locale === "es"
         ? "Pedir"
         : "Order"
@@ -425,7 +411,11 @@ export function DemoFlows({ id }: { id: DemoId }) {
           : "Book";
 
   const secondary =
-    id === "restaurant" ? (
+    id === "foodtruck" ? (
+      <a href="#where" className="inline-flex h-12 flex-1 items-center justify-center rounded-full border-2 border-current text-[0.9375rem] font-semibold">
+        {L(foodtruck.nav.where)}
+      </a>
+    ) : id === "restaurant" ? (
       <a
         href={mapsHref(address)}
         target="_blank"
@@ -461,7 +451,7 @@ export function DemoFlows({ id }: { id: DemoId }) {
           confirmTitle={locale === "es" ? "Silla reservada" : "Chair booked"}
           peopleLabel={locale === "es" ? "Barbero" : "Barber"}
           people={[locale === "es" ? "Primera silla libre" : "First free chair", ...barbershop.barbers.items.map((b) => b.name)]}
-          services={barbershop.services.items.map((s) => ({ id: s.name.en, label: L(s.name), price: `$${s.price}` }))}
+          services={barbershop.services.items.map((s) => ({ id: s.id, label: L(s.name), price: `$${s.price}` }))}
         />
       )}
       {id === "salon" && (
@@ -489,6 +479,17 @@ export function DemoFlows({ id }: { id: DemoId }) {
         />
       )}
       {id === "restaurant" && <RestaurantFlow />}
+      {id === "foodtruck" && <OrderFlow />}
+      {id === "auto" && (
+        <AppointmentFlow
+          theme="auto"
+          title={L(auto.flow.title)}
+          confirmTitle={L(auto.flow.sent)}
+          peopleLabel={L(auto.flow.how)}
+          people={auto.flow.ways.map(L)}
+          services={auto.prices.items.map((s) => ({ id: s.id, label: L(s.name), price: `${s.from ? `${L(auto.prices.from)} ` : ""}$${s.price}` }))}
+        />
+      )}
       {id === "contractor" && (
         <QuoteFlow
           theme="contractor"

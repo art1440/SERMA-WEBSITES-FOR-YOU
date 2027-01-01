@@ -45,6 +45,23 @@ export function DemoShell({ id, className, children }: { id: DemoId; className?:
     setCapture(new URLSearchParams(window.location.search).get("capture") === "1");
   }, []);
 
+  // A photo waiting behind a picker, or further along a sideways row, is clipped away, and the browser
+  // never starts loading what it cannot see. So a section's photos all load once it comes near.
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((img) => (img.loading = "eager"));
+          io.unobserve(e.target);
+        }
+      },
+      { rootMargin: "900px 0px" },
+    );
+    mainRef.current?.querySelectorAll("section").forEach((s) => io.observe(s));
+    return () => io.disconnect();
+  }, []);
+
   const openBooking = useCallback((intent?: string) => {
     setBookingIntent(intent ?? null);
     setSheetOpen(true);
@@ -89,7 +106,7 @@ export function DemoShell({ id, className, children }: { id: DemoId; className?:
                 </span>
               </span>
               <Link
-                href={locale === "es" ? "/es/#work" : "/#work"}
+                href={locale === "es" ? "/es/work/" : "/work/"}
                 aria-label={d.back}
                 className="inline-flex shrink-0 items-center text-white/80 underline-offset-4 hover:underline"
               >
@@ -112,7 +129,7 @@ export function DemoShell({ id, className, children }: { id: DemoId; className?:
                 ))}
               </div>
               <a
-                href={locale === "es" ? "/es/#pricing" : "/#pricing"}
+                href={locale === "es" ? "/es/contact/" : "/contact/"}
                 className="shrink-0 rounded-full bg-[#1E63D8] px-3 py-1 text-[0.75rem] font-semibold text-white"
               >
                 {d.cta}
@@ -134,7 +151,7 @@ export function DemoShell({ id, className, children }: { id: DemoId; className?:
             id="main"
             ref={mainRef}
             tabIndex={-1}
-            className="focus:outline-none"
+            className="relative focus:outline-none"
             style={{
               paddingTop: showRibbon ? 40 : undefined,
               paddingBottom: capture ? undefined : 120,
@@ -143,9 +160,11 @@ export function DemoShell({ id, className, children }: { id: DemoId; className?:
             {children}
           </main>
           <DemoFlows id={id} />
-          <aside aria-label="Serma">
-            <DemoSalesPill />
-          </aside>
+          {dismissed ? (
+            <aside aria-label="Serma">
+              <DemoSalesPill />
+            </aside>
+          ) : null}
           <SmoothScroll />
         </div>
       </DemoCaptureContext.Provider>

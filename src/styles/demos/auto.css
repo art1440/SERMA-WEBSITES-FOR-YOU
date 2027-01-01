@@ -1,0 +1,894 @@
+/* Northgate Auto Repair. Shop-floor concrete, asphalt, the red band across the front of the garage. */
+[data-demo="auto"] {
+  --asphalt: #15171a;
+  --asphalt-2: #1f2226;
+  --steel: #a9afb6;
+  --concrete: #dfe0df;
+  --concrete-2: #cfd1d1;
+  --concrete-ink: #454a50;
+  --white: #fbfbfa;
+  --red: #cf1f1a;
+  --red-lit: #ff4a3d;
+  --amber: #ffb020;
+  --green: #3ddc84;
+  --rule: rgb(255 255 255 / 0.18);
+  --out: cubic-bezier(0.22, 1, 0.36, 1);
+  --inout: cubic-bezier(0.65, 0, 0.2, 1);
+  --gut: clamp(1rem, 4vw, 3.5rem);
+  background: var(--asphalt);
+  color: var(--white);
+  color-scheme: dark;
+}
+html:has([data-demo="auto"]) {
+  background: #15171a;
+}
+[data-demo="auto"] ::selection {
+  background: var(--red);
+  color: var(--white);
+}
+.na {
+  overflow-x: clip;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+.na :is(a, button):focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+}
+.na-wrap {
+  width: 100%;
+  max-width: 94rem;
+  margin-inline: auto;
+  padding-inline: var(--gut);
+}
+.na-d {
+  font-family: var(--demo-display);
+  font-stretch: 116%;
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.na-h2 {
+  font-size: clamp(2.4rem, 5.6vw, 5.5rem);
+}
+.na-lead {
+  max-width: 40ch;
+  font-size: 1.1875rem;
+}
+.na-head {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+.na-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding-inline: 1.6rem;
+  border-radius: 4px;
+  background: var(--red);
+  color: #fff;
+  font-weight: 650;
+  transition: background-color 180ms ease, color 180ms ease, transform 160ms var(--out);
+}
+.na-btn:active {
+  transform: scale(0.97);
+}
+.na-text {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+.na-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+.na-verdict {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  padding-inline: 0.65rem;
+  border-radius: 3px;
+  background: var(--green);
+  color: var(--asphalt);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.na-verdict[data-verdict="fix"] {
+  background: var(--red);
+  color: #fff;
+}
+.na-verdict[data-verdict="watch"] {
+  background: var(--amber);
+}
+
+/* ---------------------------------------------------------------- Header */
+.na-nav {
+  position: sticky;
+  z-index: 40;
+  top: var(--demo-ribbon);
+  height: 64px;
+  background: var(--asphalt);
+}
+.na-nav > div {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.na-mark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1.3rem;
+}
+.na-nav ul {
+  display: none;
+}
+.na-nav li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.9rem;
+  font-weight: 500;
+}
+.na-nav .na-btn {
+  min-height: 2.75rem;
+  padding-inline: 1.15rem;
+  font-size: 0.9375rem;
+}
+
+/* ---------------------------------------------------------------- The inspection */
+.na-hero {
+  position: relative;
+}
+.na-stage {
+  position: relative;
+}
+.na-view {
+  position: relative;
+  aspect-ratio: 1 / 0.8;
+  overflow: hidden;
+  container-type: size;
+  background: #0b0c0e;
+}
+.na-pan {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: 100% / 100%;
+  place-items: center;
+  /* Phones start on the front of the car. The shift is in the camera's own width. */
+  --w: max(100cqw, 177.8cqh);
+  transform: translateX(calc((var(--w) - 100cqw) * 0.44));
+  transition: transform 900ms var(--inout);
+}
+.na-stage[data-focus="part"] .na-pan {
+  transform: none;
+}
+.na-cam {
+  position: relative;
+  flex: none;
+  width: var(--w);
+  aspect-ratio: 16 / 9;
+  transition: transform 900ms var(--inout);
+}
+.na-stage[data-focus="part"] .na-cam {
+  /* phones: closer in, and the part sits above the caption */
+  transform: translate(clamp(-66%, calc((50 - var(--px)) * 2.1%), 66%), clamp(-54%, calc((50 - var(--py)) * 2.1% - 22%), 54%)) scale(2.1);
+}
+.na-cam img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* A strip light travelling along the car. */
+.na-scan {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 26%;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background: linear-gradient(90deg, transparent, rgb(190 220 255 / 0.06) 55%, rgb(225 240 255 / 0.4) 97%, #fff 99%, transparent);
+}
+.na-pin {
+  position: absolute;
+  width: 3rem;
+  height: 3rem;
+  margin: -1.5rem 0 0 -1.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  --c: var(--green);
+}
+.na-pin[data-verdict="fix"] {
+  --c: var(--red-lit);
+}
+.na-pin[data-verdict="watch"] {
+  --c: var(--amber);
+}
+.na-pin i {
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 0 3px var(--asphalt), 0 0 0 5px var(--c);
+  transition: transform 220ms var(--out);
+}
+.na-pin[aria-pressed="true"] i {
+  transform: scale(0.6);
+}
+.na-parts {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0.75rem var(--gut);
+}
+.na-parts button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding-inline: 0.95rem;
+  border-radius: 4px;
+  background: var(--asphalt-2);
+  color: var(--white);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: background-color 180ms ease, color 180ms ease, transform 160ms var(--out);
+}
+.na-parts button:active {
+  transform: scale(0.97);
+}
+.na-parts button[data-verdict]::before {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--green);
+}
+.na-parts button[data-verdict="fix"]::before {
+  background: var(--red-lit);
+}
+.na-parts button[data-verdict="watch"]::before {
+  background: var(--amber);
+}
+.na-parts button[aria-pressed="true"] {
+  background: var(--white);
+  color: var(--asphalt);
+}
+.na-cap {
+  position: absolute;
+  z-index: 2;
+  left: var(--gut);
+  bottom: 5rem;
+  width: min(22rem, calc(100% - var(--gut) * 2));
+  pointer-events: none;
+}
+.na-cap > div {
+  padding: 0.8rem 1rem 0.9rem;
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--asphalt);
+  line-height: 1.4;
+  box-shadow: 0 24px 50px -24px rgb(0 0 0 / 0.9);
+}
+.na-cap .na-d {
+  margin: 0.6rem 0 0.35rem;
+  font-size: 1.5rem;
+}
+.na-hero-type {
+  padding-block: 1.1rem 2.5rem;
+}
+.na-hero h1 {
+  font-size: clamp(2.65rem, 11.4vw, 4.5rem);
+  line-height: 0.94;
+}
+.na-hero-type p {
+  max-width: 42ch;
+  margin-block: 1.1rem;
+  font-size: 1.125rem;
+  color: #e6e8ea;
+}
+@media (min-width: 900px) {
+  .na-nav ul {
+    display: flex;
+    margin-left: auto;
+  }
+  .na-hero {
+    display: grid;
+    min-height: min(66rem, calc(100svh - var(--demo-ribbon) - 64px));
+  }
+  .na-hero > * {
+    grid-area: 1 / 1;
+  }
+  .na-stage,
+  .na-view {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+  .na-view::after {
+    content: "";
+    position: absolute;
+    inset: 56% 0 0;
+    background: linear-gradient(transparent, rgb(21 23 26 / 0.78) 42%, var(--asphalt) 94%);
+    pointer-events: none;
+  }
+  .na-pan {
+    /* lift the car so the headline has the floor to itself */
+    transform: translateY(-6.5%);
+  }
+  .na-stage[data-focus="part"] .na-cam {
+    transform: translate(clamp(-27%, calc((50 - var(--px)) * 1.55%), 27%), clamp(-20%, calc((44 - var(--py)) * 1.55%), 27%)) scale(1.55);
+  }
+  .na-parts {
+    position: absolute;
+    top: 1.25rem;
+    right: max(var(--gut), calc((100vw - 94rem) / 2 + var(--gut)));
+    padding: 0;
+  }
+  .na-cap {
+    top: 1.25rem;
+    bottom: auto;
+    left: max(var(--gut), calc((100vw - 94rem) / 2 + var(--gut)));
+  }
+  .na-hero-type {
+    position: relative;
+    z-index: 2;
+    align-self: end;
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 3rem;
+    padding-block: 0 2.5rem;
+    pointer-events: none;
+  }
+  .na-hero-type :is(a, button) {
+    pointer-events: auto;
+  }
+  .na-hero h1 {
+    font-size: min(5.9vw, 11svh, 7rem);
+  }
+}
+
+/* ---------------------------------------------------------------- The report */
+.na-report {
+  background: var(--concrete);
+  color: var(--asphalt);
+  padding-block: clamp(4rem, 8vw, 7.5rem);
+}
+.na-report :is(a, button):focus-visible {
+  outline-color: var(--asphalt);
+}
+.na-report .na-lead,
+.na-asks li > p {
+  color: var(--concrete-ink);
+}
+.na-asks {
+  display: grid;
+  gap: 3rem clamp(1.5rem, 3vw, 3rem);
+}
+.na-ask-pic {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--concrete-2);
+}
+.na-stamp {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  padding: 0.3em 0.45em;
+  border: 0.14em solid var(--red-lit);
+  border-radius: 0.14em;
+  color: #fff;
+  background: rgb(207 31 26 / 0.86);
+  font-size: clamp(2rem, 4.2vw, 4rem);
+  transform: translate(-50%, -50%) rotate(-9deg);
+}
+.na-ask-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block: 0.75rem 0.5rem;
+}
+.na-ask-top :is(h3, p) {
+  font-size: clamp(1.75rem, 2.7vw, 2.75rem);
+}
+.na-asks li > p {
+  max-width: 46ch;
+}
+.na-asks .na-btn {
+  margin-top: 1.25rem;
+  min-width: 10rem;
+  background: var(--asphalt);
+}
+.na-asks .na-btn[aria-pressed="true"] {
+  background: transparent;
+  color: var(--asphalt);
+  box-shadow: inset 0 0 0 2px var(--asphalt);
+}
+.na-rest {
+  display: grid;
+  gap: 2rem;
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+.na-rest li {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+  padding-block: 1.1rem;
+  border-top: 2px solid var(--asphalt);
+}
+.na-rest img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+.na-rest h3 {
+  font-size: 1.5rem;
+}
+.na-rest li p {
+  color: var(--concrete-ink);
+}
+.na-rest .na-verdict {
+  justify-self: start;
+  grid-column: 2;
+}
+.na-sum {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 0.35rem;
+  padding: 1.75rem;
+  min-height: 15rem;
+  border-radius: 6px;
+  background: var(--asphalt);
+  color: var(--white);
+}
+.na-sum strong {
+  font-size: clamp(3.5rem, 7vw, 6rem);
+  font-variant-numeric: tabular-nums;
+}
+.na-sum .na-btn {
+  margin-top: 1rem;
+}
+.na-report .na-sum .na-btn:focus-visible {
+  outline-color: var(--white);
+}
+.na-sent {
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+@media (min-width: 900px) {
+  .na-head {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 3rem;
+  }
+  .na-head .na-lead {
+    justify-self: end;
+  }
+  .na-asks {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+  }
+  .na-rest {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(1.5rem, 3vw, 3rem);
+  }
+  .na-rest li {
+    grid-template-columns: 9rem minmax(0, 1fr) auto;
+  }
+  .na-rest .na-verdict {
+    grid-column: auto;
+  }
+}
+
+/* ---------------------------------------------------------------- Prices */
+.na-prices {
+  display: grid;
+  background: var(--asphalt);
+}
+.na-drawer {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+}
+.na-drawer img,
+.na-said-pic img,
+.na-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.na-prices-text {
+  padding: clamp(3rem, 7vw, 7rem) var(--gut);
+}
+.na-prices .na-lead {
+  margin-top: 1.25rem;
+  color: var(--steel);
+}
+.na-prices ul {
+  margin-top: 2.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+.na-prices li button {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.35rem 1.5rem;
+  width: 100%;
+  padding-block: 1.15rem;
+  border-top: 1px solid var(--rule);
+  text-align: start;
+}
+.na-prices li button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(var(--gut) * -1);
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 320ms var(--out);
+}
+.na-prices li .na-d {
+  font-size: clamp(1.4rem, 2.2vw, 2.1rem);
+}
+.na-prices li small {
+  font-size: 0.55em;
+  letter-spacing: 0;
+}
+.na-prices li button > :last-child {
+  grid-column: 1;
+  color: var(--steel);
+  transition: color 180ms ease;
+}
+@media (min-width: 1000px) {
+  .na-prices {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+  .na-drawer {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+  .na-drawer img {
+    position: absolute;
+    inset: 0;
+  }
+  .na-prices-text {
+    padding-inline: clamp(2.5rem, 5vw, 5.5rem) max(var(--gut), calc((100vw - 94rem) / 2 + var(--gut)));
+  }
+}
+
+/* ---------------------------------------------------------------- The shop */
+.na-shop {
+  background: var(--concrete);
+  color: var(--asphalt);
+  padding-block: clamp(4rem, 9vw, 9rem);
+}
+.na-mechanic {
+  aspect-ratio: 4 / 5;
+  border-radius: 6px;
+}
+.na-shop ol {
+  position: relative;
+  margin-top: 2.5rem;
+  padding-left: 2rem;
+}
+.na-shop ol::before,
+.na-shop ol::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.3rem;
+  bottom: 0.3rem;
+  width: 6px;
+  background: var(--concrete-2);
+}
+.na-shop ol::after {
+  background: var(--red);
+  transform-origin: top;
+}
+.na-shop li + li {
+  margin-top: 1.9rem;
+}
+.na-shop li h3 {
+  font-size: 1.5rem;
+}
+.na-shop li p {
+  margin-top: 0.4rem;
+  max-width: 44ch;
+  color: var(--concrete-ink);
+}
+.na-shop .na-wrap > div:last-child {
+  margin-top: 2.5rem;
+}
+@media (min-width: 1000px) {
+  .na-shop .na-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    gap: clamp(3rem, 6vw, 6.5rem);
+    align-items: center;
+  }
+  .na-shop .na-wrap > div:last-child {
+    margin-top: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- Reviews over the oil */
+.na-said {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(9rem, 20vw, 20rem) clamp(3.5rem, 6vw, 6rem);
+  overflow: hidden;
+}
+.na-said-pic {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+.na-said-pic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(21 23 26 / 0.1), rgb(21 23 26 / 0.84) 55%, var(--asphalt));
+}
+.na-said ul {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+.na-said blockquote {
+  font-size: 1.25rem;
+  line-height: 1.42;
+}
+.na-said li p {
+  margin-top: 0.9rem;
+  color: var(--steel);
+}
+@media (min-width: 800px) {
+  .na-said ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 3.5rem);
+  }
+}
+
+/* ---------------------------------------------------------------- Visit */
+.na-visit {
+  background: var(--red);
+  color: #fff;
+  padding-top: clamp(3.5rem, 7vw, 7rem);
+}
+.na-visit h2 {
+  font-size: clamp(3rem, 9.4vw, 10rem);
+}
+.na-visit-foot {
+  display: grid;
+  gap: 2rem;
+  margin-block: clamp(2rem, 4vw, 3.5rem);
+}
+.na-visit dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 30rem;
+  padding-block: 0.7rem;
+  border-top: 1px solid rgb(255 255 255 / 0.55);
+}
+.na-visit dd {
+  font-weight: 650;
+}
+.na-visit .na-btn {
+  margin-top: 1.25rem;
+  background: var(--asphalt);
+}
+.na-front {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+.na-front::before {
+  /* the roller door */
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  transform: translateY(-101%);
+  background:
+    linear-gradient(transparent 96.5%, #7d1411 96.5%),
+    repeating-linear-gradient(#b91b17 0 7.2%, #9a1512 8.1%, #6d0f0d 8.5%, #c4211c 8.8%);
+}
+@media (min-width: 900px) {
+  .na-visit-foot {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .na-front {
+    aspect-ratio: 21 / 9;
+  }
+}
+.na-foot {
+  background: var(--asphalt);
+  font-size: 0.9375rem;
+  color: var(--steel);
+}
+.na-foot > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-block: 2.5rem;
+}
+.na-foot a {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .na-btn:hover {
+    background: var(--white);
+    color: var(--asphalt);
+  }
+  .na-asks .na-btn[aria-pressed="false"]:hover {
+    background: var(--red);
+    color: #fff;
+  }
+  .na-pin:hover i {
+    transform: scale(1.2);
+  }
+  .na-parts button[aria-pressed="false"]:hover {
+    background: #33383e;
+  }
+  .na-prices li button:hover::before {
+    transform: none;
+  }
+  .na-prices li button:hover > :last-child {
+    color: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .na-stage:not([data-still="true"]) .na-scan {
+    animation: na-scan 2.3s 0.35s cubic-bezier(0.45, 0.05, 0.4, 1) both;
+  }
+  /* Each marker lands as the light passes it. */
+  .na-stage:not([data-still="true"]) .na-pin {
+    animation: na-land 460ms calc(0.35s + var(--x) * 21ms) var(--out) both;
+  }
+  .na-stage:not([data-still="true"]) .na-pin[data-verdict="fix"] i {
+    animation: na-alarm 1.1s 2.9s ease-out 2;
+  }
+  @keyframes na-scan {
+    from {
+      transform: translateX(-100%);
+      opacity: 1;
+    }
+    92% {
+      opacity: 1;
+    }
+    to {
+      transform: translateX(385%);
+      opacity: 0;
+    }
+  }
+  @keyframes na-land {
+    from {
+      opacity: 0;
+      transform: scale(2.2);
+    }
+  }
+  @keyframes na-alarm {
+    50% {
+      transform: scale(1.5);
+    }
+  }
+  .na-cap > div {
+    animation: na-cap 380ms 260ms var(--out) both;
+  }
+  @keyframes na-cap {
+    from {
+      opacity: 0;
+      transform: translateY(0.9rem);
+    }
+  }
+  .na-stamp {
+    animation: na-stamp 260ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  }
+  @keyframes na-stamp {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -50%) rotate(-4deg) scale(1.9);
+    }
+  }
+  .na-sum strong {
+    animation: na-tick 260ms var(--out);
+  }
+  @keyframes na-tick {
+    from {
+      opacity: 0;
+      transform: translateY(0.35em);
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .na-shop ol:not([data-still="true"])::after {
+      animation: na-fill linear both;
+      animation-timeline: view();
+      animation-range: cover 20% cover 66%;
+    }
+    .na-drawer:not([data-still="true"]) img,
+    .na-said-pic:not([data-still="true"]) img {
+      animation: na-drift linear both;
+      animation-timeline: view();
+    }
+    /* The door goes up on the shop as you reach the bottom of the page. */
+    .na-front:not([data-still="true"])::before {
+      animation: na-door linear both;
+      animation-timeline: view();
+      animation-range: entry 35% cover 52%;
+    }
+  }
+  @keyframes na-fill {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  @keyframes na-drift {
+    from {
+      transform: scale(1.18) translateY(-5%);
+    }
+    to {
+      transform: scale(1.18) translateY(5%);
+    }
+  }
+  @keyframes na-door {
+    from {
+      transform: none;
+    }
+    to {
+      transform: translateY(-101%);
+    }
+  }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  /* Phones: the camera follows the light to the back of the car, then returns to the front. */
+  .na-stage[data-focus="car"]:not([data-still="true"]) .na-pan {
+    animation: na-follow 3.9s 0.35s var(--inout) both;
+  }
+  @keyframes na-follow {
+    52% {
+      transform: translateX(calc((var(--w) - 100cqw) * -0.44));
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .na-btn,
+  .na-pan,
+  .na-cam,
+  .na-pin i,
+  .na-parts button,
+  .na-prices li button::before {
+    transition: none;
+  }
+}

@@ -956,14 +956,29 @@ textarea {
   min-height: 2.75rem;
   padding-inline: 1.1rem;
 }
+/* One slim row on phones, so it does not cover the page's main button. The bar keeps its name for screen readers. */
+@media (max-width: 35.99rem) {
+  .dock-lang {
+    padding: 0.5rem;
+  }
+  .dock-lang p {
+    display: none;
+  }
+  .dock-lang div {
+    width: 100%;
+  }
+  .dock-lang .btn {
+    flex: 1;
+  }
+}
 .dock {
   position: fixed;
   z-index: 40;
   inset: auto 0 0;
   display: grid;
-  grid-template-columns: 1fr 1fr 2fr;
-  gap: 0.5rem;
-  padding: 0.6rem var(--gut) calc(0.6rem + env(safe-area-inset-bottom));
+  grid-template-columns: repeat(3, auto);
+  gap: 0.4rem;
+  padding: 0.6rem clamp(0.6rem, 3vw, var(--gut)) calc(0.6rem + env(safe-area-inset-bottom));
   background: var(--panel);
   border-top: 1px solid var(--ink);
   transform: translateY(101%);
@@ -974,7 +989,36 @@ textarea {
 }
 .dock .btn {
   min-height: 2.9rem;
-  padding-inline: 0.5rem;
+  padding-inline: 0.4rem;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+.dock-see {
+  display: none;
+}
+/* Whichever word comes first gets the capital. */
+.dock-demo {
+  display: block;
+}
+.dock-demo::first-letter {
+  text-transform: uppercase;
+}
+@media (min-width: 380px) {
+  .dock-see {
+    display: inline;
+  }
+}
+/* A first visit also has the language choice down here: it sits above the bar, never on it. */
+@media (max-width: 759.98px) {
+  body:has(.dock.is-on) .dock-lang {
+    translate: 0 -4rem;
+  }
+}
+/* The bar stays put through the footer, so the footer ends above it. */
+@media (max-width: 759.98px) {
+  .foot {
+    padding-bottom: calc(4.2rem + env(safe-area-inset-bottom));
+  }
 }
 .dock.is-on {
   transform: none;
@@ -991,7 +1035,8 @@ textarea {
     animation: dock-in 420ms var(--out);
     transition:
       opacity 180ms ease,
-      transform 180ms var(--out);
+      transform 180ms var(--out),
+      translate 320ms var(--out);
   }
   .dock-lang.is-out {
     opacity: 0;

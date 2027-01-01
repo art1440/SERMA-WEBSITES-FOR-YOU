@@ -7,6 +7,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type Keyboar
 import { siteConfig } from "@/config/site";
 import { BAR, NAV, UI } from "@/content/site/common";
 import { INDUSTRIES } from "@/content/site/industries";
+import { PICTURE_VERSION } from "@/content/site/pictures";
 import { SOLUTIONS } from "@/content/site/solutions";
 import type { Locale } from "@/i18n/types";
 import { asset } from "@/lib/asset";
@@ -239,7 +240,7 @@ export function Header({ locale }: { locale: Locale }) {
               {INDUSTRIES.map((n) => (
                 <li key={n.slug}>
                   <Link href={to(locale, `/who-we-serve/${n.slug}`)} className="mega-item mega-photo" aria-current={here === `/who-we-serve/${n.slug}` ? "page" : undefined}>
-                    <img src={asset(`/media/site/${n.picture.name}-v1-640.webp`)} alt="" width={160} height={108} loading="lazy" style={{ objectPosition: n.picture.focus }} />
+                    <img src={asset(`/media/site/${n.picture.name}-${PICTURE_VERSION}-640.webp`)} alt="" width={160} height={108} loading="lazy" style={{ objectPosition: n.picture.focus }} />
                     <span className="mega-text">
                       <strong>{n.name[locale]}</strong>
                       <span>{n.line[locale]}</span>

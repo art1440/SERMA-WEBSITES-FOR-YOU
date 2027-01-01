@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { siteConfig, smsPreviewHref } from "@/config/site";
+import { mailPreviewHref } from "@/config/site";
 import { UI } from "@/content/site/common";
 import type { Locale } from "@/i18n/types";
-import { neutral, to } from "@/lib/site/routes";
+import { asset } from "@/lib/asset";
+import { demoHref, neutral, to } from "@/lib/site/routes";
 
-/** Phones only: call, text or ask for a preview, one thumb away. Steps aside near a form or the footer. */
+/** Phones only: the live demo, a free preview or an email already written, one thumb away. Steps aside only for a form. */
 export function CtaDock({ locale }: { locale: Locale }) {
   const pathname = usePathname();
   const [show, setShow] = useState(false);
@@ -31,7 +32,7 @@ export function CtaDock({ locale }: { locale: Locale }) {
       }
       sync();
     });
-    document.querySelectorAll("#enquiry-form, .foot, [data-no-dock]").forEach((el) => io.observe(el));
+    document.querySelectorAll("#enquiry-form, [data-no-dock]").forEach((el) => io.observe(el));
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
@@ -40,14 +41,18 @@ export function CtaDock({ locale }: { locale: Locale }) {
     };
   }, [pathname]);
 
-  const phone = siteConfig.contactPhone;
-  const sms = smsPreviewHref(locale);
+  const [see, demo] = UI.demoDock[locale];
   if (here === "/contact") return null;
   return (
-    <div className={`dock${show ? " is-on" : ""}`} inert={!show}>
-      {phone ? <a className="btn btn-line" href={`tel:${phone.e164}`}>{UI.call[locale]}</a> : null}
-      {sms ? <a className="btn btn-line" href={sms}>{UI.text[locale]}</a> : null}
+    <nav className={`dock${show ? " is-on" : ""}`} inert={!show} aria-label={UI.dock[locale]}>
+      <a className="btn btn-line" href={asset(demoHref(locale))}>
+        <span className="dock-demo">
+          <span className="dock-see">{see}</span>
+          {demo}
+        </span>
+      </a>
       <Link className="btn btn-solid" href={to(locale, "/contact")}>{UI.previewShort[locale]}</Link>
-    </div>
+      <a className="btn btn-line" href={mailPreviewHref(locale)}>{UI.contact[locale]}</a>
+    </nav>
   );
 }

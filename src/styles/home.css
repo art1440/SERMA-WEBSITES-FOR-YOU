@@ -237,7 +237,8 @@ h1:has(> .hero-line) {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .stage-layer.is-now:not(:only-child) {
+  /* Only when it takes over from another trade. The first picture is already there. */
+  .stage-layer.is-in {
     animation: wipe 950ms var(--inout) both;
   }
   .stage-layer.is-now img {
@@ -1198,6 +1199,12 @@ h1:has(> .hero-line) {
 .work-tag {
   margin-inline-start: auto;
   font-size: var(--small);
+}
+/* Narrow cards: the name has a line of its own, and "Example" keeps the trade company under it. */
+@media (max-width: 47.99rem) {
+  .work-meta strong {
+    width: 100%;
+  }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   /* The whole site scrolls past inside its frame. */

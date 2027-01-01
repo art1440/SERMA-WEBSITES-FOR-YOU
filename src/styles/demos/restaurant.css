@@ -1,0 +1,763 @@
+/* Ember & Oak. Charcoal, cast iron, and the one colour a fire gives you. */
+[data-demo="restaurant"] {
+  --coal: #0d0908;
+  --iron: #1a1210;
+  --ash: #c2b1a3;
+  --bone: #f7ebdd;
+  --ember: #ff6a2b;
+  --fat: #ffb35c;
+  --soot: #120b09;
+  --rule: rgb(247 235 221 / 0.18);
+  --out: cubic-bezier(0.22, 1, 0.36, 1);
+  --inout: cubic-bezier(0.65, 0, 0.2, 1);
+  --gut: clamp(1rem, 4vw, 3.5rem);
+  --bar: 64px;
+  background: var(--coal);
+  color: var(--bone);
+  color-scheme: dark;
+}
+html:has([data-demo="restaurant"]) {
+  background: #0d0908;
+}
+[data-demo="restaurant"] ::selection {
+  background: var(--ember);
+  color: var(--soot);
+}
+.eo {
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+.eo :is(a, button):focus-visible {
+  outline: 2px solid var(--fat);
+  outline-offset: 3px;
+}
+.eo-wrap {
+  width: 100%;
+  max-width: 94rem;
+  margin-inline: auto;
+  padding-inline: var(--gut);
+}
+.eo-d {
+  font-family: var(--demo-display);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  font-variant-numeric: lining-nums;
+}
+.eo-h2 {
+  font-size: clamp(2.6rem, 6.4vw, 6.5rem);
+}
+.eo-lead {
+  max-width: 38ch;
+  font-size: 1.25rem;
+}
+.eo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding-inline: 1.7rem;
+  border-radius: 2px;
+  background: var(--ember);
+  color: var(--soot);
+  font-weight: 700;
+  transition: background-color 180ms ease, transform 160ms var(--out);
+}
+.eo-btn:active {
+  transform: scale(0.97);
+}
+.eo-text {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+.eo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+/* ---------------------------------------------------------------- Header */
+.eo-nav {
+  position: sticky;
+  z-index: 40;
+  top: var(--demo-ribbon);
+  height: var(--bar);
+  margin-bottom: calc(var(--bar) * -1);
+}
+.eo-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--coal);
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+.eo-nav[data-solid="true"]::before {
+  opacity: 1;
+}
+.eo-nav > div {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.eo-mark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1.5rem;
+}
+.eo-nav ul {
+  display: none;
+}
+.eo-nav li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 500;
+}
+.eo-nav .eo-btn {
+  min-height: 2.75rem;
+  padding-inline: 1.15rem;
+}
+@media (min-width: 900px) {
+  .eo-nav ul {
+    display: flex;
+    gap: 2rem;
+  }
+}
+
+/* ---------------------------------------------------------------- The steak */
+.eo-cook {
+  --p: 0;
+  height: 320svh;
+}
+.eo-cook[data-still="true"] {
+  height: auto;
+}
+.eo-stage {
+  position: sticky;
+  top: var(--demo-ribbon);
+  height: calc(100svh - var(--demo-ribbon));
+  overflow: clip;
+  display: grid;
+  align-items: end;
+}
+.eo-steaks,
+.eo-steaks > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.eo-steaks {
+  /* Phones: the meat fills the top, the words sit under it. */
+  height: 66%;
+  transform: scale(calc(1 + var(--p) * 0.14));
+  transform-origin: 70% 55%;
+}
+.eo-steaks img {
+  object-fit: cover;
+  object-position: 76% 50%;
+}
+.eo-steaks img:nth-child(2) {
+  opacity: calc((var(--p) - 0.16) / 0.26);
+}
+.eo-steaks img:nth-child(3) {
+  opacity: calc((var(--p) - 0.56) / 0.26);
+}
+.eo-stage::after {
+  content: "";
+  position: absolute;
+  inset: 38% 0 0;
+  background: linear-gradient(transparent, rgb(13 9 8 / 0.82) 36%, var(--coal) 52%);
+}
+.eo-hero {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 5.75rem;
+}
+.eo-words {
+  display: grid;
+  align-items: end;
+}
+.eo-words > * {
+  grid-area: 1 / 1;
+  font-size: clamp(3.1rem, 9.6vw, 10rem);
+  line-height: 0.92;
+  transition: opacity 420ms ease, transform 620ms var(--out);
+}
+.eo-words h1 span {
+  display: inline-block;
+}
+.eo-words:not([data-beat="-1"]) h1 {
+  opacity: 0;
+  transform: translateY(-0.3em);
+}
+.eo-beat {
+  max-width: 11ch;
+  color: var(--fat);
+  opacity: 0;
+  transform: translateY(0.35em);
+}
+.eo-beat[data-on="true"] {
+  opacity: 1;
+  transform: none;
+}
+.eo-hero-foot {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+.eo-hero-foot .eo-lead {
+  margin-bottom: 1rem;
+  /* An invitation, so it goes once it has been taken. */
+  opacity: clamp(0, 1.6 - var(--p) * 8, 1);
+}
+.eo-clock {
+  display: flex;
+  gap: 1.75rem;
+  font-size: clamp(1.75rem, 4vw, 4rem);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.eo-clock small {
+  display: inline-block;
+  margin-left: 0.5em;
+  font-family: var(--demo-body);
+  font-size: 1rem;
+  letter-spacing: 0;
+  color: var(--ash);
+}
+@media (min-width: 900px) {
+  .eo-steaks {
+    height: 100%;
+  }
+  .eo-steaks img {
+    object-position: 60% 50%;
+  }
+  .eo-stage::after {
+    inset: 0;
+    background: linear-gradient(90deg, rgb(13 9 8 / 0.72), transparent 52%), linear-gradient(transparent 62%, rgb(13 9 8 / 0.9));
+  }
+  .eo-hero {
+    padding-bottom: clamp(2rem, 4.5vh, 3.5rem);
+  }
+  .eo-words > * {
+    max-width: 9ch;
+    font-size: clamp(3.5rem, min(7.9vw, 15svh), 9rem);
+  }
+  /* Two lines in English, three in Spanish; the meat keeps the right half. */
+  .eo-words h1 {
+    max-width: 54vw;
+  }
+  .eo-words h1 span {
+    display: block;
+  }
+}
+
+/* ---------------------------------------------------------------- Doneness */
+.eo-done {
+  display: grid;
+  background: #000;
+}
+.eo-cuts {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+}
+.eo-cuts img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 700ms var(--inout);
+}
+.eo-cuts img[data-on="true"] {
+  clip-path: inset(0);
+}
+.eo-done-text {
+  padding: 2.5rem var(--gut) 4.5rem;
+}
+.eo-levels {
+  margin: 2rem 0 1.75rem;
+  display: grid;
+  justify-items: start;
+}
+.eo-levels button {
+  position: relative;
+  min-height: 3.25rem;
+  padding-right: 1rem;
+  font-size: clamp(1.9rem, 3.4vw, 3.25rem);
+  color: var(--ash);
+  transition: color 200ms ease, transform 420ms var(--out);
+}
+.eo-levels button[aria-pressed="true"] {
+  color: var(--ember);
+  transform: translateX(1.1rem);
+}
+.eo-levels button::before {
+  content: "";
+  position: absolute;
+  left: -1.1rem;
+  top: 50%;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-top: -0.2rem;
+  border-radius: 50%;
+  background: var(--ember);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 200ms ease, transform 320ms var(--out);
+}
+.eo-levels button[aria-pressed="true"]::before {
+  opacity: 1;
+  transform: none;
+}
+.eo-probe {
+  position: relative;
+  padding-top: 1.5rem;
+}
+.eo-probe::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 10px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #8f1740, #e0455a 32%, #e79a90 55%, #7d6a5f 88%);
+}
+.eo-probe > i {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 10px;
+  transform: translateX(calc(var(--t) * 100%));
+  transition: transform 760ms var(--out);
+}
+.eo-probe > i::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: -9px;
+  width: 6px;
+  height: 28px;
+  border-radius: 3px;
+  background: var(--bone);
+  box-shadow: 0 0 0 3px #000;
+}
+.eo-probe p {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  min-height: 3.6rem;
+}
+.eo-probe strong {
+  font-size: 1.75rem;
+}
+.eo-buy {
+  margin-top: 1.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.25rem 1.5rem;
+}
+.eo-buy h3,
+.eo-buy > p {
+  font-size: 1.75rem;
+}
+.eo-buy h3 + p {
+  margin-top: 0.5rem;
+  color: var(--ash);
+}
+.eo-buy .eo-btn {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+@media (min-width: 1000px) {
+  .eo-done {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    min-height: calc(100svh - var(--demo-ribbon));
+  }
+  .eo-cuts {
+    aspect-ratio: auto;
+  }
+  .eo-done-text {
+    align-self: center;
+    padding-block: calc(var(--bar) + 2rem) 3rem;
+  }
+  .eo-done .eo-h2 {
+    font-size: clamp(2.75rem, 4.6vw, 4.75rem);
+  }
+}
+
+/* ---------------------------------------------------------------- Pans */
+.eo-menu {
+  padding-block: clamp(4.5rem, 10vw, 9rem);
+  overflow: clip;
+}
+.eo-pans {
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+  display: grid;
+  gap: 3.5rem clamp(1.5rem, 5vw, 5rem);
+}
+.eo-pans button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem 1rem;
+  text-align: left;
+}
+.eo-pan {
+  grid-column: 1 / -1;
+  margin-bottom: 1rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--iron);
+}
+.eo-pan img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.1);
+}
+.eo-pan-name,
+.eo-pan-price {
+  font-size: clamp(1.75rem, 3.2vw, 3rem);
+}
+.eo-pan-price {
+  color: var(--ember);
+}
+.eo-pan-note {
+  grid-column: 1 / -1;
+  color: var(--ash);
+}
+.eo-also {
+  margin-top: clamp(4rem, 8vw, 7rem);
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+}
+.eo-list {
+  margin-top: 1.5rem;
+  display: grid;
+  column-gap: clamp(1.5rem, 4vw, 4rem);
+}
+.eo-list button {
+  width: 100%;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.35rem 1rem;
+  text-align: left;
+}
+.eo-list .eo-d {
+  font-size: 1.5rem;
+}
+.eo-list .eo-d + .eo-d {
+  color: var(--ember);
+}
+.eo-list button > span:last-child {
+  grid-column: 1 / -1;
+  color: var(--ash);
+}
+@media (min-width: 700px) {
+  .eo-pans,
+  .eo-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .eo-pans li:nth-child(even) {
+    margin-top: clamp(3rem, 9vw, 9rem);
+  }
+  .eo-pans li:nth-child(odd):not(:first-child) {
+    margin-top: clamp(-9rem, -9vw, -3rem);
+  }
+}
+@media (min-width: 1100px) {
+  .eo-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .eo-btn:hover {
+    background: var(--fat);
+  }
+  .eo-pan img {
+    transition: transform 900ms var(--out);
+  }
+  .eo-pans button:hover .eo-pan img {
+    transform: scale(1.1) rotate(14deg);
+  }
+  .eo-list button:hover .eo-d:first-child,
+  .eo-levels button:hover {
+    color: var(--fat);
+  }
+}
+
+/* ---------------------------------------------------------------- The fire */
+.eo-fire {
+  display: grid;
+  gap: 2.5rem;
+}
+.eo-fire-pic {
+  aspect-ratio: 4 / 5;
+}
+.eo-fire > div:last-child {
+  padding: 0 var(--gut) 5rem;
+}
+.eo-fire p {
+  max-width: 34ch;
+  margin-top: 1.5rem;
+  font-size: 1.3125rem;
+  line-height: 1.45;
+}
+@media (min-width: 1000px) {
+  .eo-fire {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(3rem, 7vw, 8rem);
+  }
+  .eo-fire-pic {
+    aspect-ratio: auto;
+    height: min(100svh, 62rem);
+  }
+  .eo-fire > div:last-child {
+    padding: 4rem var(--gut) 4rem 0;
+  }
+}
+
+/* ---------------------------------------------------------------- The back room */
+.eo-room {
+  background: var(--iron);
+}
+.eo-room-pic {
+  height: clamp(20rem, 84svh, 56rem);
+  overflow: clip;
+}
+.eo-room-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 50%;
+}
+.eo-room > .eo-wrap {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(4rem, 8vw, 7rem);
+  display: grid;
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+}
+.eo-room dl {
+  margin: 1.75rem 0 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 3rem;
+}
+.eo-room dt {
+  color: var(--ash);
+}
+.eo-room dd {
+  margin-top: 0.35rem;
+  font-size: 1.75rem;
+}
+@media (min-width: 900px) {
+  .eo-room > .eo-wrap {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+}
+
+/* ---------------------------------------------------------------- Reviews */
+.eo-said {
+  padding-block: clamp(4.5rem, 10vw, 9rem);
+}
+.eo-said h2 {
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  color: var(--fat);
+}
+.eo-said ul {
+  margin-top: 2.5rem;
+  display: grid;
+  gap: 3rem clamp(2rem, 5vw, 5rem);
+}
+.eo-said blockquote {
+  font-size: clamp(1.75rem, 2.7vw, 2.75rem);
+  line-height: 1.14;
+}
+.eo-said li p {
+  margin-top: 1.25rem;
+  color: var(--ash);
+}
+.eo-said li b {
+  margin-right: 0.5em;
+  color: var(--bone);
+}
+@media (min-width: 900px) {
+  .eo-said ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------------------------------------------------------------- Visit */
+.eo-visit {
+  background: var(--ember);
+  color: var(--soot);
+  padding-block: clamp(4rem, 9vw, 8rem);
+}
+.eo-visit h2 {
+  max-width: 12ch;
+  font-size: clamp(3rem, 9.4vw, 9.5rem);
+  line-height: 0.94;
+}
+.eo-visit-foot {
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+  display: grid;
+  gap: 2.5rem clamp(2rem, 6vw, 6rem);
+}
+.eo-visit dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding-block: 1rem;
+  border-top: 2px solid var(--soot);
+}
+.eo-visit dt {
+  font-weight: 600;
+}
+.eo-visit dd {
+  font-size: 1.75rem;
+}
+.eo-visit-foot > div > p + p {
+  max-width: 46ch;
+  margin: 1rem 0 1.5rem;
+}
+.eo-visit .eo-btn {
+  background: var(--soot);
+  color: var(--bone);
+}
+.eo-visit :is(a, button):focus-visible {
+  outline-color: var(--soot);
+}
+@media (min-width: 900px) {
+  .eo-visit-foot {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------------------------------------------------------------- Footer */
+.eo-foot {
+  padding-block: 2.5rem 6.5rem;
+  color: var(--ash);
+}
+.eo-foot > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+}
+.eo-foot a {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* ---------------------------------------------------------------- Motion */
+@media (prefers-reduced-motion: no-preference) {
+  .eo-cook:not([data-still="true"]) .eo-words h1 span {
+    animation: eo-rise 900ms 120ms var(--out) both;
+  }
+  .eo-cook:not([data-still="true"]) .eo-words h1 span + span {
+    animation-delay: 220ms;
+  }
+  .eo-cook:not([data-still="true"]) .eo-steaks img:first-child {
+    animation: eo-light 1500ms var(--out) both;
+  }
+  @supports (animation-timeline: view()) {
+    .eo-pans:not([data-still="true"]) .eo-pan {
+      animation: eo-roll linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 52%;
+    }
+    .eo-pans:not([data-still="true"]) li:nth-child(even) .eo-pan {
+      animation-name: eo-roll-back;
+    }
+    .eo-room-pic:not([data-still="true"]) img {
+      animation: eo-step-in linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes eo-rise {
+  from {
+    clip-path: inset(0 0 100%);
+    transform: translateY(0.5em);
+  }
+  to {
+    clip-path: inset(-0.1em -1em -0.25em);
+    transform: none;
+  }
+}
+@keyframes eo-light {
+  from {
+    opacity: 0.05;
+  }
+}
+@keyframes eo-roll {
+  from {
+    transform: translateX(-34%) rotate(-95deg);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes eo-roll-back {
+  from {
+    transform: translateX(34%) rotate(95deg);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes eo-step-in {
+  from {
+    transform: scale(1.28) translateY(-3%);
+  }
+  to {
+    transform: scale(1.02) translateY(3%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eo *,
+  .eo *::before {
+    transition-duration: 1ms !important;
+  }
+}
+
+/* ---------------------------------------------------------------- Narrow phones: names and buttons stay on one line */
+.eo-nav :is(.eo-mark, .eo-btn) {
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .eo-nav .eo-btn {
+    padding-inline: 1rem;
+  }
+  .eo-nav > div {
+    gap: 0.75rem;
+  }
+}
+@media (max-width: 420px) {
+  .eo-mark {
+    font-size: 1.25rem;
+  }
+}

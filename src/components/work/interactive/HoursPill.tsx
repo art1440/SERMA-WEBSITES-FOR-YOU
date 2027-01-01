@@ -44,10 +44,10 @@ export function HoursPill({
       <span>
         {status
           ? status.todayLabel
-            ? `${demoFlowCopy.todayHours[locale]} · ${status.todayLabel}`
+            ? `${demoFlowCopy.todayHours[locale]} ${status.todayLabel}`
             : demoFlowCopy.closedToday[locale]
-          : hours.map((h) => `${h.days[locale]} ${h.time[locale]}`).join(" · ")}
-        {` · ${location}`}
+          : hours.map((h) => `${h.days[locale]} ${h.time[locale]}`).join(", ")}
+        {`, ${location}`}
       </span>
     </p>
   );

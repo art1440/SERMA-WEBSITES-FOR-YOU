@@ -93,7 +93,7 @@ export const INDUSTRIES: Industry[] = [
       result: { en: "Pickup order saved", es: "Pedido para recoger, rescatado" },
     },
     payback: { en: "15 repeat food orders pay for the whole month of Revenue Partner.", es: "Con 15 pedidos que se repiten ya pagó el mes completo de Socio de Ingresos." },
-    examples: ["restaurant"],
+    examples: ["foodtruck", "restaurant"],
     demo: "food-truck",
     niche: "Restaurants",
   },
@@ -232,7 +232,7 @@ export const INDUSTRIES: Industry[] = [
       result: { en: "Brake job booked for tomorrow", es: "Trabajo de frenos para mañana" },
     },
     payback: { en: "Every plan is one monthly price. Use the calculator with your own numbers to see what a missed job costs you.", es: "Cada plan tiene un solo precio mensual. Use la calculadora con sus propios números para ver cuánto le cuesta un trabajo perdido." },
-    examples: [],
+    examples: ["auto"],
     niche: "Service Businesses",
   },
   {

@@ -6,7 +6,8 @@ import type { L10n, Locale } from "@/i18n/types";
  * gallery cards that link to them. Every business here is fictional.
  */
 
-export type DemoId = NicheId;
+/** The six niches the dashboard preview knows, plus two sites that only exist as websites. */
+export type DemoId = NicheId | "foodtruck" | "auto";
 
 /**
  * A photo record. `src` is the 1600 px file, `small` the 640 px copy; hero photos
@@ -47,6 +48,4 @@ export type DemoContent = {
   address: string;
   hours: { days: L10n; time: L10n }[];
   reviews: { quote: L10n; name: string }[];
-  /** Unsplash photographers whose photos this demo uses (credited in its footer). */
-  photoCredits?: string[];
 };

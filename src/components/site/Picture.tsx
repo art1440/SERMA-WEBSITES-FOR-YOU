@@ -1,8 +1,9 @@
+import { PICTURE_VERSION } from "@/content/site/pictures";
 import type { Locale } from "@/i18n/types";
 import type { Picture as Pic } from "@/content/site/types";
 import { asset } from "@/lib/asset";
 
-const src = (p: Pic, w: number, ext: string) => asset(`/media/site/${p.name}-v1-${w}.${ext}`);
+const src = (p: Pic, w: number, ext: string) => asset(`/media/site/${p.name}-${PICTURE_VERSION}-${w}.${ext}`);
 const set = (p: Pic, ext: string) => p.widths.map((w) => `${src(p, w, ext)} ${w}w`).join(", ");
 
 /** Responsive photo: AVIF, then WebP. The box keeps its shape from `ratio` before the file arrives. */

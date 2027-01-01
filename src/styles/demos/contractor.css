@@ -1,0 +1,691 @@
+/* Trueframe Builders. Drywall, plywood, cabinet green, a carpenter's orange pencil and one chalk line. */
+[data-demo="contractor"] {
+  --wall: #ebe8e1;
+  --wall-2: #dcd7cc;
+  --ply: #dcae72;
+  --green: #20362b;
+  --green-2: #14241c;
+  --pencil: #f1571f;
+  --chalk: #2f63d8;
+  --ink: #1e211e;
+  --ink-2: #4b4f49;
+  --white: #f8f6f1;
+  --out: cubic-bezier(0.22, 1, 0.36, 1);
+  --inout: cubic-bezier(0.65, 0, 0.2, 1);
+  --gut: clamp(1rem, 4vw, 3.5rem);
+  background: var(--green-2);
+  color: var(--ink);
+  color-scheme: light;
+}
+html:has([data-demo="contractor"]) {
+  background: #14241c;
+}
+[data-demo="contractor"] ::selection {
+  background: var(--pencil);
+  color: var(--ink);
+}
+.tf {
+  background: var(--wall);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+.tf :is(a, button):focus-visible {
+  outline: 3px solid var(--chalk);
+  outline-offset: 3px;
+}
+.tf-wrap {
+  width: 100%;
+  max-width: 94rem;
+  margin-inline: auto;
+  padding-inline: var(--gut);
+}
+.tf-d {
+  font-family: var(--demo-display);
+  font-stretch: 78%;
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.tf-h2 {
+  font-size: clamp(2.75rem, 6.6vw, 6.75rem);
+}
+.tf-lead {
+  max-width: 42ch;
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+.tf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding-inline: 1.6rem;
+  background: var(--pencil);
+  color: var(--ink);
+  font-weight: 700;
+  /* a board with one mitred end */
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.8rem) 100%, 0 100%);
+  padding-right: 2.2rem;
+  transition: background-color 180ms ease, transform 160ms var(--out);
+}
+.tf-btn:active {
+  transform: scale(0.97);
+}
+.tf-btn:focus-visible {
+  outline: 0;
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+.tf-text {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+.tf-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+/* ---------------------------------------------------------------- Header */
+.tf-nav {
+  position: sticky;
+  z-index: 40;
+  top: var(--demo-ribbon);
+  height: 64px;
+  background: var(--wall);
+}
+.tf-nav > div {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.tf-mark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1.75rem;
+}
+.tf-nav ul {
+  display: none;
+}
+.tf-nav li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 500;
+}
+.tf-nav .tf-btn {
+  min-height: 2.75rem;
+  padding-inline: 1.1rem 1.6rem;
+}
+@media (min-width: 900px) {
+  .tf-nav ul {
+    display: flex;
+    gap: 2rem;
+  }
+}
+
+/* ---------------------------------------------------------------- The build */
+.tf-build {
+  --p: 0;
+  height: 420svh;
+  color: var(--white);
+}
+.tf-build[data-still="true"] {
+  height: auto;
+}
+.tf-stage {
+  --a: clamp(0, (var(--p) - 0.06) / 0.26, 1);
+  --b: clamp(0, (var(--p) - 0.36) / 0.26, 1);
+  --c: clamp(0, (var(--p) - 0.66) / 0.26, 1);
+  position: sticky;
+  top: calc(var(--demo-ribbon) + 64px);
+  height: calc(100svh - var(--demo-ribbon) - 64px);
+  overflow: clip;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: var(--green);
+}
+.tf-rooms {
+  position: relative;
+  overflow: clip;
+}
+.tf-rooms img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+}
+.tf-rooms img:nth-child(2) {
+  clip-path: inset(0 calc(100% - var(--a) * 100%) 0 0);
+}
+.tf-rooms img:nth-child(3) {
+  clip-path: inset(0 calc(100% - var(--b) * 100%) 0 0);
+}
+.tf-rooms img:nth-child(4) {
+  clip-path: inset(0 calc(100% - var(--c) * 100%) 0 0);
+}
+/* The level's laser: rides the edge of each new photo. */
+.tf-line {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: translateX(calc(var(--at) * 100%));
+  /* Parked at either edge, it is off. */
+  opacity: clamp(0, min(var(--at), 1 - var(--at)) * 60, 1);
+}
+.tf-line::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -2px;
+  width: 4px;
+  background: var(--pencil);
+}
+.tf-line:nth-of-type(1) {
+  --at: var(--a);
+}
+.tf-line:nth-of-type(2) {
+  --at: var(--b);
+}
+.tf-line:nth-of-type(3) {
+  --at: var(--c);
+}
+.tf-build[data-still="true"] .tf-line {
+  display: none;
+}
+.tf-tape {
+  --out-to: clamp(0, 0.02 + (var(--p) - 0.06) * 1.14, 1);
+  position: relative;
+  height: 2.5rem;
+  background: var(--green-2);
+}
+.tf-tape > span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ply);
+  font-weight: 600;
+  opacity: clamp(0, 1 - var(--p) * 9, 1);
+}
+.tf-tape > div {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  background:
+    repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 12.5%) 0 0 / 100% 100%,
+    repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px calc(12.5% / 7)) 0 0 / 100% 0.7rem no-repeat,
+    var(--ply);
+  color: var(--ink);
+  clip-path: inset(0 calc(100% - var(--out-to) * 100%) 0 0);
+}
+.tf-tape b {
+  align-self: end;
+  justify-self: end;
+  padding: 0 0.5rem 0.1rem;
+  font-family: var(--demo-display);
+  font-stretch: 78%;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+.tf-tape > i {
+  position: absolute;
+  inset: 0;
+  transform: translateX(calc(var(--out-to) * 100%));
+}
+.tf-tape > i::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 0;
+  width: 7px;
+  height: calc(100% + 0.5rem);
+  background: #c9ccc9;
+}
+.tf-hero {
+  padding-block: 1.5rem 6rem;
+  display: grid;
+  gap: 1rem 2.5rem;
+}
+.tf-hero h1 {
+  font-size: clamp(2.6rem, 11vw, 3.4rem);
+}
+.tf-now {
+  min-height: 5.6rem;
+}
+.tf-now .tf-d {
+  margin-bottom: 0.4rem;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  color: var(--ply);
+}
+@media (min-width: 900px) {
+  .tf-hero {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+    align-items: center;
+    padding-block: 1.25rem;
+  }
+  .tf-hero h1 {
+    font-size: clamp(2.75rem, 4.5vw, 5.25rem);
+  }
+  .tf-now {
+    min-height: 5.5rem;
+    align-content: center;
+    display: grid;
+  }
+  .tf-hero .tf-row {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
+
+/* ---------------------------------------------------------------- Cost */
+.tf-cost {
+  display: grid;
+}
+.tf-cost-pics {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: clip;
+}
+.tf-cost-pics img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.08);
+  transition: opacity 420ms ease, transform 900ms var(--out);
+}
+.tf-cost-pics img[data-on="true"] {
+  opacity: 1;
+  transform: none;
+}
+.tf-cost-text {
+  padding: 2.5rem var(--gut) 4.5rem;
+}
+.tf-cost .tf-h2 {
+  font-size: clamp(2.75rem, 4.8vw, 5rem);
+}
+.tf-ask {
+  margin: 1.75rem 0 0.75rem;
+  font-weight: 600;
+}
+.tf-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.tf-picks button {
+  min-height: 3rem;
+  padding-inline: 1.1rem;
+  background: var(--wall-2);
+  font-weight: 600;
+  transition: background-color 180ms ease, color 180ms ease, transform 160ms var(--out);
+}
+.tf-picks button:active {
+  transform: scale(0.97);
+}
+.tf-picks button[aria-pressed="true"] {
+  background: var(--green);
+  color: var(--white);
+}
+.tf-sizes {
+  position: relative;
+  max-width: 30rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--wall-2);
+}
+.tf-sizes::before {
+  content: "";
+  position: absolute;
+  inset: 0 66.667% 0 0;
+  background: var(--ply);
+  transform: translateX(calc(var(--i) * 100%));
+  transition: transform 420ms var(--out);
+}
+.tf-sizes button {
+  position: relative;
+  min-height: 3.25rem;
+  font-weight: 600;
+}
+.tf-sum {
+  margin: 2.25rem 0 1.75rem;
+  max-width: 34rem;
+}
+.tf-figure {
+  display: flex;
+  margin-block: 0.25rem 0.75rem;
+  font-size: clamp(4.5rem, 9.5vw, 9.5rem);
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+  overflow: clip;
+}
+@media (min-width: 1000px) {
+  .tf-cost {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: calc(100svh - var(--demo-ribbon) - 64px);
+  }
+  .tf-cost-pics {
+    aspect-ratio: auto;
+  }
+  .tf-cost-text {
+    align-self: center;
+    padding-block: 3rem;
+    padding-left: clamp(2rem, 4.5vw, 5rem);
+  }
+}
+
+/* ---------------------------------------------------------------- Work */
+.tf-work {
+  padding-top: clamp(4.5rem, 9vw, 8rem);
+}
+.tf-head {
+  display: grid;
+  gap: 1.25rem 3rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+.tf-work ul {
+  display: grid;
+  gap: 3rem clamp(1.25rem, 3vw, 3rem);
+}
+.tf-work li > div:last-child {
+  padding: 1rem var(--gut) 0;
+}
+.tf-work-pic {
+  aspect-ratio: 4 / 3;
+}
+.tf-work h3 {
+  margin-bottom: 0.4rem;
+  font-size: 1.75rem;
+}
+@media (min-width: 900px) {
+  .tf-head {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: end;
+  }
+  .tf-work ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: clamp(3rem, 6vw, 6rem);
+  }
+  .tf-work li:first-child {
+    grid-column: 1 / -1;
+  }
+  .tf-work li:first-child .tf-work-pic {
+    aspect-ratio: 16 / 8;
+  }
+  .tf-work li:not(:first-child) .tf-work-pic {
+    aspect-ratio: 5 / 6;
+  }
+  .tf-work li:nth-child(2) {
+    padding-left: var(--gut);
+  }
+  .tf-work li:nth-child(2) > div:last-child {
+    padding-left: 0;
+  }
+  .tf-work li:nth-child(3) {
+    margin-top: clamp(3rem, 10vw, 10rem);
+    padding-right: var(--gut);
+  }
+  .tf-work li:nth-child(3) > div:last-child {
+    padding-inline: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- Process */
+.tf-process {
+  margin-top: clamp(4.5rem, 9vw, 8rem);
+  padding-block: clamp(4rem, 8vw, 7rem);
+  background: var(--ply);
+}
+.tf-process .tf-h2 {
+  max-width: 16ch;
+}
+.tf-chalk {
+  position: relative;
+  height: 2.5rem;
+  margin-top: 0.75rem;
+}
+.tf-chalk i {
+  position: absolute;
+  left: calc(var(--gut) * -1);
+  right: calc(var(--gut) * -1);
+}
+.tf-chalk i:first-child {
+  top: 0.9rem;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--chalk);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+.tf-chalk i:last-child {
+  inset-block: 0;
+  background: linear-gradient(transparent, rgb(47 99 216 / 0.5) 40%, transparent);
+  filter: blur(6px);
+  opacity: 0;
+}
+.tf-chalk[data-on="true"] i:first-child {
+  transform: none;
+}
+.tf-process-body {
+  margin-top: 2rem;
+  display: grid;
+  gap: 2.5rem clamp(2rem, 6vw, 7rem);
+}
+.tf-process-pic {
+  aspect-ratio: 4 / 5;
+}
+.tf-process li {
+  padding-block: 1.5rem;
+}
+.tf-process li + li {
+  border-top: 2px solid rgb(30 33 30 / 0.25);
+}
+.tf-process h3 {
+  font-size: clamp(1.9rem, 3.2vw, 3rem);
+}
+.tf-process li p {
+  margin-top: 0.5rem;
+  max-width: 40ch;
+  font-size: 1.1875rem;
+}
+@media (min-width: 1000px) {
+  .tf-process-body {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+/* ---------------------------------------------------------------- Reviews */
+.tf-said {
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+}
+.tf-said h2 {
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+}
+.tf-said ul {
+  margin-top: 2.25rem;
+  display: grid;
+  gap: 2.75rem clamp(2rem, 5vw, 5rem);
+}
+.tf-said blockquote {
+  font-weight: 600;
+  font-size: clamp(1.75rem, 2.7vw, 2.75rem);
+  line-height: 1.08;
+}
+.tf-said li p {
+  margin-top: 1rem;
+  color: var(--ink-2);
+}
+@media (min-width: 900px) {
+  .tf-said ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------------------------------------------------------------- Visit */
+.tf-visit {
+  background: var(--green);
+  color: var(--white);
+  padding-block: clamp(4rem, 9vw, 8rem);
+}
+.tf-visit h2 {
+  font-size: clamp(3.5rem, 12.4vw, 13rem);
+  line-height: 0.86;
+}
+.tf-visit-foot {
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+  display: grid;
+  gap: 2.5rem clamp(2rem, 6vw, 7rem);
+}
+.tf-visit .tf-lead {
+  margin-bottom: 1.75rem;
+}
+.tf-visit dl {
+  margin-bottom: 1.25rem;
+}
+.tf-visit dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 0.9rem;
+  border-top: 1px solid rgb(248 246 241 / 0.3);
+}
+.tf-visit dd {
+  font-weight: 600;
+}
+.tf-visit-foot p + p {
+  margin-top: 0.5rem;
+}
+@media (min-width: 900px) {
+  .tf-visit-foot {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------------------------------------------------------------- Footer */
+.tf-foot {
+  padding-block: 2.25rem 6.5rem;
+  background: var(--green-2);
+  color: #b9c4bc;
+}
+.tf-foot > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+}
+.tf-foot a {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* ---------------------------------------------------------------- Motion */
+@media (hover: hover) and (pointer: fine) {
+  .tf-btn:hover {
+    background: #ff7a45;
+  }
+  .tf-picks button:not([aria-pressed="true"]):hover {
+    background: var(--ply);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tf-build:not([data-still="true"]) .tf-now > div {
+    animation: tf-up 460ms var(--out) both;
+  }
+  .tf-figure span[aria-hidden] {
+    animation: tf-digit 520ms var(--out) both;
+  }
+  .tf-chalk:not([data-still="true"])[data-on="true"] i:first-child {
+    animation:
+      tf-pull 520ms var(--inout) both,
+      tf-snap 420ms 540ms linear both;
+  }
+  .tf-chalk:not([data-still="true"])[data-on="true"] i:last-child {
+    animation: tf-dust 1300ms 560ms var(--out) both;
+  }
+}
+@keyframes tf-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.8rem);
+  }
+}
+@keyframes tf-digit {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes tf-pull {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes tf-snap {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  15% {
+    translate: 0 -9px;
+  }
+  32% {
+    translate: 0 7px;
+  }
+  50% {
+    translate: 0 -4px;
+  }
+  70% {
+    translate: 0 2px;
+  }
+}
+@keyframes tf-dust {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.3);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-0.9rem) scaleY(1.9);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tf *,
+  .tf *::before {
+    transition-duration: 1ms !important;
+  }
+}
+
+/* ---------------------------------------------------------------- Narrow phones: names and buttons stay on one line */
+.tf-nav :is(.tf-mark, .tf-btn) {
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .tf-nav .tf-btn {
+    padding-inline: 1rem;
+  }
+  .tf-nav > div {
+    gap: 0.75rem;
+  }
+}

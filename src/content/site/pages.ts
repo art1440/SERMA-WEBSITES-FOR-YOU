@@ -213,10 +213,10 @@ export const CONTACT_PAGE = {
 export const WORK_PAGE = {
   metaTitle: { en: "Our work: example sites you can open and use", es: "Nuestro trabajo: sitios de ejemplo que puede usar" },
   metaDescription: {
-    en: "Six complete example websites for a barbershop, salon, beauty studio, restaurant, contractor and home service company. Open them on your phone.",
-    es: "Seis sitios completos de ejemplo para barbería, salón, estudio de belleza, restaurante, contratista y servicios del hogar. Ábralos en su teléfono.",
+    en: "Eight complete example websites: barbershop, food truck, auto shop, restaurant, contractor, home services, salon and beauty studio. Open them on your phone.",
+    es: "Ocho sitios completos de ejemplo: barbería, food truck, taller mecánico, restaurante, contratista, servicios del hogar, salón y estudio de belleza. Ábralos en su teléfono.",
   },
-  title: { en: "Six sites you can open and use.", es: "Seis sitios que puede abrir y usar." },
+  title: { en: "Eight sites you can open and use.", es: "Ocho sitios que puede abrir y usar." },
   lead: {
     en: "The businesses are fictional. The work is real: written, designed and built the way we would do yours, in English and Spanish.",
     es: "Los negocios son ficticios. El trabajo es real: escrito, diseñado y hecho como haríamos el suyo, en español y en inglés.",

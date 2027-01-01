@@ -106,7 +106,7 @@
 # The old address of the share picture, still held by apps that cached a link to this site.
 [[redirects]]
   from = "/opengraph-image"
-  to = "/media/site/share-en-v1.jpg"
+  to = "/media/site/share-en-v2.jpg"
   status = 301
 
 # /preview was the unlisted twin of the old home page.

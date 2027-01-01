@@ -5,6 +5,10 @@ export const UI = {
   preview: { en: "Request free preview", es: "Pida su vista previa gratis" },
   previewShort: { en: "Free preview", es: "Vista previa" },
   demo: { en: "See the live demo", es: "Ver la demostración" },
+  /** The same button in the phone bar. The first part drops away on the narrowest screens. */
+  demoDock: { en: ["See the ", "live demo"], es: ["", "Ver la demo"] },
+  contact: { en: "Contact us", es: "Contáctenos" },
+  dock: { en: "Quick links", es: "Accesos rápidos" },
   call: { en: "Call", es: "Llamar" },
   text: { en: "Text", es: "Mensaje" },
   login: { en: "Client login", es: "Clientes" },
@@ -27,7 +31,7 @@ export const UI = {
   switchTo: { en: "Español", es: "English" },
   switchAria: { en: "Ver esta página en español", es: "View this page in English" },
   questions: { en: "Questions owners ask", es: "Lo que preguntan los dueños" },
-} satisfies Record<string, L10n>;
+} satisfies Record<string, L10n | { en: string[]; es: string[] }>;
 
 export const NAV = {
   solutions: {

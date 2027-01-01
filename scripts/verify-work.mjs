@@ -82,40 +82,52 @@ function assertNoErrors(errors) {
  */
 async function demoCheck(browser, base, id, { restCheck } = {}) {
   const url = `${base}/work/${id}/`;
-  for (const colorScheme of ["light", "dark"]) {
-    for (const width of [1280, 390]) {
-      const where = `${width}px ${colorScheme}`;
-      const { page, errors } = await openPage(browser, url, { width, height: width > 600 ? 800 : 844, colorScheme });
-      const status = (await page.request.get(url)).status();
-      if (status !== 200) throw new Error(`${where}: ${url} returned ${status}`);
-      const h1 = await page.locator("h1").count();
-      if (h1 !== 1) throw new Error(`${where}: expected exactly one h1, found ${h1}`);
-      const books = await page.locator("[data-book]").count();
-      if (books < 2) throw new Error(`${where}: expected >= 2 [data-book], found ${books}`);
-      if (!(await page.locator(`[data-signature="${id}"]`).count())) throw new Error(`${where}: no [data-signature="${id}"]`);
-      const ov = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }));
-      if (ov.sw > ov.iw) throw new Error(`${where}: page overflows horizontally (scrollWidth ${ov.sw} > ${ov.iw})`);
-      const total = await page.evaluate(() => document.documentElement.scrollHeight);
-      for (let y = 0; y <= total; y += 400) {
-        await page.evaluate((v) => window.scrollTo(0, v), y);
-        await page.waitForTimeout(150);
-      }
-      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-      await page.waitForTimeout(600);
-      const broken = await page.evaluate(async () => {
-        const imgs = [...document.querySelectorAll("img")];
-        await Promise.all(imgs.map((i) => (i.complete ? null : i.decode().catch(() => null))));
-        return imgs.filter((i) => !(i.naturalWidth > 0)).map((i) => i.currentSrc || i.src);
-      });
-      if (broken.length) throw new Error(`${where}: images not loaded: ${broken.join(", ")}`);
-      try {
-        await runAxe(page);
-      } catch (e) {
-        throw new Error(`${where}: ${e.message}`);
-      }
-      assertNoErrors(errors);
+  const pass = async (width, colorScheme) => {
+    const where = `${width}px ${colorScheme}`;
+    const { page, errors } = await openPage(browser, url, { width, height: width > 600 ? 800 : 844, colorScheme });
+    const status = (await page.request.get(url)).status();
+    if (status !== 200) throw new Error(`${where}: ${url} returned ${status}`);
+    const h1 = await page.locator("h1").count();
+    if (h1 !== 1) throw new Error(`${where}: expected exactly one h1, found ${h1}`);
+    const books = await page.locator("[data-book]").count();
+    if (books < 2) throw new Error(`${where}: expected >= 2 [data-book], found ${books}`);
+    if (!(await page.locator(`[data-signature="${id}"]`).count())) throw new Error(`${where}: no [data-signature="${id}"]`);
+    // Not only the width: can a thumb push the page sideways?
+    const slid = await page.evaluate(() => {
+      window.scrollTo({ left: 400, top: 0, behavior: "instant" });
+      const x = window.scrollX;
+      window.scrollTo({ left: 0, top: 0, behavior: "instant" });
+      return { x, sw: document.documentElement.scrollWidth, iw: window.innerWidth };
+    });
+    if (slid.x > 0 || slid.sw > slid.iw) throw new Error(`${where}: the page slides sideways (${slid.x}px, width ${slid.sw} > ${slid.iw})`);
+    const total = await page.evaluate(() => document.documentElement.scrollHeight);
+    for (let y = 0; y <= total; y += 400) {
+      await page.evaluate((v) => window.scrollTo(0, v), y);
+      await page.waitForTimeout(150);
     }
-  }
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await page.waitForTimeout(600);
+    // Every photo, also the ones behind a picker, must be loaded by now (decode() on one that never started would wait for ever).
+    await page.waitForFunction(() => [...document.images].every((i) => i.complete), null, { timeout: 8000 }).catch(() => {});
+    const broken = await page.evaluate(() => [...document.images].filter((i) => !i.complete || !(i.naturalWidth > 0)).map((i) => i.currentSrc || i.src));
+    if (broken.length) throw new Error(`${where}: images not loaded: ${broken.join(", ")}`);
+    let read = page;
+    // axe scrolls while it reads; the two scroll-driven openings replace a caption as it does, so read those at rest.
+    if (await page.locator(`[data-signature="${id}"][data-state="building"], [data-signature="${id}"][data-state="cooking"]`).count()) {
+      const still = await openPage(browser, url, { width, height: width > 600 ? 800 : 844, colorScheme, reducedMotion: true });
+      await still.page.waitForFunction(() => document.querySelector("[data-signature]").dataset.state === "rest", null, { timeout: 4000 });
+      await still.page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      await still.page.waitForTimeout(600);
+      read = still.page;
+    }
+    try {
+      await runAxe(read);
+    } catch (e) {
+      throw new Error(`${where}: ${e.message}`);
+    }
+    assertNoErrors(errors);
+  };
+  await Promise.all([pass(1280, "light"), pass(390, "light"), pass(1280, "dark"), pass(390, "dark")]);
   const { page, errors } = await openPage(browser, url, { width: 1280, height: 800, reducedMotion: true });
   await page.waitForTimeout(400);
   const state = await page.locator("[data-signature]").first().getAttribute("data-state");
@@ -141,122 +153,153 @@ async function demoCheck(browser, base, id, { restCheck } = {}) {
   assertNoErrors(errors);
 }
 
-/**
- * Maison Lumière, with motion: scroll until the ribbon has swapped the accent
- * away from plum, switch EN -> ES with the demo ribbon toggle, and assert the
- * accent (and its ink) did not change: a re-render must not reset it.
- */
-async function salonAccentSurvivesLanguageSwitch(browser, base) {
-  const { page, errors } = await openPage(browser, `${base}/work/salon/`, { width: 1280, height: 800 });
-  const read = () =>
-    page.evaluate(() => {
-      const cs = getComputedStyle(document.querySelector("[data-demo]"));
-      return `${cs.getPropertyValue("--salon-accent").trim().toUpperCase()} ${cs.getPropertyValue("--salon-ink").trim().toUpperCase()}`;
-    });
-  const top = await page.evaluate(() => document.querySelector("#shades").getBoundingClientRect().top + window.scrollY);
-  let before = "";
-  for (let off = 0; off <= 900; off += 75) {
-    await page.evaluate((v) => window.scrollTo(0, v), top - 100 + off);
-    await page.waitForTimeout(200);
-    before = await read();
-    if (!before.startsWith("#9B4A6B")) break;
-  }
-  if (before.startsWith("#9B4A6B")) throw new Error(`language switch: ribbon never swapped the accent away from plum (${before})`);
-  await page.locator('[data-lang="es"]').click();
-  await page.waitForFunction(() => document.documentElement.lang === "es" || document.querySelector('[data-lang="es"]')?.getAttribute("aria-pressed") === "true");
-  await page.waitForTimeout(600);
-  const after = await read();
-  if (after !== before) throw new Error(`language switch: accent changed from ${before} to ${after}`);
-  assertNoErrors(errors);
-}
+/* ---- What each example does when it is used (motion on), and how it rests when motion is off ---- */
 
-/** Maison Lumière: with reduced motion the ribbon never swaps the accent, even scrolled through. */
-async function salonAccentStaysPlum(page) {
-  const read = () =>
-    page.evaluate(() => getComputedStyle(document.querySelector("[data-demo]")).getPropertyValue("--salon-accent").trim().toUpperCase());
-  const before = await read();
-  if (before !== "#9B4A6B") throw new Error(`reduced motion: --salon-accent is ${JSON.stringify(before)}, expected #9B4A6B`);
-  await page.locator('[data-signature="salon"]').scrollIntoViewIfNeeded();
-  for (let i = 0; i < 6; i++) {
-    await page.mouse.wheel(0, 200);
-    await page.waitForTimeout(120);
-  }
-  const after = await read();
-  if (after !== "#9B4A6B") throw new Error(`reduced motion: --salon-accent changed to ${after} while scrolling the ribbon`);
-  const state = await page.locator('[data-signature="salon"]').getAttribute("data-state");
-  if (state !== "rest") throw new Error(`reduced motion: ribbon data-state is ${JSON.stringify(state)} after scrolling`);
-}
-
-/**
- * Velvet Room: with reduced motion every treatment window is fully open (no
- * clip, image at scale 1) without scrolling to it.
- */
-async function beautyWindowsOpen(page) {
-  const windows = await page.evaluate(() =>
-    [...document.querySelectorAll('[data-signature="beauty"] [data-window]')].map((w) => {
-      const clip = getComputedStyle(w).clipPath;
-      const img = w.querySelector("img");
-      const t = img ? getComputedStyle(img).transform : "none";
-      return { clip, t };
-    }),
+const expect = (ok, message) => {
+  if (!ok) throw new Error(message);
+};
+const progress = (page, sel) => page.evaluate((q) => Number(getComputedStyle(document.querySelector(q)).getPropertyValue("--p") || 0), sel);
+async function scrollStage(page, sel, share) {
+  await page.evaluate(
+    ([q, s]) => {
+      const el = document.querySelector(q);
+      const r = el.getBoundingClientRect();
+      window.scrollTo({ top: r.top + scrollY + (r.height - innerHeight) * s, behavior: "instant" });
+    },
+    [sel, share],
   );
-  if (windows.length !== 3) throw new Error(`reduced motion: expected 3 [data-window], found ${windows.length}`);
-  for (const { clip, t } of windows) {
-    if (clip !== "none" && !/^inset\(0(px|%)?[ )]/.test(clip)) throw new Error(`reduced motion: window still clipped (${clip})`);
-    if (t !== "none" && t !== "matrix(1, 0, 0, 1, 0, 0)") throw new Error(`reduced motion: window image transformed (${t})`);
+  await page.waitForTimeout(400);
+}
+
+const USE = {
+  /** Lights switch off and on again. */
+  barbershop: async (page) => {
+    const sw = page.locator('[data-signature="barbershop"] [role="switch"]');
+    await page.waitForFunction(() => document.querySelector("[data-signature]").dataset.state === "rest", null, { timeout: 8000 });
+    await sw.click();
+    expect((await sw.getAttribute("aria-checked")) === "false", "the light switch does not turn the shop dark");
+    await sw.click();
+    expect((await sw.getAttribute("aria-checked")) === "true", "the light switch does not turn the lights back on");
+  },
+  /** Trying on a colour changes the photo and the button, and survives a language switch. */
+  salon: async (page) => {
+    await page.locator(".ml-shades button").nth(1).click();
+    await page.waitForTimeout(1600);
+    const read = () => page.evaluate(() => [...document.querySelectorAll(".ml-shades button")].findIndex((b) => b.getAttribute("aria-pressed") === "true"));
+    expect((await read()) === 1, "pressing Copper does not wear Copper");
+    await page.locator('[data-lang="es"]').click();
+    await page.waitForFunction(() => document.documentElement.lang === "es");
+    await page.waitForTimeout(4500); // longer than the automatic tour's first step
+    expect((await read()) === 1, "the colour the visitor picked did not last");
+    // A service with "&" in its name must arrive in the booking as itself.
+    await page.locator(".ml-prices [data-book]").first().click();
+    const drawer = page.getByRole("dialog");
+    await drawer.getByRole("button", { name: "Atrás" }).click();
+    expect((await drawer.locator('[aria-pressed="true"]').first().innerText()).includes("Corte y peinado"), "booking Cut & style opens another service");
+  },
+  beauty: async (page) => {
+    await page.waitForTimeout(3400);
+    const open = await page.evaluate(() => document.querySelector(".vr-hero .vr-curtain span").getBoundingClientRect().width / innerWidth);
+    expect(open < 0.1, `the curtain is still drawn (${Math.round(open * 100)}% of the screen per side)`);
+    await page.locator(".vr-levels button").nth(2).click();
+    expect((await page.locator('.vr-eyes img[data-on="true"]').count()) === 3, "Soft volume does not show the full lash set");
+  },
+  /** Scrolling cooks the steak; the doneness picker changes what gets ordered. */
+  restaurant: async (page) => {
+    await scrollStage(page, '[data-signature="restaurant"]', 1);
+    expect((await progress(page, '[data-signature="restaurant"]')) > 0.97, "scrolling through does not finish the steak");
+    const well = page.locator('#cut [aria-pressed], [aria-pressed]').last();
+    await well.click();
+    expect((await well.getAttribute("aria-pressed")) === "true", "picking a doneness does nothing");
+  },
+  contractor: async (page) => {
+    await scrollStage(page, '[data-signature="contractor"]', 1);
+    expect((await progress(page, '[data-signature="contractor"]')) > 0.97, "scrolling through does not finish the kitchen");
+  },
+  /** The house lights up by itself, the switch works, and the slider answers mouse, wheel and keys. */
+  service: async (page) => {
+    await page.waitForFunction(() => document.querySelector(".bl").dataset.power === "true", null, { timeout: 8000 });
+    const sw = page.locator('[data-signature="service"] [role="switch"]');
+    await sw.click();
+    expect((await page.locator(".bl").getAttribute("data-power")) === "false", "the switch does not cut the power");
+    await sw.click();
+    await sliderWorks(page, 50);
+  },
+  foodtruck: async (page) => {
+    await page.waitForFunction(() => document.querySelector("[data-signature]").dataset.state === "rest", null, { timeout: 12000 });
+  },
+  auto: async (page) => {
+    await page.waitForFunction(() => document.querySelector("[data-signature]").dataset.state === "rest", null, { timeout: 12000 });
+    const part = page.locator('[data-signature="auto"] button[data-verdict]').first();
+    await part.click();
+    expect((await part.getAttribute("aria-pressed")) === "true", "a part on the car does not open");
+  },
+};
+
+/**
+ * The before/after slider: a mouse drag from 50% to 80% lands at 78-82, the wheel over it still scrolls the
+ * page, and the keyboard works (ArrowRight +5, Home 0, End 100).
+ */
+async function sliderWorks(page, start) {
+  const slider = page.locator('[role="slider"]').first();
+  await slider.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelector("figure[data-state]")?.dataset.state === "rest", null, { timeout: 6000 });
+  const now = async () => Number(await slider.getAttribute("aria-valuenow"));
+  for (const attr of ["aria-valuemin", "aria-valuemax", "aria-valuetext"]) expect((await slider.getAttribute(attr)) != null, `slider: missing ${attr}`);
+  expect((await now()) === start, `slider: expected to start at ${start}, got ${await now()}`);
+  const frame = await page.locator("[data-frame]").first().boundingBox();
+  const y = frame.y + frame.height / 2;
+  await page.mouse.move(frame.x + frame.width * 0.5, y);
+  await page.mouse.down();
+  for (let i = 1; i <= 10; i++) await page.mouse.move(frame.x + frame.width * (0.5 + 0.03 * i), y);
+  await page.mouse.up();
+  const dragged = await now();
+  expect(dragged >= 78 && dragged <= 82, `slider: drag 50% -> 80% gave ${dragged}`);
+  const before = await page.evaluate(() => scrollY);
+  await page.mouse.move(frame.x + frame.width * 0.3, y);
+  await page.mouse.wheel(0, 300);
+  await page.waitForTimeout(500);
+  expect((await page.evaluate(() => scrollY)) - before > 150, "slider: the wheel over it does not scroll the page");
+  await slider.focus();
+  for (const [key, want] of [["Home", 0], ["ArrowRight", 5], ["End", 100], ["ArrowLeft", 95]]) {
+    await page.keyboard.press(key);
+    expect((await now()) === want, `slider: ${key} gave ${await now()}, expected ${want}`);
   }
 }
 
-/**
- * Ember & Oak: with reduced motion every menu row ([data-plate]) is plated
- * without scrolling to it: opacity 1 and no transform, on the row itself.
- */
-async function restaurantMenuPlated(page) {
-  const rows = await page.evaluate(() =>
-    [...document.querySelectorAll('[data-signature="restaurant"] [data-plate]')].map((el) => {
-      const cs = getComputedStyle(el);
-      return { text: el.textContent.trim().slice(0, 30), opacity: cs.opacity, transform: cs.transform };
-    }),
-  );
-  if (rows.length < 6) throw new Error(`reduced motion: expected >= 6 [data-plate] menu rows, found ${rows.length}`);
-  for (const r of rows) {
-    if (r.opacity !== "1") throw new Error(`reduced motion: menu row "${r.text}" has opacity ${r.opacity}`);
-    if (r.transform !== "none" && r.transform !== "matrix(1, 0, 0, 1, 0, 0)") {
-      throw new Error(`reduced motion: menu row "${r.text}" is transformed (${r.transform})`);
-    }
-  }
+/** With motion off nothing waits for the visitor: the last frame of each opening is simply there. */
+const REST = {
+  beauty: async (page) => {
+    const w = await page.evaluate(() => document.querySelector(".vr-hero .vr-curtain span").getBoundingClientRect().width / innerWidth);
+    expect(w < 0.1, "reduced motion: the curtain hides the room");
+  },
+  service: async (page) => {
+    expect((await page.locator(".bl").getAttribute("data-power")) === "true", "reduced motion: the house is dark");
+    expect((await page.locator('[role="slider"]').getAttribute("aria-valuenow")) === "50", "reduced motion: the slider is not half way");
+  },
+  restaurant: (page) => stageIsShort(page, "restaurant"),
+  contractor: (page) => stageIsShort(page, "contractor"),
+};
+async function stageIsShort(page, id) {
+  const r = await page.evaluate((q) => document.querySelector(q).getBoundingClientRect().height / innerHeight, `[data-signature="${id}"]`);
+  expect(r < 1.6, `reduced motion: the opening still takes ${r.toFixed(1)} screens of scrolling`);
 }
 
-/**
- * Ember & Oak, with motion: scroll through the menu card in steps and expect
- * every course to have plated, i.e. [data-signature] reaches data-state="rest".
- */
-async function restaurantMenuPlatesLive(browser, base) {
-  const { page, errors } = await openPage(browser, `${base}/work/restaurant/`, { width: 1280, height: 800 });
-  const { top, bottom } = await page.evaluate(() => {
-    const r = document.querySelector('[data-signature="restaurant"]').getBoundingClientRect();
-    return { top: r.top + window.scrollY, bottom: r.bottom + window.scrollY };
-  });
-  for (let y = top - 400; y <= bottom; y += 300) {
-    await page.evaluate((v) => window.scrollTo(0, v), y);
-    await page.waitForTimeout(200);
-  }
-  try {
-    await page.waitForFunction(() => document.querySelector('[data-signature="restaurant"]').dataset.state === "rest", null, { timeout: 4000 });
-  } catch {
-    const state = await page.locator('[data-signature="restaurant"]').getAttribute("data-state");
-    throw new Error(`motion: after scrolling the menu, data-state is ${JSON.stringify(state)}, expected "rest"`);
-  }
+async function fullDemo({ browser, base }, id) {
+  await demoCheck(browser, base, id, { restCheck: REST[id] });
+  const { page, errors } = await openPage(browser, `${base}/work/${id}/`, { width: 1280, height: 800 });
+  await USE[id](page);
   assertNoErrors(errors);
+  await anchorsLand(browser, base, id);
 }
 
 /**
- * Ember & Oak: a header nav link lands its section right below the sticky header (the site-wide
+ * A header nav link lands its section right below the sticky header (the site-wide
  * scroll-padding-top must not add to the section's own scroll-margin-top). Ribbon shown and hidden.
  */
-async function restaurantAnchorLands(browser, base) {
+async function anchorsLand(browser, base, id) {
   for (const query of ["", "?capture=1"]) {
-    const { page, errors } = await openPage(browser, `${base}/work/restaurant/${query}`, { width: 1280, height: 800, reducedMotion: true });
+    const { page, errors } = await openPage(browser, `${base}/work/${id}/${query}`, { width: 1280, height: 800, reducedMotion: true });
     const links = page.locator('header nav a[href^="#"]');
     const n = await links.count();
     if (n < 2) throw new Error(`anchor${query}: expected header nav links, found ${n}`);
@@ -289,113 +332,6 @@ async function restaurantAnchorLands(browser, base) {
     }
     assertNoErrors(errors);
   }
-}
-
-/**
- * Trueframe: with reduced motion the hero kitchen photo is fully shown (no
- * clip) and the elevation linework is hidden behind it.
- */
-async function contractorPhotoShown(page) {
-  const r = await page.evaluate(() => {
-    const sig = document.querySelector('[data-signature="contractor"]');
-    const photo = sig?.querySelector("[data-photo]");
-    const lines = sig?.querySelector("[data-linework]");
-    if (!photo || !lines) return { missing: true };
-    const pr = photo.getBoundingClientRect();
-    const lr = lines.getBoundingClientRect();
-    return {
-      clip: getComputedStyle(photo).clipPath,
-      photoOpacity: getComputedStyle(photo).opacity,
-      covers: pr.left <= lr.left + 1 && pr.top <= lr.top + 1 && pr.right >= lr.right - 1 && pr.bottom >= lr.bottom - 1,
-      linesVisibility: getComputedStyle(lines).visibility,
-    };
-  });
-  if (r.missing) throw new Error("reduced motion: hero has no [data-photo] or [data-linework]");
-  if (r.clip !== "none" && !/^inset\(0(px|%)?\)$/.test(r.clip)) throw new Error(`reduced motion: kitchen photo still clipped (${r.clip})`);
-  if (r.photoOpacity !== "1") throw new Error(`reduced motion: kitchen photo opacity ${r.photoOpacity}`);
-  if (!r.covers) throw new Error("reduced motion: the photo does not cover the linework");
-  if (r.linesVisibility !== "hidden") throw new Error(`reduced motion: linework visibility is ${r.linesVisibility}, expected hidden`);
-}
-
-/** Trueframe, with motion: the hero sequence (draw, wipe, edge fade) lands at data-state="rest" with the photo unclipped. */
-async function contractorHeroSettlesLive(browser, base) {
-  const { page, errors } = await openPage(browser, `${base}/work/contractor/`, { width: 1280, height: 800 });
-  const early = await page.locator('[data-signature="contractor"]').getAttribute("data-state");
-  try {
-    await page.waitForFunction(() => document.querySelector('[data-signature="contractor"]').dataset.state === "rest", null, { timeout: 6000 });
-  } catch {
-    const state = await page.locator('[data-signature="contractor"]').getAttribute("data-state");
-    throw new Error(`motion: hero data-state is ${JSON.stringify(state)} after 6 s, expected "rest" (at load: ${JSON.stringify(early)})`);
-  }
-  await contractorPhotoShown(page);
-  assertNoErrors(errors);
-}
-
-/**
- * Brightline: the before/after slider ([role="slider"] inside the signature).
- * Mouse drag from 50% to 80% lands at 78-82; the wheel over the slider still
- * scrolls the page (touch-action: pan-y, no wheel handler); keyboard: ArrowRight
- * +5, Home 0, End 100. Run with motion on, after the one-time hint sweep.
- */
-async function serviceSliderWorks(browser, base) {
-  const { page, errors } = await openPage(browser, `${base}/work/service/`, { width: 1280, height: 800 });
-  const sig = page.locator('[data-signature="service"]');
-  await sig.scrollIntoViewIfNeeded();
-  await page.evaluate(() => {
-    const el = document.querySelector('[data-signature="service"]');
-    window.scrollBy(0, el.getBoundingClientRect().top - 120);
-  });
-  try {
-    await page.waitForFunction(() => document.querySelector('[data-signature="service"]').dataset.state === "rest", null, { timeout: 4000 });
-  } catch {
-    throw new Error("motion: slider never reached data-state=rest after its hint sweep");
-  }
-  const slider = page.locator('[data-signature="service"] [role="slider"]');
-  const now = async () => Number(await slider.getAttribute("aria-valuenow"));
-  for (const attr of ["aria-valuemin", "aria-valuemax", "aria-valuetext"]) {
-    if ((await slider.getAttribute(attr)) == null) throw new Error(`slider: missing ${attr}`);
-  }
-  if ((await now()) !== 50) throw new Error(`slider: expected to start at 50, got ${await now()}`);
-  const frame = await page.evaluate(() => {
-    const r = document.querySelector('[data-signature="service"] [data-frame]').getBoundingClientRect();
-    return { x: r.left, y: r.top, w: r.width, h: r.height };
-  });
-  const y = frame.y + frame.h / 2;
-  await page.mouse.move(frame.x + frame.w * 0.5, y);
-  await page.mouse.down();
-  for (let i = 1; i <= 10; i++) await page.mouse.move(frame.x + frame.w * (0.5 + 0.03 * i), y);
-  await page.mouse.up();
-  const dragged = await now();
-  if (dragged < 78 || dragged > 82) throw new Error(`slider: drag 50% -> 80% gave aria-valuenow ${dragged}`);
-  const before = await page.evaluate(() => window.scrollY);
-  await page.mouse.move(frame.x + frame.w * 0.3, y);
-  await page.mouse.wheel(0, 400);
-  await page.waitForTimeout(500);
-  const after = await page.evaluate(() => window.scrollY);
-  if (after - before < 200) throw new Error(`slider: wheel over the slider scrolled ${after - before}px, expected ~400`);
-  await slider.focus();
-  await page.keyboard.press("Home");
-  if ((await now()) !== 0) throw new Error(`slider: Home gave ${await now()}`);
-  await page.keyboard.press("ArrowRight");
-  if ((await now()) !== 5) throw new Error(`slider: ArrowRight from 0 gave ${await now()}`);
-  await page.keyboard.press("End");
-  if ((await now()) !== 100) throw new Error(`slider: End gave ${await now()}`);
-  await page.keyboard.press("ArrowLeft");
-  if ((await now()) !== 95) throw new Error(`slider: ArrowLeft from 100 gave ${await now()}`);
-  const clip = await page.evaluate(() => getComputedStyle(document.querySelector('[data-signature="service"] [data-after]')).clipPath);
-  if (!/inset\(0(px|%)? 5%/.test(clip)) throw new Error(`slider: after-image clip is ${clip} at 95`);
-  assertNoErrors(errors);
-}
-
-/** Brightline, reduced motion: the slider rests at 50 with the after image half revealed. */
-async function serviceSliderAtRest(page) {
-  const r = await page.evaluate(() => {
-    const s = document.querySelector('[data-signature="service"] [role="slider"]');
-    const a = document.querySelector('[data-signature="service"] [data-after]');
-    return { now: s?.getAttribute("aria-valuenow"), clip: a ? getComputedStyle(a).clipPath : null };
-  });
-  if (r.now !== "50") throw new Error(`reduced motion: slider aria-valuenow ${r.now}, expected 50`);
-  if (!/inset\(0(px|%)? 50%/.test(r.clip ?? "")) throw new Error(`reduced motion: after-image clip is ${r.clip}`);
 }
 
 /* ---- The main site ---- */
@@ -640,6 +576,36 @@ const CHECKS = {
     await f.locator(".form-done").waitFor({ state: "visible", timeout: 5000 });
     if (got?.get("need") !== typed) throw new Error(`the plan summary was cut from ${typed.length} to ${got?.get("need")?.length} characters`);
   },
+  // The opening picture stays put until the next trade's turn, then the change wipes once. And on a phone with
+  // its browser bars showing, the first-visit language bar leaves the main button uncovered.
+  "site-opening": async ({ browser, base }) => {
+    const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 } });
+    const page = await ctx.newPage();
+    await page.addInitScript(() => {
+      window.__wipes = 0;
+      document.addEventListener("animationstart", (e) => {
+        if (e.animationName === "wipe") window.__wipes++;
+      }, true);
+    });
+    await page.goto(`${base}/`, { waitUntil: "load" });
+    await page.locator(".stage-layer").nth(3).waitFor({ state: "attached", timeout: 8000 });
+    await page.waitForTimeout(400);
+    const early = await page.evaluate(() => window.__wipes);
+    if (early) throw new Error("the first picture wipes in again once the others have loaded");
+    await page.locator(".stage-tabs li button").nth(2).click();
+    await page.waitForTimeout(400);
+    const after = await page.evaluate(() => window.__wipes);
+    if (after !== 1) throw new Error(`picking a trade ran ${after} wipes, expected 1`);
+    await ctx.close();
+
+    for (const path of ["/", "/es/"]) {
+      const { page: phone } = await openPage(browser, `${base}${path}`, { width: 390, height: 664 });
+      await phone.locator(".dock-lang").waitFor({ state: "visible", timeout: 5000 });
+      await phone.waitForTimeout(600);
+      const gap = await phone.evaluate(() => document.querySelector(".dock-lang").getBoundingClientRect().top - document.querySelector("main .btn-solid").getBoundingClientRect().bottom);
+      if (gap < 0) throw new Error(`${path}: the language bar covers the main button by ${Math.round(-gap)}px on a phone`);
+    }
+  },
   // First visit: the language choice appears, works, and never comes back.
   "site-language": async ({ browser, base }) => {
     const { page } = await openPage(browser, `${base}/`);
@@ -705,26 +671,8 @@ const CHECKS = {
     if (!xml.includes("<urlset")) throw new Error("/sitemap.xml is not a urlset");
     if (/\/work\/[a-z]/.test(xml)) throw new Error("/sitemap.xml lists an example site");
   },
-  "demo:barbershop": ({ browser, base }) => demoCheck(browser, base, "barbershop"),
-  "demo:beauty": ({ browser, base }) => demoCheck(browser, base, "beauty", { restCheck: beautyWindowsOpen }),
-  "demo:restaurant": async ({ browser, base }) => {
-    await demoCheck(browser, base, "restaurant", { restCheck: restaurantMenuPlated });
-    await restaurantMenuPlatesLive(browser, base);
-    await restaurantAnchorLands(browser, base);
-  },
-  "demo:contractor": async ({ browser, base }) => {
-    await demoCheck(browser, base, "contractor", { restCheck: contractorPhotoShown });
-    await contractorHeroSettlesLive(browser, base);
-  },
-  "demo:service": async ({ browser, base }) => {
-    await demoCheck(browser, base, "service", { restCheck: serviceSliderAtRest });
-    await serviceSliderWorks(browser, base);
-  },
-  "demo:salon": async ({ browser, base }) => {
-    await demoCheck(browser, base, "salon", { restCheck: salonAccentStaysPlum });
-    await salonAccentSurvivesLanguageSwitch(browser, base);
-  },
-  // ---- DemoShell checks (need a demo route; they 404 until Task 5) ----
+  ...Object.fromEntries(Object.keys(USE).map((id) => [`demo:${id}`, (ctx) => fullDemo(ctx, id)])),
+  // ---- DemoShell checks ----
   "shell-lang": async ({ browser, base }) => {
     const { page, errors } = await openPage(browser, `${base}/work/barbershop/?lang=es`);
     const ribbon = page.getByRole("region", { name: "Sitio de demostración por Serma" });
@@ -777,6 +725,53 @@ const CHECKS = {
       await p.waitForTimeout(400);
       await runAxe(p, { disableRules: ["region"] });
     }
+  },
+  // Choices from a booking that was closed never turn up in the next one.
+  "shell-booking-fresh": async ({ browser, base }) => {
+    const { page, errors } = await openPage(browser, `${base}/work/barbershop/`);
+    const dialog = page.getByRole("dialog", { name: "Book a chair" });
+    const shut = async () => {
+      await page.keyboard.press("Escape");
+      await dialog.waitFor({ state: "hidden", timeout: 5000 });
+    };
+    const chosen = () => dialog.locator('[aria-pressed="true"]').allInnerTexts();
+    const next = () => dialog.getByRole("button", { name: "Continue" }).click();
+    const walk = async () => {
+      const seen = await chosen();
+      await next();
+      return [...seen, ...(await chosen())].join(" | ");
+    };
+    const cut = page.locator("#cuts li button").first();
+    await cut.click();
+    const first = await walk();
+    await dialog.getByRole("button", { name: "Back" }).click();
+    await dialog.locator("[aria-pressed]").last().click();
+    await next();
+    await dialog.locator("[aria-pressed]").nth(3).click();
+    await dialog.locator("[aria-pressed]").last().click();
+    const picked = (await chosen()).join(" | ");
+    if (first.includes(picked)) throw new Error("the check did not change the day and time");
+    await shut();
+    await cut.click();
+    const again = await walk();
+    if (again !== first) throw new Error(`a cut booked after a closed booking starts on "${again}", not "${first}"`);
+    await shut();
+    await page.locator("[data-book]").first().click();
+    const service = (await chosen()).join();
+    const top = (await dialog.locator("[aria-pressed]").first().innerText()).trim();
+    if (service.trim() !== top) throw new Error(`"Book a chair" starts on "${service}", not "${top}"`);
+    assertNoErrors(errors);
+
+    const quote = await openPage(browser, `${base}/work/contractor/`);
+    const sheet = quote.page.getByRole("dialog").last();
+    const open = quote.page.locator("[data-book]").first();
+    await open.click();
+    await sheet.locator("[aria-pressed]").last().click();
+    await quote.page.keyboard.press("Escape");
+    await sheet.waitFor({ state: "hidden", timeout: 5000 });
+    await open.click();
+    if ((await sheet.locator("[aria-pressed]").first().getAttribute("aria-pressed")) !== "true") throw new Error("the quote form kept the job from a closed request");
+    assertNoErrors(quote.errors);
   },
   "shell-capture": async ({ browser, base }) => {
     const { page, errors } = await openPage(browser, `${base}/work/barbershop/?capture=1`);

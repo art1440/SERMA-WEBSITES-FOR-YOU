@@ -6,8 +6,10 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { UI } from "@/content/site/common";
 import { HOME } from "@/content/site/home";
 import { industry } from "@/content/site/industries";
+import { PICTURE_VERSION } from "@/content/site/pictures";
 import { solution } from "@/content/site/solutions";
 import type { PhoneLine } from "@/content/site/types";
+import { SHOT_VERSION } from "@/data/demos";
 import type { L10n, Locale } from "@/i18n/types";
 import { asset } from "@/lib/asset";
 import { to } from "@/lib/site/routes";
@@ -58,7 +60,7 @@ function screens(locale: Locale): { time: string; body: ReactNode }[] {
             <MapPin size={44} strokeWidth={1.5} />
           </span>
           <div className="scr-card">
-            <img src={asset("/media/site/barbershop-v1-640.webp")} alt="" width={64} height={64} loading="lazy" />
+            <img src={asset(`/media/site/barbershop-${PICTURE_VERSION}-640.webp`)} alt="" width={64} height={64} loading="lazy" />
             <p>
               <strong>{SHOP}</strong>
               <span>{S.kind[locale]}</span>
@@ -76,7 +78,7 @@ function screens(locale: Locale): { time: string; body: ReactNode }[] {
     {
       time: "2:11",
       body: (
-        <img className="scr-site" src={asset(`/media/site/phone-barbershop-${locale}-v1.webp`)} alt="" width={600} height={1300} loading="lazy" />
+        <img className="scr-site" src={asset(`/media/work/barbershop/phone-${locale}-${SHOT_VERSION}.webp`)} alt="" width={600} height={1300} loading="lazy" />
       ),
     },
     { time: "2:14", body: <StillThread business={SHOP} lines={industry("barbershops-salons").scene.lines} locale={locale} /> },
