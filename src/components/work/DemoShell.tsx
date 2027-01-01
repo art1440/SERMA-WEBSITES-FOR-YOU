@@ -143,7 +143,9 @@ export function DemoShell({ id, className, children }: { id: DemoId; className?:
             {children}
           </main>
           <DemoFlows id={id} />
-          <DemoSalesPill />
+          <aside aria-label="Serma">
+            <DemoSalesPill />
+          </aside>
           <SmoothScroll />
         </div>
       </DemoCaptureContext.Provider>

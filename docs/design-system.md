@@ -1,4 +1,35 @@
-# SermaWebDesign — Liquid Glass Design System
+# Serma design system
+
+The main site (`src/app/(site-en)`, `src/app/(site-es)`). Source of truth: `src/styles/site.css`.
+
+**The idea.** An owner with both hands full, and the phone answered anyway. The page is built like a well-run company's paperwork: concrete grey, ink rules, one blue. The pictures and the working phone carry the warmth.
+
+**Colour.** Ink `#11151A`, ground `#E9EDF1`, panel `#F7F9FB`, cobalt `#0A4BCB`. Cobalt means "Serma has it handled": the main button, the sections where a system is doing its job, the shirt or awning in each photo. Vermilion `#E8471C` appears only where a call is missed. No purple, no gradients on text, no gold, no pure white page.
+
+**Type.** Archivo in one variable file. Headlines run wide (112%) at weight 600 to 620 with tight tracking, never past -0.04em; body is 17px at normal width. Prices and counts use tabular figures. No label above headings, no capitals for style, no single italic word.
+
+**Layout.** 90rem container, ruled lists instead of icon cards, one column rhythm (`--sec`, `--gap`, `--gut`). Corners are 5px.
+
+**Motion.** Every movement explains something.
+
+| Moment | What it says |
+| --- | --- |
+| Hero stage | Four trades take turns; the bar above each is the clock; the phone answers while the owner works |
+| Opening statement | Words darken as they are read |
+| Missed-call calculator | The number rolls as the sliders move |
+| One customer, seven systems | The phone and the time of day change as each step passes |
+| Shop shutter (About) | Opens as it scrolls in |
+| Price comparison | Two invoices print line by line |
+
+Rules: `--out` for arrivals, `--inout` for movement on screen; controls answer in under 300ms; only transform, opacity and clip-path move; nothing animates from the keyboard; hover effects need a real pointer; loops pause off screen; reduced motion keeps the state and drops the travel; hidden start states exist only under `.js`.
+
+**Copy.** Results, not technology. Short sentences. Spanish is written, not translated: formal *usted* for the owner, *tú* in example texts to customers. Examples are labelled "Example". No invented numbers, reviews or clients.
+
+---
+
+# Older system: `/admin` and the archived home page
+
+Everything below describes the earlier "Liquid Glass" look. It still applies to `/admin` and to the archived components in `src/components/legacy`, `sections` and `chapters`. Do not use it on the main site.
 
 The site's visual language: warm brand colours (ink · bone · signal orange) seen through
 translucent, light-catching **glass** surfaces that float over soft **ambient light fields**

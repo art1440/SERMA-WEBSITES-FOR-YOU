@@ -19,6 +19,8 @@ const nextConfig: NextConfig = {
   // Lets preview-only notes (e.g. legal sections awaiting review) stay off the live site.
   env: { NEXT_PUBLIC_DEPLOY_CONTEXT: process.env.CONTEXT ?? "local" },
   reactStrictMode: true,
+  // The site has several root layouts (English, Spanish, example sites), so the 404 page is its own document.
+  experimental: { globalNotFound: true },
   ...(staticExport
     ? {
         output: "export",

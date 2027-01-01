@@ -103,6 +103,25 @@
   to = "/rewards/terms.html"
   status = 200
 
+# The old address of the share picture, still held by apps that cached a link to this site.
+[[redirects]]
+  from = "/opengraph-image"
+  to = "/media/site/share-en-v1.jpg"
+  status = 301
+
+# /preview was the unlisted twin of the old home page.
+[[redirects]]
+  from = "/preview"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/preview/"
+  to = "/"
+  status = 301
+  force = true
+
 # Security headers for every page (CSP, HSTS, frame denial, and the rest) are NOT copied here.
 # They are generated into public/_headers from src/config/csp.ts at the start of `npm run build`,
 # and the static export copies that file into out/. One source of truth.
@@ -157,19 +176,3 @@
   for = "/_next/static/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
-
-# The share image is exported as an extensionless file (/opengraph-image), so tell browsers and
-# social crawlers (Facebook, iMessage, LinkedIn) it is a PNG; without this some skip the preview.
-# The share image is an extensionless PNG. The stable path is /opengraph-image.
-# A route-group build also emits a suffixed copy; the splat covers that file too.
-[[headers]]
-  for = "/opengraph-image"
-  [headers.values]
-    Content-Type = "image/png"
-    Cache-Control = "public, max-age=86400"
-
-[[headers]]
-  for = "/opengraph-image-*"
-  [headers.values]
-    Content-Type = "image/png"
-    Cache-Control = "public, max-age=86400"

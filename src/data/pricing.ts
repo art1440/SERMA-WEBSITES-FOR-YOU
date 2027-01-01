@@ -93,8 +93,8 @@ export const TIERS: Tier[] = [
       es: "Sitio Web Que Trae Clientes y Mensaje por Llamada Perdida, para que las búsquedas y las llamadas perdidas sí le lleguen.",
     },
     bestFor: {
-      en: "Best for: a High-Converting Website that gets you found.",
-      es: "Ideal para: un Sitio Web Que Trae Clientes, para que lo encuentren.",
+      en: "Best for: a high-converting website that gets you found.",
+      es: "Ideal para: un sitio web que trae clientes, para que lo encuentren.",
     },
     price: { amount: 149, from: false },
     closer: {
@@ -338,7 +338,7 @@ export const ADDONS: Addon[] = [
     monthly: 75,
     includedOn: ["local", "partner"],
     badge: { en: "Repeat visits", es: "Visitas repetidas" },
-    name: { en: "Repeat-Client Reminders", es: "Recordatorios Para Regresar" },
+    name: { en: "Rebook reminders", es: "Recordatorios para regresar" },
     note: {
       en: "Every two weeks, a text reminds barbershop and service clients to book again.",
       es: "Cada dos semanas, un mensaje les recuerda a sus clientes de barbería y servicios que vuelvan a reservar.",
@@ -349,10 +349,10 @@ export const ADDONS: Addon[] = [
     monthly: 75,
     includedOn: ["local", "partner"],
     badge: { en: "More 5-star reviews", es: "Más reseñas de 5 estrellas" },
-    name: { en: "5-Star Google Reviews", es: "Reseñas de 5 Estrellas" },
+    name: { en: "5-star Google reviews", es: "Reseñas de 5 estrellas en Google" },
     note: {
-      en: "Happy customers get an automatic text to leave a Google review after a visit.",
-      es: "Después de una visita, el cliente contento recibe un mensaje automático para dejar una reseña en Google.",
+      en: "After a visit, customers get an automatic text with your Google review link.",
+      es: "Después de cada visita, el cliente recibe un mensaje automático con el enlace para dejar su reseña en Google.",
     },
   },
   {
@@ -360,7 +360,7 @@ export const ADDONS: Addon[] = [
     monthly: 85,
     includedOn: ["partner"],
     badge: { en: "Repeat customers", es: "Clientes que vuelven" },
-    name: { en: "QR Loyalty Rewards", es: "Tarjeta de Lealtad QR" },
+    name: { en: "QR rewards", es: "Recompensas QR" },
     note: {
       en: "Branded countertop/mirror QR stands and repeat-customer rewards card for restaurants, food trucks, and barbershops.",
       es: "Letreros QR con su marca para el mostrador o el espejo, y tarjeta de recompensas para restaurantes, food trucks y barberías.",
@@ -371,7 +371,7 @@ export const ADDONS: Addon[] = [
     monthly: 75,
     includedOn: ["foundation", "local", "partner"],
     badge: { en: "Stop losing calls", es: "No pierda más llamadas" },
-    name: { en: "Missed-Call Text-Back", es: "Mensaje por Llamada Perdida" },
+    name: { en: "Missed-call text-back", es: "Mensaje por llamada perdida" },
     note: {
       en: "Replies in seconds when you miss a call, so the customer doesn't call the next shop.",
       es: "Si pierde una llamada, el cliente recibe un mensaje en segundos para que no le llame al de al lado.",
@@ -382,7 +382,7 @@ export const ADDONS: Addon[] = [
     monthly: 60,
     includedOn: ["partner"],
     badge: { en: "Fill slow days", es: "Llene los días flojos" },
-    name: { en: "Slow-Day Promo Blasts", es: "Promos Para Días Flojos" },
+    name: { en: "Slow-day offers", es: "Ofertas para días flojos" },
     note: {
       en: "Same-day text offers to past customers to fill empty chairs or slow weekday tables.",
       es: "Ofertas por mensaje a clientes anteriores para llenar sillas vacías o mesas flojas entre semana, el mismo día.",

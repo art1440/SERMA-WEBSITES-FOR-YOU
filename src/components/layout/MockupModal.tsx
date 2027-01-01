@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Building2, Check, Loader2, Phone, User, X, type LucideIcon } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent, type InputHTMLAttributes, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { clean, MAX, MIN_FILL_MS } from "@/components/sections/EnquiryForm";
+import { clean, MAX, MIN_FILL_MS } from "@/lib/enquiryFields";
 import { siteConfig } from "@/config/site";
 import { useLanguage } from "@/context/LanguageContext";
 import { ENQUIRY, phoneValid } from "@/data/enquiry";
