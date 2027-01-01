@@ -76,7 +76,7 @@ export function Stage({ locale }: { locale: Locale }) {
         <div className="stage-media">
           {TRADES.map((t, i) =>
             i === 0 || rest ? (
-              <div key={t.slug} className={`stage-layer${i === at ? " is-now" : i === prev ? " is-prev" : ""}`} aria-hidden={i !== at}>
+              <div key={t.slug} className={`stage-layer${i !== at ? (i === prev ? " is-prev" : "") : at === prev ? " is-now" : " is-now is-in"}`} aria-hidden={i !== at}>
                 <Picture pic={industry(t.slug).picture} locale={locale} sizes="100vw" eager={i === 0} />
                 {i === at && clipOk && (onScreen || rolling === i) ? (
                   <video

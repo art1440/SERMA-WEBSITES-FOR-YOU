@@ -640,6 +640,36 @@ const CHECKS = {
     await f.locator(".form-done").waitFor({ state: "visible", timeout: 5000 });
     if (got?.get("need") !== typed) throw new Error(`the plan summary was cut from ${typed.length} to ${got?.get("need")?.length} characters`);
   },
+  // The opening picture stays put until the next trade's turn, then the change wipes once. And on a phone with
+  // its browser bars showing, the first-visit language bar leaves the main button uncovered.
+  "site-opening": async ({ browser, base }) => {
+    const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 } });
+    const page = await ctx.newPage();
+    await page.addInitScript(() => {
+      window.__wipes = 0;
+      document.addEventListener("animationstart", (e) => {
+        if (e.animationName === "wipe") window.__wipes++;
+      }, true);
+    });
+    await page.goto(`${base}/`, { waitUntil: "load" });
+    await page.locator(".stage-layer").nth(3).waitFor({ state: "attached", timeout: 8000 });
+    await page.waitForTimeout(400);
+    const early = await page.evaluate(() => window.__wipes);
+    if (early) throw new Error("the first picture wipes in again once the others have loaded");
+    await page.locator(".stage-tabs li button").nth(2).click();
+    await page.waitForTimeout(400);
+    const after = await page.evaluate(() => window.__wipes);
+    if (after !== 1) throw new Error(`picking a trade ran ${after} wipes, expected 1`);
+    await ctx.close();
+
+    for (const path of ["/", "/es/"]) {
+      const { page: phone } = await openPage(browser, `${base}${path}`, { width: 390, height: 664 });
+      await phone.locator(".dock-lang").waitFor({ state: "visible", timeout: 5000 });
+      await phone.waitForTimeout(600);
+      const gap = await phone.evaluate(() => document.querySelector(".dock-lang").getBoundingClientRect().top - document.querySelector("main .btn-solid").getBoundingClientRect().bottom);
+      if (gap < 0) throw new Error(`${path}: the language bar covers the main button by ${Math.round(-gap)}px on a phone`);
+    }
+  },
   // First visit: the language choice appears, works, and never comes back.
   "site-language": async ({ browser, base }) => {
     const { page } = await openPage(browser, `${base}/`);

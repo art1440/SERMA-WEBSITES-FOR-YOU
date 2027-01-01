@@ -237,7 +237,8 @@ h1:has(> .hero-line) {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .stage-layer.is-now:not(:only-child) {
+  /* Only when it takes over from another trade. The first picture is already there. */
+  .stage-layer.is-in {
     animation: wipe 950ms var(--inout) both;
   }
   .stage-layer.is-now img {

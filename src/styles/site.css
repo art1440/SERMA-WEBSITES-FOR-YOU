@@ -956,6 +956,21 @@ textarea {
   min-height: 2.75rem;
   padding-inline: 1.1rem;
 }
+/* One slim row on phones, so it does not cover the page's main button. The bar keeps its name for screen readers. */
+@media (max-width: 35.99rem) {
+  .dock-lang {
+    padding: 0.5rem;
+  }
+  .dock-lang p {
+    display: none;
+  }
+  .dock-lang div {
+    width: 100%;
+  }
+  .dock-lang .btn {
+    flex: 1;
+  }
+}
 .dock {
   position: fixed;
   z-index: 40;
