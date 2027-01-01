@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { UI } from "@/content/site/common";
 import { HOME } from "@/content/site/home";
 import { industry } from "@/content/site/industries";
+import { PICTURE_VERSION } from "@/content/site/pictures";
 import type { IndustrySlug } from "@/content/site/types";
 import type { L10n, Locale } from "@/i18n/types";
 import { asset } from "@/lib/asset";
@@ -92,8 +93,8 @@ export function Stage({ locale }: { locale: Locale }) {
                     onPlaying={(e) => (e.currentTarget.requestVideoFrameCallback ? e.currentTarget.requestVideoFrameCallback(() => setRolling(i)) : setRolling(i))}
                     style={{ objectPosition: industry(t.slug).picture.focus }}
                   >
-                    <source src={asset(`/media/site/hero-${t.clip}-v1.webm`)} type="video/webm" />
-                    <source src={asset(`/media/site/hero-${t.clip}-v1.mp4`)} type="video/mp4" />
+                    <source src={asset(`/media/site/hero-${t.clip}-${PICTURE_VERSION}.webm`)} type="video/webm" />
+                    <source src={asset(`/media/site/hero-${t.clip}-${PICTURE_VERSION}.mp4`)} type="video/mp4" />
                   </video>
                 ) : null}
               </div>

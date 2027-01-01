@@ -8,7 +8,7 @@ export const SITE_URL = (process.env.SITE_URL ?? "https://sermawebdesign.com").r
 
 /** The link-preview picture, one per language (scripts/make-site-share.mjs). */
 const share = (locale: Locale) => ({
-  url: `${BASE_PATH}/media/site/share-${locale}-v1.jpg`,
+  url: `${BASE_PATH}/media/site/share-${locale}-v2.jpg`,
   width: 1200,
   height: 630,
   alt: `Serma. ${HOME.hero.line1[locale]} ${HOME.hero.line2[locale]}`,

@@ -8,7 +8,7 @@ const SITE_DESCRIPTION =
   "You run the business. We build the site and run the systems: Google Maps, missed-call texts, reviews, reminders, offers and rewards.";
 
 /** Made by scripts/make-site-share.mjs. */
-const SHARE = `${BASE_PATH}/media/site/share-en-v1.jpg`;
+const SHARE = `${BASE_PATH}/media/site/share-en-v2.jpg`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

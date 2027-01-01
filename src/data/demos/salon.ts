@@ -63,6 +63,7 @@ export const salon = {
     body: { en: "Every bowl gets a card with your name on it. Come back in six weeks or in two years and it is the same colour.", es: "Cada mezcla lleva una tarjeta con su nombre. Vuelva en seis semanas o en dos años y será el mismo color." },
     image: demoImage("salon", "painting", { en: "Gloved hands paint lightener onto a section of brown hair over a clear board", es: "Manos con guantes pintan decolorante sobre un mechón castaño apoyado en una paleta transparente" }, 1200, 1500),
   },
+  looksLabel: { en: "Two recent cuts", es: "Dos cortes recientes" },
   looks: [
     { image: demoImage("salon", "look-bob", { en: "A woman in her sixties in profile, eyes closed, with a sleek silver bob", es: "Una mujer de unos sesenta años de perfil, con los ojos cerrados y una melena corta plateada" }, 1200, 1500), line: { en: "Silver, left alone. Just a very good cut.", es: "Plateado, sin tocar. Solo un muy buen corte." } },
     { image: demoImage("salon", "look-curls", { en: "A rounded crop of tight auburn curls seen from behind", es: "Un corte redondo de rizos cerrados color caoba, visto de espaldas" }, 1200, 1500), line: { en: "Curls are cut dry, one at a time.", es: "Los rizos se cortan en seco, uno por uno." } },

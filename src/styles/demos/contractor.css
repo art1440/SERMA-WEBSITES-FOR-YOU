@@ -608,7 +608,7 @@ html:has([data-demo="contractor"]) {
   .tf-build:not([data-still="true"]) .tf-now > div {
     animation: tf-up 460ms var(--out) both;
   }
-  .tf-figure span {
+  .tf-figure span[aria-hidden] {
     animation: tf-digit 520ms var(--out) both;
   }
   .tf-chalk:not([data-still="true"])[data-on="true"] i:first-child {

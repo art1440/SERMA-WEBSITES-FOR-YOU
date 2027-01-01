@@ -117,7 +117,8 @@ function Cost({ L }: Say) {
         </div>
         <div className="tf-sum" aria-live="polite">
           <p>{L(s.around)}</p>
-          <p className="tf-d tf-figure" aria-label={price}>
+          <p className="tf-d tf-figure">
+            <span className="sr-only">{price}</span>
             {price.split("").map((ch, i) => (
               <span key={`${i}-${ch}-${at}-${size}`} aria-hidden="true" style={{ animationDelay: `${i * 28}ms` }}>
                 {ch}

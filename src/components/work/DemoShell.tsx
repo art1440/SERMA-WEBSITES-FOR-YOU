@@ -45,6 +45,23 @@ export function DemoShell({ id, className, children }: { id: DemoId; className?:
     setCapture(new URLSearchParams(window.location.search).get("capture") === "1");
   }, []);
 
+  // A photo waiting behind a picker, or further along a sideways row, is clipped away, and the browser
+  // never starts loading what it cannot see. So a section's photos all load once it comes near.
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((img) => (img.loading = "eager"));
+          io.unobserve(e.target);
+        }
+      },
+      { rootMargin: "900px 0px" },
+    );
+    mainRef.current?.querySelectorAll("section").forEach((s) => io.observe(s));
+    return () => io.disconnect();
+  }, []);
+
   const openBooking = useCallback((intent?: string) => {
     setBookingIntent(intent ?? null);
     setSheetOpen(true);
@@ -134,7 +151,7 @@ export function DemoShell({ id, className, children }: { id: DemoId; className?:
             id="main"
             ref={mainRef}
             tabIndex={-1}
-            className="focus:outline-none"
+            className="relative focus:outline-none"
             style={{
               paddingTop: showRibbon ? 40 : undefined,
               paddingBottom: capture ? undefined : 120,

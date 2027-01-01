@@ -996,6 +996,13 @@ textarea {
 .dock-see {
   display: none;
 }
+/* Whichever word comes first gets the capital. */
+.dock-demo {
+  display: block;
+}
+.dock-demo::first-letter {
+  text-transform: uppercase;
+}
 @media (min-width: 380px) {
   .dock-see {
     display: inline;

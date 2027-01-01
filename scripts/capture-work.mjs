@@ -1,17 +1,19 @@
 // Captures full-page gallery screenshots of every demo.
-//   npm run capture:work [-- --version v2] [-- --overwrite] [-- --only desktop|mobile]   (or SHOT_VERSION=v2)
-// Two sets per demo and locale:
+//   npm run capture:work [-- --version v2] [-- --overwrite] [-- --only desktop|mobile|share|story]   (or SHOT_VERSION=v2)
+// Two sets per demo and locale, and one link-preview picture per demo:
 //   desktop: 1280×800 viewport, DPR 1 -> shot-<locale>-<v>.webp (+ a 640 px WebP copy, the gallery cards)
 //   mobile:  390×844 viewport, DPR 2  -> shot-<locale>-mobile-<v>.jpg (780 px wide, the phone preview)
+//   share:   1200×630 viewport, English -> share-<v>.jpg, the site's own opening screen (src/app/(en)/work/demo-metadata.ts)
 // Desktop shots are WebP (they fit the format). Phone shots are full-page and taller than WebP allows
 // (16383 px), so they stay JPEG, encoded smaller than the old v3 files.
+//   story:   390×845 viewport -> barbershop/phone-<locale>-<v>.webp, 600×1300, the phone in the home page's story
 // The overwrite guard is per set: `--only mobile` adds the mobile files while the desktop ones exist.
 // Requires a prior `npm run build`, plus python3 with Pillow (WebP/JPEG encoding and the 640 px copies).
 // Starts `next start` on PORT and always kills it.
 //
 // VERSIONING: /media is served immutable for a year. NEVER overwrite a deployed
 // version. To change the images, bump the version (--version v2) and update the
-// shot paths in src/data/demos/index.ts to the same version. --overwrite is only
+// SHOT_VERSION in src/data/demos/index.ts to the same version. --overwrite is only
 // for versions that have not been deployed yet.
 import { createRequire } from "node:module";
 import { spawn, execFileSync } from "node:child_process";
@@ -26,19 +28,22 @@ const { chromium } = require("playwright");
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PORT = 3124;
 const BASE = `http://localhost:${PORT}`;
-const IDS = ["barbershop", "salon", "beauty", "restaurant", "contractor", "service"];
+const IDS = ["barbershop", "foodtruck", "auto", "restaurant", "contractor", "service", "salon", "beauty"];
 const LOCALES = ["en", "es"];
-// Salon's signature is scroll-linked: data-state is "live" at the top of the page by design.
-const EXPECT_LIVE = new Set(["salon"]);
 const argv = process.argv.slice(2);
 const OVERWRITE = argv.includes("--overwrite");
 const oi = argv.indexOf("--only");
 const ONLY = oi >= 0 ? argv[oi + 1] : null;
-if (ONLY && ONLY !== "desktop" && ONLY !== "mobile") {
-  console.error(`invalid --only "${ONLY}" (expected desktop or mobile)`);
+if (ONLY && !["desktop", "mobile", "share", "story"].includes(ONLY)) {
+  console.error(`invalid --only "${ONLY}" (expected desktop, mobile, share or story)`);
   process.exit(1);
 }
-const SETS = ONLY ? [ONLY] : ["desktop", "mobile"];
+const SETS = ONLY ? [ONLY] : ["desktop", "mobile", "share", "story"];
+const idsFor = (set) => (set === "story" ? ["barbershop"] : IDS);
+/** A Thursday in business hours for each, so no example is pictured with its doors closed. */
+const EVENING = new Set(["foodtruck", "restaurant"]);
+const clockFor = (id) => new Date(`2027-01-07T${EVENING.has(id) ? "18:15" : "14:11"}:00-06:00`);
+const localesFor = (set) => (set === "share" ? ["en"] : LOCALES);
 const vi = argv.indexOf("--version");
 const VERSION = (vi >= 0 ? argv[vi + 1] : process.env.SHOT_VERSION) || "v1";
 if (!/^v\d+$/.test(VERSION)) {
@@ -47,9 +52,9 @@ if (!/^v\d+$/.test(VERSION)) {
 }
 /** Output files of one capture set for one demo + locale. */
 const filesFor = (set, l) =>
-  set === "mobile" ? [`shot-${l}-mobile-${VERSION}.jpg`] : [`shot-${l}-${VERSION}.webp`, `shot-${l}-${VERSION}-640.webp`];
+  set === "story" ? [`phone-${l}-${VERSION}.webp`] : set === "share" ? [`share-${VERSION}.jpg`] : set === "mobile" ? [`shot-${l}-mobile-${VERSION}.jpg`] : [`shot-${l}-${VERSION}.webp`, `shot-${l}-${VERSION}-640.webp`];
 const targets = SETS.flatMap((set) =>
-  IDS.flatMap((id) => LOCALES.flatMap((l) => filesFor(set, l).map((f) => path.join(ROOT, "public/media/work", id, f)))));
+  idsFor(set).flatMap((id) => localesFor(set).flatMap((l) => filesFor(set, l).map((f) => path.join(ROOT, "public/media/work", id, f)))));
 const existing = targets.filter((f) => fs.existsSync(f));
 if (existing.length && !OVERWRITE) {
   console.error(
@@ -115,6 +120,8 @@ const ENCODE = [
 const SET_OPTS = {
   desktop: { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1, format: "WEBP", q0: 80, qMin: 68, budget: 750 * 1024 },
   // Phone shots are taller than WebP's 16383 px limit, so they stay JPEG. Budget is under the old ~1.2 MB files.
+  share: { viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1, format: "JPEG", q0: 86, qMin: 70, budget: 280 * 1024, firstScreen: true },
+  story: { viewport: { width: 390, height: 845 }, deviceScaleFactor: 600 / 390, isMobile: true, hasTouch: true, format: "WEBP", q0: 82, qMin: 70, budget: 120 * 1024, firstScreen: true },
   mobile: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, format: "JPEG", q0: 74, qMin: 56, budget: 1000 * 1024 },
 };
 
@@ -122,8 +129,9 @@ async function capture(browser, id, locale, set) {
   const o = SET_OPTS[set];
   const context = await browser.newContext({
     viewport: o.viewport, deviceScaleFactor: o.deviceScaleFactor, isMobile: o.isMobile, hasTouch: o.hasTouch,
-    colorScheme: "light", reducedMotion: "no-preference",
+    colorScheme: "light", reducedMotion: "no-preference", timezoneId: "America/Chicago",
   });
+  await context.clock.setFixedTime(clockFor(id));
   const page = await context.newPage();
   try {
     await page.goto(`${BASE}/work/${id}/?capture=1&lang=${locale}`, { waitUntil: "networkidle" });
@@ -144,11 +152,7 @@ async function capture(browser, id, locale, set) {
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.evaluate(() => document.fonts.ready);
     await page.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 15000 });
-    if (EXPECT_LIVE.has(id)) {
-      console.log(`NOTE ${id}/${locale}: expected case, scroll-linked signature is "live" at the top of the page; not waiting for "rest"`);
-    } else {
-      await page.waitForSelector('[data-signature][data-state="rest"]', { state: "attached", timeout: 8000 });
-    }
+    await page.waitForSelector('[data-signature][data-state="rest"]', { state: "attached", timeout: 8000 });
     await sleep(1500);
     const dir = path.join(ROOT, "public/media/work", id);
     fs.mkdirSync(dir, { recursive: true });
@@ -157,7 +161,7 @@ async function capture(browser, id, locale, set) {
     // Lossless capture first, then a single JPEG encode whose quality steps down until the
     // file fits the budget (re-screenshotting at each quality re-encoded every attempt).
     const png = `${full}.tmp.png`;
-    await page.screenshot({ path: png, fullPage: true, type: "png" });
+    await page.screenshot({ path: png, fullPage: !o.firstScreen, type: "png" });
     const out = execFileSync("python3", ["-c", ENCODE, png, full, o.format, String(o.q0), String(o.qMin), String(Math.round(o.budget))]).toString().trim();
     fs.rmSync(png, { force: true });
     const [q, size, w, h] = out.split(" ").map(Number);
@@ -176,9 +180,11 @@ const HEIGHTS = {};
 function printHeights() {
   const names = { desktop: "SHOT_HEIGHT", mobile: "MOBILE_HEIGHT" };
   for (const set of Object.keys(HEIGHTS)) {
+    if (!names[set]) continue;
     console.log(`\n${names[set]} (paste into src/data/demos/index.ts):`);
-    for (const [id, h] of Object.entries(HEIGHTS[set])) {
-      console.log(`  ${id}: { ${Object.entries(h).map(([l, v]) => `${l}: ${v}`).join(", ")} },`);
+    for (const id of IDS) {
+      const h = HEIGHTS[set][id];
+      console.log(`  ${id}: { en: ${h.en}, es: ${h.es} },`);
     }
   }
 }
@@ -187,9 +193,14 @@ let browser;
 try {
   await startServer();
   browser = await chromium.launch();
-  for (const set of SETS) for (const id of IDS) for (const locale of LOCALES) await capture(browser, id, locale, set);
+  // Four at a time: a page spends most of its capture waiting for its own scroll and photos.
+  const jobs = SETS.flatMap((set) => idsFor(set).flatMap((id) => localesFor(set).map((locale) => [id, locale, set])));
+  const worker = async () => {
+    for (let job = jobs.shift(); job; job = jobs.shift()) await capture(browser, ...job);
+  };
+  await Promise.all([worker(), worker(), worker(), worker()]);
   printHeights();
-  console.log(`Done. Reminder: src/data/demos/index.ts shot paths must reference ${VERSION}.`);
+  console.log(`Done. Reminder: SHOT_VERSION in src/data/demos/index.ts must be ${VERSION}.`);
 } catch (e) {
   console.error(e);
   process.exitCode = 1;

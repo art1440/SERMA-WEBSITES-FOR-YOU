@@ -10,7 +10,7 @@ Bilingual (English and Spanish) company site for Serma. The live site is [sermaw
 | `/why-serma/`, `/about/`, `/work/`, `/contact/` | Why owners choose Serma, the company, example sites, the form |
 | `/pricing/` | Plans, the comparison table and the plan builder (`#build`) |
 | `/privacy/`, `/terms/`, `/disclaimer/` | Legal pages |
-| `/work/<example>/` | Six example sites (noindex) |
+| `/work/<example>/` | Eight example sites (noindex) |
 | `/admin/` | Private lead dashboard (noindex) |
 | `/demo` | The interactive demo (`?lang=es` and `?industry=` work as before) |
 
@@ -99,16 +99,18 @@ The demo fonts (Source Serif 4 and Source Sans 3) are self-hosted under `public/
 
 ## Demo sites
 
-Six fictional client websites live under `/work/<example>/`, shown on `/work/` and in the home page's work section (`#work`):
+Eight fictional client websites live under `/work/<example>/`, shown on `/work/` and in the home page's work section (`#work`):
 
-| Route | Business | Signature move |
+| Route | Business | What the opening does |
 | --- | --- | --- |
-| `/work/barbershop/` | Ironside Barber Co. | `RazorCutHero` |
-| `/work/salon/` | Maison Lumière | `ColourRibbon` |
-| `/work/beauty/` | Velvet Room | `MaskWindows` |
-| `/work/restaurant/` | Ember & Oak | `MenuPlating` |
-| `/work/contractor/` | Trueframe Builders | `BlueprintHero` |
-| `/work/service/` | Brightline Home | `BeforeAfterSlider` |
+| `/work/barbershop/` | Ironside Barber Co. | The barber-chair room; a wall switch turns the shop lights on and off |
+| `/work/foodtruck/` | El Jefe Taco Truck | The pink truck drives in, the shutter rolls up and the cook is there |
+| `/work/auto/` | Northgate Auto Repair | The camera moves to each part of the car; approve a repair and the total changes |
+| `/work/restaurant/` | Ember & Oak | Scrolling cooks the steak, with a clock and a thermometer |
+| `/work/contractor/` | Trueframe Builders | Scrolling builds the kitchen, week by week along a tape measure |
+| `/work/service/` | Brightline Home | A light switch brings the house's power back |
+| `/work/salon/` | Maison Lumière | Choosing a shade floods the page and recolours the hair |
+| `/work/beauty/` | Velvet Room | A curtain opens onto the treatment room |
 
 Every demo is `noindex, nofollow` and is left out of `sitemap.xml`; `robots.txt` is unchanged. `?lang=es` opens a demo in Spanish.
 
@@ -117,37 +119,30 @@ Every demo is `noindex, nofollow` and is left out of `sitemap.xml`; `robots.txt`
 - `src/app/work/<id>/page.tsx` — the route: its fonts (`src/app/work/fonts.ts`, self-hosted, OFL licences beside the files), metadata (`demo-metadata.ts`) and the page wrapped in `DemoShell`.
 - `src/components/work/DemoShell.tsx` — shared chrome: the "Demo site by Serma" ribbon with the EN/ES switch and the "Back to Serma" link (to `/#work` or `/es/#work`), plus the live booking, order and quote drawers every `[data-book]` button opens. `?capture=1` hides the ribbon for screenshots.
 - `src/components/work/demos/<Name>Demo.tsx` — each page's layout. All user-facing copy (EN + formal-*usted* ES) and image records live in `src/data/demos/<id>.ts`; `src/data/demos/index.ts` holds the gallery records (business, tag, accent, shot paths and heights).
-- `src/data/demos/chrome.ts` and `src/components/work/kit/` — the shared nav height, sticky offset and fade-and-rise. A new demo adds a row to `demoChrome` and keeps its own colours and sections. The motion devices below are the same kit every demo already uses.
-- `src/components/work/signatures/` — one bespoke scroll/drag interaction per demo (table above). Each marks itself with `data-signature="<id>"` and `data-state` (`rest` when settled; reduced motion always shows the rest state).
+- `src/styles/demos/<id>.css` — one stylesheet per example, every class under that site's prefix (`ib-`, `ej-`, `na-`, `eo-`, `tf-`, `bl-`, `ml-`, `vr-`), colours as tokens at its root. Only that route loads it.
+- Each opening marks itself with `data-signature="<id>"` and `data-state` (`rest` when it has settled; reduced motion always shows the rest state).
 - The row of examples on the home page is `src/components/site/home/Work.tsx`; `/work/` is `src/components/site/pages/WorkPage.tsx`.
 
-**Motion kit** (`src/components/work/motion/`, shared by all six demos)
+**Motion kit** (`src/components/work/motion/`)
 
 | Device | What it does |
 | --- | --- |
 | `SmoothScroll` | Lenis wheel smoothing + anchor links that glide to their section and move focus there. Mounted by `DemoShell`; touch and keyboard stay native. |
+| `useStage` | Writes `--p` (0 to 1) on a tall section while its stage is pinned, so the stylesheet can draw the steak cooking or the kitchen going up. |
 | `RevealImage` | Clip-path wipe (from any edge or the centre) while the photo settles from a zoom, then drifts inside its frame. |
-| `TextReveal` | Masked word or line entrance for headings; transform only, so text is never semi-transparent. |
-| `Parallax` | A depth plane: content travels at its own rate (plus optional x / rotate / scale) for layered heroes and collages. |
-| `StickyStory` | Desktop: the photo frame pins while steps scroll past and each step wipes its photo in. Phones: a plain stacked sequence. |
-| `HorizontalGallery` | Desktop: the section pins and vertical scroll walks a row of cards sideways. Phones: a native, focusable snap scroller. |
-| `ExpandImage` | A framed photo opens to full bleed while pinned, then short overlay copy rises in over a local scrim. |
-| `ScrollMarquee` | A row that moves only while the page scrolls (no autoplay, so no pause control needed); optional speed skew for type. |
-| `HoverPreview` | Cursor-following photo preview for price lists and menus (mouse / trackpad only, decorative). |
-| `Magnetic`, `RollText`, `ScrollProgress` | Primary-button pull, rolling labels, and a hairline progress bar in the sticky header. CSS helpers `demo-zoom` and `demo-underline` live in `globals.css`. |
 
-Rules the kit enforces: only `transform`, `opacity` and `clip-path` are animated; every device reads `useDemoStill()` and renders its final, unpinned state under reduced motion, the Pause switch, or `?capture=1` (so gallery screenshots show the whole page); pinned and hover devices are desktop / fine-pointer only, and only one layout variant is ever in the DOM, so no lazy image waits in a hidden branch.
+Rules: only `transform`, `opacity` and `clip-path` are animated; every device reads `useDemoStill()` and shows its final, unpinned state under reduced motion, the Pause switch, or `?capture=1` (so gallery screenshots show the whole page). `DemoShell` loads a section's photos once the section comes near, because the browser never loads a lazy photo that is clipped away behind a picker.
 
 **Re-capturing the gallery screenshots**
 
 ```bash
 npm run build
-npm run capture:work -- --version v5            # desktop WebP (1280×800, + 640 px copies) and mobile JPEG (390×844 @2x), EN + ES
-npm run capture:work -- --version v5 --only mobile   # or --only desktop: one set
-npm run capture:work -- --version v5 --overwrite     # only for a version that has never been deployed
+npm run capture:work -- --version v6            # desktop WebP (1280×800, + 640 px copies), mobile JPEG (390×844 @2x), EN + ES, and the 1200×630 link-preview picture
+npm run capture:work -- --version v6 --only mobile   # or desktop, share, story: one set
+npm run capture:work -- --version v6 --overwrite     # only for a version that has never been deployed
 ```
 
-Needs `python3` with Pillow (WebP and JPEG). Desktop shots are WebP. Phone shots are full-page and taller than WebP allows, so they stay JPEG. The gallery currently uses **v4**. `/media` is served immutable for a year, so **never overwrite a deployed version**: capture a new one (`--version v5`), then point the shot paths in `src/data/demos/index.ts` at the same version and update its `SHOT_HEIGHT` / `MOBILE_HEIGHT` tables from the new files.
+Needs `python3` with Pillow (WebP and JPEG). Desktop shots are WebP. Phone shots are full-page and taller than WebP allows, so they stay JPEG. The gallery currently uses **v5**. `/media` is served immutable for a year, so **never overwrite a deployed version**: capture a new one (`--version v6`), then set `SHOT_VERSION` in `src/data/demos/index.ts` to the same version and update its `SHOT_HEIGHT` / `MOBILE_HEIGHT` tables from the new files.
 
 Image provenance: see [Media provenance](#media-provenance) below.
 
@@ -157,23 +152,21 @@ Image provenance: see [Media provenance](#media-provenance) below.
 npm run verify:work <check...>
 ```
 
-Main site: `site-pages` (every page in both languages at 1280 and 360 px: language, one h1, canonical, titles, no sideways scroll), `site-axe` (every page scrolled to the end, no rule disabled), `site-still` (reduced motion and no JavaScript), `site-links`, `site-old-links`, `site-menu`, `site-form`, `site-language`, `sitemap-clean`. Example sites: `demo:<id>` for the six, `shell-lang`, `shell-booking`, `shell-capture`, `shell-noindex`. Full run:
+Main site: `site-pages` (every page in both languages at 1280 and 360 px: language, one h1, canonical, titles, no sideways scroll), `site-axe` (every page scrolled to the end, no rule disabled), `site-still` (reduced motion and no JavaScript), `site-links`, `site-old-links`, `site-menu`, `site-form`, `site-language`, `sitemap-clean`. Example sites: `demo:<id>` for the eight, `shell-lang`, `shell-booking`, `shell-capture`, `shell-noindex`. Full run:
 
 ```bash
 npm run lint && npm run typecheck && npm run build && npm run verify:work site-pages site-axe site-still site-links \
   site-old-links site-menu site-form site-language sitemap-clean shell-lang shell-booking shell-capture shell-noindex \
-  demo:barbershop demo:salon demo:beauty demo:restaurant demo:contractor demo:service
+  demo:barbershop demo:foodtruck demo:auto demo:restaurant demo:contractor demo:service demo:salon demo:beauty
 ```
 
 ## Media provenance
 
-**Main site (`public/media/site/`):** every photo and the four short hero clips are AI-generated illustrations (Higgsfield) made for this site. They show no real business, client or employee, and the message threads and business names in the phones are labelled "Example". Replace them with real photos of Serma and its clients, with permission, as they become available. Files are versioned (`-v1`): `/media` is cached for a year, so a changed picture needs a new name. `npm run capture:share` makes the English and Spanish link-preview pictures.
+**Main site (`public/media/site/`):** every photo and the four short hero clips are AI-generated illustrations (Higgsfield) made for this site. They show no real business, client or employee, and the message threads and business names in the phones are labelled "Example". Replace them with real photos of Serma and its clients, with permission, as they become available. Files are versioned: `/media` is cached for a year, so a changed picture needs the next `PICTURE_VERSION` (`src/content/site/pictures.ts`). `npm run capture:share` makes the English and Spanish link-preview pictures.
 
 All video loops in `public/media/` were generated with Higgsfield (Kling 3.0 Pro, silent, 1080p source) for this project, then re-encoded as seamless WebM + MP4 loops with posters (~7 MB total). They are illustrative renderings; they do not depict real client businesses (also stated on `/disclaimer`).
 
-The original demo-site photos in `public/media/work/` are AI-generated (Higgsfield, GPT Image 2.6) for this project and depict no real businesses or clients: barbershop `fade`, `interior`, `razor`; salon `colour`, `hero`, `interior`; beauty `brows`, `facial`, `lashes`; restaurant `flatbread`, `hero`, `room`, `steak`; contractor `addition`, `deck`, `kitchen`; service `before`, `after`.
-
-The additional demo photos come from [Unsplash](https://unsplash.com/) (Unsplash License: free to use, no permission needed), downloaded through the Unsplash connector, re-encoded to WebP and self-hosted (the CSP allows no third-party images). Each demo credits its photographers in its footer (`photoCredits` in `src/data/demos/<id>.ts`). They are stock photos of other places and people, used to illustrate fictional businesses; a few were cropped or retouched to remove visible brand names. Each demo's hero photo is a full-width landscape photo served at 640, 1600 and 2560 px (`heroImage`, `HeroBackdrop`).
+The example-site photos in `public/media/work/` come from two places. Most are AI-generated (Higgsfield) for this project and show no real business, client or employee. The barbershop's opening room and its `cut-*` photos were supplied by the owner; `cut-low` shows real people, so keep it only with their permission. Four come from [Unsplash](https://unsplash.com/) (Unsplash License): barbershop `clippers`; restaurant `chocolate`, `negroni`, `wine`. Opening photos are served at 640, 1600 and 2560 px (`heroImage`).
 
 To add another photo: download it into its own scratch folder, then
 

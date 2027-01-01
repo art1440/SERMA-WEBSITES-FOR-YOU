@@ -46,7 +46,7 @@ export function CtaDock({ locale }: { locale: Locale }) {
   return (
     <div className={`dock${show ? " is-on" : ""}`} inert={!show}>
       <a className="btn btn-line" href={asset(demoHref(locale))}>
-        <span>
+        <span className="dock-demo">
           <span className="dock-see">{see}</span>
           {demo}
         </span>

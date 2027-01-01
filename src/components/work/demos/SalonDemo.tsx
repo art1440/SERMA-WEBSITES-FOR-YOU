@@ -152,7 +152,7 @@ export function SalonDemo() {
         </div>
       </section>
 
-      <section className="ml-looks" aria-label={L(c.formula.title)}>
+      <section className="ml-looks" aria-label={L(c.looksLabel)}>
         <div className="ml-wrap">
           {c.looks.map((l, i) => (
             <figure key={l.line.en}>

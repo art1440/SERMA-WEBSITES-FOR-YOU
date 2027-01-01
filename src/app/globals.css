@@ -161,7 +161,7 @@ html.dark,
 
   /* ---- /work demo sites (DemoShell root carries [data-demo]) ----------------
      Every demo's font pair exports the same two variables, --demo-display and
-     --demo-body (src/app/work/fonts.ts), so one reset serves all six demos:
+     --demo-body (src/app/work/fonts.ts), so one reset serves all eight demos:
        - the demo root and everything in its <main> use --demo-body, overriding
          the Serma families set on p/li/h* above (the ribbon and the booking
          sheet sit outside <main> and keep Serma's fonts);
@@ -238,7 +238,7 @@ html.dark,
  * Components — Liquid Glass system (documented in docs/design-system.md)
  * ------------------------------------------------------------------ */
 @layer components {
-  /* ---- /work demo micro-interactions (shared by all six demos) --------------
+  /* ---- /work demo micro-interactions (shared by all eight demos) --------------
      .demo-roll      label rolls to a fresh copy on hover/focus of a .group
                      (markup from RollText.tsx).
      .demo-zoom      a photo inside an overflow-hidden frame eases in 6% when

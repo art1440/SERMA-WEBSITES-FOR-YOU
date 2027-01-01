@@ -257,11 +257,14 @@ html:has([data-demo="restaurant"]) {
   }
   .eo-words > * {
     max-width: 9ch;
-    font-size: clamp(4rem, 7.9vw, 9rem);
+    font-size: clamp(3.5rem, min(7.9vw, 15svh), 9rem);
+  }
+  /* Two lines in English, three in Spanish; the meat keeps the right half. */
+  .eo-words h1 {
+    max-width: 54vw;
   }
   .eo-words h1 span {
     display: block;
-    white-space: nowrap;
   }
 }
 

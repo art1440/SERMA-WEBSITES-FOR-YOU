@@ -363,7 +363,7 @@ html:has([data-demo="auto"]) {
     pointer-events: auto;
   }
   .na-hero h1 {
-    font-size: min(5.9vw, 12.2svh, 7rem);
+    font-size: min(5.9vw, 11svh, 7rem);
   }
 }
 
