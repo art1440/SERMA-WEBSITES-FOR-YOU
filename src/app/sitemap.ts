@@ -41,7 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     })),
   );
-  // The interactive demo is one address; Spanish is ?lang=es on the same page.
+  // The interactive demo is one canonical address. Spanish is a language toggle on that page, not a separate URL.
   const demo = url("/demo");
   return [
     ...localized,
@@ -49,7 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: demo,
       priority: 0.6,
       changeFrequency: "monthly" as const,
-      alternates: { languages: { en: demo, es: `${demo}?lang=es`, "x-default": demo } },
+      alternates: { languages: { en: demo, es: demo, "x-default": demo } },
     },
   ];
 }

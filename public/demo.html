@@ -9,7 +9,7 @@
 <meta name="description" content="Try Serma's live demo: missed-call texts, Google reviews, reminders, slow-day offers and QR rewards for local businesses." />
 <link rel="canonical" href="https://sermawebdesign.com/demo" />
 <link rel="alternate" hreflang="en" href="https://sermawebdesign.com/demo" />
-<link rel="alternate" hreflang="es" href="https://sermawebdesign.com/demo?lang=es" />
+<link rel="alternate" hreflang="es" href="https://sermawebdesign.com/demo" />
 <link rel="alternate" hreflang="x-default" href="https://sermawebdesign.com/demo" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="SermaWebDesign" />
@@ -262,7 +262,7 @@
     .ind{font-size:14px;padding:8px 12px}
     .svc{padding:12px}
   }
-  @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -1187,11 +1187,21 @@
     return seq;
   }
   var TYPING = '<div class="typing" id="typing"><i></i><i></i><i></i></div>';
+  function reduceMotion() {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
   function play() {
     clearTimers();
     if (svc === 5) { renderPhone(); if (isQuote() && view === "owner") playOwnerAlert(); return; }
     var seq = sequence(), th = $("thread");
     th.innerHTML = "";
+    if (reduceMotion()) {
+      seq.forEach(function (item) { th.insertAdjacentHTML("beforeend", item.html); });
+      th.insertAdjacentHTML("beforeend", '<div class="dlvd">' + esc(t("delivered")) + "</div>");
+      if (svc === 1) { $("svcResult").hidden = false; $("svcResultTxt").textContent = d().saved; }
+      scrollThread();
+      return;
+    }
     var delay = 250;
     seq.forEach(function (item, i) {
       if (item.typing) {
@@ -1292,6 +1302,10 @@
     var D = d(), box = $("ownerAlertBox"); if (!box) return;
     var qd = quoteData || { type: D.qTypes[0], zip: "78652", desc: D.qDescVal };
     var txt = D.qAlert.replace("{name}", D.name).replace("{type}", qd.type).replace("{zip}", qd.zip || "—").replace("{desc}", (qd.desc || "").trim() || "—");
+    if (reduceMotion()) {
+      box.innerHTML = bubble("in", "<b>" + esc(lang === "es" ? "Nueva solicitud de cotización" : "New quote request") + "</b><br>" + esc(txt), true);
+      return;
+    }
     box.innerHTML = TYPING;
     later(function () {
       box.innerHTML = bubble("in", "<b>" + esc(lang === "es" ? "Nueva solicitud de cotización" : "New quote request") + "</b><br>" + esc(txt), true);
