@@ -2,11 +2,20 @@ import { ABOUT_PAGE as P } from "@/content/site/pages";
 import type { Locale } from "@/i18n/types";
 import { CtaBand } from "../CtaBand";
 import { Shutter } from "../home/AboutTeaser";
+import { JsonLd } from "../JsonLd";
+import { NAV } from "@/content/site/common";
+import { breadcrumbList } from "@/lib/site/jsonld";
 import { PageHead } from "./parts";
 
 export function AboutPage({ locale }: { locale: Locale }) {
   return (
     <>
+      <JsonLd
+        data={breadcrumbList(locale, [
+          { name: locale === "es" ? "Inicio" : "Home", path: "/" },
+          { name: NAV.about[locale], path: "/about" },
+        ])}
+      />
       <PageHead title={P.title[locale]} />
       <Shutter locale={locale} />
       <section className="sec">

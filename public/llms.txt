@@ -1,0 +1,58 @@
+# Serma Web Design
+
+> Serma (SermaWebDesign) builds websites and runs customer follow-up systems for local service businesses. The company works in English and Spanish. Plans start at $149 a month, plus a one-time build fee quoted for each business. The owner sees the finished site before paying.
+
+Serma is owned and run by its two founders, Sergio Zuñiga and Armando Pineda. There is no published street address. Contact: (512) 774-0374, serma.support@gmail.com, https://sermawebdesign.com/contact/
+
+This site is bilingual. English pages are at the root. Spanish pages are under /es/. A plain-language overview for models is also at https://sermawebdesign.com/llms-full.txt
+
+## Who it is for
+
+- Barbershops and salons: https://sermawebdesign.com/who-we-serve/barbershops-salons/
+- Restaurants and food trucks: https://sermawebdesign.com/who-we-serve/restaurants-food-trucks/
+- Contractors and construction: https://sermawebdesign.com/who-we-serve/contractors-construction/
+- Home services: https://sermawebdesign.com/who-we-serve/home-services/
+- Auto shops: https://sermawebdesign.com/who-we-serve/auto-shops/
+- Coffee shops and bakeries: https://sermawebdesign.com/who-we-serve/coffee-shops-bakeries/
+
+Spanish versions of those pages live under https://sermawebdesign.com/es/who-we-serve/
+
+## Services
+
+Each service has its own page.
+
+- Website: a finished site written, hosted and updated by Serma. Included in every plan. https://sermawebdesign.com/solutions/website/
+- Google, Maps and AI search: Google Business Profile, Maps and local search. Included in every plan. https://sermawebdesign.com/solutions/google-maps/
+- Missed-call text-back: callers get a text in seconds when the owner cannot answer. Included in every plan. https://sermawebdesign.com/solutions/missed-call-text-back/
+- 5-star Google reviews: automatic review requests after each visit. Included from Local Growth. https://sermawebdesign.com/solutions/google-reviews/
+- Rebook reminders: texts that bring past customers back. Included from Local Growth. https://sermawebdesign.com/solutions/repeat-client-reminders/
+- Slow-day offers: owner-approved texts to past customers. Included in Revenue Partner. https://sermawebdesign.com/solutions/slow-day-promos/
+- QR rewards: a punch card at the counter, or instant quotes and owner alerts for contractors. Included in Revenue Partner. https://sermawebdesign.com/solutions/qr-loyalty-rewards/
+
+## Pricing
+
+Monthly prices as shown on https://sermawebdesign.com/pricing/
+
+- Foundation: $149 a month. Website, missed-call text-back, local SEO and Google profile, hosting and monthly updates.
+- Local Growth: $249 a month. Everything in Foundation, plus 5-star Google reviews, repeat-client reminders and a monthly results check-in.
+- Revenue Partner: $399 a month. Everything in Local Growth, plus slow-day promo blasts, QR loyalty rewards and priority same-day edits.
+- First month of all 7 systems: $149, then $399 a month on Revenue Partner. Cancel before day 30 if it is not a fit.
+- Every new site also has a one-time build fee, quoted for that business. It is not a fixed published number.
+- Standard plan length is 12 months. Month to month is $20 more a month. 24 months is $10 less a month.
+
+## Other pages
+
+- Home: https://sermawebdesign.com/
+- Spanish home: https://sermawebdesign.com/es/
+- Pricing: https://sermawebdesign.com/pricing/
+- Example sites: https://sermawebdesign.com/work/
+- Live demo: https://sermawebdesign.com/demo
+- About: https://sermawebdesign.com/about/
+- Contact: https://sermawebdesign.com/contact/
+
+## Optional
+
+- TODO(owner): Google Business Profile URL
+- TODO(owner): Bing Places URL
+- TODO(owner): Apple Business Connect URL
+- TODO(owner): LinkedIn, Facebook, Instagram, Yelp and BBB URLs

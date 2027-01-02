@@ -12,6 +12,10 @@ export const INDUSTRIES: Industry[] = [
       en: "The phone rings while you're mid-cut. Serma answers by text, asks for the review and brings your regulars back every two weeks.",
       es: "El teléfono suena a mitad de un corte. Serma responde por mensaje, pide la reseña y trae de vuelta a sus clientes cada dos semanas.",
     },
+    answer: {
+      en: "Serma builds websites and follow-up for barbershops and salons. Plans start at $149 a month, plus a one-time build fee quoted for your shop. You see the site before you pay.",
+      es: "Serma hace sitios y seguimiento para barberías y salones. Los planes empiezan en $149 al mes, más un pago único cotizado según su negocio. Usted ve el sitio antes de pagar.",
+    },
     description: {
       en: "Website, missed-call texts, reviews and rebook reminders for barbershops, hair salons and nail studios. See your site before you pay.",
       es: "Sitio web, mensajes por llamada perdida, reseñas y recordatorios para barberías, salones y uñas. Vea su sitio antes de pagar.",
@@ -49,6 +53,20 @@ export const INDUSTRIES: Industry[] = [
     examples: ["barbershop", "salon", "beauty"],
     demo: "barbershop",
     niche: "Barbershops",
+    faq: [
+      {
+        q: { en: "Can Serma build a website for my barbershop?", es: "¿Serma puede hacer el sitio de mi barbería?" },
+        a: { en: "Yes. Serma builds the site, sets up Google, and can add missed-call texts, review requests and reminders so chairs stay full. You see the finished site before you pay.", es: "Sí. Serma hace el sitio, deja listo Google y puede sumar mensajes por llamada perdida, reseñas y recordatorios para que las sillas no se queden vacías. Usted ve el sitio terminado antes de pagar." },
+      },
+      {
+        q: { en: "What does it cost for a barbershop or salon?", es: "¿Cuánto cuesta para una barbería o un salón?" },
+        a: { en: "Plans start at $149 a month, plus a one-time build fee quoted for your shop. Local Growth is $249 a month and Revenue Partner is $399 a month.", es: "Los planes empiezan en $149 al mes, más un pago único por hacer el sitio, cotizado según su negocio. Crecimiento Local cuesta $249 al mes y Socio de Ingresos $399 al mes." },
+      },
+      {
+        q: { en: "Do you work in English and Spanish?", es: "¿Trabajan en inglés y en español?" },
+        a: { en: "Yes. We work with you in the language you prefer. Local Growth and Revenue Partner include the whole client site in English and Spanish.", es: "Sí. Trabajamos con usted en el idioma que prefiera. Crecimiento Local y Socio de Ingresos incluyen el sitio completo para sus clientes en inglés y en español." },
+      },
+    ],
   },
   {
     slug: "restaurants-food-trucks",
@@ -58,6 +76,10 @@ export const INDUSTRIES: Industry[] = [
     lead: {
       en: "When both hands are on the grill, a missed call is a missed order. Serma texts the caller back, then gives them reasons to return.",
       es: "Con las dos manos en la plancha, una llamada perdida es un pedido perdido. Serma responde por mensaje y luego les da razones para volver.",
+    },
+    answer: {
+      en: "Serma builds websites and follow-up for restaurants and food trucks. Plans start at $149 a month, plus a one-time build fee quoted for your business. You see the site before you pay.",
+      es: "Serma hace sitios y seguimiento para restaurantes y food trucks. Los planes empiezan en $149 al mes, más un pago único cotizado según su negocio. Usted ve el sitio antes de pagar.",
     },
     description: {
       en: "Website, missed-call texts, QR rewards and slow-day offers for restaurants, taco trucks and food trailers. See your site before you pay.",
@@ -96,6 +118,20 @@ export const INDUSTRIES: Industry[] = [
     examples: ["foodtruck", "restaurant"],
     demo: "food-truck",
     niche: "Restaurants",
+    faq: [
+      {
+        q: { en: "Can Serma build a website for my restaurant or food truck?", es: "¿Serma puede hacer el sitio de mi restaurante o food truck?" },
+        a: { en: "Yes. Serma builds the site and can add missed-call texts, QR rewards and slow-day offers so orders and return visits do not slip away.", es: "Sí. Serma hace el sitio y puede sumar mensajes por llamada perdida, recompensas QR y ofertas para días flojos, para que no se pierdan pedidos ni visitas." },
+      },
+      {
+        q: { en: "What does it cost for a restaurant or food truck?", es: "¿Cuánto cuesta para un restaurante o food truck?" },
+        a: { en: "Plans start at $149 a month, plus a one-time build fee quoted for your business. QR rewards and slow-day offers are included in Revenue Partner at $399 a month.", es: "Los planes empiezan en $149 al mes, más un pago único por hacer el sitio, cotizado según su negocio. Las recompensas QR y las ofertas para días flojos vienen en Socio de Ingresos, a $399 al mes." },
+      },
+      {
+        q: { en: "Do you work in English and Spanish?", es: "¿Trabajan en inglés y en español?" },
+        a: { en: "Yes. We work with you in the language you prefer. Local Growth and Revenue Partner include the whole client site in English and Spanish.", es: "Sí. Trabajamos con usted en el idioma que prefiera. Crecimiento Local y Socio de Ingresos incluyen el sitio completo para sus clientes en inglés y en español." },
+      },
+    ],
   },
   {
     slug: "contractors-construction",
@@ -105,6 +141,10 @@ export const INDUSTRIES: Industry[] = [
     lead: {
       en: "Homeowners often call more than one contractor. The one who replies first has the better shot. Serma replies for you while you're on the job.",
       es: "El dueño de casa suele llamar a más de un contratista. El que responde primero lleva ventaja. Serma responde por usted mientras está en la obra.",
+    },
+    answer: {
+      en: "Serma builds websites and follow-up for contractors. Plans start at $149 a month, plus a one-time build fee quoted for your business. You see the site before you pay.",
+      es: "Serma hace sitios y seguimiento para contratistas. Los planes empiezan en $149 al mes, más un pago único cotizado según su negocio. Usted ve el sitio antes de pagar.",
     },
     description: {
       en: "Website, instant quote requests, owner alerts and missed-call texts for contractors, remodelers and builders. See your site before you pay.",
@@ -143,6 +183,20 @@ export const INDUSTRIES: Industry[] = [
     examples: ["contractor"],
     demo: "contractors",
     niche: "Contractors",
+    faq: [
+      {
+        q: { en: "Can Serma build a website for my contracting business?", es: "¿Serma puede hacer el sitio de mi negocio de contratista?" },
+        a: { en: "Yes. Serma builds the site and can add missed-call texts, quote requests that reach your phone, and follow-up after an estimate.", es: "Sí. Serma hace el sitio y puede sumar mensajes por llamada perdida, cotizaciones que le llegan al teléfono y seguimiento después de un presupuesto." },
+      },
+      {
+        q: { en: "What does it cost for a contractor?", es: "¿Cuánto cuesta para un contratista?" },
+        a: { en: "Plans start at $149 a month, plus a one-time build fee quoted for your business. Instant quotes and owner alerts are part of Revenue Partner at $399 a month.", es: "Los planes empiezan en $149 al mes, más un pago único por hacer el sitio, cotizado según su negocio. Las cotizaciones al instante y las alertas al dueño forman parte de Socio de Ingresos, a $399 al mes." },
+      },
+      {
+        q: { en: "Do you work in English and Spanish?", es: "¿Trabajan en inglés y en español?" },
+        a: { en: "Yes. We work with you in the language you prefer. Local Growth and Revenue Partner include the whole client site in English and Spanish.", es: "Sí. Trabajamos con usted en el idioma que prefiera. Crecimiento Local y Socio de Ingresos incluyen el sitio completo para sus clientes en inglés y en español." },
+      },
+    ],
   },
   {
     slug: "home-services",
@@ -152,6 +206,10 @@ export const INDUSTRIES: Industry[] = [
     lead: {
       en: "For cleaners, landscapers and home repair. Serma helps neighbors find you, collects the review and reminds them when it's time again.",
       es: "Para limpieza, jardinería y reparaciones. Serma ayuda a que los vecinos lo encuentren, pide la reseña y les recuerda cuándo toca de nuevo.",
+    },
+    answer: {
+      en: "Serma builds websites and follow-up for home-service businesses. Plans start at $149 a month, plus a one-time build fee quoted for your business.",
+      es: "Serma hace sitios y seguimiento para servicios del hogar. Los planes empiezan en $149 al mes, más un pago único cotizado según su negocio.",
     },
     description: {
       en: "Website, Google Maps, reviews and reminders for cleaning companies, landscapers and home repair. See your site before you pay.",
@@ -188,6 +246,20 @@ export const INDUSTRIES: Industry[] = [
     payback: { en: "Every plan is one monthly price. Use the calculator with your own numbers to see what a missed job costs you.", es: "Cada plan tiene un solo precio mensual. Use la calculadora con sus propios números para ver cuánto le cuesta un trabajo perdido." },
     examples: ["service"],
     niche: "Service Businesses",
+    faq: [
+      {
+        q: { en: "Can Serma help my cleaning, landscaping or repair business?", es: "¿Serma puede ayudar a mi negocio de limpieza, jardinería o reparaciones?" },
+        a: { en: "Yes. Serma builds the site, sets up Google Maps, asks for the review after the job and reminds customers when it is time to book again.", es: "Sí. Serma hace el sitio, deja listo Google Maps, pide la reseña después del trabajo y les recuerda a sus clientes cuándo toca volver a agendar." },
+      },
+      {
+        q: { en: "What does it cost for a home-service business?", es: "¿Cuánto cuesta para un negocio de servicios del hogar?" },
+        a: { en: "Plans start at $149 a month, plus a one-time build fee quoted for your business. Reviews and reminders are included from Local Growth at $249 a month.", es: "Los planes empiezan en $149 al mes, más un pago único por hacer el sitio, cotizado según su negocio. Las reseñas y los recordatorios vienen desde Crecimiento Local, a $249 al mes." },
+      },
+      {
+        q: { en: "Do you work in English and Spanish?", es: "¿Trabajan en inglés y en español?" },
+        a: { en: "Yes. We work with you in the language you prefer. Local Growth and Revenue Partner include the whole client site in English and Spanish.", es: "Sí. Trabajamos con usted en el idioma que prefiera. Crecimiento Local y Socio de Ingresos incluyen el sitio completo para sus clientes en inglés y en español." },
+      },
+    ],
   },
   {
     slug: "auto-shops",
@@ -197,6 +269,10 @@ export const INDUSTRIES: Industry[] = [
     lead: {
       en: "You're under a hood when the phone rings. Serma texts the driver back and has the problem written down by the time you're done.",
       es: "Usted está bajo un cofre cuando suena el teléfono. Serma le escribe al conductor y, cuando usted termina, el problema ya está anotado.",
+    },
+    answer: {
+      en: "Serma builds websites and follow-up for auto shops. Plans start at $149 a month, plus a one-time build fee quoted for your shop.",
+      es: "Serma hace sitios y seguimiento para talleres. Los planes empiezan en $149 al mes, más un pago único cotizado según su negocio.",
     },
     description: {
       en: "Website, Google Maps, missed-call texts and service reminders for independent auto repair shops. See your site before you pay.",
@@ -234,6 +310,20 @@ export const INDUSTRIES: Industry[] = [
     payback: { en: "Every plan is one monthly price. Use the calculator with your own numbers to see what a missed job costs you.", es: "Cada plan tiene un solo precio mensual. Use la calculadora con sus propios números para ver cuánto le cuesta un trabajo perdido." },
     examples: ["auto"],
     niche: "Service Businesses",
+    faq: [
+      {
+        q: { en: "Can Serma build a website for my auto shop?", es: "¿Serma puede hacer el sitio de mi taller?" },
+        a: { en: "Yes. Serma builds the site, sets up Google Maps, texts drivers back when you miss a call and can remind them when service is due.", es: "Sí. Serma hace el sitio, deja listo Google Maps, le escribe al conductor cuando usted no puede contestar y puede recordarle cuando toca el servicio." },
+      },
+      {
+        q: { en: "What does it cost for an auto shop?", es: "¿Cuánto cuesta para un taller?" },
+        a: { en: "Plans start at $149 a month, plus a one-time build fee quoted for your shop. Missed-call text-back is included in every plan.", es: "Los planes empiezan en $149 al mes, más un pago único por hacer el sitio, cotizado según su negocio. El mensaje por llamada perdida viene en todos los planes." },
+      },
+      {
+        q: { en: "Do you work in English and Spanish?", es: "¿Trabajan en inglés y en español?" },
+        a: { en: "Yes. We work with you in the language you prefer. Local Growth and Revenue Partner include the whole client site in English and Spanish.", es: "Sí. Trabajamos con usted en el idioma que prefiera. Crecimiento Local y Socio de Ingresos incluyen el sitio completo para sus clientes en inglés y en español." },
+      },
+    ],
   },
   {
     slug: "coffee-shops-bakeries",
@@ -243,6 +333,10 @@ export const INDUSTRIES: Industry[] = [
     lead: {
       en: "The seventh coffee is on the house and the first six are at your counter. Serma runs the card, the reviews and the afternoon offers.",
       es: "El séptimo café va por la casa y los primeros seis se venden en su mostrador. Serma maneja la tarjeta, las reseñas y las ofertas de la tarde.",
+    },
+    answer: {
+      en: "Serma builds websites and follow-up for coffee shops and bakeries. Plans start at $149 a month, plus a one-time build fee quoted for your business.",
+      es: "Serma hace sitios y seguimiento para cafeterías y panaderías. Los planes empiezan en $149 al mes, más un pago único cotizado según su negocio.",
     },
     description: {
       en: "Website, QR punch cards, reviews and slow-afternoon offers for coffee shops and bakeries. See your site before you pay.",
@@ -281,6 +375,20 @@ export const INDUSTRIES: Industry[] = [
     examples: ["restaurant"],
     demo: "coffee-shop",
     niche: "Restaurants",
+    faq: [
+      {
+        q: { en: "Can Serma build a website for my coffee shop or bakery?", es: "¿Serma puede hacer el sitio de mi cafetería o panadería?" },
+        a: { en: "Yes. Serma builds the site and can add a QR punch card, review requests and offers for slow afternoons.", es: "Sí. Serma hace el sitio y puede sumar una tarjeta de sellos QR, solicitud de reseñas y ofertas para las tardes flojas." },
+      },
+      {
+        q: { en: "What does it cost for a coffee shop or bakery?", es: "¿Cuánto cuesta para una cafetería o panadería?" },
+        a: { en: "Plans start at $149 a month, plus a one-time build fee quoted for your business. QR rewards are included in Revenue Partner at $399 a month.", es: "Los planes empiezan en $149 al mes, más un pago único por hacer el sitio, cotizado según su negocio. Las recompensas QR vienen en Socio de Ingresos, a $399 al mes." },
+      },
+      {
+        q: { en: "Do you work in English and Spanish?", es: "¿Trabajan en inglés y en español?" },
+        a: { en: "Yes. We work with you in the language you prefer. Local Growth and Revenue Partner include the whole client site in English and Spanish.", es: "Sí. Trabajamos con usted en el idioma que prefiera. Crecimiento Local y Socio de Ingresos incluyen el sitio completo para sus clientes en inglés y en español." },
+      },
+    ],
   },
 ];
 

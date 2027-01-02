@@ -3,10 +3,26 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="robots" content="noindex" />
+<meta name="robots" content="index, follow" />
 <meta name="theme-color" content="#E8F0F8" />
 <title>Serma Interactive Demo · 5 Services</title>
-<meta name="description" content="See the 5 separate services Serma sets up and runs for your business: missed-call text-back, 5-star Google reviews, repeat-client reminders, slow-day promo blasts, and QR loyalty rewards." />
+<meta name="description" content="Try Serma's live demo: missed-call texts, Google reviews, reminders, slow-day offers and QR rewards for local businesses." />
+<link rel="canonical" href="https://sermawebdesign.com/demo" />
+<link rel="alternate" hreflang="en" href="https://sermawebdesign.com/demo" />
+<link rel="alternate" hreflang="es" href="https://sermawebdesign.com/demo" />
+<link rel="alternate" hreflang="x-default" href="https://sermawebdesign.com/demo" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="SermaWebDesign" />
+<meta property="og:title" content="Serma Interactive Demo · 5 Services" />
+<meta property="og:description" content="Try Serma's live demo: missed-call texts, Google reviews, reminders, slow-day offers and QR rewards for local businesses." />
+<meta property="og:url" content="https://sermawebdesign.com/demo" />
+<meta property="og:image" content="https://sermawebdesign.com/media/site/share-en-v2.jpg" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Serma Interactive Demo · 5 Services" />
+<meta name="twitter:description" content="Try Serma's live demo: missed-call texts, Google reviews, reminders, slow-day offers and QR rewards for local businesses." />
+<meta name="twitter:image" content="https://sermawebdesign.com/media/site/share-en-v2.jpg" />
 <link rel="stylesheet" href="/fonts/demo/demo-fonts.css" />
 <style>
   :root{
@@ -156,8 +172,8 @@
   .dlvd{align-self:flex-end;font-size:10.5px;color:#6B6B70;margin:0 4px 2px 0;font-weight:600}
   .compose{flex:none;display:flex;align-items:center;gap:8px;padding:6px 12px 18px;background:#fff}
   .compose .plus{flex:none;width:30px;height:30px;border-radius:50%;background:#E9E9EB;color:#6B6B70;display:grid;place-items:center;font-size:20px;line-height:1}
-  .compose .field{flex:1;display:flex;align-items:center;justify-content:space-between;border:1px solid #D1D1D6;border-radius:999px;padding:6px 10px 6px 13px;color:#8E8E93;font-size:14px}
-  .compose .mic{width:16px;height:16px;color:#8E8E93}
+  .compose .field{flex:1;display:flex;align-items:center;justify-content:space-between;border:1px solid #D1D1D6;border-radius:999px;padding:6px 10px 6px 13px;color:#636366;font-size:14px}
+  .compose .mic{width:16px;height:16px;color:#636366}
 
   .app{flex:1;display:flex;flex-direction:column;overflow:hidden;background:#F1F5FA}
   .apphdr{flex:none;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 12px 9px;background:#fff;border-bottom:.5px solid #D1D1D6;font-size:12px;color:#334155;font-weight:600}
@@ -246,7 +262,7 @@
     .ind{font-size:14px;padding:8px 12px}
     .svc{padding:12px}
   }
-  @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -1171,11 +1187,21 @@
     return seq;
   }
   var TYPING = '<div class="typing" id="typing"><i></i><i></i><i></i></div>';
+  function reduceMotion() {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
   function play() {
     clearTimers();
     if (svc === 5) { renderPhone(); if (isQuote() && view === "owner") playOwnerAlert(); return; }
     var seq = sequence(), th = $("thread");
     th.innerHTML = "";
+    if (reduceMotion()) {
+      seq.forEach(function (item) { th.insertAdjacentHTML("beforeend", item.html); });
+      th.insertAdjacentHTML("beforeend", '<div class="dlvd">' + esc(t("delivered")) + "</div>");
+      if (svc === 1) { $("svcResult").hidden = false; $("svcResultTxt").textContent = d().saved; }
+      scrollThread();
+      return;
+    }
     var delay = 250;
     seq.forEach(function (item, i) {
       if (item.typing) {
@@ -1276,6 +1302,10 @@
     var D = d(), box = $("ownerAlertBox"); if (!box) return;
     var qd = quoteData || { type: D.qTypes[0], zip: "78652", desc: D.qDescVal };
     var txt = D.qAlert.replace("{name}", D.name).replace("{type}", qd.type).replace("{zip}", qd.zip || "—").replace("{desc}", (qd.desc || "").trim() || "—");
+    if (reduceMotion()) {
+      box.innerHTML = bubble("in", "<b>" + esc(lang === "es" ? "Nueva solicitud de cotización" : "New quote request") + "</b><br>" + esc(txt), true);
+      return;
+    }
     box.innerHTML = TYPING;
     later(function () {
       box.innerHTML = bubble("in", "<b>" + esc(lang === "es" ? "Nueva solicitud de cotización" : "New quote request") + "</b><br>" + esc(txt), true);

@@ -3,12 +3,14 @@ import Link from "next/link";
 import { PRICING_PAGE as P } from "@/content/site/pages";
 import { SOLUTIONS } from "@/content/site/solutions";
 import { BUILD_FEE, TIERS, usd, type Tier } from "@/data/pricing";
-import { UI } from "@/content/site/common";
+import { NAV, UI } from "@/content/site/common";
 import type { Locale } from "@/i18n/types";
+import { breadcrumbList } from "@/lib/site/jsonld";
 import { to } from "@/lib/site/routes";
 import { Faq } from "../Faq";
 import { Finale } from "../Finale";
 import { Pilot } from "../home/Plans";
+import { JsonLd } from "../JsonLd";
 import { PlanBuilder } from "../PlanBuilder";
 import { PlanPicker } from "../PlanPicker";
 import { PageHead } from "./parts";
@@ -63,6 +65,12 @@ function Matrix({ locale }: { locale: Locale }) {
 export function PricingPage({ locale }: { locale: Locale }) {
   return (
     <>
+      <JsonLd
+        data={breadcrumbList(locale, [
+          { name: locale === "es" ? "Inicio" : "Home", path: "/" },
+          { name: NAV.pricing[locale], path: "/pricing" },
+        ])}
+      />
       <PageHead title={P.title[locale]} lead={P.lead[locale]} />
       <section className="wrap sec-b">
         <h2 className="sr">{P.metaTitle[locale]}</h2>

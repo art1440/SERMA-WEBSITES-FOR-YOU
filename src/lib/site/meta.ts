@@ -35,7 +35,12 @@ export function pageMeta(locale: Locale, path: string, title: L10n, description:
       locale: locale === "es" ? "es_US" : "en_US",
       alternateLocale: [locale === "es" ? "en_US" : "es_US"],
     },
-    twitter: { card: "summary_large_image", title: title[locale], description: description[locale], images: [share(locale).url] },
+    twitter: {
+      card: "summary_large_image",
+      title: title[locale],
+      description: description[locale],
+      images: [share(locale).url],
+    },
     robots: { index: true, follow: true },
     referrer: "strict-origin-when-cross-origin",
   };

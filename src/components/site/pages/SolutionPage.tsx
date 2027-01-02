@@ -1,16 +1,18 @@
 import { Check } from "lucide-react";
 import Link from "next/link";
-import { UI } from "@/content/site/common";
+import { NAV, UI } from "@/content/site/common";
 import { industry } from "@/content/site/industries";
 import { SOLUTION_PAGE as P } from "@/content/site/pages";
 import { solution } from "@/content/site/solutions";
 import { TIERS, usd } from "@/data/pricing";
 import type { Locale } from "@/i18n/types";
 import { asset } from "@/lib/asset";
+import { breadcrumbList, serviceJsonLd } from "@/lib/site/jsonld";
 import { demoHref, to } from "@/lib/site/routes";
 import { CtaBand } from "../CtaBand";
 import { Faq } from "../Faq";
 import { SystemIcon } from "../icons";
+import { JsonLd } from "../JsonLd";
 import { PhoneFrame, PhoneThread } from "../Phone";
 import { planNote, TradeCards } from "./parts";
 
@@ -19,6 +21,21 @@ export function SolutionPage({ slug, locale }: { slug: string; locale: Locale })
   const tier = TIERS.find((t) => t.id === s.plan)!;
   return (
     <>
+      <JsonLd
+        data={breadcrumbList(locale, [
+          { name: locale === "es" ? "Inicio" : "Home", path: "/" },
+          { name: NAV.solutions.label[locale], path: "/solutions" },
+          { name: s.name[locale], path: `/solutions/${s.slug}` },
+        ])}
+      />
+      <JsonLd
+        data={serviceJsonLd(locale, {
+          name: s.name[locale],
+          description: s.answer[locale],
+          path: `/solutions/${s.slug}`,
+          plan: s.plan,
+        })}
+      />
       <section className="sol">
         <div className="wrap sol-in">
           <div className="sol-text">
@@ -27,7 +44,7 @@ export function SolutionPage({ slug, locale }: { slug: string; locale: Locale })
               {s.name[locale]}
             </p>
             <h1 className="d1">{s.title[locale]}</h1>
-            <p className="lead">{s.lead[locale]}</p>
+            <p className="lead">{s.answer[locale]}</p>
             <p className="sol-plan">
               {`${planNote(s, locale)}, ${P.from[locale]} `}
               <strong className="num">
