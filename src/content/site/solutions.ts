@@ -15,6 +15,10 @@ export const SOLUTIONS: Solution[] = [
       en: "We design it, write it and keep it updated. You see the finished site before you pay.",
       es: "Lo diseñamos, lo escribimos y lo mantenemos al día. Usted ve el sitio terminado antes de pagar.",
     },
+    answer: {
+      en: "Serma builds a finished website for local service businesses in Austin and Central Texas, including barbershops, restaurants, food trucks and contractors. It is included in every plan, from $149 a month, plus a one-time build fee quoted for your business. You see the site before you pay.",
+      es: "Serma hace un sitio web terminado para negocios locales de Austin y el centro de Texas, como barberías, restaurantes, food trucks y contratistas. Viene en todos los planes, desde $149 al mes, más un pago único por hacerlo, cotizado según su negocio. Usted ve el sitio antes de pagar.",
+    },
     description: {
       en: "A finished website for your local business, written, hosted and updated by Serma. See it before you pay. Included in every plan.",
       es: "Un sitio web terminado para su negocio local. Serma lo escribe, lo hospeda y lo actualiza. Véalo antes de pagar. Incluido en todos los planes.",
@@ -64,6 +68,10 @@ export const SOLUTIONS: Solution[] = [
         q: { en: "Why is there a one-time build fee?", es: "¿Por qué hay un pago único por hacer el sitio?" },
         a: { en: "It covers the work of building your site, and it depends on pages, services, photos and extras like booking. We quote it before you commit.", es: "Cubre el trabajo de hacer su sitio, y depende de las páginas, los servicios, las fotos y extras como citas. Se lo cotizamos antes de que se comprometa." },
       },
+      {
+        q: { en: "What does the website cost?", es: "¿Cuánto cuesta el sitio web?" },
+        a: { en: "The website is in every plan. Foundation is $149 a month, Local Growth $249 and Revenue Partner $399, plus a one-time build fee quoted for your business. You pay after you approve the finished site.", es: "El sitio viene en todos los planes. Fundación cuesta $149 al mes, Crecimiento Local $249 y Socio de Ingresos $399, más un pago único por hacer el sitio, cotizado según su negocio. Usted paga después de aprobar el sitio terminado." },
+      },
     ],
     next: ["google-maps", "missed-call-text-back"],
   },
@@ -76,6 +84,10 @@ export const SOLUTIONS: Solution[] = [
     lead: {
       en: "We set up your Google Business Profile and the local details that Google, Maps and AI search read, so nearby customers can find you.",
       es: "Preparamos su perfil de Google y los datos locales que leen Google, Maps y las búsquedas con IA, para que los clientes cercanos lo encuentren.",
+    },
+    answer: {
+      en: "Serma sets up and looks after Google Business Profile, Maps and local search for businesses in Austin and Central Texas. This work is included in every plan, from $149 a month, plus a one-time build fee quoted for your business.",
+      es: "Serma configura y atiende el perfil de Google, Maps y la búsqueda local para negocios de Austin y el centro de Texas. Este trabajo viene en todos los planes, desde $149 al mes, más un pago único por hacer el sitio, cotizado según su negocio.",
     },
     description: {
       en: "Google Business Profile, Maps and local search set up and looked after for your business. Included in every plan.",
@@ -121,6 +133,10 @@ export const SOLUTIONS: Solution[] = [
         q: { en: "I already have a Google profile. Do I start over?", es: "Ya tengo perfil de Google. ¿Empiezo de cero?" },
         a: { en: "No. We work on the one you have and keep its reviews.", es: "No. Trabajamos sobre el que ya tiene y conserva sus reseñas." },
       },
+      {
+        q: { en: "What does Google and Maps setup cost?", es: "¿Cuánto cuesta configurar Google y Maps?" },
+        a: { en: "It is included in every plan, from $149 a month. Revenue Partner also lists you on Apple Maps, Bing, Yelp and 40+ other sites.", es: "Viene en todos los planes, desde $149 al mes. Socio de Ingresos también lo lista en Apple Maps, Bing, Yelp y más de 40 sitios." },
+      },
     ],
     next: ["google-reviews", "website"],
   },
@@ -133,6 +149,10 @@ export const SOLUTIONS: Solution[] = [
     lead: {
       en: "When you can't pick up, the caller gets a text in seconds, so they book with you instead of calling the next shop.",
       es: "Cuando usted no puede contestar, la persona recibe un mensaje en segundos y agenda con usted en vez de llamar a otro negocio.",
+    },
+    answer: {
+      en: "Missed-call text-back sends an automatic text when a local business cannot answer the phone. Serma sets it up for shops in Austin and Central Texas. It is included in every plan, from $149 a month.",
+      es: "El mensaje por llamada perdida le escribe solo a quien llamó cuando un negocio local no puede contestar. Serma lo deja listo para negocios de Austin y el centro de Texas. Viene en todos los planes, desde $149 al mes.",
     },
     description: {
       en: "Callers you miss get a text back in seconds, automatically, so they book with you. Included in every Serma plan.",
@@ -179,6 +199,10 @@ export const SOLUTIONS: Solution[] = [
         q: { en: "Can I see what the texts look like?", es: "¿Puedo ver cómo son los mensajes?" },
         a: { en: "Yes. The live demo sends an example conversation for your trade, step by step.", es: "Sí. La demostración en vivo le muestra una conversación de ejemplo para su oficio, paso a paso." },
       },
+      {
+        q: { en: "What does missed-call text-back cost?", es: "¿Cuánto cuesta el mensaje por llamada perdida?" },
+        a: { en: "It is included in every plan, starting at $149 a month, plus a one-time build fee quoted for your business.", es: "Viene en todos los planes, desde $149 al mes, más un pago único por hacer el sitio, cotizado según su negocio." },
+      },
     ],
     next: ["google-reviews", "website"],
   },
@@ -191,6 +215,10 @@ export const SOLUTIONS: Solution[] = [
     lead: {
       en: "After each visit, the customer gets a text with a link to your Google review page. You never have to remember to ask.",
       es: "Después de cada visita, el cliente recibe un mensaje con el enlace para dejar su reseña en Google. Usted no tiene que acordarse de pedirla.",
+    },
+    answer: {
+      en: "Serma sends an automatic review request after each visit, with a link to the business's Google page. It is for local service businesses in Austin and Central Texas. Included from Local Growth at $249 a month; Foundation can add it for $75 a month.",
+      es: "Serma manda una solicitud de reseña automática después de cada visita, con el enlace a la página de Google del negocio. Es para negocios locales de Austin y el centro de Texas. Viene desde Crecimiento Local, a $249 al mes; en Fundación se puede agregar por $75 al mes.",
     },
     description: {
       en: "Automatic review requests by text after every visit, with a direct link to your Google page. Included from the Local Growth plan.",
@@ -236,6 +264,10 @@ export const SOLUTIONS: Solution[] = [
         q: { en: "Do you write or buy reviews?", es: "¿Ustedes escriben o compran reseñas?" },
         a: { en: "Never. Only your customers write them.", es: "Nunca. Solo sus clientes las escriben." },
       },
+      {
+        q: { en: "What do automatic Google reviews cost?", es: "¿Cuánto cuestan las reseñas automáticas de Google?" },
+        a: { en: "They are included in Local Growth ($249 a month) and Revenue Partner ($399 a month). Foundation can add them for $75 a month.", es: "Vienen en Crecimiento Local ($249 al mes) y en Socio de Ingresos ($399 al mes). En Fundación se pueden agregar por $75 al mes." },
+      },
     ],
     next: ["repeat-client-reminders", "google-maps"],
   },
@@ -248,6 +280,10 @@ export const SOLUTIONS: Solution[] = [
     lead: {
       en: "A friendly text goes out every two weeks, or on the schedule you choose, so customers book their next visit.",
       es: "Un mensaje amable sale cada dos semanas, o con la frecuencia que usted elija, para que sus clientes agenden su próxima visita.",
+    },
+    answer: {
+      en: "Rebook reminders are automatic texts that bring past customers back on a schedule you choose. Serma runs them for local businesses in Austin and Central Texas. Included from Local Growth at $249 a month; Foundation can add them for $75 a month.",
+      es: "Los recordatorios para regresar son mensajes automáticos que traen de vuelta a sus clientes con la frecuencia que usted elija. Serma los maneja para negocios locales de Austin y el centro de Texas. Vienen desde Crecimiento Local, a $249 al mes; en Fundación se pueden agregar por $75 al mes.",
     },
     description: {
       en: "Automatic reminder texts that bring past customers back every two weeks or on your schedule. Included from the Local Growth plan.",
@@ -293,6 +329,10 @@ export const SOLUTIONS: Solution[] = [
         q: { en: "Can I change how often they go out?", es: "¿Puedo cambiar cada cuánto salen?" },
         a: { en: "Yes. Tell us the schedule and we set it.", es: "Sí. Díganos la frecuencia y nosotros la configuramos." },
       },
+      {
+        q: { en: "What do rebook reminders cost?", es: "¿Cuánto cuestan los recordatorios para regresar?" },
+        a: { en: "They are included in Local Growth ($249 a month) and Revenue Partner ($399 a month). Foundation can add them for $75 a month.", es: "Vienen en Crecimiento Local ($249 al mes) y en Socio de Ingresos ($399 al mes). En Fundación se pueden agregar por $75 al mes." },
+      },
     ],
     next: ["slow-day-promos", "qr-loyalty-rewards"],
   },
@@ -305,6 +345,10 @@ export const SOLUTIONS: Solution[] = [
     lead: {
       en: "You approve the offer with one tap. Serma sends it to past customers who said yes to hearing from you.",
       es: "Usted aprueba la oferta con un toque. Serma la manda a los clientes anteriores que aceptaron recibir sus mensajes.",
+    },
+    answer: {
+      en: "Slow-day offers are texts to past customers who agreed to hear from the business, sent only after the owner approves. Serma runs them for local businesses in Austin and Central Texas. Included in Revenue Partner at $399 a month; other plans can add them for $60 a month.",
+      es: "Las ofertas para días flojos son mensajes a clientes anteriores que aceptaron saber de su negocio, y solo salen cuando el dueño las aprueba. Serma las maneja para negocios locales de Austin y el centro de Texas. Vienen en Socio de Ingresos, a $399 al mes; en los otros planes se pueden agregar por $60 al mes.",
     },
     description: {
       en: "Text offers to past customers that fill empty chairs, tables and slots on slow days. Included in the Revenue Partner plan.",
@@ -350,6 +394,10 @@ export const SOLUTIONS: Solution[] = [
         q: { en: "Does anything go out without my approval?", es: "¿Se manda algo sin mi aprobación?" },
         a: { en: "No. You approve each offer first.", es: "No. Usted aprueba cada oferta primero." },
       },
+      {
+        q: { en: "What do slow-day offers cost?", es: "¿Cuánto cuestan las ofertas para días flojos?" },
+        a: { en: "They are included in Revenue Partner at $399 a month. Foundation and Local Growth can add them for $60 a month.", es: "Vienen en Socio de Ingresos, a $399 al mes. En Fundación y Crecimiento Local se pueden agregar por $60 al mes." },
+      },
     ],
     next: ["qr-loyalty-rewards", "repeat-client-reminders"],
   },
@@ -362,6 +410,10 @@ export const SOLUTIONS: Solution[] = [
     lead: {
       en: "Customers scan the code at your counter, collect a punch each visit and earn a reward. Contractors get instant quotes and owner alerts instead.",
       es: "Sus clientes escanean el código en el mostrador, juntan un sello por visita y ganan una recompensa. Los contratistas reciben cotizaciones al instante y alertas al dueño.",
+    },
+    answer: {
+      en: "QR rewards are a punch card on the customer's phone, scanned at the counter, that turns first visits into regulars. Contractors get an instant quote form and owner alerts instead. For local businesses in Austin and Central Texas. Included in Revenue Partner at $399 a month; other plans can add QR rewards for $85 a month.",
+      es: "Las recompensas QR son una tarjeta de sellos en el teléfono del cliente, que se escanea en el mostrador y convierte visitas nuevas en clientes frecuentes. Los contratistas reciben un formulario de cotización y alertas al dueño. Para negocios locales de Austin y el centro de Texas. Vienen en Socio de Ingresos, a $399 al mes; en los otros planes se pueden agregar por $85 al mes.",
     },
     description: {
       en: "A QR punch card at your counter that turns first-time visitors into regulars, or instant quotes and owner alerts for contractors. Included in Revenue Partner.",
@@ -407,6 +459,10 @@ export const SOLUTIONS: Solution[] = [
       {
         q: { en: "Can I choose the reward?", es: "¿Puedo elegir la recompensa?" },
         a: { en: "Yes. You set the reward and how many visits it takes.", es: "Sí. Usted define la recompensa y cuántas visitas se necesitan." },
+      },
+      {
+        q: { en: "What do QR rewards cost?", es: "¿Cuánto cuestan las recompensas QR?" },
+        a: { en: "They are included in Revenue Partner at $399 a month. Foundation and Local Growth can add them for $85 a month.", es: "Vienen en Socio de Ingresos, a $399 al mes. En Fundación y Crecimiento Local se pueden agregar por $85 al mes." },
       },
     ],
     next: ["repeat-client-reminders", "slow-day-promos"],

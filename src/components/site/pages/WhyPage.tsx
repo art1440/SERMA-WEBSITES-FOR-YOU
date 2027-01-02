@@ -5,11 +5,20 @@ import type { Locale } from "@/i18n/types";
 import { to } from "@/lib/site/routes";
 import { CtaBand } from "../CtaBand";
 import { Compare } from "../home/Compare";
+import { JsonLd } from "../JsonLd";
+import { NAV } from "@/content/site/common";
+import { breadcrumbList } from "@/lib/site/jsonld";
 import { PageHead } from "./parts";
 
 export function WhyPage({ locale }: { locale: Locale }) {
   return (
     <>
+      <JsonLd
+        data={breadcrumbList(locale, [
+          { name: locale === "es" ? "Inicio" : "Home", path: "/" },
+          { name: NAV.why.label[locale], path: "/why-serma" },
+        ])}
+      />
       <PageHead title={P.title[locale]} lead={P.lead[locale]} />
       <section className="wrap sec-b">
         <ul className="reasons">

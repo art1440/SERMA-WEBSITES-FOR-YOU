@@ -133,22 +133,8 @@
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "no-store"
 
-# Demo, loyalty card, staff dashboard, and Rewards legal pages stay out of search.
-[[headers]]
-  for = "/demo"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
-[[headers]]
-  for = "/demo/"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
-[[headers]]
-  for = "/demo.html"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
+# Loyalty card, staff dashboard, and Rewards legal pages stay out of search.
+# /demo is a public walkthrough and is listed in the sitemap.
 [[headers]]
   for = "/loyalty/*"
   [headers.values]

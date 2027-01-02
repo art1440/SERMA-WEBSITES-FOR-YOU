@@ -58,6 +58,8 @@ export type Solution = {
   line: L10n;
   title: L10n;
   lead: L10n;
+  /** Direct answer: what it is, who it is for, what it costs. */
+  answer: L10n;
   description: L10n;
   scene: PhoneScene;
   steps: { title: L10n; body: L10n }[];
@@ -76,6 +78,8 @@ export type Industry = {
   line: L10n;
   title: L10n;
   lead: L10n;
+  /** Direct answer: what Serma does for this trade, and what it costs. */
+  answer: L10n;
   description: L10n;
   picture: Picture;
   /** Where this trade loses customers, and the system that covers it. */
@@ -88,4 +92,5 @@ export type Industry = {
   demo?: string;
   /** Value for the form's industry list (label.en in data/niches). */
   niche: string;
+  faq: Faq[];
 };

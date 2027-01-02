@@ -13,6 +13,7 @@ Bilingual (English and Spanish) company site for Serma. The live site is [sermaw
 | `/work/<example>/` | Eight example sites (noindex) |
 | `/admin/` | Private lead dashboard (noindex) |
 | `/demo` | The interactive demo (`?lang=es` and `?industry=` work as before) |
+| `/llms.txt`, `/llms-full.txt` | Plain-language summary for AI answer engines |
 
 **Where things live**
 
@@ -112,7 +113,7 @@ Eight fictional client websites live under `/work/<example>/`, shown on `/work/`
 | `/work/salon/` | Maison Lumière | Choosing a shade floods the page and recolours the hair |
 | `/work/beauty/` | Velvet Room | A curtain opens onto the treatment room |
 
-Every demo is `noindex, nofollow` and is left out of `sitemap.xml`; `robots.txt` is unchanged. `?lang=es` opens a demo in Spanish.
+Every example site under `/work/<example>/` is `noindex, nofollow` and is left out of `sitemap.xml`. `/work/` and `/demo` are in the sitemap. `?lang=es` opens a demo in Spanish. Search and AI crawlers are named in `robots.txt`.
 
 **How they are built**
 
@@ -152,11 +153,11 @@ Image provenance: see [Media provenance](#media-provenance) below.
 npm run verify:work <check...>
 ```
 
-Main site: `site-pages` (every page in both languages at 1280 and 360 px: language, one h1, canonical, titles, no sideways scroll), `site-axe` (every page scrolled to the end, no rule disabled), `site-still` (reduced motion and no JavaScript), `site-links`, `site-old-links`, `site-menu`, `site-form`, `site-language`, `sitemap-clean`. Example sites: `demo:<id>` for the eight, `shell-lang`, `shell-booking`, `shell-booking-fresh` (a closed booking leaves nothing behind), `shell-capture`, `shell-noindex`. Full run:
+Main site: `site-pages` (every page in both languages at 1280 and 360 px: language, one h1, canonical, titles, no sideways scroll), `site-axe` (every page scrolled to the end, no rule disabled), `site-still` (reduced motion and no JavaScript), `site-links`, `site-old-links`, `site-menu`, `site-form`, `site-language`, `sitemap-clean`, `robots-llms`, `jsonld-pages`. Example sites: `demo:<id>` for the eight, `shell-lang`, `shell-booking`, `shell-booking-fresh` (a closed booking leaves nothing behind), `shell-capture`, `shell-noindex`. Full run:
 
 ```bash
 npm run lint && npm run typecheck && npm run build && npm run verify:work site-pages site-axe site-still site-links \
-  site-old-links site-menu site-form site-language sitemap-clean shell-lang shell-booking shell-booking-fresh shell-capture shell-noindex \
+  site-old-links site-menu site-form site-language sitemap-clean robots-llms jsonld-pages shell-lang shell-booking shell-booking-fresh shell-capture shell-noindex \
   demo:barbershop demo:foodtruck demo:auto demo:restaurant demo:contractor demo:service demo:salon demo:beauty
 ```
 

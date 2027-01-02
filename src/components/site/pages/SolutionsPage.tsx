@@ -5,11 +5,20 @@ import type { Locale } from "@/i18n/types";
 import { to } from "@/lib/site/routes";
 import { CtaBand } from "../CtaBand";
 import { SystemIcon } from "../icons";
+import { JsonLd } from "../JsonLd";
+import { NAV } from "@/content/site/common";
+import { breadcrumbList } from "@/lib/site/jsonld";
 import { PageHead, planNote } from "./parts";
 
 export function SolutionsPage({ locale }: { locale: Locale }) {
   return (
     <>
+      <JsonLd
+        data={breadcrumbList(locale, [
+          { name: locale === "es" ? "Inicio" : "Home", path: "/" },
+          { name: NAV.solutions.label[locale], path: "/solutions" },
+        ])}
+      />
       <PageHead title={P.title[locale]} lead={P.lead[locale]} />
       <section className="wrap sys-sec">
         <ol className="sys">

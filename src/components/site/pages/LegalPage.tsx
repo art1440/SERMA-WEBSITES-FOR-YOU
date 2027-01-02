@@ -4,6 +4,8 @@ import { LEGAL_UI as U } from "@/content/site/pages";
 import { PLAN, usd } from "@/data/pricing";
 import { legalDocs, type LegalSlug } from "@/i18n/legal";
 import { fill, type Locale } from "@/i18n/types";
+import { JsonLd } from "../JsonLd";
+import { breadcrumbList } from "@/lib/site/jsonld";
 
 /**
  * Sections marked `draft` show a "needs review" notice on Netlify preview and branch deploys (and
@@ -37,6 +39,12 @@ export function LegalPage({ slug, locale }: { slug: LegalSlug; locale: Locale })
 
   return (
     <article className="wrap legal">
+      <JsonLd
+        data={breadcrumbList(locale, [
+          { name: locale === "es" ? "Inicio" : "Home", path: "/" },
+          { name: doc.title, path: `/${slug}` },
+        ])}
+      />
       <header>
         <h1 className="d2">{doc.title}</h1>
         <p className="small muted">{`${U.updated[locale]}: ${updated}`}</p>

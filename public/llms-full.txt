@@ -1,0 +1,77 @@
+# Serma Web Design — full summary
+
+Serma, also called SermaWebDesign, is a founder-run company that builds websites and runs customer systems for local service businesses. The public site is https://sermawebdesign.com. English pages are at the root. Spanish pages are under /es/.
+
+## Who runs it
+
+Sergio Zuñiga and Armando Pineda are the co-founders and owners. The people who decide how a client's site and systems work are the owners of the company.
+
+## Service area and languages
+
+Serma serves local businesses in Austin and Central Texas. Work with owners is in English or Spanish. Local Growth and Revenue Partner include the client website in both languages. Foundation is in English, and bilingual customer inquiries can be added.
+
+No street address is published on the website.
+
+## Contact
+
+- Phone and text: (512) 774-0374
+- Email: serma.support@gmail.com
+- Form: https://sermawebdesign.com/contact/
+- Reply time stated on the site: within one business day
+- Free preview: the owner sees a finished homepage or site before paying. If they do not love it, they owe nothing.
+
+## What Serma does
+
+Serma's offer is seven systems that run together:
+
+1. Website — a finished site with prices, photos and a call button, written and hosted by Serma. https://sermawebdesign.com/solutions/website/
+2. Google, Maps and AI search — Google Business Profile setup or cleanup, and matching local details. https://sermawebdesign.com/solutions/google-maps/
+3. Missed-call text-back — an automatic text when a call is missed. https://sermawebdesign.com/solutions/missed-call-text-back/
+4. 5-star Google reviews — a review request after each visit, sent to every customer, not only the happy ones. Serma does not write or buy reviews. https://sermawebdesign.com/solutions/google-reviews/
+5. Rebook reminders — texts on a schedule the owner chooses. https://sermawebdesign.com/solutions/repeat-client-reminders/
+6. Slow-day offers — texts to past customers who opted in, sent only after the owner approves. https://sermawebdesign.com/solutions/slow-day-promos/
+7. QR rewards — a digital punch card, or for contractors an instant quote form and owner alert. https://sermawebdesign.com/solutions/qr-loyalty-rewards/
+
+## Who it serves
+
+Barbershops and salons, restaurants and food trucks, contractors and construction, home services, auto shops, coffee shops and bakeries. Other local service businesses can ask for a preview.
+
+- https://sermawebdesign.com/who-we-serve/barbershops-salons/
+- https://sermawebdesign.com/who-we-serve/restaurants-food-trucks/
+- https://sermawebdesign.com/who-we-serve/contractors-construction/
+- https://sermawebdesign.com/who-we-serve/home-services/
+- https://sermawebdesign.com/who-we-serve/auto-shops/
+- https://sermawebdesign.com/who-we-serve/coffee-shops-bakeries/
+
+## Pricing, as shown on the site
+
+Source: https://sermawebdesign.com/pricing/
+
+- Foundation: $149 a month
+- Local Growth: $249 a month
+- Revenue Partner: $399 a month
+- First month of the full Revenue Partner plan: $149, then $399 a month
+- One-time build fee: quoted for the business; not published as a fixed number
+- Plan length: 12 months standard; month to month is $20 more a month; 24 months is $10 less a month
+- Add-on examples when not included in the plan: rebook reminders $75/mo, 5-star Google reviews $75/mo, QR rewards $85/mo, missed-call text-back $75/mo, slow-day offers $60/mo
+- One-time extras: logo refresh $249, photo shoot $399
+
+The site does not promise a Google ranking or a specific number of new customers.
+
+## How a job starts
+
+1. The owner calls, texts or sends the form.
+2. A 15-minute conversation about the business.
+3. Serma builds the site and shows it finished.
+4. The owner decides. Payment starts only after approval.
+5. The site is ready to review within 7 days of the intro call, once details and photos are in, or the first month is free.
+
+## Examples
+
+Eight fictional example sites are at https://sermawebdesign.com/work/. They are labeled as examples. A live walkthrough of five follow-up services is at https://sermawebdesign.com/demo
+
+## What this file does not claim
+
+No review scores, client counts, awards or street address are stated here, because they are not published on the site.
+
+TODO(owner): add public profile URLs when Google Business Profile, Bing Places, Apple Business Connect, LinkedIn, Facebook, Instagram, Yelp and BBB listings exist.

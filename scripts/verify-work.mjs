@@ -670,6 +670,42 @@ const CHECKS = {
     const xml = await r.text();
     if (!xml.includes("<urlset")) throw new Error("/sitemap.xml is not a urlset");
     if (/\/work\/[a-z]/.test(xml)) throw new Error("/sitemap.xml lists an example site");
+    if (!xml.includes("/work/") && !xml.includes("/work</loc>")) throw new Error("/sitemap.xml is missing /work/");
+    if (!xml.includes("/demo")) throw new Error("/sitemap.xml is missing /demo");
+    if (!xml.includes("hreflang=\"x-default\"") && !xml.includes("x-default")) throw new Error("/sitemap.xml is missing x-default");
+  },
+  "robots-llms": async ({ base }) => {
+    const robots = await fetch(`${base}/robots.txt`);
+    if (robots.status !== 200) throw new Error(`/robots.txt returned ${robots.status}`);
+    const txt = await robots.text();
+    for (const bot of ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Google-Extended", "Applebot-Extended"]) {
+      if (!txt.includes(bot)) throw new Error(`/robots.txt does not name ${bot}`);
+    }
+    if (!txt.toLowerCase().includes("sitemap:")) throw new Error("/robots.txt does not point to the sitemap");
+    for (const path of ["/llms.txt", "/llms-full.txt"]) {
+      const r = await fetch(`${base}${path}`);
+      if (r.status !== 200) throw new Error(`${path} returned ${r.status}`);
+      const body = await r.text();
+      if (!body.includes("Serma") || !body.includes("$149")) throw new Error(`${path} is missing core facts`);
+    }
+  },
+  "jsonld-pages": async ({ browser, base }) => {
+    const paths = ["/", "/es/", "/solutions/website/", "/es/who-we-serve/barbershops-salons/", "/pricing/", "/about/"];
+    for (const path of paths) {
+      const { page } = await openPage(browser, base + path);
+      const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+      if (!blocks.length) throw new Error(`${path}: no JSON-LD`);
+      const parsed = blocks.map((b) => JSON.parse(b));
+      const flat = JSON.stringify(parsed);
+      if (/aggregateRating|reviewCount|"@type":"Review"/.test(flat)) throw new Error(`${path}: JSON-LD has ratings or reviews`);
+      if (!flat.includes("ProfessionalService") && !flat.includes("Organization")) throw new Error(`${path}: missing Organization/ProfessionalService`);
+      if (path !== "/" && path !== "/es/" && !flat.includes("BreadcrumbList")) throw new Error(`${path}: missing BreadcrumbList`);
+      if ((path.includes("solutions/website") || path.includes("barbershops") || path === "/" || path === "/pricing/") && !flat.includes("FAQPage"))
+        throw new Error(`${path}: missing FAQPage`);
+      if (path.includes("solutions/website") && !flat.includes('"Service"') && !flat.includes('"@type":"Service"'))
+        throw new Error(`${path}: missing Service`);
+      await page.context().close();
+    }
   },
   ...Object.fromEntries(Object.keys(USE).map((id) => [`demo:${id}`, (ctx) => fullDemo(ctx, id)])),
   // ---- DemoShell checks ----

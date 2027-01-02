@@ -1,15 +1,18 @@
 import Link from "next/link";
-import { UI } from "@/content/site/common";
+import { NAV, UI } from "@/content/site/common";
 import { industry } from "@/content/site/industries";
 import { INDUSTRY_PAGE as P } from "@/content/site/pages";
 import { solution } from "@/content/site/solutions";
 import type { DemoId } from "@/data/demos";
 import type { Locale } from "@/i18n/types";
 import { asset } from "@/lib/asset";
+import { breadcrumbList } from "@/lib/site/jsonld";
 import { demoHref, to } from "@/lib/site/routes";
 import { CtaBand } from "../CtaBand";
+import { Faq } from "../Faq";
 import { WorkCard } from "../home/Work";
 import { SystemIcon } from "../icons";
+import { JsonLd } from "../JsonLd";
 import { PhoneFrame, PhoneThread } from "../Phone";
 import { Picture } from "../Picture";
 
@@ -17,6 +20,13 @@ export function IndustryPage({ slug, locale }: { slug: string; locale: Locale })
   const n = industry(slug);
   return (
     <>
+      <JsonLd
+        data={breadcrumbList(locale, [
+          { name: locale === "es" ? "Inicio" : "Home", path: "/" },
+          { name: NAV.serve.label[locale], path: "/who-we-serve" },
+          { name: n.name[locale], path: `/who-we-serve/${n.slug}` },
+        ])}
+      />
       <section className="ind on-ink">
         <Picture pic={n.picture} locale={locale} sizes="100vw" eager className="ind-pic" />
         <div className="wrap ind-in">
@@ -36,6 +46,12 @@ export function IndustryPage({ slug, locale }: { slug: string; locale: Locale })
               </a>
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className="sec-b">
+        <div className="wrap">
+          <p className="lead">{n.answer[locale]}</p>
         </div>
       </section>
 
@@ -96,6 +112,11 @@ export function IndustryPage({ slug, locale }: { slug: string; locale: Locale })
           </div>
         </section>
       ) : null}
+      <section className="sec sec-panel">
+        <div className="wrap">
+          <Faq items={n.faq} locale={locale} />
+        </div>
+      </section>
       <CtaBand locale={locale} query={`?trade=${n.slug}`} />
     </>
   );
