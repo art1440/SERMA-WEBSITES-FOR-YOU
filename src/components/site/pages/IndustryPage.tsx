@@ -36,7 +36,7 @@ export function IndustryPage({ slug, locale }: { slug: string; locale: Locale })
             </span>
           </h1>
           <div className="ph-side">
-            <p className="lead">{n.lead[locale]}</p>
+            <p className="lead">{n.answer[locale]}</p>
             <p className="row">
               <Link href={to(locale, `/contact?trade=${n.slug}`)} className="btn btn-solid btn-lg">
                 {UI.preview[locale]}
@@ -46,12 +46,6 @@ export function IndustryPage({ slug, locale }: { slug: string; locale: Locale })
               </a>
             </p>
           </div>
-        </div>
-      </section>
-
-      <section className="sec-b">
-        <div className="wrap">
-          <p className="lead">{n.answer[locale]}</p>
         </div>
       </section>
 

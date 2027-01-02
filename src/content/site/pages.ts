@@ -139,8 +139,8 @@ export const PRICING_PAGE = {
 export const ABOUT_PAGE = {
   metaTitle: { en: "About Serma: who we are and how we work", es: "Sobre Serma: quiénes somos y cómo trabajamos" },
   metaDescription: {
-    en: "Serma is a founder-run company in Austin that builds websites and runs customer systems for local service businesses, in English and Spanish.",
-    es: "Serma es una empresa de Austin dirigida por sus fundadores. Crea sitios web y maneja sistemas para negocios locales, en español y en inglés.",
+    en: "Serma is a founder-run company serving Austin and Central Texas. We build websites and run customer systems in English and Spanish.",
+    es: "Serma es una empresa dirigida por sus fundadores que atiende Austin y el centro de Texas, en español y en inglés.",
   },
   title: { en: "Big chains have a marketing department. You have Serma.", es: "Las cadenas grandes tienen un departamento de mercadotecnia. Usted tiene a Serma." },
   belief: {

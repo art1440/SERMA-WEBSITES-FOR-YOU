@@ -13,8 +13,8 @@ export const INDUSTRIES: Industry[] = [
       es: "El teléfono suena a mitad de un corte. Serma responde por mensaje, pide la reseña y trae de vuelta a sus clientes cada dos semanas.",
     },
     answer: {
-      en: "Serma builds websites and runs follow-up for barbershops, hair salons and nail studios in Austin and Central Texas: missed-call texts, review requests and rebook reminders. Plans start at $149 a month, plus a one-time build fee quoted for your business. You see the finished site before you pay.",
-      es: "Serma hace sitios web y el seguimiento para barberías, salones y estudios de uñas en Austin y el centro de Texas: mensajes por llamada perdida, solicitud de reseñas y recordatorios para regresar. Los planes empiezan en $149 al mes, más un pago único por hacer el sitio, cotizado según su negocio. Usted ve el sitio terminado antes de pagar.",
+      en: "Serma builds websites and follow-up for barbershops and salons in Austin and Central Texas. Plans start at $149 a month, plus a one-time build fee quoted for your shop. You see the site before you pay.",
+      es: "Serma hace sitios y seguimiento para barberías y salones en Austin y el centro de Texas. Los planes empiezan en $149 al mes, más un pago único cotizado según su negocio. Usted ve el sitio antes de pagar.",
     },
     description: {
       en: "Website, missed-call texts, reviews and rebook reminders for barbershops, hair salons and nail studios. See your site before you pay.",
@@ -78,8 +78,8 @@ export const INDUSTRIES: Industry[] = [
       es: "Con las dos manos en la plancha, una llamada perdida es un pedido perdido. Serma responde por mensaje y luego les da razones para volver.",
     },
     answer: {
-      en: "Serma builds websites and runs follow-up for restaurants and food trucks in Austin and Central Texas: missed-call texts, QR rewards and slow-day offers. Plans start at $149 a month, plus a one-time build fee quoted for your business. You see the finished site before you pay.",
-      es: "Serma hace sitios web y el seguimiento para restaurantes y food trucks en Austin y el centro de Texas: mensajes por llamada perdida, recompensas QR y ofertas para días flojos. Los planes empiezan en $149 al mes, más un pago único por hacer el sitio, cotizado según su negocio. Usted ve el sitio terminado antes de pagar.",
+      en: "Serma builds websites and follow-up for restaurants and food trucks in Austin and Central Texas. Plans start at $149 a month, plus a one-time build fee quoted for your business. You see the site before you pay.",
+      es: "Serma hace sitios y seguimiento para restaurantes y food trucks en Austin y el centro de Texas. Los planes empiezan en $149 al mes, más un pago único cotizado según su negocio. Usted ve el sitio antes de pagar.",
     },
     description: {
       en: "Website, missed-call texts, QR rewards and slow-day offers for restaurants, taco trucks and food trailers. See your site before you pay.",
@@ -143,8 +143,8 @@ export const INDUSTRIES: Industry[] = [
       es: "El dueño de casa suele llamar a más de un contratista. El que responde primero lleva ventaja. Serma responde por usted mientras está en la obra.",
     },
     answer: {
-      en: "Serma builds websites and runs follow-up for contractors and construction businesses in Austin and Central Texas: missed-call texts, quote requests and estimate follow-up. Plans start at $149 a month, plus a one-time build fee quoted for your business. You see the finished site before you pay.",
-      es: "Serma hace sitios web y el seguimiento para contratistas y negocios de construcción en Austin y el centro de Texas: mensajes por llamada perdida, solicitudes de cotización y seguimiento de presupuestos. Los planes empiezan en $149 al mes, más un pago único por hacer el sitio, cotizado según su negocio. Usted ve el sitio terminado antes de pagar.",
+      en: "Serma builds websites and follow-up for contractors in Austin and Central Texas. Plans start at $149 a month, plus a one-time build fee quoted for your business. You see the site before you pay.",
+      es: "Serma hace sitios y seguimiento para contratistas en Austin y el centro de Texas. Los planes empiezan en $149 al mes, más un pago único cotizado según su negocio. Usted ve el sitio antes de pagar.",
     },
     description: {
       en: "Website, instant quote requests, owner alerts and missed-call texts for contractors, remodelers and builders. See your site before you pay.",
@@ -208,8 +208,8 @@ export const INDUSTRIES: Industry[] = [
       es: "Para limpieza, jardinería y reparaciones. Serma ayuda a que los vecinos lo encuentren, pide la reseña y les recuerda cuándo toca de nuevo.",
     },
     answer: {
-      en: "Serma builds websites and runs follow-up for home-service businesses in Austin and Central Texas, including cleaners, landscapers and home repair: Google Maps, reviews and reminders. Plans start at $149 a month, plus a one-time build fee quoted for your business.",
-      es: "Serma hace sitios web y el seguimiento para servicios del hogar en Austin y el centro de Texas, como limpieza, jardinería y reparaciones: Google Maps, reseñas y recordatorios. Los planes empiezan en $149 al mes, más un pago único por hacer el sitio, cotizado según su negocio.",
+      en: "Serma builds websites and follow-up for home-service businesses in Austin and Central Texas. Plans start at $149 a month, plus a one-time build fee quoted for your business.",
+      es: "Serma hace sitios y seguimiento para servicios del hogar en Austin y el centro de Texas. Los planes empiezan en $149 al mes, más un pago único cotizado según su negocio.",
     },
     description: {
       en: "Website, Google Maps, reviews and reminders for cleaning companies, landscapers and home repair. See your site before you pay.",
@@ -271,8 +271,8 @@ export const INDUSTRIES: Industry[] = [
       es: "Usted está bajo un cofre cuando suena el teléfono. Serma le escribe al conductor y, cuando usted termina, el problema ya está anotado.",
     },
     answer: {
-      en: "Serma builds websites and runs follow-up for independent auto shops in Austin and Central Texas: Google Maps, missed-call texts and service reminders. Plans start at $149 a month, plus a one-time build fee quoted for your business.",
-      es: "Serma hace sitios web y el seguimiento para talleres mecánicos independientes en Austin y el centro de Texas: Google Maps, mensajes por llamada perdida y recordatorios de servicio. Los planes empiezan en $149 al mes, más un pago único por hacer el sitio, cotizado según su negocio.",
+      en: "Serma builds websites and follow-up for auto shops in Austin and Central Texas. Plans start at $149 a month, plus a one-time build fee quoted for your shop.",
+      es: "Serma hace sitios y seguimiento para talleres en Austin y el centro de Texas. Los planes empiezan en $149 al mes, más un pago único cotizado según su negocio.",
     },
     description: {
       en: "Website, Google Maps, missed-call texts and service reminders for independent auto repair shops. See your site before you pay.",
@@ -335,8 +335,8 @@ export const INDUSTRIES: Industry[] = [
       es: "El séptimo café va por la casa y los primeros seis se venden en su mostrador. Serma maneja la tarjeta, las reseñas y las ofertas de la tarde.",
     },
     answer: {
-      en: "Serma builds websites and runs follow-up for coffee shops and bakeries in Austin and Central Texas: QR punch cards, reviews and slow-afternoon offers. Plans start at $149 a month, plus a one-time build fee quoted for your business.",
-      es: "Serma hace sitios web y el seguimiento para cafeterías y panaderías en Austin y el centro de Texas: tarjeta de sellos QR, reseñas y ofertas para tardes flojas. Los planes empiezan en $149 al mes, más un pago único por hacer el sitio, cotizado según su negocio.",
+      en: "Serma builds websites and follow-up for coffee shops and bakeries in Austin and Central Texas. Plans start at $149 a month, plus a one-time build fee quoted for your business.",
+      es: "Serma hace sitios y seguimiento para cafeterías y panaderías en Austin y el centro de Texas. Los planes empiezan en $149 al mes, más un pago único cotizado según su negocio.",
     },
     description: {
       en: "Website, QR punch cards, reviews and slow-afternoon offers for coffee shops and bakeries. See your site before you pay.",
