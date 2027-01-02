@@ -25,11 +25,6 @@ export const SAME_AS: string[] = [
   // TODO(owner): BBB profile
 ];
 
-const areaServed = [
-  { "@type": "City", name: "Austin", containedInPlace: { "@type": "State", name: "Texas" } },
-  { "@type": "AdministrativeArea", name: "Central Texas" },
-];
-
 const founders = ABOUT_PAGE.founders.people.map((p) => ({
   "@type": "Person" as const,
   name: p.name,
@@ -46,7 +41,6 @@ export function organizationGraph(locale: Locale) {
     email: siteConfig.contactEmail,
     ...(siteConfig.contactPhone ? { telephone: siteConfig.contactPhone.e164 } : {}),
     founder: founders,
-    areaServed,
     availableLanguage: ["en", "es"],
     ...(SAME_AS.length ? { sameAs: SAME_AS } : {}),
   };
@@ -103,7 +97,6 @@ export function serviceJsonLd(
     description: opts.description,
     url: abs(to(locale, opts.path)),
     provider: { "@id": ORG_ID },
-    areaServed,
     availableLanguage: ["en", "es"],
     offers: {
       "@type": "Offer",

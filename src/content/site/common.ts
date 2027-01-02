@@ -74,8 +74,8 @@ export const FOOTER = {
   disclaimer: { en: "Disclaimer", es: "Aviso legal" },
   rights: { en: "All rights reserved.", es: "Todos los derechos reservados." },
   note: {
-    en: "Serma serves local businesses in Austin and Central Texas, in English and Spanish. Example businesses and conversations on this site are fictional and show the kind of work we do. Prices are in US dollars. This website sets no cookies and runs no trackers.",
-    es: "Serma atiende negocios locales en Austin y el centro de Texas, en español y en inglés. Los negocios y las conversaciones de ejemplo en este sitio son ficticios y muestran el tipo de trabajo que hacemos. Precios en dólares. Este sitio no usa cookies ni rastreadores.",
+    en: "Example businesses and conversations on this site are fictional and show the kind of work we do. Prices are in US dollars. This website sets no cookies and runs no trackers.",
+    es: "Los negocios y las conversaciones de ejemplo en este sitio son ficticios y muestran el tipo de trabajo que hacemos. Precios en dólares. Este sitio no usa cookies ni rastreadores.",
   },
 };
 

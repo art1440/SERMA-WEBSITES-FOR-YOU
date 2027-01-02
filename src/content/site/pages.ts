@@ -139,8 +139,8 @@ export const PRICING_PAGE = {
 export const ABOUT_PAGE = {
   metaTitle: { en: "About Serma: who we are and how we work", es: "Sobre Serma: quiénes somos y cómo trabajamos" },
   metaDescription: {
-    en: "Serma is a founder-run company serving Austin and Central Texas. We build websites and run customer systems in English and Spanish.",
-    es: "Serma es una empresa dirigida por sus fundadores que atiende Austin y el centro de Texas, en español y en inglés.",
+    en: "Serma is a founder-run company that builds websites and runs customer systems for local service businesses, in English and Spanish.",
+    es: "Serma es una empresa dirigida por sus fundadores que crea sitios web y maneja sistemas para negocios locales, en español y en inglés.",
   },
   title: { en: "Big chains have a marketing department. You have Serma.", es: "Las cadenas grandes tienen un departamento de mercadotecnia. Usted tiene a Serma." },
   belief: {
@@ -191,8 +191,8 @@ export const ABOUT_PAGE = {
 export const CONTACT_PAGE = {
   metaTitle: { en: "Contact Serma and request a free preview", es: "Contacte a Serma y pida su vista previa gratis" },
   metaDescription: {
-    en: "Tell us about your business in Austin or Central Texas. Call, text or send the form. We reply within one business day.",
-    es: "Cuéntenos de su negocio en Austin o el centro de Texas. Llame, escriba o mande el formulario. Respondemos en un día hábil.",
+    en: "Tell us about your business and we'll build you a finished preview. Call, text or send the form. We reply within one business day.",
+    es: "Cuéntenos de su negocio y le hacemos una vista previa terminada. Llame, escriba o mande el formulario. Respondemos en un día hábil.",
   },
   title: { en: "Tell us about your business.", es: "Cuéntenos de su negocio." },
   lead: { en: "The form takes a minute. We reply within one business day.", es: "El formulario toma un minuto. Respondemos en un día hábil." },

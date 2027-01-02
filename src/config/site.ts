@@ -3,11 +3,6 @@
  */
 export const siteConfig = {
   name: "SermaWebDesign",
-  /** Public service area. No street address is published. */
-  serviceArea: {
-    en: "Austin and Central Texas",
-    es: "Austin y el centro de Texas",
-  },
   /** Registered legal name of the business (e.g. "SermaWebDesign LLC"). */
   legalEntity: "SermaWebDesign",
   /**

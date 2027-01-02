@@ -20,7 +20,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
       />
       <PageHead
         title={P.title[locale]}
-        lead={`${P.lead[locale]} ${locale === "es" ? `Atendemos negocios en ${siteConfig.serviceArea.es}.` : `We serve businesses in ${siteConfig.serviceArea.en}.`}`}
+        lead={P.lead[locale]}
       />
       <section className="wrap contact" id="enquire">
         <div className="contact-form">

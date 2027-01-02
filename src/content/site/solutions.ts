@@ -16,8 +16,8 @@ export const SOLUTIONS: Solution[] = [
       es: "Lo diseñamos, lo escribimos y lo mantenemos al día. Usted ve el sitio terminado antes de pagar.",
     },
     answer: {
-      en: "Serma builds a finished website for local service businesses in Austin and Central Texas, including barbershops, restaurants, food trucks and contractors. It is included in every plan, from $149 a month, plus a one-time build fee quoted for your business. You see the site before you pay.",
-      es: "Serma hace un sitio web terminado para negocios locales de Austin y el centro de Texas, como barberías, restaurantes, food trucks y contratistas. Viene en todos los planes, desde $149 al mes, más un pago único por hacerlo, cotizado según su negocio. Usted ve el sitio antes de pagar.",
+      en: "Serma builds a finished website for local service businesses, including barbershops, restaurants, food trucks and contractors. It is included in every plan, from $149 a month, plus a one-time build fee quoted for your business. You see the site before you pay.",
+      es: "Serma hace un sitio web terminado para negocios locales, como barberías, restaurantes, food trucks y contratistas. Viene en todos los planes, desde $149 al mes, más un pago único por hacerlo, cotizado según su negocio. Usted ve el sitio antes de pagar.",
     },
     description: {
       en: "A finished website for your local business, written, hosted and updated by Serma. See it before you pay. Included in every plan.",
@@ -86,8 +86,8 @@ export const SOLUTIONS: Solution[] = [
       es: "Preparamos su perfil de Google y los datos locales que leen Google, Maps y las búsquedas con IA, para que los clientes cercanos lo encuentren.",
     },
     answer: {
-      en: "Serma sets up and looks after Google Business Profile, Maps and local search for businesses in Austin and Central Texas. This work is included in every plan, from $149 a month, plus a one-time build fee quoted for your business.",
-      es: "Serma configura y atiende el perfil de Google, Maps y la búsqueda local para negocios de Austin y el centro de Texas. Este trabajo viene en todos los planes, desde $149 al mes, más un pago único por hacer el sitio, cotizado según su negocio.",
+      en: "Serma sets up and looks after Google Business Profile, Maps and local search for businesses. This work is included in every plan, from $149 a month, plus a one-time build fee quoted for your business.",
+      es: "Serma configura y atiende el perfil de Google, Maps y la búsqueda local para negocios. Este trabajo viene en todos los planes, desde $149 al mes, más un pago único por hacer el sitio, cotizado según su negocio.",
     },
     description: {
       en: "Google Business Profile, Maps and local search set up and looked after for your business. Included in every plan.",
@@ -151,8 +151,8 @@ export const SOLUTIONS: Solution[] = [
       es: "Cuando usted no puede contestar, la persona recibe un mensaje en segundos y agenda con usted en vez de llamar a otro negocio.",
     },
     answer: {
-      en: "Missed-call text-back sends an automatic text when a local business cannot answer the phone. Serma sets it up for shops in Austin and Central Texas. It is included in every plan, from $149 a month.",
-      es: "El mensaje por llamada perdida le escribe solo a quien llamó cuando un negocio local no puede contestar. Serma lo deja listo para negocios de Austin y el centro de Texas. Viene en todos los planes, desde $149 al mes.",
+      en: "Missed-call text-back sends an automatic text when a local business cannot answer the phone. Serma sets it up for shops. It is included in every plan, from $149 a month.",
+      es: "El mensaje por llamada perdida le escribe solo a quien llamó cuando un negocio local no puede contestar. Serma lo deja listo para negocios. Viene en todos los planes, desde $149 al mes.",
     },
     description: {
       en: "Callers you miss get a text back in seconds, automatically, so they book with you. Included in every Serma plan.",
@@ -217,8 +217,8 @@ export const SOLUTIONS: Solution[] = [
       es: "Después de cada visita, el cliente recibe un mensaje con el enlace para dejar su reseña en Google. Usted no tiene que acordarse de pedirla.",
     },
     answer: {
-      en: "Serma sends an automatic review request after each visit, with a link to the business's Google page. It is for local service businesses in Austin and Central Texas. Included from Local Growth at $249 a month; Foundation can add it for $75 a month.",
-      es: "Serma manda una solicitud de reseña automática después de cada visita, con el enlace a la página de Google del negocio. Es para negocios locales de Austin y el centro de Texas. Viene desde Crecimiento Local, a $249 al mes; en Fundación se puede agregar por $75 al mes.",
+      en: "Serma sends an automatic review request after each visit, with a link to the business's Google page. It is for local service businesses. Included from Local Growth at $249 a month; Foundation can add it for $75 a month.",
+      es: "Serma manda una solicitud de reseña automática después de cada visita, con el enlace a la página de Google del negocio. Es para negocios locales. Viene desde Crecimiento Local, a $249 al mes; en Fundación se puede agregar por $75 al mes.",
     },
     description: {
       en: "Automatic review requests by text after every visit, with a direct link to your Google page. Included from the Local Growth plan.",
@@ -282,8 +282,8 @@ export const SOLUTIONS: Solution[] = [
       es: "Un mensaje amable sale cada dos semanas, o con la frecuencia que usted elija, para que sus clientes agenden su próxima visita.",
     },
     answer: {
-      en: "Rebook reminders are automatic texts that bring past customers back on a schedule you choose. Serma runs them for local businesses in Austin and Central Texas. Included from Local Growth at $249 a month; Foundation can add them for $75 a month.",
-      es: "Los recordatorios para regresar son mensajes automáticos que traen de vuelta a sus clientes con la frecuencia que usted elija. Serma los maneja para negocios locales de Austin y el centro de Texas. Vienen desde Crecimiento Local, a $249 al mes; en Fundación se pueden agregar por $75 al mes.",
+      en: "Rebook reminders are automatic texts that bring past customers back on a schedule you choose. Serma runs them for local businesses. Included from Local Growth at $249 a month; Foundation can add them for $75 a month.",
+      es: "Los recordatorios para regresar son mensajes automáticos que traen de vuelta a sus clientes con la frecuencia que usted elija. Serma los maneja para negocios locales. Vienen desde Crecimiento Local, a $249 al mes; en Fundación se pueden agregar por $75 al mes.",
     },
     description: {
       en: "Automatic reminder texts that bring past customers back every two weeks or on your schedule. Included from the Local Growth plan.",
@@ -347,8 +347,8 @@ export const SOLUTIONS: Solution[] = [
       es: "Usted aprueba la oferta con un toque. Serma la manda a los clientes anteriores que aceptaron recibir sus mensajes.",
     },
     answer: {
-      en: "Slow-day offers are texts to past customers who agreed to hear from the business, sent only after the owner approves. Serma runs them for local businesses in Austin and Central Texas. Included in Revenue Partner at $399 a month; other plans can add them for $60 a month.",
-      es: "Las ofertas para días flojos son mensajes a clientes anteriores que aceptaron saber de su negocio, y solo salen cuando el dueño las aprueba. Serma las maneja para negocios locales de Austin y el centro de Texas. Vienen en Socio de Ingresos, a $399 al mes; en los otros planes se pueden agregar por $60 al mes.",
+      en: "Slow-day offers are texts to past customers who agreed to hear from the business, sent only after the owner approves. Serma runs them for local businesses. Included in Revenue Partner at $399 a month; other plans can add them for $60 a month.",
+      es: "Las ofertas para días flojos son mensajes a clientes anteriores que aceptaron saber de su negocio, y solo salen cuando el dueño las aprueba. Serma las maneja para negocios locales. Vienen en Socio de Ingresos, a $399 al mes; en los otros planes se pueden agregar por $60 al mes.",
     },
     description: {
       en: "Text offers to past customers that fill empty chairs, tables and slots on slow days. Included in the Revenue Partner plan.",
@@ -412,8 +412,8 @@ export const SOLUTIONS: Solution[] = [
       es: "Sus clientes escanean el código en el mostrador, juntan un sello por visita y ganan una recompensa. Los contratistas reciben cotizaciones al instante y alertas al dueño.",
     },
     answer: {
-      en: "QR rewards are a punch card on the customer's phone, scanned at the counter, that turns first visits into regulars. Contractors get an instant quote form and owner alerts instead. For local businesses in Austin and Central Texas. Included in Revenue Partner at $399 a month; other plans can add QR rewards for $85 a month.",
-      es: "Las recompensas QR son una tarjeta de sellos en el teléfono del cliente, que se escanea en el mostrador y convierte visitas nuevas en clientes frecuentes. Los contratistas reciben un formulario de cotización y alertas al dueño. Para negocios locales de Austin y el centro de Texas. Vienen en Socio de Ingresos, a $399 al mes; en los otros planes se pueden agregar por $85 al mes.",
+      en: "QR rewards are a punch card on the customer's phone, scanned at the counter, that turns first visits into regulars. Contractors get an instant quote form and owner alerts instead. For local businesses. Included in Revenue Partner at $399 a month; other plans can add QR rewards for $85 a month.",
+      es: "Las recompensas QR son una tarjeta de sellos en el teléfono del cliente, que se escanea en el mostrador y convierte visitas nuevas en clientes frecuentes. Los contratistas reciben un formulario de cotización y alertas al dueño. Para negocios locales. Vienen en Socio de Ingresos, a $399 al mes; en los otros planes se pueden agregar por $85 al mes.",
     },
     description: {
       en: "A QR punch card at your counter that turns first-time visitors into regulars, or instant quotes and owner alerts for contractors. Included in Revenue Partner.",

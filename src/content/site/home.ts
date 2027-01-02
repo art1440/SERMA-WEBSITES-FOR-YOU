@@ -11,8 +11,8 @@ export const HOME = {
     line1: { en: "You run the business.", es: "Usted maneja su negocio." },
     line2: { en: "We build the site & run the systems.", es: "Nosotros creamos su sitio y manejamos sus sistemas." },
     sub: {
-      en: "Serma helps local businesses in Austin and Central Texas get found, catch the calls they miss and bring customers back.",
-      es: "Serma ayuda a los negocios locales de Austin y el centro de Texas a que los encuentren, a no perder llamadas y a que sus clientes regresen.",
+      en: "Serma helps local businesses get found, catch the calls they miss and bring customers back.",
+      es: "Serma ayuda a los negocios locales a que los encuentren, a no perder llamadas y a que sus clientes regresen.",
     },
     stage: { en: "What Serma does while you work", es: "Lo que hace Serma mientras usted trabaja" },
   },
